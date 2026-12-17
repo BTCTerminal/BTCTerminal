@@ -20,7 +20,7 @@
 
 A Bitcoin and macro terminal for **Android and Windows**, built around one idea: price is only one signal. Positioning, liquidity, macro releases, funding, fear and risk discipline matter too.
 
-- **BTC Risk Advisor** — TRADE, NO TRADE or PAPER ONLY, with explainable ATR, expected-value, sizing and margin math
+- **BTC Risk Advisor** — a clear risk status with explainable ATR, expected-value, sizing and margin math
 - **Crowd vs whales** — retail and top-trader positioning, funding, open interest and capital rotation
 - **Fed + macro** — FedWatch, FOMC, CPI, NFP and high-impact release alerts
 - **NYSE bells** — DST-safe U.S. session timing shown in PKT
@@ -62,3 +62,6 @@ A Bitcoin and macro terminal for **Android and Windows**, built around one idea:
 **Building in public. Shipping useful market tools.**
 
 </div>
+
+
+Trust first: no predictions, no auto-trading, no seed phrases or exchange keys, and stale data is labelled honestly. [Trust and Transparency](https://github.com/BTCTerminal/btc-terminal/blob/main/docs/TRUST.md) · [Instagram](https://www.instagram.com/btc_terminal/)
