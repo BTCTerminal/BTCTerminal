@@ -1,16 +1,64 @@
-## Hi there 👋
+<div align="center">
 
-<!--
-**HackerMustafaKali/HackerMustafaKali** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+# Mustafa
 
-Here are some ideas to get you started:
+### Building focused tools for Bitcoin, macro and market-risk awareness.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+[![BTC Terminal](https://img.shields.io/badge/₿Ter%3E__-Get_BTC_Terminal-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white)](https://getbtcterminal.surge.sh/)
+[![Android](https://img.shields.io/badge/Android-8%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://getbtcterminal.surge.sh/)
+[![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://getbtcterminal.surge.sh/)
+
+</div>
+
+---
+
+## Featured product
+
+### [₿Ter>_ — Bitcoin Terminal](https://github.com/BTCTerminal/btc-terminal)
+
+**Read the crowd. Follow the capital.**
+
+A Bitcoin and macro terminal for **Android and Windows**, built around one idea: price is only one signal. Positioning, liquidity, macro releases, funding, fear and risk discipline matter too.
+
+- **BTC Risk Advisor** — TRADE, NO TRADE or PAPER ONLY, with explainable ATR, expected-value, sizing and margin math
+- **Crowd vs whales** — retail and top-trader positioning, funding, open interest and capital rotation
+- **Fed + macro** — FedWatch, FOMC, CPI, NFP and high-impact release alerts
+- **NYSE bells** — DST-safe U.S. session timing shown in PKT
+- **48-hour impact map** — the next two days of market-moving events at a glance
+- **Terminal console and spoken briefing** — fast commands on desktop, voice updates on mobile
+
+**One $10 USDT payment unlocks both platforms. No subscription.**
+
+### [Visit the official website →](https://getbtcterminal.surge.sh/)
+
+---
+
+## What I build
+
+- Bitcoin and crypto market tools
+- Macro and U.S. market session dashboards
+- Risk-first trading utilities
+- Android and Windows productivity apps
+- Clean, terminal-inspired interfaces
+
+## Product principles
+
+- **Risk before prediction**
+- **Explain the number, do not hide behind a signal**
+- **Label stale data honestly**
+- **One purchase should mean one purchase**
+- **No seed phrases, no exchange keys, no auto-trading**
+
+## Connect
+
+- Product: [getbtcterminal.surge.sh](https://getbtcterminal.surge.sh/)
+- Documentation: [BTC Terminal repository](https://github.com/BTCTerminal/btc-terminal)
+- Feedback: [Open an issue](https://github.com/BTCTerminal/btc-terminal/issues)
+
+---
+
+<div align="center">
+
+**Building in public. Shipping useful market tools.**
+
+</div>
