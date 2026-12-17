@@ -4,6 +4,8 @@
 
 ### Building focused tools for Bitcoin, macro and market-risk awareness.
 
+**₿Ter>_ Bitcoin Terminal for Android + Windows — BTC risk, crowd vs whales, Fed/macro alerts and NYSE bells. One $10 USDT payment, both platforms.**
+
 [![BTC Terminal](https://img.shields.io/badge/₿Ter%3E__-Get_BTC_Terminal-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white)](https://getbtcterminal.surge.sh/)
 [![Android](https://img.shields.io/badge/Android-8%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://getbtcterminal.surge.sh/)
 [![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://getbtcterminal.surge.sh/)
