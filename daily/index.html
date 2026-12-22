@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Briefing — Mustafa</title>
+<meta name="description" content="Subah 1 minute mein poora din: crypto, news, events, weather, focus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <!-- 1. Greeting -->
+  <header class="card hero reveal">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-top">
+      <span class="pill" id="datePill">—</span>
+      <span class="pill mono" id="clock">--:--:-- PKT</span>
+    </div>
+    <h1 id="greeting">Assalam-o-Alaikum, Mustafa</h1>
+    <p class="mood" id="mood">Din ka mood load ho raha hai…</p>
+  </header>
+
+  <!-- 2. Aaj ki 3 important baatein -->
+  <section class="card reveal" id="top3Card">
+    <div class="card-head"><h2>Aaj ki 3 important baatein</h2><span class="updated" data-updated></span></div>
+    <div class="state" data-state>Load ho raha hai…</div>
+    <ol class="top3" data-body hidden></ol>
+  </section>
+
+  <!-- 3. Watchlist -->
+  <section class="card reveal" id="coinsCard">
+    <div class="card-head"><h2>BTC, ETH aur watchlist</h2><span class="updated" data-updated></span></div>
+    <div class="state" data-state>Load ho raha hai…</div>
+    <div data-body hidden>
+      <div class="btc-chart-label mono">BTC · 7 din · CoinGecko</div>
+      <div id="btcChart" class="btc-chart"></div>
+      <div class="coins" id="coinGrid"></div>
+      <div id="coinDetail" hidden>
+        <div class="detail-head"><span id="detailTitle">Coin detail</span><button id="detailClose" type="button" aria-label="Band karo">×</button></div>
+        <div id="klineChart" class="kline-chart"></div>
+        <div class="btc-chart-label mono">24h hourly returns % · Binance</div>
+        <div id="plotlyChart" class="plotly-chart"></div>
+      </div>
+      <div class="btc-chart-label mono">Watchlist connection · 7d correlation · CoinGecko</div>
+      <div id="marketGraph" class="market-graph"></div>
+    </div>
+    <form class="add-row" id="addCoinForm">
+      <input id="addCoinInput" type="text" placeholder="Coin add karo — maslan: cardano" autocomplete="off" aria-label="Coin id">
+      <button type="submit">Add</button>
+    </form>
+    <p class="hint">CoinGecko id likho (bitcoin, ethereum, solana…). List isi phone mein save hoti hai.</p>
+  </section>
+
+  <!-- 4. Fear & Greed -->
+    <section class="card reveal" id="fgCard">
+      <div class="card-head"><h2>Fear &amp; Greed</h2><span class="updated" data-updated></span></div>
+      <div class="state" data-state>Load ho raha hai…</div>
+      <div data-body hidden>
+        <div class="fg-num mono" id="fgNum">—</div>
+        <div class="fg-label" id="fgLabel">—</div>
+        <div id="fgGauge" class="fg-gauge"></div>
+        <div class="meter"><div class="meter-fill" id="fgFill"></div><div class="meter-dot" id="fgDot"></div></div>
+        <div class="meter-scale mono"><span>0 Fear</span><span>50</span><span>100 Greed</span></div>
+      </div>
+    </section>
+
+
+  <!-- 5. News -->
+  <section class="card reveal" id="newsCard">
+    <div class="card-head"><h2>Crypto aur macro news</h2><span class="updated" data-updated></span></div>
+    <div class="state" data-state>Load ho raha hai…</div>
+    <ul class="news" data-body hidden></ul>
+  </section>
+
+  <!-- 6. Economic events -->
+  <section class="card reveal" id="eventsCard">
+    <div class="card-head"><h2>Aaj ke economic events</h2><span class="updated" data-updated></span></div>
+    <div class="state" data-state>Load ho raha hai…</div>
+    <ul class="events" data-body hidden></ul>
+  </section>
+
+<!-- 7. Weather -->
+  <section class="card reveal" id="weatherCard">
+    <div class="card-head"><h2>Weather</h2><span class="updated" data-updated></span></div>
+    <div class="state" data-state>Load ho raha hai…</div>
+    <div data-body hidden>
+      <div class="wx-city" id="wxCity">—</div>
+      <div class="wx-temp mono" id="wxTemp">—</div>
+      <div class="wx-cond" id="wxCond">—</div>
+      <div class="wx-meta mono" id="wxMeta">—</div>
+        <div id="dayArc" class="day-arc"></div>
+    </div>
+    <form class="add-row" id="cityForm">
+      <input id="cityInput" type="text" placeholder="Sheher badlo — maslan: Karachi" autocomplete="off" aria-label="City">
+      <button type="submit">Set</button>
+    </form>
+  </section>
+
+  <div class="bento">
+    <!-- 8a. To-do -->
+    <section class="card reveal" id="todoCard">
+      <div class="card-head"><h2>To-do list</h2><span class="updated">isi phone mein save</span></div>
+      <form class="add-row" id="todoForm">
+        <input id="todoInput" type="text" placeholder="Naya kaam likho…" autocomplete="off" aria-label="To-do">
+        <button type="submit">Add</button>
+      </form>
+      <ul class="todos" id="todoList"></ul>
+      <p class="hint" id="todoEmpty">Abhi list khaali hai. Pehla kaam add karo.</p>
+    </section>
+
+    <!-- 8b. Focus timer -->
+    <section class="card reveal" id="timerCard">
+      <div class="card-head"><h2>Study focus timer</h2><span class="updated">25 minute</span></div>
+      <div class="timer-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="timer-time mono" id="timerTime">25:00</div>
+      </div>
+      <div class="timer-btns">
+        <button id="timerStart" type="button">Start</button>
+        <button id="timerPause" type="button">Pause</button>
+        <button id="timerReset" type="button">Reset</button>
+      </div>
+      <p class="hint" id="timerMsg">Phone side par rakho, sirf parhai.</p>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span>Daily Briefing · Mustafa ke liye</span>
+    <span class="mono" id="footUpdated"></span>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
