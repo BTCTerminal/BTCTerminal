@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MZ Terminal — Daily Briefing</title>
+<meta name="description" content="MZ Terminal ultra-premium daily crypto briefing: live BTC chart with POC, heatmap, dominance, Fear and Greed, 3D header.">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#050505;--panel:#0b0b0b;--line:#2a2110;--amber:#ffb000;--amber2:#ff8c00;--txt:#f2ead8;--mut:#9a8f78;--grn:#00e676;--red:#ff1744}
+body{background:var(--bg);color:var(--txt);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:8px;max-width:1100px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--line);margin-bottom:8px;padding:10px;opacity:0;transform:translateY(14px)}
+h1{font-size:22px;color:var(--amber);letter-spacing:2px}
+h2{font-size:13px;color:var(--amber);letter-spacing:2px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px;text-transform:uppercase}
+.src{font-size:10px;color:var(--mut);margin-top:6px}
+.big{font-size:34px;font-weight:700}
+.grn{color:var(--grn)}.red{color:var(--red)}.amb{color:var(--amber)}
+#hdr{display:flex;gap:10px;align-items:center}
+#coin3d{width:110px;height:110px;flex:0 0 110px}
+.clocks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-top:8px}
+.clocks div{border:1px solid var(--line);padding:6px 2px}
+.clocks b{font-size:16px;display:block}.clocks span{font-size:9px;color:var(--amber);letter-spacing:1px}
+#tape{overflow:hidden;white-space:nowrap;border:1px solid var(--line);background:#000;padding:6px 0;margin-bottom:8px;font-size:12px}
+#tapeInner{display:inline-block;animation:tape 40s linear infinite}
+@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tf button{background:#000;color:var(--amber);border:1px solid var(--line);padding:6px 12px;font-family:inherit;cursor:pointer;margin-right:4px}
+.tf button.on{background:var(--amber);color:#000;font-weight:700}
+.chart{width:100%;height:340px}.chartSm{width:100%;height:240px}
+.grid2{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{border-bottom:1px solid #1c1608;padding:5px 4px;text-align:left;vertical-align:top}
+th{color:var(--amber);font-size:10px;letter-spacing:1px}
+.verdict{font-size:15px;line-height:1.5;border-left:4px solid var(--amber);padding:8px;background:#120d02}
+.sec{margin-top:10px}.sec h3{color:var(--amber);font-size:12px;letter-spacing:1px;margin-bottom:4px}
+.sec li{font-size:13px;line-height:1.55;margin-left:16px}
+.unavail{color:var(--red);font-size:12px;padding:14px 0}
+footer{font-size:10px;color:var(--mut);text-align:center;padding:12px 0 24px;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="tape"><div id="tapeInner">Loading live tape…</div></div>
+
+<section class="panel" id="p-hdr">
+  <div id="hdr">
+    <div id="coin3d"></div>
+    <div>
+      <h1>MZ TERMINAL</h1>
+      <div style="font-size:11px;color:var(--mut);letter-spacing:1px">DAILY BRIEFING · ULTRA PREMIUM WEB</div>
+      <div class="big" id="btcPrice">—</div>
+      <div id="btcChg" style="font-size:14px">BTC/USDT loading…</div>
+      <div class="src" id="btcSrc">Source: Binance public API</div>
+    </div>
+  </div>
+  <div class="clocks" id="clocks"></div>
+</section>
+
+<section class="panel" id="p-brief">
+  <h2>🎯 Daily Briefing</h2>
+  <div id="briefBody"><div class="unavail">Briefing loading…</div></div>
+  <div class="src" id="briefSrc"></div>
+</section>
+
+<section class="panel" id="p-chart">
+  <h2>₿ BTC Candlestick + Volume + POC</h2>
+  <div class="tf" id="tfBtns"></div>
+  <div class="chart" id="candle"></div>
+  <div id="pocLine" style="font-size:12px"></div>
+  <div class="src" id="chartSrc">Source: Binance public klines</div>
+</section>
+
+<section class="panel" id="p-heat">
+  <h2>🔥 Market Heatmap</h2>
+  <div class="chartSm" id="heat"></div>
+  <div class="src" id="heatSrc">Source: Binance public 24h tickers</div>
+</section>
+
+<div class="grid2">
+  <section class="panel" id="p-dom">
+    <h2>Dominance</h2>
+    <div class="chartSm" id="donut"></div>
+    <div class="src" id="domSrc">Source: CoinGecko global</div>
+  </section>
+  <section class="panel" id="p-fg">
+    <h2>Fear &amp; Greed</h2>
+    <div class="chartSm" id="gauge"></div>
+    <div class="src" id="fgSrc">Source: alternative.me</div>
+  </section>
+</div>
+
+<section class="panel" id="p-deriv">
+  <h2>Derivatives — BTC Futures</h2>
+  <div id="derivBody">Loading…</div>
+  <div class="src" id="derivSrc">Source: Binance futures public API</div>
+</section>
+
+<footer>MZ Terminal · Research only, not financial advice · Analysis only, decision is yours<br>
+ECharts · Three.js · Motion · Binance public data</footer>
+
+<script type="module">
+import { animate } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
+document.querySelectorAll('.panel').forEach((el,i)=>{
+  animate(el,{opacity:[0,1],y:[14,0]},{duration:.55,delay:i*.09,easing:[.22,1,.36,1]});
+});
+window.__motionAnimate = animate;
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const pkt=()=>new Date().toLocaleString('en-GB',{timeZone:'Asia/Karachi',hour12:false})+' PKT';
+const fmt$=v=>'$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
+const cls=v=>Number(v)>=0?'grn':'red';
+const sign=v=>(Number(v)>=0?'+':'')+Number(v).toFixed(2)+'%';
+async function jget(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.json()}
+
+/* clocks */
+function clocks(){
+  const zones=[['KARACHI','Asia/Karachi'],['LONDON','Europe/London'],['NEW YORK','America/New_York'],['TOKYO','Asia/Tokyo']];
+  $('clocks').innerHTML=zones.map(([n,tz])=>'<div><b>'+new Date().toLocaleTimeString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'})+'</b><span>'+n+'</span></div>').join('');
+}
+clocks();setInterval(clocks,30000);
+
+/* three.js 3d golden coin */
+(function(){
+  try{
+    const el=$('coin3d'),scene=new THREE.Scene();
+    const cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=4.2;
+    const ren=new THREE.WebGLRenderer({alpha:true,antialias:true});
+    ren.setSize(110,110);el.appendChild(ren.domElement);
+    const coin=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.25,.22,64),
+      new THREE.MeshStandardMaterial({color:0xffb000,metalness:.9,roughness:.25}));
+    coin.rotation.x=Math.PI/2;scene.add(coin);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(1.55,.045,12,80),
+      new THREE.MeshStandardMaterial({color:0xff8c00,metalness:.8,roughness:.3}));
+    scene.add(ring);
+    const cv=document.createElement('canvas');cv.width=cv.height=256;
+    const cx=cv.getContext('2d');cx.fillStyle='#ffb000';cx.beginPath();cx.arc(128,128,126,0,7);cx.fill();
+    cx.fillStyle='#1a1200';cx.font='bold 170px monospace';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('₿',128,136);
+    const face=new THREE.Mesh(new THREE.CircleGeometry(1.24,64),
+      new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));
+    face.position.z=.115;const grp=new THREE.Group();grp.add(coin);grp.add(face);
+    const face2=face.clone();face2.position.z=-.115;face2.rotation.y=Math.PI;grp.add(face2);
+    scene.add(grp);
+    scene.add(new THREE.AmbientLight(0xffffff,.75));
+    const pl=new THREE.PointLight(0xffb000,1.6,20);pl.position.set(3,3,4);scene.add(pl);
+    (function loop(t){requestAnimationFrame(loop);
+      grp.rotation.y=t*.0011;grp.position.y=Math.sin(t*.002)*.09;
+      ring.rotation.x=t*.0006;ring.rotation.y=t*.0009;ren.render(scene,cam)})(0);
+  }catch(e){$('coin3d').innerHTML='<div style="font-size:64px;color:var(--amber);text-align:center;line-height:110px">₿</div>'}
+})();
+
+/* briefing.json */
+(async function(){
+  try{
+    const b=await jget('briefing.json?v='+Date.now());
+    let h='<div style="font-size:11px;color:var(--mut)">'+(b.dateLabel||'')+'</div>';
+    h+='<div class="verdict">'+(b.verdict||'')+'</div>';
+    if(b.snapshot&&b.snapshot.length){
+      h+='<table><tr><th>Asset</th><th>Price</th><th>Trigger</th><th>Invalidation</th><th>If it happens</th></tr>';
+      b.snapshot.forEach(r=>{h+='<tr><td><b>'+r.asset+'</b></td><td>'+r.price+'</td><td>'+(r.trigger||'')+'</td><td>'+(r.invalidation||'')+'</td><td>'+(r.action||'')+'</td></tr>'});
+      h+='</table>';
+    }
+    (b.sections||[]).forEach(s=>{
+      h+='<div class="sec"><h3>'+s.heading+'</h3><ul>'+(s.bullets||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+      if(s.source)h+='<div class="src">'+s.source+'</div>';h+='</div>';
+    });
+    if(b.levels&&b.levels.length){
+      h+='<div class="sec"><h3>Levels</h3><table><tr><th>Asset</th><th>Support</th><th>Resistance</th><th>Note</th></tr>';
+      b.levels.forEach(r=>{h+='<tr><td>'+r.asset+'</td><td>'+(r.support||'')+'</td><td>'+(r.resistance||'')+'</td><td>'+(r.note||'')+'</td></tr>'});
+      h+='</table></div>';
+    }
+    if(b.scenarios&&b.scenarios.length){
+      h+='<div class="sec"><h3>Scenarios</h3><ul>'+b.scenarios.map(s=>'<li><b>'+s.name+'</b> — trigger: '+s.trigger+'; confirmation: '+s.confirmation+'; invalidation: '+s.invalidation+'</li>').join('')+'</ul></div>';
+    }
+    if(b.watchlist&&b.watchlist.length){
+      h+='<div class="sec"><h3>Watchlist</h3><ul>'+b.watchlist.map(w=>'<li>'+w+'</li>').join('')+'</ul></div>';
+    }
+    $('briefBody').innerHTML=h;
+    $('briefSrc').textContent=(b.sources||[]).join(' · ');
+  }catch(e){$('briefBody').innerHTML='<div class="unavail">Briefing unavailable right now — briefing.json could not be loaded.</div>'}
+})();
+</script>
+<script>
+const BIN='https://data-api.binance.vision/api/v3';
+const SYMS=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT','DOGEUSDT','ADAUSDT','LINKUSDT','AVAXUSDT','NEARUSDT','SUIUSDT','PEPEUSDT','LTCUSDT','INJUSDT'];
+
+/* ticker tape + hero + heatmap */
+(async function(){
+  try{
+    const q=encodeURIComponent(JSON.stringify(SYMS));
+    const t=await jget(BIN+'/ticker/24hr?symbols='+q);
+    const btc=t.find(x=>x.symbol==='BTCUSDT');
+    $('btcPrice').textContent=fmt$(btc.lastPrice);
+    $('btcChg').innerHTML='BTC/USDT 24h <span class="'+cls(btc.priceChangePercent)+'">'+sign(btc.priceChangePercent)+'</span>';
+    $('btcSrc').textContent='Source: Binance public API · '+pkt();
+    const tape=t.map(x=>x.symbol.replace('USDT','')+' '+fmt$(x.lastPrice)+' <span class="'+cls(x.priceChangePercent)+'">'+sign(x.priceChangePercent)+'</span>').join(' &nbsp;◆&nbsp; ');
+    $('tapeInner').innerHTML=tape+' &nbsp;◆&nbsp; '+tape;
+    const heat=echarts.init($('heat'));
+    heat.setOption({backgroundColor:'transparent',
+      tooltip:{formatter:p=>p.name+'<br>'+sign(p.value[1])+' 24h'},
+      series:[{type:'treemap',roam:false,nodeClick:false,breadcrumb:{show:false},
+        label:{show:true,color:'#000',fontFamily:'monospace',fontWeight:'bold',
+          formatter:p=>p.name+'\n'+sign(p.value[1])},
+        itemStyle:{borderColor:'#050505',borderWidth:2},
+        data:t.map(x=>({name:x.symbol.replace('USDT',''),
+          value:[Math.sqrt(Number(x.quoteVolume)),Number(x.priceChangePercent)],
+          itemStyle:{color:Number(x.priceChangePercent)>=0?'#00c853':'#d50000'}}))}]});
+    $('heatSrc').textContent='Source: Binance public 24h tickers · '+pkt();
+    window.addEventListener('resize',()=>heat.resize());
+  }catch(e){
+    $('btcChg').innerHTML='<span class="unavail">Live price unavailable</span>';
+    $('heat').innerHTML='<div class="unavail">Heatmap unavailable — Binance feed failed.</div>';
+  }
+})();
+
+/* candlestick + POC */
+const candle=echarts.init($('candle'));
+let curTf='15m';
+const TFS=['5m','15m','1h','4h','1d'];
+$('tfBtns').innerHTML=TFS.map(t=>'<button data-tf="'+t+'"'+(t===curTf?' class="on"':'')+'>'+t+'</button>').join('');
+$('tfBtns').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;curTf=b.dataset.tf;
+  document.querySelectorAll('#tfBtns button').forEach(x=>x.classList.toggle('on',x===b));
+  loadChart();
+});
+async function loadChart(){
+  try{
+    const k=await jget(BIN+'/klines?symbol=BTCUSDT&interval='+curTf+'&limit=96');
+    const dates=k.map(x=>new Date(x[0]).toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}));
+    const ohlc=k.map(x=>[+x[1],+x[4],+x[3],+x[2]]);
+    const vols=k.map(x=>+x[5]);
+    /* volume profile POC/VAH/VAL */
+    let lo=Math.min(...k.map(x=>+x[3])),hi=Math.max(...k.map(x=>+x[2]));
+    const B=40,bins=new Array(B).fill(0),step=(hi-lo)/B;
+    k.forEach(x=>{const tp=(+x[2]+ +x[3]+ +x[4])/3;
+      const i=Math.min(B-1,Math.max(0,Math.floor((tp-lo)/step)));bins[i]+=+x[5]});
+    const pocI=bins.indexOf(Math.max(...bins));
+    const poc=lo+step*(pocI+.5);
+    const total=bins.reduce((a,b)=>a+b,0);let acc=bins[pocI],a=pocI,b=pocI;
+    while(acc<total*.7&&(a>0||b<B-1)){
+      const na=a>0?bins[a-1]:-1,nb=b<B-1?bins[b+1]:-1;
+      if(nb>=na){b++;acc+=bins[b]}else{a--;acc+=bins[a]}
+    }
+    const val=lo+step*a,vah=lo+step*(b+1);
+    candle.setOption({backgroundColor:'transparent',animation:true,
+      tooltip:{trigger:'axis',axisPointer:{type:'cross'}},
+      axisPointer:{link:[{xAxisIndex:'all'}]},
+      grid:[{left:8,right:64,top:16,height:'58%'},{left:8,right:64,top:'72%',height:'16%'}],
+      xAxis:[{type:'category',data:dates,axisLabel:{color:'#9a8f78',fontSize:9},axisLine:{lineStyle:{color:'#2a2110'}}},
+             {type:'category',data:dates,gridIndex:1,axisLabel:{show:false}}],
+      yAxis:[{scale:true,position:'right',splitLine:{lineStyle:{color:'#1c1608'}},
+              axisLabel:{color:'#ffb000',fontSize:10,formatter:v=>'$'+Math.round(v/1000)+'k'}},
+             {gridIndex:1,splitLine:{show:false},axisLabel:{show:false}}],
+      dataZoom:[{type:'inside',xAxisIndex:[0,1]}],
+      series:[
+        {type:'candlestick',data:ohlc,
+         itemStyle:{color:'#00e676',color0:'#ff1744',borderColor:'#00e676',borderColor0:'#ff1744'},
+         markLine:{symbol:'none',label:{color:'#ffb000',fontFamily:'monospace',fontSize:10},
+           lineStyle:{color:'#ffb000',type:'dashed'},
+           data:[{yAxis:poc,label:{formatter:'POC '+fmt$(poc)}},
+                 {yAxis:vah,label:{formatter:'VAH '+fmt$(vah)},lineStyle:{color:'#9a8f78',type:'dotted'}},
+                 {yAxis:val,label:{formatter:'VAL '+fmt$(val)},lineStyle:{color:'#9a8f78',type:'dotted'}}]}},
+        {type:'bar',xAxisIndex:1,yAxisIndex:1,data:vols,
+         itemStyle:{color:p=>ohlc[p.dataIndex][1]>=ohlc[p.dataIndex][0]?'rgba(0,230,118,.55)':'rgba(255,23,68,.55)'}}
+      ]},true);
+    $('pocLine').innerHTML='POC <b class="amb">'+fmt$(poc)+'</b> · VAH '+fmt$(vah)+' · VAL '+fmt$(val)+' · '+curTf+' · 96 candles';
+    $('chartSrc').textContent='Source: Binance public klines (BTCUSDT '+curTf+') · POC from volume profile · '+pkt();
+  }catch(e){
+    $('candle').innerHTML='<div class="unavail">Chart unavailable — Binance klines feed failed.</div>';
+  }
+}
+loadChart();
+window.addEventListener('resize',()=>candle.resize());
+
+/* dominance donut */
+(async function(){
+  try{
+    const g=await jget('https://api.coingecko.com/api/v3/global');
+    const d=g.data.market_cap_percentage,btc=d.btc,eth=d.eth,oth=100-btc-eth;
+    const donut=echarts.init($('donut'));
+    donut.setOption({backgroundColor:'transparent',
+      tooltip:{formatter:p=>p.name+' '+p.value.toFixed(1)+'%'},
+      legend:{bottom:0,textStyle:{color:'#f2ead8',fontFamily:'monospace'}},
+      series:[{type:'pie',radius:['48%','72%'],center:['50%','44%'],
+        label:{color:'#ffb000',fontFamily:'monospace',formatter:'{b}\n{d}%'},
+        data:[{name:'BTC',value:btc,itemStyle:{color:'#ffb000'}},
+              {name:'ETH',value:eth,itemStyle:{color:'#627eea'}},
+              {name:'Others',value:oth,itemStyle:{color:'#3a3a3a'}}]}]});
+    $('domSrc').textContent='Source: CoinGecko global · BTC '+btc.toFixed(1)+'% · '+pkt();
+    window.addEventListener('resize',()=>donut.resize());
+  }catch(e){$('donut').innerHTML='<div class="unavail">Dominance unavailable — CoinGecko feed failed.</div>'}
+})();
+
+/* fear & greed gauge */
+(async function(){
+  try{
+    const f=await jget('https://api.alternative.me/fng/?limit=1');
+    const v=Number(f.data[0].value),label=f.data[0].value_classification;
+    const gauge=echarts.init($('gauge'));
+    gauge.setOption({backgroundColor:'transparent',
+      series:[{type:'gauge',min:0,max:100,startAngle:210,endAngle:-30,
+        progress:{show:true,width:16,itemStyle:{color:v<25?'#ff1744':v<45?'#ff8c00':v<55?'#ffb000':'#00e676'}},
+        axisLine:{lineStyle:{width:16,color:[[1,'#222']]}},
+        axisTick:{show:false},splitLine:{show:false},axisLabel:{color:'#9a8f78',fontSize:10,distance:-38},
+        pointer:{itemStyle:{color:'#ffb000'}},
+        detail:{valueAnimation:true,color:'#f2ead8',fontFamily:'monospace',fontSize:30,
+          offsetCenter:[0,'62%'],formatter:'{value}'},
+        title:{color:'#ffb000',fontFamily:'monospace',offsetCenter:[0,'88%']},
+        data:[{value:v,name:label}]}]});
+    $('fgSrc').textContent='Source: alternative.me Fear & Greed · '+v+' ('+label+') · '+pkt();
+    window.addEventListener('resize',()=>gauge.resize());
+  }catch(e){$('gauge').innerHTML='<div class="unavail">Fear & Greed unavailable — feed failed.</div>'}
+})();
+
+/* derivatives */
+(async function(){
+  try{
+    const [pi,oi]=await Promise.all([
+      jget('https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT'),
+      jget('https://fapi.binance.com/fapi/v1/openInterest?symbol=BTCUSDT')]);
+    const fund=Number(pi.lastFundingRate)*100;
+    $('derivBody').innerHTML='<table>'+
+      '<tr><th>Mark price</th><td>'+fmt$(pi.markPrice)+'</td></tr>'+
+      '<tr><th>Index price</th><td>'+fmt$(pi.indexPrice)+'</td></tr>'+
+      '<tr><th>Funding rate</th><td class="'+cls(fund)+'">'+fund.toFixed(4)+'%</td></tr>'+
+      '<tr><th>Open interest</th><td>'+Number(oi.openInterest).toLocaleString('en-US',{maximumFractionDigits:0})+' BTC</td></tr></table>';
+    $('derivSrc').textContent='Source: Binance futures public API · '+pkt();
+  }catch(e){
+    $('derivBody').innerHTML='<div class="unavail">Derivatives unavailable — Binance futures feed failed.</div>';
+  }
+})();
+</script>
+</body>
+</html>
