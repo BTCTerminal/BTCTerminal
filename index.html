@@ -59,6 +59,29 @@ footer{font-size:10px;color:var(--mut);text-align:center;padding:12px 0 24px;lin
 
 <section class="panel" id="p-brief">
   <h2>🎯 Daily Briefing</h2>
+  <div id="briefSetup" style="display:none">
+    <div style="font-size:13px;line-height:1.6">🔐 <b>Private setup — sirf ek dafa.</b> Apna briefing password yahin page par set karain. Browser ek private key banayega jo isi password se encrypt hokar sirf is device mein rahegi. Password aur private key kahin bheje nahi jate — Muse ko sirf <b>public key</b> milegi, jis se briefing encrypt hogi, khulegi sirf aapke password se.</div>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+      <input id="setupPw" type="password" autocomplete="new-password" placeholder="Naya briefing password"
+        style="flex:1;min-width:160px;background:#000;color:var(--txt);border:1px solid var(--line);padding:10px;font-family:inherit">
+      <input id="setupPw2" type="password" autocomplete="new-password" placeholder="Password dobara"
+        style="flex:1;min-width:160px;background:#000;color:var(--txt);border:1px solid var(--line);padding:10px;font-family:inherit">
+      <button id="setupBtn" style="background:var(--amber);color:#000;border:0;padding:10px 18px;font-family:inherit;font-weight:700;cursor:pointer">SETUP KARO</button>
+    </div>
+    <div id="setupErr" class="unavail" style="display:none"></div>
+    <div id="setupDone" style="display:none;margin-top:10px">
+      <div style="font-size:13px;line-height:1.6">✅ Setup ho gaya. Ye <b>public key</b> copy karke Muse ko chat mein paste kar dein — ye share karna safe hai, is se briefing sirf encrypt hoti hai, khulti nahi:</div>
+      <textarea id="pubKeyOut" readonly rows="4"
+        style="width:100%;margin-top:6px;background:#000;color:var(--amber);border:1px solid var(--line);padding:8px;font-family:inherit;font-size:11px;word-break:break-all"></textarea>
+      <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+        <button id="copyPub" style="background:var(--amber);color:#000;border:0;padding:10px 18px;font-family:inherit;font-weight:700;cursor:pointer">PUBLIC KEY COPY KARO</button>
+        <button id="backupBtn" style="background:#000;color:var(--amber);border:1px solid var(--amber);padding:10px 18px;font-family:inherit;font-weight:700;cursor:pointer">BACKUP FILE DOWNLOAD</button>
+      </div>
+      <div style="font-size:11px;color:var(--mut);margin-top:6px;line-height:1.6">⚠️ Backup file safe jagah rakhein. Password bhool gaye ya device badla to backup + password se hi briefing khulegi — Muse ke paas aapka password ya private key nahi hai.</div>
+    </div>
+    <div style="font-size:11px;color:var(--mut);margin-top:10px">Pehle setup kar chuke hain aur ye naya device/browser hai? Backup file se restore karain:
+      <input type="file" id="restoreFile" accept=".json,application/json" style="margin-top:4px;color:var(--txt)"></div>
+  </div>
   <div id="briefGate" style="display:none">
     <div style="font-size:13px;line-height:1.6">🔒 Ye briefing private hai, sirf Mustafa ke liye. Password dalain, briefing isi browser mein decrypt hogi — password kahin bheja nahi jata.</div>
     <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
@@ -67,8 +90,13 @@ footer{font-size:10px;color:var(--mut);text-align:center;padding:12px 0 24px;lin
       <button id="briefUnlock" style="background:var(--amber);color:#000;border:0;padding:10px 18px;font-family:inherit;font-weight:700;cursor:pointer">UNLOCK</button>
     </div>
     <label style="font-size:11px;color:var(--mut);display:block;margin-top:6px">
-      <input type="checkbox" id="briefRemember"> Is device par yaad rakho</label>
+      <input type="checkbox" id="briefRemember"> Is session mein unlock yaad rakho</label>
     <div id="briefErr" class="unavail" style="display:none">Password ghalat hai, dobara try karain.</div>
+    <div style="margin-top:8px">
+      <button id="showPub" style="background:#000;color:var(--amber);border:1px solid var(--line);padding:6px 12px;font-family:inherit;cursor:pointer;font-size:11px">PUBLIC KEY DOBARA DIKHAO</button>
+      <button id="backupBtn2" style="background:#000;color:var(--amber);border:1px solid var(--line);padding:6px 12px;font-family:inherit;cursor:pointer;font-size:11px">BACKUP DOWNLOAD</button>
+    </div>
+    <textarea id="pubKeyOut2" readonly rows="4" style="display:none;width:100%;margin-top:6px;background:#000;color:var(--amber);border:1px solid var(--line);padding:8px;font-family:inherit;font-size:11px;word-break:break-all"></textarea>
   </div>
   <div id="briefBody"><div class="unavail">Briefing loading…</div></div>
   <div class="src" id="briefSrc"></div>
@@ -161,7 +189,7 @@ clocks();setInterval(clocks,30000);
   }catch(e){$('coin3d').innerHTML='<div style="font-size:64px;color:var(--amber);text-align:center;line-height:110px">₿</div>'}
 })();
 
-/* private briefing: briefing.enc.json, AES-GCM + PBKDF2, decrypt in browser only */
+/* private briefing v2: RSA-OAEP public-key wrap + AES-GCM; private key stays password-encrypted on this device */
 function renderBriefing(b){
     let h='<div style="font-size:11px;color:var(--mut)">'+(b.dateLabel||'')+'</div>';
     h+='<div class="verdict">'+(b.verdict||'')+'</div>';
@@ -189,37 +217,139 @@ function renderBriefing(b){
     $('briefSrc').textContent=(b.sources||[]).join(' · ');
 }
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function decryptBriefing(enc,password){
+const b64e=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+const KEY_LS='mzTerminalKeyV2';
+localStorage.removeItem('mzBriefPw'); /* purana plain-password remember hata diya */
+
+function loadStoredKey(){
+  try{const k=JSON.parse(localStorage.getItem(KEY_LS));return (k&&k.v===2&&k.encPrivateKey)?k:null}catch(e){return null}
+}
+async function derivePwKey(password,salt,iterations){
   const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
-  const key=await crypto.subtle.deriveKey(
-    {name:'PBKDF2',salt:b64d(enc.salt),iterations:enc.iterations||210000,hash:'SHA-256'},
-    km,{name:'AES-GCM',length:256},false,['decrypt']);
-  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(enc.iv)},key,b64d(enc.ciphertext));
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations,hash:'SHA-256'},
+    km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function setupKey(password){
+  const pair=await crypto.subtle.generateKey(
+    {name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},
+    true,['wrapKey','unwrapKey']);
+  const spki=await crypto.subtle.exportKey('spki',pair.publicKey);
+  const pkcs8=await crypto.subtle.exportKey('pkcs8',pair.privateKey);
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const iterations=310000;
+  const pwKey=await derivePwKey(password,salt,iterations);
+  const encPriv=await crypto.subtle.encrypt({name:'AES-GCM',iv},pwKey,pkcs8);
+  const stored={v:2,alg:'RSA-OAEP-256',kdf:'PBKDF2-SHA256',iterations,
+    salt:b64e(salt),iv:b64e(iv),encPrivateKey:b64e(encPriv),publicKey:b64e(spki)};
+  localStorage.setItem(KEY_LS,JSON.stringify(stored));
+  return stored;
+}
+async function unlockPrivateKey(stored,password){
+  const pwKey=await derivePwKey(password,b64d(stored.salt),stored.iterations||310000);
+  const pkcs8=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(stored.iv)},pwKey,b64d(stored.encPrivateKey));
+  return crypto.subtle.importKey('pkcs8',pkcs8,{name:'RSA-OAEP',hash:'SHA-256'},true,['unwrapKey']);
+}
+async function decryptBriefing(enc,privateKey){
+  const dataKey=await crypto.subtle.unwrapKey('raw',b64d(enc.wrappedKey),privateKey,
+    {name:'RSA-OAEP'},{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(enc.iv)},dataKey,b64d(enc.ciphertext));
   return JSON.parse(new TextDecoder().decode(pt));
 }
+function downloadBackup(stored){
+  const blob=new Blob([JSON.stringify({mzTerminalKeyBackup:stored},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='mz-terminal-key-backup.json';a.click();URL.revokeObjectURL(a.href);
+}
+const pubText=stored=>'MZ-TERMINAL-PUBLIC-KEY-v2:'+stored.publicKey;
+
 (async function(){
   let enc;
   try{enc=await jget('briefing.enc.json?v='+Date.now())}
   catch(e){$('briefBody').innerHTML='<div class="unavail">Briefing unavailable right now — encrypted briefing file could not be loaded.</div>';return}
-  if(enc.status==='waiting'||!enc.ciphertext){
-    $('briefBody').innerHTML='<div class="verdict">'+(enc.message||'Pehli briefing aaj 12:00 PKT par ayegi.')+'</div>';
-    $('briefSrc').textContent='Private briefing · password-protected · weekdays 12:00 PKT';
-    return;
+  const waiting=(enc.status==='waiting'||!enc.ciphertext);
+  let stored=loadStoredKey();
+
+  function showWaiting(){
+    if(waiting){
+      $('briefBody').innerHTML='<div class="verdict">'+(enc.message||'Pehli briefing aaj 12:00 PKT par ayegi.')+'</div>';
+      $('briefSrc').textContent='Private briefing · public-key encrypted · weekdays 12:00 PKT';
+    }
   }
-  $('briefBody').innerHTML='';
-  $('briefGate').style.display='block';
+  function showSetup(){
+    $('briefSetup').style.display='block';$('briefGate').style.display='none';showWaiting();
+  }
+  function showGate(){
+    $('briefSetup').style.display='none';
+    if(waiting){$('briefGate').style.display='none';showWaiting();return}
+    $('briefBody').innerHTML='';$('briefGate').style.display='block';
+  }
+
+  $('setupBtn').addEventListener('click',async()=>{
+    const pw=$('setupPw').value,pw2=$('setupPw2').value,err=$('setupErr');
+    err.style.display='none';
+    if(pw.length<8){err.textContent='Password kam se kam 8 characters ka rakhein.';err.style.display='block';return}
+    if(pw!==pw2){err.textContent='Dono password match nahi kar rahe.';err.style.display='block';return}
+    $('setupBtn').disabled=true;$('setupBtn').textContent='KEY BAN RAHI HAI…';
+    try{
+      stored=await setupKey(pw);
+      $('setupPw').value='';$('setupPw2').value='';
+      $('pubKeyOut').value=pubText(stored);
+      $('setupDone').style.display='block';
+      showWaiting();
+    }catch(e){err.textContent='Setup fail ho gaya, dobara try karain.';err.style.display='block'}
+    $('setupBtn').disabled=false;$('setupBtn').textContent='SETUP KARO';
+  });
+  $('copyPub').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText($('pubKeyOut').value);$('copyPub').textContent='COPY HO GAYI ✓'}
+    catch(e){$('pubKeyOut').select();document.execCommand('copy');$('copyPub').textContent='COPY HO GAYI ✓'}
+  });
+  $('backupBtn').addEventListener('click',()=>{if(stored)downloadBackup(stored)});
+  $('backupBtn2').addEventListener('click',()=>{if(stored)downloadBackup(stored)});
+  $('showPub').addEventListener('click',()=>{
+    if(!stored)return;const t=$('pubKeyOut2');t.value=pubText(stored);
+    t.style.display=t.style.display==='none'?'block':'none';t.select();
+  });
+  $('restoreFile').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{
+      const j=JSON.parse(await f.text());
+      const k=j.mzTerminalKeyBackup||j;
+      if(!k||k.v!==2||!k.encPrivateKey||!k.publicKey)throw new Error('bad backup');
+      localStorage.setItem(KEY_LS,JSON.stringify(k));stored=k;showGate();
+      if(waiting)$('briefSrc').textContent='Key restore ho gayi · private briefing weekdays 12:00 PKT';
+    }catch(err){const el=$('setupErr');el.textContent='Backup file sahi nahi hai.';el.style.display='block'}
+  });
+
   async function unlock(pw,remember){
     try{
-      const b=await decryptBriefing(enc,pw);
-      $('briefGate').style.display='none';renderBriefing(b);
-      if(remember)localStorage.setItem('mzBriefPw',pw);
+      const priv=await unlockPrivateKey(stored,pw);
+      const b=await decryptBriefing(enc,priv);
+      $('briefGate').style.display='none';$('briefErr').style.display='none';
+      renderBriefing(b);
+      if(remember){
+        const jwk=await crypto.subtle.exportKey('jwk',priv);
+        sessionStorage.setItem('mzTerminalPrivJwk',JSON.stringify(jwk));
+      }
       return true;
     }catch(e){$('briefErr').style.display='block';return false}
   }
   $('briefUnlock').addEventListener('click',()=>unlock($('briefPw').value,$('briefRemember').checked));
   $('briefPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('briefUnlock').click()});
-  const saved=localStorage.getItem('mzBriefPw');
-  if(saved){const ok=await unlock(saved,false);if(!ok)localStorage.removeItem('mzBriefPw')}
+
+  if(!stored){showSetup();return}
+  showGate();
+  if(!waiting){
+    const savedJwk=sessionStorage.getItem('mzTerminalPrivJwk');
+    if(savedJwk){
+      try{
+        const priv=await crypto.subtle.importKey('jwk',JSON.parse(savedJwk),
+          {name:'RSA-OAEP',hash:'SHA-256'},true,['unwrapKey']);
+        const b=await decryptBriefing(enc,priv);
+        $('briefGate').style.display='none';renderBriefing(b);
+      }catch(e){sessionStorage.removeItem('mzTerminalPrivJwk')}
+    }
+  }
 })();
 </script>
 <script>
