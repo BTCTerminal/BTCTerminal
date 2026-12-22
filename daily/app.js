@@ -1,717 +1,512 @@
-// Daily Briefing — beginner-friendly JavaScript
-// Har card: loading -> live data ya saaf error. Fake data kabhi live nahi dikhta.
+/* Daily Briefing v3 — simple code, live data, koi fake number nahi.
+   Prices: Binance REST (pehli load) + Binance WebSocket (live tick).
+   Agar stream na chale to MEXC REST har 15 second, label saaf likha hoga. */
 "use strict";
-
+const $ = id => document.getElementById(id);
 const PKT = "Asia/Karachi";
-const $ = (s, r=document) => r.querySelector(s);
-const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-const store = {
-  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-};
-function pktTime(d=new Date()){
-  return new Intl.DateTimeFormat("en-GB",{timeZone:PKT,hour:"2-digit",minute:"2-digit",hour12:true}).format(d).toUpperCase() + " PKT";
-}
-function pktTimeSec(d=new Date()){
-  return new Intl.DateTimeFormat("en-GB",{timeZone:PKT,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(d).toUpperCase() + " PKT";
-}
-function pktDate(d=new Date()){
-  return new Intl.DateTimeFormat("en-GB",{timeZone:PKT,day:"numeric",month:"short",year:"numeric"}).format(d);
-}
-function staleLabel(ts){ return "purana data ("+ago(ts)+") · "; }
-function ago(ts){
-  const m = Math.round((Date.now()-ts)/60000);
+const nowPKT = () => new Date(new Date().toLocaleString("en-US", { timeZone: PKT }));
+const fmtTime = d => d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: PKT });
+const fmtClock = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: PKT });
+const money = n => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = n => (n >= 0 ? "+" : "") + Number(n).toFixed(2) + "%";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function ageText(ts) {
+  const m = Math.max(0, Math.round((Date.now() - ts) / 60000));
   if (m < 1) return "abhi";
   if (m < 60) return m + " min pehle";
-  const h = Math.round(m/60);
-  if (h < 48) return h + " ghante pehle";
-  return Math.round(h/24) + " din pehle";
+  const h = Math.round(m / 60);
+  if (h < 24) return h + " ghante pehle";
+  return Math.round(h / 24) + " din pehle";
 }
-async function fetchJSON(url, timeout=12000){
-  const c = new AbortController(); const t = setTimeout(()=>c.abort(), timeout);
-  try{
-    const r = await fetch(url, {signal:c.signal});
+function cacheSave(key, data) { try { localStorage.setItem("db3_" + key, JSON.stringify({ ts: Date.now(), data })); } catch (e) {} }
+function cacheLoad(key) { try { return JSON.parse(localStorage.getItem("db3_" + key)); } catch (e) { return null; } }
+async function fetchJSON(url, timeout = 9000) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeout);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
     if (!r.ok) throw new Error("HTTP " + r.status);
     return await r.json();
   } finally { clearTimeout(t); }
 }
-// Card helper: loading / error / last-updated ek jagah se
-function card(id){
-  const el = document.getElementById(id);
-  return {
-    el,
-    loading(msg){ const s=$("[data-state]",el); if(s){s.hidden=false;s.className="state";s.textContent=msg||"Load ho raha hai…";} const b=$("[data-body]",el); if(b)b.hidden=true; },
-    error(msg){ const s=$("[data-state]",el); if(s){s.hidden=false;s.className="state error";s.textContent=msg;} },
-    show(ts, stale){
-      const s=$("[data-state]",el); if(s)s.hidden=true;
-      const b=$("[data-body]",el); if(b)b.hidden=false;
-      const u=$("[data-updated]",el); if(u)u.textContent=(stale?staleLabel(ts):"")+"updated "+pktTimeSec(new Date(ts));
-    }
-  };
+
+/* ---------- HERO ---------- */
+function renderHero() {
+  const d = nowPKT();
+  $("heroDate").textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " · PKT";
+  const h = d.getHours();
+  $("greeting").textContent = h < 5 ? "Raat gehri hai, Mustafa" : h < 12 ? "Subah bakhair, Mustafa" :
+    h < 17 ? "Assalam-o-Alaikum, Mustafa" : h < 21 ? "Shaam bakhair, Mustafa" : "Raat bakhair, Mustafa";
+  $("clock").textContent = fmtClock();
+  $("footerTime").textContent = fmtClock() + " PKT";
 }
-// Heavy libraries sirf zaroorat par load hoti hain (phone fast rahe)
-const loadedScripts = {};
-function loadScript(src){
-  if (loadedScripts[src]) return loadedScripts[src];
-  loadedScripts[src] = new Promise((resolve,reject)=>{
-    const s=document.createElement("script"); s.src=src; s.onload=resolve; s.onerror=reject;
-    document.head.appendChild(s);
+renderHero();
+setInterval(renderHero, 15000);
+
+/* ---------- MARKET ---------- */
+const COIN_NAMES = { BTC: "Bitcoin", ETH: "Ethereum", SOL: "Solana", XRP: "XRP", BNB: "BNB", DOGE: "Dogecoin", ADA: "Cardano", LINK: "Chainlink", AVAX: "Avalanche", DOT: "Polkadot", LTC: "Litecoin", NEAR: "NEAR", SUI: "Sui", PEPE: "Pepe", ARB: "Arbitrum", INJ: "Injective" };
+let watchlist = ["ETH", "SOL"];
+try { const w = JSON.parse(localStorage.getItem("db3_watch")); if (Array.isArray(w) && w.length) watchlist = w; } catch (e) {}
+const prices = {};   // SYM -> {price, change, high, low}
+let marketSource = "Binance";
+let ws = null, wsAlive = false, pollTimer = null;
+
+function sparkSVG(points, up) {
+  if (!points || points.length < 2) return "";
+  const min = Math.min(...points), max = Math.max(...points), range = (max - min) || 1;
+  const W = 340, H = 72, pad = 4;
+  const pts = points.map((p, i) => (i / (points.length - 1) * W).toFixed(1) + "," + (H - pad - (p - min) / range * (H - pad * 2)).toFixed(1));
+  const color = up ? "#3ddc84" : "#ff5c5c";
+  return `<polygon points="0,${H} ${pts.join(" ")} ${W},${H}" fill="${color}" opacity="0.10"></polygon>` +
+         `<polyline points="${pts.join(" ")}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></polyline>`;
+}
+function smallSpark(points, up) {
+  if (!points || points.length < 2) return "";
+  const min = Math.min(...points), max = Math.max(...points), range = (max - min) || 1;
+  const W = 74, H = 28, pad = 2;
+  const pts = points.map((p, i) => (i / (points.length - 1) * W).toFixed(1) + "," + (H - pad - (p - min) / range * (H - pad * 2)).toFixed(1));
+  return `<svg class="coin-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts.join(" ")}" fill="none" stroke="${up ? "#3ddc84" : "#ff5c5c"}" stroke-width="1.8" stroke-linejoin="round"></polyline></svg>`;
+}
+const sparks = {}; // SYM -> [closes]
+
+function flash(el, dir) {
+  if (!el || !dir) return;
+  el.classList.remove("tick-up", "tick-down");
+  void el.offsetWidth;
+  el.classList.add(dir > 0 ? "tick-up" : "tick-down");
+  setTimeout(() => el.classList.remove("tick-up", "tick-down"), 450);
+}
+
+function renderMarket(changedSym, dir) {
+  const btc = prices.BTC;
+  if (btc) {
+    $("btcPrice").textContent = money(btc.price);
+    const c = $("btcChange");
+    c.textContent = pct(btc.change) + " 24h";
+    c.className = "btc-change mono " + (btc.change >= 0 ? "up" : "down");
+    $("btcSpark").innerHTML = sparkSVG(sparks.BTC, btc.change >= 0);
+    if (btc.high) $("btcRange").textContent = money(btc.low) + " — " + money(btc.high);
+    if (changedSym === "BTC") flash($("btcPrice"), dir);
+  }
+  $("coinRows").innerHTML = watchlist.map(sym => {
+    const p = prices[sym];
+    return `<div class="coin-row">
+      <div class="coin-badge">${esc(sym.slice(0, 4))}</div>
+      <div class="coin-main"><div class="n">${esc(COIN_NAMES[sym] || sym)}</div><div class="s">${esc(sym)} / USDT</div></div>
+      ${smallSpark(sparks[sym], p && p.change >= 0)}
+      <div class="coin-right">
+        <div class="coin-price mono" id="price-${esc(sym)}">${p ? money(p.price) : "—"}</div>
+        <div class="coin-change mono ${p && p.change >= 0 ? "up" : "down"}">${p ? pct(p.change) : ""}</div>
+      </div>
+      <button class="coin-remove" data-remove="${esc(sym)}" aria-label="${esc(sym)} hatao">×</button>
+    </div>`;
+  }).join("");
+  document.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => {
+    watchlist = watchlist.filter(s => s !== b.dataset.remove);
+    localStorage.setItem("db3_watch", JSON.stringify(watchlist));
+    renderMarket(); connectStream();
   });
-  return loadedScripts[src];
-}
-const CDN = {
-  motion:"https://cdn.jsdelivr.net/npm/motion@11.11.17/dist/motion.js",
-  three:"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
-  lw:"https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js",
-  uplot:"https://cdn.jsdelivr.net/npm/uplot@1.6.31/dist/uPlot.iife.min.js",
-  echarts:"https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js",
-  d3:"https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
-  plotly:"https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js",
-  kline:"https://cdn.jsdelivr.net/npm/klinecharts@9.8.10/dist/umd/klinecharts.min.js",
-  force:"https://cdn.jsdelivr.net/npm/3d-force-graph@1.73.4/dist/3d-force-graph.min.js",
-  ccxt:"https://cdn.jsdelivr.net/npm/ccxt@4.4.90/dist/ccxt.browser.min.js"
-};
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* ---------- 1. Greeting, date, live time ---------- */
-function tickClock(){
-  const now = new Date();
-  const parts = new Intl.DateTimeFormat("en-GB",{timeZone:PKT,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now).split(":");
-  $("#clock").innerHTML = parts[0]+":"+parts[1]+'<span class="hero-sec">:'+parts[2]+"</span>";
-  $("#datePill").textContent = new Intl.DateTimeFormat("en-GB",{timeZone:PKT,weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
-  const h = Number(new Intl.DateTimeFormat("en-GB",{timeZone:PKT,hour:"2-digit",hourCycle:"h23"}).format(now));
-  $("#greeting").textContent = (h<12?"Subah bakhair":h<17?"Assalam-o-Alaikum":h<21?"Shaam bakhair":"Shab bakhair") + ", Mustafa";
-}
-tickClock(); setInterval(tickClock, 1000);
-
-// Three.js: greeting card ke peeche halki si moving dots wali teh (sirf sajawat, data nahi)
-async function heroAccent(){
-  if (reducedMotion) return;
-  try{
-    await loadScript(CDN.three);
-    const canvas = $("#heroCanvas"), hero = canvas.parentElement;
-    const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:false});
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, 2, .1, 100); camera.position.z = 14;
-    const N = 260, pos = new Float32Array(N*3);
-    for (let i=0;i<N;i++){ pos[i*3]=(Math.random()-.5)*30; pos[i*3+1]=(Math.random()-.5)*12; pos[i*3+2]=(Math.random()-.5)*6; }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos,3));
-    const dots = new THREE.Points(geo, new THREE.PointsMaterial({color:0xC9C9C9,size:.07,transparent:true,opacity:.75}));
-    scene.add(dots);
-    function resize(){ const w=hero.clientWidth,h=hero.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
-    resize(); addEventListener("resize", resize);
-    let visible = true;
-    new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(hero);
-    (function loop(t){ requestAnimationFrame(loop); if(!visible||document.hidden)return;
-      dots.rotation.y = t*0.00004; dots.rotation.x = Math.sin(t*0.0001)*0.08; renderer.render(scene,camera); })(0);
-  }catch(e){ /* sajawat fail ho to page phir bhi chalta hai */ }
+  if (changedSym && changedSym !== "BTC") flash($("price-" + changedSym), dir);
+  $("marketUpdated").textContent = fmtClock() + " PKT";
+  $("marketSource").textContent = "Source: " + marketSource + (wsAlive ? " live stream — price har second tick hoti hai" : " — har 15 second refresh");
+  updateTop3();
 }
 
-/* ---------- Shared live state (Top-3 aur mood isi se bante hain) ---------- */
-const live = { coins:null, fg:null, news:null, events:null, weather:null };
-
-/* ---------- 3. Watchlist (Binance live primary, ccxt doosra, CoinGecko aakhri) ---------- */
-let watchlist = store.get("db-watchlist", ["bitcoin","ethereum","solana"]);
-const SYMBOL = {bitcoin:"BTC",ethereum:"ETH",solana:"SOL",cardano:"ADA",ripple:"XRP",dogecoin:"DOGE",binancecoin:"BNB",tron:"TRX",chainlink:"LINK",polkadot:"DOT",litecoin:"LTC","avalanche-2":"AVAX","matic-network":"MATIC",near:"NEAR",uniswap:"UNI",aptos:"APT",arbitrum:"ARB",optimism:"OP","injective-protocol":"INJ",sui:"SUI",pepe:"PEPE","shiba-inu":"SHIB"};
-
-const NAME = {bitcoin:"Bitcoin",ethereum:"Ethereum",solana:"Solana",cardano:"Cardano",ripple:"XRP",dogecoin:"Dogecoin",binancecoin:"BNB",tron:"TRON",chainlink:"Chainlink",polkadot:"Polkadot",litecoin:"Litecoin","avalanche-2":"Avalanche","matic-network":"Polygon",near:"NEAR",uniswap:"Uniswap",aptos:"Aptos",arbitrum:"Arbitrum",optimism:"Optimism","injective-protocol":"Injective",sui:"Sui",pepe:"Pepe","shiba-inu":"Shiba Inu"};
-async function fetchBinanceCoins(ids){
-  // Binance public ticker: sab se live price, ek batched call
-  const symbols = ids.map(id=>SYMBOL[id]+"USDT");
-  const tickers = await fetchJSON("https://data-api.binance.vision/api/v3/ticker/24hr?symbols="+
-    encodeURIComponent(JSON.stringify(symbols)));
-  const bySymbol = {}; (Array.isArray(tickers)?tickers:[tickers]).forEach(t=>bySymbol[t.symbol]=t);
-  const coins = [];
-  for (const id of ids){
-    const t = bySymbol[SYMBOL[id]+"USDT"]; if(!t) continue;
-    let spark = [];
-    try{
-      const k = await fetchJSON("https://data-api.binance.vision/api/v3/klines?symbol="+SYMBOL[id]+"USDT&interval=4h&limit=42");
-      spark = k.map(x=>Number(x[4]));
-    }catch(e){}
-    coins.push({id, name:NAME[id]||id, symbol:SYMBOL[id], price:Number(t.lastPrice),
-      change:Number(t.priceChangePercent), spark, source:"Binance"});
-  }
-  if (!coins.length) throw new Error("Binance khaali jawab");
-  return coins;
-}
-async function fetchCoinGeckoCoins(ids){
-  // Sirf un coins ke liye jo Binance par nahi / Binance fail ho
-  const url = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=" +
-    encodeURIComponent(ids.join(",")) + "&sparkline=true&price_change_percentage=24h";
-  const data = await fetchJSON(url);
-  if (!Array.isArray(data) || !data.length) throw new Error("CoinGecko khaali jawab");
-  return data.map(c=>({id:c.id, name:c.name, symbol:(c.symbol||"").toUpperCase(),
-    price:c.current_price, change:c.price_change_percentage_24h,
-    spark:(c.sparkline_in_7d&&c.sparkline_in_7d.price)||[], source:"CoinGecko"}));
-}
-async function fetchCoins(){
-  const binanceIds = watchlist.filter(id=>SYMBOL[id]);
-  const otherIds = watchlist.filter(id=>!SYMBOL[id]);
-  let coins = [], failedBinance = [];
-  if (binanceIds.length){
-    try{ coins.push(...await fetchBinanceCoins(binanceIds)); }
-    catch(e){
-      // Doosri koshish: ccxt browser layer se Binance ticker (heavy, sirf fallback par load)
-      try{
-        await loadScript(CDN.ccxt);
-        const ex = new ccxt.binance({enableRateLimit:true});
-        const tickers = await ex.fetchTickers(binanceIds.map(id=>SYMBOL[id]+"/USDT"));
-        for (const id of binanceIds){
-          const t = tickers[SYMBOL[id]+"/USDT"]; if(!t) continue;
-          coins.push({id, name:NAME[id]||id, symbol:SYMBOL[id], price:t.last, change:t.percentage, spark:[], source:"Binance via ccxt"});
-        }
-        if (!coins.length) throw new Error("ccxt khaali");
-      }catch(e2){ failedBinance = binanceIds; }
+async function loadInitialPrices() {
+  const syms = ["BTC", ...watchlist];
+  try {
+    const q = encodeURIComponent(JSON.stringify(syms.map(s => s + "USDT")));
+    const rows = await fetchJSON("https://data-api.binance.vision/api/v3/ticker/24hr?symbols=" + q);
+    rows.forEach(r => {
+      const sym = r.symbol.replace("USDT", "");
+      prices[sym] = { price: +r.lastPrice, change: +r.priceChangePercent, high: +r.highPrice, low: +r.lowPrice };
+    });
+    marketSource = "Binance";
+  } catch (e) {
+    // Binance REST fail — MEXC fallback, label saaf
+    let ok = false;
+    for (const sym of syms) {
+      try {
+        const r = await fetchJSON("https://api.mexc.com/api/v3/ticker/24hr?symbol=" + sym + "USDT");
+        prices[sym] = { price: +r.lastPrice, change: +r.priceChangePercent * 100, high: +r.highPrice, low: +r.lowPrice };
+        ok = true;
+      } catch (e2) {}
+    }
+    if (ok) marketSource = "MEXC";
+    else {
+      const c = cacheLoad("prices");
+      if (c) { Object.assign(prices, c.data); marketSource = "purana cache (" + ageText(c.ts) + ")"; }
     }
   }
-  const geckoIds = [...otherIds, ...failedBinance];
-  if (geckoIds.length){
-    try{ coins.push(...await fetchCoinGeckoCoins(geckoIds)); }catch(e){ if(!coins.length) throw e; }
-  }
-  if (!coins.length) throw new Error("koi price source nahi chala");
-  coins.sort((a,b)=>watchlist.indexOf(a.id)-watchlist.indexOf(b.id));
-  const sources = [...new Set(coins.map(c=>c.source))].join(" + ");
-  return { source:sources, ts:Date.now(), coins };
-}
-function fmtPrice(p){
-  if (p==null || !isFinite(p)) return "—";
-  return "$" + p.toLocaleString("en-US",{minimumFractionDigits:p<1?4:2,maximumFractionDigits:p<1?4:2});
-}
-async function renderCoins(result, stale){
-  const grid = $("#coinGrid"); grid.innerHTML = "";
-  for (const c of result.coins){
-    const up = (c.change||0) >= 0;
-    const div = document.createElement("div"); div.className="coin"; div.title="Detail dekhne ke liye tap karo";
-    div.innerHTML =
-      '<button class="coin-remove" aria-label="Hatao">×</button>' +
-      '<div class="coin-top"><div><div class="coin-name"></div><div class="coin-sym"></div></div>' +
-      '<span class="chg '+(up?"up":"down")+'">'+(up?"+":"")+(c.change==null?"—":c.change.toFixed(2)+"%")+'</span></div>' +
-      '<div class="coin-price">'+fmtPrice(c.price)+'</div><div class="spark"></div>';
-    $(".coin-name",div).textContent = c.name;
-    $(".coin-sym",div).textContent = c.symbol + " · 24h · " + (c.source||result.source);
-    $(".coin-remove",div).onclick = (e)=>{ e.stopPropagation();
-      watchlist = watchlist.filter(x=>x!==c.id); store.set("db-watchlist",watchlist); loadCoins(); };
-    div.onclick = ()=>openCoinDetail(c);
-    grid.appendChild(div);
-    drawSpark($(".spark",div), c.spark, up);
-  }
-  card("coinsCard").show(result.ts, stale);
-  const u = $("[data-updated]", $("#coinsCard"));
-  if (u) u.textContent = result.source + " · " + (stale?staleLabel(result.ts):"") + "updated " + pktTimeSec(new Date(result.ts));
-  const btcCoin = result.coins.find(c=>c.id==="bitcoin");
-  const bl = $("#btcChartLabel"); if (bl) bl.textContent = "BTC · 7 DIN · " + ((btcCoin&&btcCoin.source)||result.source).toUpperCase();
-  drawBtcChart(btcCoin);
-  drawMarketGraph(result.coins);
-}
-async function drawSpark(el, data, up){
-  if (!data || data.length<2){ el.innerHTML='<span class="hint">chart data nahi</span>'; return; }
-  try{
-    await loadScript(CDN.uplot); // uPlot: halki, tez sparkline
-    const w = el.clientWidth || 260;
-    const xs = data.map((_,i)=>i);
-    new uPlot({width:w,height:56,legend:{show:false},cursor:{show:false},
-      axes:[{show:false},{show:false}],scales:{x:{time:false}},
-      series:[{},{stroke:up?"#2ECC8F":"#FF5C6C",width:2,fill:up?"rgba(46,204,143,.12)":"rgba(255,92,108,.12)"}]},
-      [xs,data], el);
-  }catch(e){ el.innerHTML='<span class="hint">chart load nahi hua</span>'; }
-}
-async function drawBtcChart(btc){
-  const el = $("#btcChart"); if(!el) return;
-  if (!btc || !btc.spark || btc.spark.length<2){ el.innerHTML='<span class="hint">BTC chart data nahi</span>'; return; }
-  try{
-    await loadScript(CDN.lw); // lightweight-charts: main BTC mini chart
-    el.innerHTML="";
-    const chart = LightweightCharts.createChart(el,{height:150,autoSize:true,
-      layout:{background:{color:"transparent"},textColor:"#8A8A8A",fontFamily:"JetBrains Mono"},
-      grid:{vertLines:{visible:false},horzLines:{color:"#262626"}},
-      rightPriceScale:{borderVisible:false},timeScale:{visible:false},
-      handleScroll:false,handleScale:false});
-    const s = chart.addAreaSeries({lineColor:"#EDEDED",topColor:"rgba(255,255,255,.28)",bottomColor:"rgba(255,255,255,0)",lineWidth:2,priceLineVisible:false});
-    const start = Math.floor(Date.now()/1000) - btc.spark.length*3600;
-    s.setData(btc.spark.map((v,i)=>({time:start+i*3600,value:v})));
-    chart.timeScale().fitContent();
-  }catch(e){ el.innerHTML='<span class="hint">BTC chart load nahi hua</span>'; }
-}
-// 3d-force-graph: watchlist coins ka connection, 7d correlation se (real data)
-function correlation(a,b){
-  const n=Math.min(a.length,b.length); if(n<10) return 0;
-  const ra=[],rb=[];
-  for(let i=1;i<n;i++){ ra.push(a[i]/a[i-1]-1); rb.push(b[i]/b[i-1]-1); }
-  const ma=ra.reduce((s,x)=>s+x,0)/ra.length, mb=rb.reduce((s,x)=>s+x,0)/rb.length;
-  let num=0,da=0,db=0;
-  for(let i=0;i<ra.length;i++){ num+=(ra[i]-ma)*(rb[i]-mb); da+=(ra[i]-ma)**2; db+=(rb[i]-mb)**2; }
-  return (da&&db)? num/Math.sqrt(da*db) : 0;
-}
-async function drawMarketGraph(coins){
-  const el = $("#marketGraph"); if(!el) return;
-  const withSpark = coins.filter(c=>c.spark && c.spark.length>10);
-  if (withSpark.length<2){ el.innerHTML='<p class="hint" style="padding:14px">Connection graph ke liye kam az kam 2 coins ka chart data chahiye — abhi unavailable.</p>'; return; }
-  try{
-    await loadScript(CDN.force);
-    const nodes = withSpark.map(c=>({id:c.symbol, val:Math.max(2,Math.abs(c.change||0))}));
-    const links = [];
-    for(let i=0;i<withSpark.length;i++) for(let j=i+1;j<withSpark.length;j++){
-      const r = correlation(withSpark[i].spark, withSpark[j].spark);
-      if (Math.abs(r)>0.3) links.push({source:withSpark[i].symbol,target:withSpark[j].symbol,value:Math.abs(r)});
+  if (prices.BTC) cacheSave("prices", prices);
+  renderMarket();
+  // sparklines: 24h hourly closes
+  for (const sym of syms) {
+    try {
+      const k = await fetchJSON("https://data-api.binance.vision/api/v3/klines?symbol=" + sym + "USDT&interval=1h&limit=24");
+      sparks[sym] = k.map(x => +x[4]);
+    } catch (e) {
+      try {
+        const k = await fetchJSON("https://api.mexc.com/api/v3/klines?symbol=" + sym + "USDT&interval=60m&limit=24");
+        sparks[sym] = k.map(x => +x[4]);
+      } catch (e2) {}
     }
-    el.innerHTML="";
-    ForceGraph3D()(el).width(el.clientWidth).height(220)
-      .backgroundColor("rgba(0,0,0,0)").graphData({nodes,links})
-      .nodeLabel(n=>n.id).nodeColor(()=>"#EDEDED").nodeOpacity(.9)
-      .linkColor(()=>"rgba(255,255,255,.4)").linkWidth(l=>l.value*2)
-      .showNavInfo(false);
-  }catch(e){ el.innerHTML='<p class="hint" style="padding:14px">Connection graph load nahi hua — unavailable.</p>'; }
-}
-// Coin detail: klinecharts (candles) + Plotly (24h hourly returns), Binance public klines
-let klineInstance = null;
-async function openCoinDetail(c){
-  const box = $("#coinDetail"); box.hidden=false;
-  $("#detailTitle").textContent = c.symbol + " detail · Binance 1h candles";
-  box.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"nearest"});
-  const sym = SYMBOL[c.id] || c.symbol;
-  try{
-    const k = await fetchJSON("https://data-api.binance.vision/api/v3/klines?symbol="+sym+"USDT&interval=1h&limit=72");
-    const candles = k.map(x=>({timestamp:x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5]}));
-    await loadScript(CDN.kline);
-    if (klineInstance) klinecharts.dispose(klineInstance);
-    klineInstance = klinecharts.init("klineChart");
-    klineInstance.setStyles({grid:{horizontal:{color:"#262626"},vertical:{color:"#262626"}},
-      candle:{bar:{upColor:"#2ECC8F",downColor:"#FF5C6C",upBorderColor:"#2ECC8F",downBorderColor:"#FF5C6C"}},
-      xAxis:{axisLine:{color:"#262626"},tickText:{color:"#8A8A8A"}},
-      yAxis:{axisLine:{color:"#262626"},tickText:{color:"#8A8A8A"}}});
-    klineInstance.applyNewData(candles);
-    // Plotly: aakhri 24 ghante ke hourly returns %
-    await loadScript(CDN.plotly);
-    const last24 = candles.slice(-25);
-    const rets = last24.slice(1).map((x,i)=>(x.close/last24[i].close-1)*100);
-    Plotly.newPlot("plotlyChart",[{type:"bar",y:rets,
-      marker:{color:rets.map(r=>r>=0?"#2ECC8F":"#FF5C6C")}}],
-      {paper_bgcolor:"transparent",plot_bgcolor:"transparent",margin:{t:8,b:28,l:42,r:8},
-       font:{color:"#8A8A8A",family:"JetBrains Mono",size:10},
-       xaxis:{title:"ghante pehle se ab tak",gridcolor:"#262626"},yaxis:{title:"%",gridcolor:"#262626"}},
-      {displayModeBar:false,responsive:true});
-  }catch(e){
-    $("#klineChart").innerHTML='<p class="hint">Detail chart unavailable — Binance data nahi mila.</p>';
-    $("#plotlyChart").innerHTML="";
   }
+  renderMarket();
 }
-$("#detailClose").onclick = ()=>{ $("#coinDetail").hidden=true; };
-async function loadCoins(){
-  const c = card("coinsCard"); c.loading();
-  try{
-    const r = await fetchCoins();
-    live.coins = r; store.set("db-coins-cache", r);
-    await renderCoins(r,false);
-  }catch(e){
-    const cache = store.get("db-coins-cache", null);
-    if (cache){ live.coins=cache; await renderCoins(cache,true); }
-    else c.error("Price data unavailable — Binance aur CoinGecko dono jawab nahi de rahe. Thodi dair baad refresh karo.");
-  }
-  renderTop3(); renderMood();
+
+function setLive(state, label) {
+  $("liveDot").className = "live-dot" + (state === "on" ? " on" : state === "warn" ? " warn" : "");
+  $("liveLabel").textContent = label;
 }
-$("#addCoinForm").onsubmit = (e)=>{
+
+function connectStream() {
+  if (ws) { try { ws.close(); } catch (e) {} ws = null; }
+  const streams = ["BTC", ...watchlist].map(s => s.toLowerCase() + "usdt@miniTicker").join("/");
+  try { ws = new WebSocket("wss://stream.binance.com:9443/ws/" + streams); }
+  catch (e) { startPolling(); return; }
+  let gotTick = false;
+  const failTimer = setTimeout(() => { if (!gotTick) { try { ws.close(); } catch (e) {} startPolling(); } }, 7000);
+  ws.onmessage = ev => {
+    gotTick = true; wsAlive = true; clearTimeout(failTimer);
+    setLive("on", "LIVE");
+    try {
+      const d = JSON.parse(ev.data);
+      const sym = d.s.replace("USDT", "");
+      const price = +d.c, open = +d.o;
+      const old = prices[sym] && prices[sym].price;
+      prices[sym] = { price, change: open ? (price - open) / open * 100 : 0, high: +d.h, low: +d.l };
+      renderMarket(sym, old ? Math.sign(price - old) : 0);
+    } catch (e) {}
+  };
+  ws.onclose = () => { wsAlive = false; if (!gotTick) startPolling(); else setTimeout(connectStream, 4000); };
+  ws.onerror = () => { try { ws.close(); } catch (e) {} };
+}
+
+function startPolling() {
+  if (pollTimer) return;
+  setLive("warn", "15s REFRESH");
+  const tick = async () => { await loadInitialPrices(); };
+  pollTimer = setInterval(tick, 15000);
+  // stream dobara try karo har 2 minute
+  setInterval(() => { if (!wsAlive) connectStream(); }, 120000);
+}
+
+$("watchForm").onsubmit = async e => {
   e.preventDefault();
-  const id = $("#addCoinInput").value.trim().toLowerCase().replace(/\s+/g,"-");
-  if (!id) return;
-  if (!watchlist.includes(id)) watchlist.push(id);
-  store.set("db-watchlist",watchlist); $("#addCoinInput").value=""; loadCoins();
+  const sym = $("watchInput").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!sym || sym === "BTC" || watchlist.includes(sym)) { $("watchInput").value = ""; return; }
+  $("watchInput").value = "Check ho raha hai…";
+  try {
+    const r = await fetchJSON("https://data-api.binance.vision/api/v3/ticker/24hr?symbol=" + sym + "USDT");
+    prices[sym] = { price: +r.lastPrice, change: +r.priceChangePercent, high: +r.highPrice, low: +r.lowPrice };
+    watchlist.push(sym);
+    localStorage.setItem("db3_watch", JSON.stringify(watchlist));
+    $("watchInput").value = "";
+    renderMarket(); connectStream(); loadInitialPrices();
+  } catch (err) {
+    $("watchInput").value = "";
+    $("watchInput").placeholder = sym + " Binance par nahi mila — dusra coin likho";
+  }
 };
 
-/* ---------- 4. Fear & Greed (alternative.me + ECharts gauge) ---------- */
-async function loadFG(){
-  const c = card("fgCard"); c.loading();
-  try{
-    const d = await fetchJSON("https://api.alternative.me/fng/?limit=1");
-    const row = d.data[0];
-    const v = Number(row.value), label = row.value_classification;
-    const ts = Number(row.timestamp)*1000;
-    const next = ts + Number(row.time_until_update||0)*1000;
-    live.fg = {v,label,ts,next}; store.set("db-fg-cache", live.fg);
-    showFG(live.fg,false);
-  }catch(e){
-    const cache = store.get("db-fg-cache", null);
-    if (cache){ live.fg=cache; showFG(cache,true); }
-    else c.error("Fear & Greed unavailable — alternative.me jawab nahi de raha.");
+/* ---------- FEAR & GREED ---------- */
+let fgData = null;
+async function loadFG() {
+  try {
+    const j = await fetchJSON("https://api.alternative.me/fng/?limit=1");
+    const d = j.data[0];
+    fgData = { value: +d.value, label: d.value_classification, ts: +d.timestamp * 1000, nextIn: +d.time_until_update };
+    cacheSave("fg", fgData);
+  } catch (e) {
+    const c = cacheLoad("fg");
+    if (c) fgData = c.data;
   }
-  renderTop3(); renderMood();
-}
-async function showFG(fg,stale){
-  const {v,label,ts,next} = fg;
-  $("#fgNum").textContent = v;
-  $("#fgLabel").textContent = label;
-  $("#fgFill").style.width = v+"%";
-  $("#fgDot").style.left = v+"%";
-  const remain = next ? Math.max(0, Math.round((next-Date.now())/60000)) : null;
-  const remainTxt = remain==null ? "" : remain>=60 ? Math.floor(remain/60)+" ghante "+(remain%60)+" min" : remain+" min";
-  $("#fgNote").textContent = "Ye index roz ek dafa update hota hai, is liye din ke andar price pump se peeche reh sakta hai."+
-    (remainTxt ? " Agla update takreeban "+remainTxt+" mein." : "");
-  card("fgCard").show(ts,stale);
-  const u=$("[data-updated]",$("#fgCard"));
-  if(u)u.textContent="alternative.me · value "+pktDate(new Date(ts))+" "+pktTime(new Date(ts))+(stale?" · "+staleLabel(ts):"");
-  try{
-    await loadScript(CDN.echarts); // ECharts gauge
-    const chart = echarts.init($("#fgGauge"));
-    chart.setOption({series:[{type:"gauge",min:0,max:100,startAngle:200,endAngle:-20,
-      progress:{show:true,width:14,itemStyle:{color:"#EDEDED"}},
-      axisLine:{lineStyle:{width:14,color:[[1,"#262626"]]}},
-      axisTick:{show:false},splitLine:{show:false},axisLabel:{show:false},pointer:{show:false},
-      detail:{show:false},data:[{value:v}]}]});
-  }catch(e){ $("#fgGauge").hidden=true; }
+  if (!fgData) { $("fgLabel").textContent = "Data nahi mila"; $("fgNote").textContent = "alternative.me se jawab nahi aya. Baad mein refresh karo."; return; }
+  $("fgNumber").textContent = fgData.value;
+  $("fgLabel").textContent = fgData.label;
+  $("fgMarker").style.left = fgData.value + "%";
+  const dateStr = new Date(fgData.ts).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: PKT }) +
+    " " + fmtTime(new Date(fgData.ts)) + " PKT";
+  const hrs = fgData.nextIn ? Math.floor(fgData.nextIn / 3600) + "h " + Math.round(fgData.nextIn % 3600 / 60) + "m" : "";
+  $("fgNote").textContent = "Ye number " + dateStr + " ka hai. Index roz ek dafa update hota hai" +
+    (hrs ? ", agla update " + hrs + " mein" : "") + " — is liye aaj ke pump se peeche reh sakta hai.";
+  $("fgUpdated").textContent = "alternative.me";
+  updateTop3();
 }
 
-/* ---------- 5. News (RSS via rss2json) ---------- */
-function parseFeedDate(str){
-  if (!str) return NaN;
-  // rss2json pubDate UTC hota hai lekin timezone nahi likhta — UTC samajh kar parse karo
-  const iso = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(str) ? str.replace(" ","T")+"Z" : str;
-  return new Date(iso).getTime();
+/* ---------- NEWS ---------- */
+let topHeadline = null;
+function parseFeedDate(s) {
+  // rss2json pubDate UTC hota hai bina timezone ke
+  const d = new Date(s.replace(" ", "T") + "Z");
+  return isNaN(d) ? new Date(s) : d;
 }
-async function fetchFeedRss2json(f){
-  const d = await fetchJSON("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(f.url), 15000);
-  if (d.status!=="ok") throw new Error("rss2json status");
-  return d.items.map(i=>({title:i.title,link:i.link,source:f.name,ts:parseFeedDate(i.pubDate)}));
-}
-async function fetchFeedRaw(f){
-  // Fallback: direct RSS allorigins raw route se, browser mein parse
-  const r = await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(f.url));
-  if (!r.ok) throw new Error("HTTP "+r.status);
-  const xml = new DOMParser().parseFromString(await r.text(), "text/xml");
-  return [...xml.querySelectorAll("item")].map(i=>({
-    title:(i.querySelector("title")||{}).textContent||"",
-    link:(i.querySelector("link")||{}).textContent||"",
-    source:f.name,
-    ts:parseFeedDate((i.querySelector("pubDate")||{}).textContent||"")
-  }));
-}
-async function loadNews(){
-  const c = card("newsCard"); c.loading();
+async function loadNews() {
   const feeds = [
-    {name:"CoinDesk", url:"https://www.coindesk.com/arc/outboundfeeds/rss/"},
-    {name:"Cointelegraph", url:"https://cointelegraph.com/rss"}
+    { name: "CoinDesk", url: "https://www.coindesk.com/arc/outboundfeeds/rss/" },
+    { name: "Cointelegraph", url: "https://cointelegraph.com/rss" }
   ];
   let items = [];
-  for (const f of feeds){
-    let got = [];
-    try{ got = await fetchFeedRss2json(f); }catch(e){}
-    const newest = got.reduce((m,i)=>Math.max(m,i.ts||0),0);
-    if (!got.length || Date.now()-newest > 48*3600*1000){
-      try{ const raw = await fetchFeedRaw(f); if (raw.length) got = raw; }catch(e){}
+  for (const f of feeds) {
+    try {
+      const j = await fetchJSON("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(f.url));
+      if (j.status === "ok") items.push(...j.items.map(i => ({ title: i.title, link: i.link, date: parseFeedDate(i.pubDate), src: f.name })));
+    } catch (e) {}
+  }
+  if (!items.length) {
+    // fallback: direct RSS allorigins se, XML parse
+    for (const f of feeds) {
+      try {
+        const r = await fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(f.url));
+        if (!r.ok) continue;
+        const xml = new DOMParser().parseFromString(await r.text(), "text/xml");
+        xml.querySelectorAll("item").forEach(it => {
+          items.push({
+            title: it.querySelector("title")?.textContent || "",
+            link: it.querySelector("link")?.textContent || "#",
+            date: new Date(it.querySelector("pubDate")?.textContent || Date.now()),
+            src: f.name
+          });
+        });
+      } catch (e) {}
     }
-    items.push(...got);
   }
-  items = items.filter(i=>i.title && isFinite(i.ts)).sort((a,b)=>b.ts-a.ts);
-  const fresh = items.filter(i=>Date.now()-i.ts <= 48*3600*1000);
-  if (fresh.length) items = fresh;
-  items = items.slice(0,5);
-  if (items.length){
-    live.news = items; store.set("db-news-cache",{ts:Date.now(),items});
-    showNews(items,Date.now(),false);
-  }else{
-    const cache = store.get("db-news-cache",null);
-    if (cache){ live.news=cache.items; showNews(cache.items,cache.ts,true); }
-    else c.error("News unavailable — RSS feeds jawab nahi de rahin. Fake headlines nahi dikhayenge.");
+  items = items.filter(i => i.title && !isNaN(i.date)).sort((a, b) => b.date - a.date);
+  const fresh = items.filter(i => Date.now() - i.date < 48 * 3600e3);
+  if (fresh.length >= 3) items = fresh;
+  items = items.slice(0, 5);
+  if (!items.length) {
+    const c = cacheLoad("news");
+    if (c) { renderNews(c.data.map(i => ({ ...i, date: new Date(i.date) })), "purana cache · " + ageText(c.ts)); topHeadline = c.data[0]; updateTop3(); return; }
+    $("newsList").innerHTML = '<p class="state error">News abhi nahi mili — feed jawab nahi de rahi. Thodi dair baad refresh karo, fake headline nahi dikhaunga.</p>';
+    return;
   }
-  renderTop3();
+  cacheSave("news", items);
+  topHeadline = items[0];
+  renderNews(items, fmtClock() + " PKT");
+  updateTop3();
 }
-function showNews(items,ts,stale){
-  const ul = $("#newsCard [data-body]"); ul.innerHTML="";
-  for (const i of items){
-    const li=document.createElement("li");
-    const a=document.createElement("a"); a.href=i.link; a.target="_blank"; a.rel="noopener"; a.textContent=i.title;
-    const m=document.createElement("div"); m.className="meta";
-    m.textContent = i.source+" · "+pktDate(new Date(i.ts))+" "+pktTime(new Date(i.ts))+" · "+ago(i.ts);
-    li.append(a,m); ul.appendChild(li);
-  }
-  card("newsCard").show(ts,stale);
-  const u=$("[data-updated]",$("#newsCard"));
-  if(u)u.textContent="CoinDesk + Cointelegraph RSS · "+(stale?staleLabel(ts):"")+"updated "+pktTimeSec(new Date(ts));
+function renderNews(items, updatedLabel) {
+  $("newsList").innerHTML = items.map(i =>
+    `<a class="news-item" href="${esc(i.link)}" target="_blank" rel="noopener">
+       <div class="news-title">${esc(i.title)}</div>
+       <div class="news-meta"><span class="src">${esc(i.src)}</span><span>${fmtTime(i.date)} PKT</span><span>${ageText(i.date.getTime())}</span></div>
+     </a>`).join("");
+  $("newsUpdated").textContent = updatedLabel;
 }
 
-/* ---------- 6. Economic events (ForexFactory via CORS-safe route) ---------- */
-async function fetchEventsRaw(){
+/* ---------- EVENTS ---------- */
+let bigEvent = null;
+async function loadEvents() {
   const target = "https://nfs.faireconomy.media/ff_calendar_thisweek.json";
   const routes = [
-    "https://r.jina.ai/"+target,
-    "https://api.allorigins.win/get?url="+encodeURIComponent(target),
-    "https://api.allorigins.win/raw?url="+encodeURIComponent(target),
-    "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(target)
+    "https://api.allorigins.win/get?url=" + encodeURIComponent(target),
+    "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(target),
+    "https://api.allorigins.win/raw?url=" + encodeURIComponent(target)
   ];
-  for (const url of routes){
-    try{
-      const r = await fetch(url);
-      if (!r.ok) continue;
-      const text = await r.text();
-      let parsed = null;
-      try{ parsed = JSON.parse(text); }catch(e){}
-      if (parsed && typeof parsed.contents === "string"){ try{ parsed = JSON.parse(parsed.contents); }catch(e){ parsed=null; } }
-      if (!Array.isArray(parsed)){
-        const m = text.match(/\[\s*\{[\s\S]*\}\s*\]/);
-        if (m){ try{ parsed = JSON.parse(m[0]); }catch(e){} }
-      }
-      if (Array.isArray(parsed) && parsed.length) return parsed;
-    }catch(e){}
+  let data = null;
+  for (const url of routes) {
+    try {
+      const j = await fetchJSON(url, 12000);
+      data = Array.isArray(j) ? j : JSON.parse(j.contents);
+      if (Array.isArray(data) && data.length) break;
+      data = null;
+    } catch (e) { data = null; }
   }
-  throw new Error("calendar routes fail");
-}
-async function loadEvents(){
-  const c = card("eventsCard"); c.loading();
-  try{
-    const all = await fetchEventsRaw();
-    const todayPKT = new Intl.DateTimeFormat("en-CA",{timeZone:PKT}).format(new Date());
-    const todays = all.filter(ev=>new Intl.DateTimeFormat("en-CA",{timeZone:PKT}).format(new Date(ev.date))===todayPKT)
-      .sort((a,b)=>new Date(a.date)-new Date(b.date));
-    const next = all.filter(ev=>new Date(ev.date).getTime()>Date.now())
-      .sort((a,b)=>new Date(a.date)-new Date(b.date))[0] || null;
-    live.events = todays; live.nextEvent = next;
-    store.set("db-events-cache",{ts:Date.now(),items:todays,next});
-    showEvents(todays,next,Date.now(),false);
-  }catch(e){
-    const cache = store.get("db-events-cache",null);
-    if (cache){ live.events=cache.items; live.nextEvent=cache.next; showEvents(cache.items,cache.next,cache.ts,true); }
-    else c.error("Economic events unavailable — free calendar source jawab nahi de raha. Events invent nahi karenge.");
+  if (!data) {
+    const c = cacheLoad("events");
+    if (c) { renderEvents(c.data, "purana cache · " + ageText(c.ts)); return; }
+    $("eventsList").innerHTML = '<p class="state error">Calendar abhi nahi mila — source jawab nahi de raha. Fake event nahi dikhaunga.</p>';
+    return;
   }
-  renderTop3();
+  cacheSave("events", data);
+  renderEvents(data, fmtClock() + " PKT");
 }
-function eventRow(ev){
-  const li=document.createElement("li");
-  li.innerHTML='<span class="ev-time"></span><span class="ev-title"></span><span class="impact"></span>';
-  $(".ev-time",li).textContent = pktTime(new Date(ev.date)).replace(" PKT","");
-  $(".ev-title",li).textContent = ev.country+" — "+ev.title+
-    (ev.forecast?" · forecast "+ev.forecast:"")+(ev.previous?" · previous "+ev.previous:"");
-  const im=$(".impact",li); im.textContent=ev.impact; im.classList.add(ev.impact);
-  return li;
-}
-function showEvents(items,next,ts,stale){
-  const ul = $("#eventsList"); ul.innerHTML="";
-  const lowUl = $("#eventsLowList"); lowUl.innerHTML="";
-  const main = items.filter(ev=>ev.impact==="High"||ev.impact==="Medium");
-  const low = items.filter(ev=>ev.impact!=="High"&&ev.impact!=="Medium");
-  if (!items.length){
-    const li=document.createElement("li");
-    li.innerHTML='<div><div class="ev-none">Aaj koi bara event nahi hai.</div>'+
-      (next?'<div class="ev-next"></div>':"")+'</div>';
-    if (next) $(".ev-next",li).textContent = "Agla event: "+next.country+" "+next.title+" — "+
-      pktDate(new Date(next.date))+" "+pktTime(new Date(next.date))+" ("+next.impact+" impact)";
-    ul.appendChild(li);
-  } else if (!main.length){
-    const li=document.createElement("li");
-    li.innerHTML='<div><div class="ev-none">Aaj koi bara (high/medium) event nahi — sirf '+low.length+' chhote events hain, neeche dekho.</div></div>';
-    ul.appendChild(li);
+function renderEvents(data, updatedLabel) {
+  const todayStr = nowPKT().toDateString();
+  const parsed = data.map(e => ({ ...e, when: new Date(e.date) })).filter(e => !isNaN(e.when)).sort((a, b) => a.when - b.when);
+  const inPKT = d => new Date(d.toLocaleString("en-US", { timeZone: PKT }));
+  const today = parsed.filter(e => inPKT(e.when).toDateString() === todayStr);
+  const rank = { High: 0, Medium: 1, Low: 2 };
+  const shown = [...today].sort((a, b) => rank[a.impact] - rank[b.impact] || a.when - b.when)
+    .filter(e => e.impact !== "Low").slice(0, 6);
+  const lowCount = today.filter(e => e.impact === "Low").length;
+  bigEvent = today.find(e => e.impact === "High" && e.when > new Date()) || today.find(e => e.impact === "High") || null;
+  if (!today.length) {
+    const next = parsed.find(e => e.when > new Date() && e.impact === "High");
+    $("eventsList").innerHTML = '<p class="state">Aaj koi bara event nahi hai.' +
+      (next ? " Agla bara: <strong>" + esc(next.country) + " " + esc(next.title) + "</strong>, " +
+        next.when.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: PKT }) +
+        " " + fmtTime(next.when) + " PKT." : "") + "</p>";
   } else {
-    main.forEach(ev=>ul.appendChild(eventRow(ev)));
+    $("eventsList").innerHTML = (shown.length ? shown : today.slice(0, 5)).map(e =>
+      `<div class="event-row">
+         <div class="event-time">${fmtTime(e.when)}</div>
+         <div class="event-main">
+           <div class="event-title">${esc(e.country)} — ${esc(e.title)}</div>
+           <div class="event-sub">${[e.forecast && "Forecast " + esc(e.forecast), e.previous && "Previous " + esc(e.previous)].filter(Boolean).join(" · ") || "PKT time"}</div>
+         </div>
+         <span class="impact ${e.impact.toLowerCase()}">${esc(e.impact).toUpperCase()}</span>
+       </div>`).join("") +
+      (lowCount ? `<p class="events-more">+ ${lowCount} chhote (low impact) events aaj aur hain.</p>` : "");
   }
-  if (low.length){
-    $("#eventsMore").hidden=false;
-    $("#eventsMoreSummary").textContent = "Baaki "+low.length+" low-impact events dekho";
-    low.forEach(ev=>lowUl.appendChild(eventRow(ev)));
-  } else $("#eventsMore").hidden=true;
-  card("eventsCard").show(ts,stale);
-  const u=$("[data-updated]",$("#eventsCard"));
-  if(u)u.textContent="ForexFactory · "+(stale?staleLabel(ts):"")+"updated "+pktTimeSec(new Date(ts));
+  $("eventsUpdated").textContent = updatedLabel;
+  updateTop3();
 }
 
-/* ---------- 7. Weather (Open-Meteo + D3 day arc) ---------- */
-const WMO = {0:"Saaf aasman",1:"Zyada tar saaf",2:"Thode baadal",3:"Baadal",45:"Dhund",48:"Dhund",51:"Halki boonda baandi",53:"Boonda baandi",55:"Boonda baandi",61:"Halki baarish",63:"Baarish",65:"Tez baarish",71:"Halki barf",73:"Barf",75:"Tez barf",80:"Baarish ke jhonke",81:"Baarish ke jhonke",82:"Tez baarish ke jhonke",95:"Garaj chamak",96:"Garaj chamak, ole",99:"Garaj chamak, ole"};
-async function fetchWeatherOpenMeteo(place){
-  const url = "https://api.open-meteo.com/v1/forecast?latitude="+place.lat+"&longitude="+place.lon+
-    "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m"+
-    "&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Asia%2FKarachi&forecast_days=1";
-  const d = await fetchJSON(url);
-  if (!d.current) throw new Error("Open-Meteo khaali");
-  return { source:"Open-Meteo", temp:d.current.temperature_2m, feels:d.current.apparent_temperature,
-    cond:WMO[d.current.weather_code]||("Mausam code "+d.current.weather_code),
-    wind:d.current.wind_speed_10m, min:d.daily.temperature_2m_min[0], max:d.daily.temperature_2m_max[0],
-    sunrise:new Date(d.daily.sunrise[0]).getTime(), sunset:new Date(d.daily.sunset[0]).getTime() };
-}
-function wttrTimeToday(str){
-  const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec((str||"").trim()); if(!m) return null;
-  let h = Number(m[1])%12; if (/PM/i.test(m[3])) h+=12;
-  const today = new Intl.DateTimeFormat("en-CA",{timeZone:PKT}).format(new Date());
-  return new Date(today+"T"+String(h).padStart(2,"0")+":"+m[2]+":00+05:00").getTime();
-}
-async function fetchWeatherWttr(place){
-  const q = place.lat!=null ? place.lat+","+place.lon : encodeURIComponent(place.name);
-  const d = await fetchJSON("https://wttr.in/"+q+"?format=j1", 15000);
-  const cur = d.current_condition && d.current_condition[0];
-  if (!cur) throw new Error("wttr khaali");
-  const day = (d.weather && d.weather[0]) || {};
-  const astro = (day.astronomy && day.astronomy[0]) || {};
-  return { source:"wttr.in", temp:Number(cur.temp_C), feels:Number(cur.FeelsLikeC),
-    cond:(cur.weatherDesc&&cur.weatherDesc[0]&&cur.weatherDesc[0].value)||"—",
-    wind:Number(cur.windspeedKmph), min:Number(day.mintempC), max:Number(day.maxtempC),
-    sunrise:wttrTimeToday(astro.sunrise), sunset:wttrTimeToday(astro.sunset) };
-}
-async function loadWeather(place){
-  const c = card("weatherCard"); c.loading();
-  try{
-    if (!place) place = store.get("db-place", null);
-    if (!place){
-      place = await new Promise(resolve=>{
-        if (!navigator.geolocation) return resolve(null);
-        navigator.geolocation.getCurrentPosition(
-          p=>resolve({name:"Aapki location",lat:p.coords.latitude,lon:p.coords.longitude}),
-          ()=>resolve(null),{timeout:6000});
-      });
-    }
-    if (!place) place = {name:"Lahore, Pakistan",lat:31.558,lon:74.3507};
-    store.set("db-place",place);
-    let wx;
-    try{ wx = await fetchWeatherOpenMeteo(place); }
-    catch(e){ wx = await fetchWeatherWttr(place); }
-    live.weather = {place, wx, ts:Date.now()};
-    store.set("db-weather-cache", live.weather);
-    showWeather(place,wx,Date.now(),false);
-  }catch(e){
-    const cache = store.get("db-weather-cache",null);
-    if (cache && cache.wx){ live.weather=cache; showWeather(cache.place,cache.wx,cache.ts,true); }
-    else c.error("Weather unavailable — Open-Meteo aur wttr.in dono jawab nahi de rahe. Fake mausam nahi dikhayenge.");
+/* ---------- WEATHER ---------- */
+async function loadWeather() {
+  const city = localStorage.getItem("db3_city") || "Lahore";
+  $("weatherCity").textContent = city;
+  try {
+    const j = await fetchJSON("https://wttr.in/" + encodeURIComponent(city) + "?format=j1");
+    const c = j.current_condition[0], day = j.weather[0];
+    const area = j.nearest_area && j.nearest_area[0];
+    $("weatherTemp").textContent = c.temp_C + "°";
+    $("weatherCity").textContent = area ? area.areaName[0].value + ", " + area.country[0].value : city;
+    $("weatherDesc").textContent = c.weatherDesc[0].value;
+    $("weatherMeta").innerHTML =
+      "Feels like " + c.FeelsLikeC + "°C · Humidity " + c.humidity + "%<br>" +
+      "Aaj " + day.mintempC + "° — " + day.maxtempC + "°C · Hawa " + c.windspeedKmph + " km/h";
+    $("weatherUpdated").textContent = "wttr.in · " + fmtClock() + " PKT";
+    cacheSave("weather", { city, temp: c.temp_C, desc: c.weatherDesc[0].value });
+    return;
+  } catch (e) {}
+  // Open-Meteo fallback (geocoding + forecast)
+  try {
+    const g = await fetchJSON("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1");
+    const place = g.results[0];
+    const w = await fetchJSON("https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude + "&longitude=" + place.longitude +
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FKarachi");
+    $("weatherTemp").textContent = Math.round(w.current.temperature_2m) + "°";
+    $("weatherCity").textContent = place.name + ", " + place.country;
+    $("weatherDesc").textContent = "Open-Meteo se";
+    $("weatherMeta").innerHTML =
+      "Feels like " + Math.round(w.current.apparent_temperature) + "°C · Humidity " + w.current.relative_humidity_2m + "%<br>" +
+      "Aaj " + Math.round(w.daily.temperature_2m_min[0]) + "° — " + Math.round(w.daily.temperature_2m_max[0]) + "°C · Hawa " + Math.round(w.current.wind_speed_10m) + " km/h";
+    $("weatherUpdated").textContent = "Open-Meteo · " + fmtClock() + " PKT";
+    return;
+  } catch (e) {}
+  const c = cacheLoad("weather");
+  if (c) {
+    $("weatherTemp").textContent = c.data.temp + "°";
+    $("weatherDesc").textContent = c.data.desc + " (purana data, " + ageText(c.ts) + ")";
+  } else {
+    $("weatherDesc").textContent = "Weather abhi nahi mila — dono sources jawab nahi de rahe.";
   }
 }
-async function showWeather(place,wx,ts,stale){
-  $("#wxCity").textContent = place.name;
-  $("#wxTemp").textContent = Math.round(wx.temp)+"°C";
-  $("#wxCond").textContent = wx.cond;
-  $("#wxMeta").innerHTML =
-    "feels like "+Math.round(wx.feels)+"°C<br>hawa "+Math.round(wx.wind)+" km/h<br>"+
-    "aaj min "+Math.round(wx.min)+"°C · max "+Math.round(wx.max)+"°C";
-  card("weatherCard").show(ts,stale);
-  const u=$("[data-updated]",$("#weatherCard"));
-  if(u)u.textContent=wx.source+" · "+(stale?staleLabel(ts):"")+"updated "+pktTimeSec(new Date(ts));
-  // D3: din ka arc — suraj nikalne se doobne tak kitna din guzra
-  try{
-    if (!wx.sunrise || !wx.sunset) throw new Error("sun times nahi");
-    await loadScript(CDN.d3);
-    const rise=wx.sunrise, set=wx.sunset, now=Date.now();
-    const frac=Math.min(1,Math.max(0,(now-rise)/(set-rise)));
-    const w=640,h=120,r=260,cx=w/2,cy=h+80;
-    const svg=d3.select("#dayArc").html("").append("svg").attr("viewBox","0 0 "+w+" "+h);
-    const arc=d3.arc().innerRadius(r-9).outerRadius(r).startAngle(-Math.PI/2).endAngle(Math.PI/2);
-    svg.append("path").attr("d",arc()).attr("transform","translate("+cx+","+cy+")").attr("fill","#262626");
-    const done=d3.arc().innerRadius(r-9).outerRadius(r).startAngle(-Math.PI/2).endAngle(-Math.PI/2+frac*Math.PI);
-    svg.append("path").attr("d",done()).attr("transform","translate("+cx+","+cy+")").attr("fill","#EDEDED");
-    const ang=-Math.PI/2+frac*Math.PI;
-    svg.append("circle").attr("cx",cx+Math.sin(ang)*(r-4.5)).attr("cy",cy-Math.cos(ang)*(r-4.5)).attr("r",8).attr("fill","#FFFFFF");
-    svg.append("text").attr("x",10).attr("y",h-6).attr("fill","#8A8A8A").attr("font-size","15")
-      .attr("font-family","JetBrains Mono").text("sunrise "+pktTime(new Date(rise)).replace(" PKT",""));
-    svg.append("text").attr("x",w-10).attr("y",h-6).attr("text-anchor","end").attr("fill","#8A8A8A").attr("font-size","15")
-      .attr("font-family","JetBrains Mono").text("sunset "+pktTime(new Date(set)).replace(" PKT",""));
-  }catch(e){ $("#dayArc").innerHTML=""; }
-}
-$("#cityForm").onsubmit = async (e)=>{
+$("cityForm").onsubmit = e => {
   e.preventDefault();
-  const name = $("#cityInput").value.trim(); if(!name) return;
-  try{
-    const d = await fetchJSON("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(name));
-    if (!d.results || !d.results.length){ card("weatherCard").error("Sheher nahi mila — naam dobara check karo."); return; }
-    const r=d.results[0];
-    $("#cityInput").value="";
-    loadWeather({name:r.name+", "+r.country,lat:r.latitude,lon:r.longitude});
-  }catch(err){
-    try{
-      const d = await fetchJSON("https://wttr.in/"+encodeURIComponent(name)+"?format=j1", 15000);
-      const area = d.nearest_area && d.nearest_area[0];
-      if (!area) throw new Error("area nahi");
-      $("#cityInput").value="";
-      loadWeather({name:area.areaName[0].value+", "+area.country[0].value,
-        lat:Number(area.latitude), lon:Number(area.longitude)});
-    }catch(e2){ card("weatherCard").error("Sheher search unavailable — naam check karke thodi dair baad try karo."); }
-  }
+  const city = $("cityInput").value.trim();
+  if (!city) return;
+  localStorage.setItem("db3_city", city);
+  $("cityInput").value = "";
+  loadWeather();
 };
 
-/* ---------- 2. Top 3 + mood (sirf live data se) ---------- */
-function renderTop3(){
+/* ---------- TOP 3 + MOOD ---------- */
+function updateTop3() {
   const items = [];
-  const btc = live.coins && live.coins.coins.find(c=>c.id==="bitcoin");
-  if (btc) items.push({t:"BTC "+fmtPrice(btc.price)+" par hai, 24h mein "+(btc.change>=0?"+":"")+btc.change.toFixed(2)+"%",
-    s:live.coins.source+" · "+pktTimeSec(new Date(live.coins.ts))});
-  if (live.fg) items.push({t:"Market mood: "+live.fg.label+" ("+live.fg.v+"/100)",
-    s:"alternative.me · "+pktDate(new Date(live.fg.ts))+" "+pktTime(new Date(live.fg.ts))+" · roz update hota hai"});
-  const big = live.events && live.events.find(e=>e.impact==="High");
-  if (big) items.push({t:"Aaj ka bara event: "+big.country+" "+big.title+" — "+pktTime(new Date(big.date)),
-    s:"ForexFactory calendar"});
-  else if (live.news && live.news[0]) items.push({t:live.news[0].title, s:live.news[0].source+" · "+ago(live.news[0].ts)});
-  const ol = $("#top3Card [data-body]");
-  if (!items.length){ card("top3Card").error("Abhi data load ho raha hai — koi baat invent nahi karenge."); return; }
-  ol.innerHTML="";
-  items.slice(0,3).forEach((it,i)=>{
-    const li=document.createElement("li");
-    li.innerHTML='<span class="n">0'+(i+1)+'</span><div><div class="t"></div><div class="s"></div></div>';
-    $(".t",li).textContent=it.t; $(".s",li).textContent=it.s;
-    ol.appendChild(li);
+  const btc = prices.BTC;
+  if (btc) items.push({
+    txt: "BTC " + money(btc.price) + " par hai, 24 ghante mein " + pct(btc.change),
+    sub: btc.change >= 3 ? "Tez pump wala din hai — FOMO se bacho, plan par raho." :
+         btc.change <= -3 ? "Bari girawat hai — panic sell se pehle apna plan dekho." :
+         "Market aaj relatively shaant hai."
   });
-  card("top3Card").show(Date.now(),false);
-}
-function renderMood(){
-  const btc = live.coins && live.coins.coins.find(c=>c.id==="bitcoin");
-  if (btc && live.fg){
-    $("#mood").textContent = "BTC 24h mein "+(btc.change>=0?"+":"")+btc.change.toFixed(1)+"% hai aur market mood "+live.fg.label+" ("+live.fg.v+"/100) hai. Neeche 1 minute mein poora din hai.";
-  } else if (btc){
-    $("#mood").textContent = "BTC 24h mein "+(btc.change>=0?"+":"")+btc.change.toFixed(1)+"% hai. Neeche 1 minute mein poora din hai.";
-  } else {
-    $("#mood").textContent = "Live data load ho raha hai — jo milega wahi dikhega, kuch invent nahi hoga.";
+  if (fgData) items.push({
+    txt: "Fear & Greed " + fgData.value + " — " + fgData.label,
+    sub: "Roz update hota hai, aaj ke move se peeche ho sakta hai."
+  });
+  if (bigEvent) items.push({
+    txt: fmtTime(bigEvent.when) + " PKT — " + bigEvent.country + " " + bigEvent.title,
+    sub: "High impact event hai, is time par volatility aa sakti hai."
+  });
+  else if (topHeadline) items.push({
+    txt: topHeadline.title,
+    sub: topHeadline.src + " · " + ageText(new Date(topHeadline.date).getTime())
+  });
+  if (items.length < 3 && topHeadline && bigEvent) items.push({
+    txt: topHeadline.title, sub: topHeadline.src + " · " + ageText(new Date(topHeadline.date).getTime())
+  });
+  if (!items.length) return;
+  $("top3").innerHTML = items.slice(0, 3).map((i, n) =>
+    `<li><span class="num">0${n + 1}</span><span class="txt">${esc(i.txt)}<small>${esc(i.sub)}</small></span></li>`).join("");
+  $("top3Updated").textContent = fmtClock() + " PKT";
+  if (btc && fgData) {
+    $("mood").innerHTML = "BTC <strong>" + pct(btc.change) + "</strong> aaj, sentiment <strong>" +
+      fgData.label + " (" + fgData.value + ")</strong>." +
+      (bigEvent ? " Bara event <strong>" + fmtTime(bigEvent.when) + " PKT</strong> par hai." : " Aaj koi bara event nahi.");
   }
 }
 
-/* ---------- 8. To-do + focus timer ---------- */
-let todos = store.get("db-todos", []);
-function renderTodos(){
-  const ul=$("#todoList"); ul.innerHTML="";
-  $("#todoEmpty").hidden = todos.length>0;
-  todos.forEach((t,i)=>{
-    const li=document.createElement("li"); if(t.done)li.className="done";
-    const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=t.done;
-    cb.onchange=()=>{ t.done=cb.checked; store.set("db-todos",todos); renderTodos(); };
-    const sp=document.createElement("span"); sp.textContent=t.text;
-    const del=document.createElement("button"); del.textContent="×"; del.setAttribute("aria-label","Delete");
-    del.onclick=()=>{ todos.splice(i,1); store.set("db-todos",todos); renderTodos(); };
-    li.append(cb,sp,del); ul.appendChild(li);
+/* ---------- TO-DO ---------- */
+let todos = [];
+try { todos = JSON.parse(localStorage.getItem("db3_todos")) || []; } catch (e) {}
+function renderTodos() {
+  $("todoList").innerHTML = todos.length ? todos.map((t, i) =>
+    `<div class="todo-row ${t.done ? "done" : ""}">
+       <button class="todo-check" data-check="${i}" aria-label="Done karo">${t.done ? "✓" : ""}</button>
+       <span class="todo-text">${esc(t.text)}</span>
+       <button class="todo-del" data-del="${i}" aria-label="Hatao">×</button>
+     </div>`).join("")
+    : '<p class="todo-empty">Abhi koi kaam nahi likha. Pehla kaam neeche add karo.</p>';
+  document.querySelectorAll("[data-check]").forEach(b => b.onclick = () => {
+    todos[+b.dataset.check].done = !todos[+b.dataset.check].done; saveTodos();
+  });
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    todos.splice(+b.dataset.del, 1); saveTodos();
   });
 }
-$("#todoForm").onsubmit=(e)=>{
+function saveTodos() { localStorage.setItem("db3_todos", JSON.stringify(todos)); renderTodos(); }
+$("todoForm").onsubmit = e => {
   e.preventDefault();
-  const v=$("#todoInput").value.trim(); if(!v)return;
-  todos.push({text:v,done:false}); store.set("db-todos",todos);
-  $("#todoInput").value=""; renderTodos();
+  const text = $("todoInput").value.trim();
+  if (!text) return;
+  todos.push({ text, done: false });
+  $("todoInput").value = "";
+  saveTodos();
 };
 renderTodos();
 
-const TOTAL=25*60; let left=TOTAL, timerId=null;
-function drawTimer(){
-  const m=String(Math.floor(left/60)).padStart(2,"0"), s=String(left%60).padStart(2,"0");
-  $("#timerTime").textContent=m+":"+s;
-  $("#ringFg").style.strokeDashoffset = 326.7*(1-left/TOTAL);
+/* ---------- FOCUS TIMER ---------- */
+let focusTotal = 25 * 60, focusLeft = focusTotal, focusTimer = null;
+const RING = 326.7;
+function renderFocus() {
+  const m = String(Math.floor(focusLeft / 60)).padStart(2, "0");
+  const s = String(focusLeft % 60).padStart(2, "0");
+  $("focusTime").textContent = m + ":" + s;
+  $("ringFg").style.strokeDashoffset = RING * (1 - focusLeft / focusTotal);
+  $("focusStart").textContent = focusTimer ? "Pause" : (focusLeft < focusTotal && focusLeft > 0 ? "Resume" : "Start");
 }
-$("#timerStart").onclick=()=>{
-  if (timerId) return;
-  $("#timerMsg").textContent="Focus chal raha hai. Phone side par rakho.";
-  timerId=setInterval(()=>{
-    left--; drawTimer();
-    if (left<=0){ clearInterval(timerId); timerId=null; left=0; drawTimer();
-      $("#timerMsg").textContent="Ho gaya! 5 minute break lo, paani piyo.";
-      if (navigator.vibrate) navigator.vibrate([200,100,200]); }
-  },1000);
+$("focusStart").onclick = () => {
+  if (focusTimer) { clearInterval(focusTimer); focusTimer = null; renderFocus(); return; }
+  if (focusLeft <= 0) focusLeft = focusTotal;
+  focusTimer = setInterval(() => {
+    focusLeft--;
+    if (focusLeft <= 0) {
+      focusLeft = 0; clearInterval(focusTimer); focusTimer = null;
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    }
+    renderFocus();
+  }, 1000);
+  renderFocus();
 };
-$("#timerPause").onclick=()=>{ clearInterval(timerId); timerId=null; $("#timerMsg").textContent="Ruka hua hai. Saans lo, phir Start dabao."; };
-$("#timerReset").onclick=()=>{ clearInterval(timerId); timerId=null; left=TOTAL; drawTimer(); $("#timerMsg").textContent="Phone side par rakho, sirf parhai."; };
-drawTimer();
+$("focusReset").onclick = () => { clearInterval(focusTimer); focusTimer = null; focusLeft = focusTotal; renderFocus(); };
+document.querySelectorAll(".focus-presets button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".focus-presets button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  clearInterval(focusTimer); focusTimer = null;
+  focusTotal = focusLeft = +b.dataset.min * 60;
+  renderFocus();
+});
+renderFocus();
 
-/* ---------- Motion: card entrance animation ---------- */
-async function animateCards(){
-  const els=$$(".reveal");
-  if (reducedMotion){ els.forEach(e=>e.classList.add("in")); return; }
-  try{
-    await loadScript(CDN.motion);
-    els.forEach((el,i)=>{
-      Motion.inView(el, ()=>{ Motion.animate(el,{opacity:[0,1],y:[14,0]},{duration:.55,delay:Math.min(i*0.05,.3),easing:"ease-out"});
-        el.classList.add("in"); return ()=>{}; });
-    });
-    setTimeout(()=>els.forEach(e=>e.classList.add("in")),2500); // safety
-  }catch(e){ els.forEach(e=>e.classList.add("in")); }
-}
-
-/* ---------- Start ---------- */
-$("#footUpdated").textContent = "page khula " + pktTime();
-heroAccent(); animateCards();
-loadCoins(); loadFG(); loadNews(); loadEvents(); loadWeather();
+/* ---------- START ---------- */
+loadInitialPrices().then(connectStream);
+loadFG();
+loadNews();
+loadEvents();
+loadWeather();
