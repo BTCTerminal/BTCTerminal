@@ -59,6 +59,17 @@ footer{font-size:10px;color:var(--mut);text-align:center;padding:12px 0 24px;lin
 
 <section class="panel" id="p-brief">
   <h2>🎯 Daily Briefing</h2>
+  <div id="briefGate" style="display:none">
+    <div style="font-size:13px;line-height:1.6">🔒 Ye briefing private hai, sirf Mustafa ke liye. Password dalain, briefing isi browser mein decrypt hogi — password kahin bheja nahi jata.</div>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+      <input id="briefPw" type="password" autocomplete="current-password" placeholder="Briefing password"
+        style="flex:1;min-width:180px;background:#000;color:var(--txt);border:1px solid var(--line);padding:10px;font-family:inherit">
+      <button id="briefUnlock" style="background:var(--amber);color:#000;border:0;padding:10px 18px;font-family:inherit;font-weight:700;cursor:pointer">UNLOCK</button>
+    </div>
+    <label style="font-size:11px;color:var(--mut);display:block;margin-top:6px">
+      <input type="checkbox" id="briefRemember"> Is device par yaad rakho</label>
+    <div id="briefErr" class="unavail" style="display:none">Password ghalat hai, dobara try karain.</div>
+  </div>
   <div id="briefBody"><div class="unavail">Briefing loading…</div></div>
   <div class="src" id="briefSrc"></div>
 </section>
@@ -150,10 +161,8 @@ clocks();setInterval(clocks,30000);
   }catch(e){$('coin3d').innerHTML='<div style="font-size:64px;color:var(--amber);text-align:center;line-height:110px">₿</div>'}
 })();
 
-/* briefing.json */
-(async function(){
-  try{
-    const b=await jget('briefing.json?v='+Date.now());
+/* private briefing: briefing.enc.json, AES-GCM + PBKDF2, decrypt in browser only */
+function renderBriefing(b){
     let h='<div style="font-size:11px;color:var(--mut)">'+(b.dateLabel||'')+'</div>';
     h+='<div class="verdict">'+(b.verdict||'')+'</div>';
     if(b.snapshot&&b.snapshot.length){
@@ -161,9 +170,9 @@ clocks();setInterval(clocks,30000);
       b.snapshot.forEach(r=>{h+='<tr><td><b>'+r.asset+'</b></td><td>'+r.price+'</td><td>'+(r.trigger||'')+'</td><td>'+(r.invalidation||'')+'</td><td>'+(r.action||'')+'</td></tr>'});
       h+='</table>';
     }
-    (b.sections||[]).forEach(s=>{
-      h+='<div class="sec"><h3>'+s.heading+'</h3><ul>'+(s.bullets||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-      if(s.source)h+='<div class="src">'+s.source+'</div>';h+='</div>';
+    (b.sections||[]).forEach(sec=>{
+      h+='<div class="sec"><h3>'+sec.heading+'</h3><ul>'+(sec.bullets||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+      if(sec.source)h+='<div class="src">'+sec.source+'</div>';h+='</div>';
     });
     if(b.levels&&b.levels.length){
       h+='<div class="sec"><h3>Levels</h3><table><tr><th>Asset</th><th>Support</th><th>Resistance</th><th>Note</th></tr>';
@@ -171,14 +180,46 @@ clocks();setInterval(clocks,30000);
       h+='</table></div>';
     }
     if(b.scenarios&&b.scenarios.length){
-      h+='<div class="sec"><h3>Scenarios</h3><ul>'+b.scenarios.map(s=>'<li><b>'+s.name+'</b> — trigger: '+s.trigger+'; confirmation: '+s.confirmation+'; invalidation: '+s.invalidation+'</li>').join('')+'</ul></div>';
+      h+='<div class="sec"><h3>Scenarios</h3><ul>'+b.scenarios.map(x=>'<li><b>'+x.name+'</b> — trigger: '+x.trigger+'; confirmation: '+x.confirmation+'; invalidation: '+x.invalidation+'</li>').join('')+'</ul></div>';
     }
     if(b.watchlist&&b.watchlist.length){
       h+='<div class="sec"><h3>Watchlist</h3><ul>'+b.watchlist.map(w=>'<li>'+w+'</li>').join('')+'</ul></div>';
     }
     $('briefBody').innerHTML=h;
     $('briefSrc').textContent=(b.sources||[]).join(' · ');
-  }catch(e){$('briefBody').innerHTML='<div class="unavail">Briefing unavailable right now — briefing.json could not be loaded.</div>'}
+}
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function decryptBriefing(enc,password){
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey(
+    {name:'PBKDF2',salt:b64d(enc.salt),iterations:enc.iterations||210000,hash:'SHA-256'},
+    km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(enc.iv)},key,b64d(enc.ciphertext));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+(async function(){
+  let enc;
+  try{enc=await jget('briefing.enc.json?v='+Date.now())}
+  catch(e){$('briefBody').innerHTML='<div class="unavail">Briefing unavailable right now — encrypted briefing file could not be loaded.</div>';return}
+  if(enc.status==='waiting'||!enc.ciphertext){
+    $('briefBody').innerHTML='<div class="verdict">'+(enc.message||'Pehli briefing aaj 12:00 PKT par ayegi.')+'</div>';
+    $('briefSrc').textContent='Private briefing · password-protected · weekdays 12:00 PKT';
+    return;
+  }
+  $('briefBody').innerHTML='';
+  $('briefGate').style.display='block';
+  async function unlock(pw,remember){
+    try{
+      const b=await decryptBriefing(enc,pw);
+      $('briefGate').style.display='none';renderBriefing(b);
+      if(remember)localStorage.setItem('mzBriefPw',pw);
+      return true;
+    }catch(e){$('briefErr').style.display='block';return false}
+  }
+  $('briefUnlock').addEventListener('click',()=>unlock($('briefPw').value,$('briefRemember').checked));
+  $('briefPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('briefUnlock').click()});
+  const saved=localStorage.getItem('mzBriefPw');
+  if(saved){const ok=await unlock(saved,false);if(!ok)localStorage.removeItem('mzBriefPw')}
 })();
 </script>
 <script>
