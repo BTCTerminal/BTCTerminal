@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#050505">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>MZ Terminal — Full Briefing</title>
-<meta name="description" content="MZ Terminal: private encrypted full daily briefing, live BTC charts, heatmap, dominance, Fear & Greed. Sirf Mustafa ke liye.">
+<meta name="description" content="MZ Terminal: full daily briefing, market overview, latest developments, tweets, live BTC charts, heatmap, dominance, Fear & Greed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -125,7 +125,7 @@ padding-top:18px;color:#ababab;font-size:12px;line-height:1.7}
       </div>
       <div id="coin3d" aria-hidden="true"></div>
     </div>
-    <p class="mood" id="mood">Full briefing neeche hai — private, sirf aapke password se khulti hai.</p>
+    <p class="mood" id="mood">Full briefing neeche hai — market overview, latest developments, tweets, sab ek page par.</p>
     <div class="btc-line">
       <div class="btc-price mono" id="btcPrice">—</div>
       <div class="btc-chg mono" id="btcChg">BTC 24h —</div>
@@ -134,9 +134,39 @@ padding-top:18px;color:#ababab;font-size:12px;line-height:1.7}
     <p class="src" id="btcSrc">Source: Binance public API</p>
   </header>
 
-  <!-- PRIVATE SETUP + FULL BRIEFING -->
-  <section class="block reveal" aria-label="Full briefing private">
-    <div class="block-head"><h2>Full Briefing — Private</h2><span class="updated">weekdays 12:00 PKT</span></div>
+  <!-- FULL BRIEFING (Doc-style, direct) -->
+  <section class="block reveal" aria-label="Full briefing">
+    <div class="block-head"><h2>Full Briefing</h2><span class="updated">weekdays 12:00 PKT</span></div>
+    <div id="briefBody"><div class="unavail">Briefing loading…</div></div>
+    <div class="src" id="briefSrc"></div>
+  </section>
+
+  <!-- REPO-MODEL CHARTS -->
+  <section class="block reveal" aria-label="BTC chart">
+    <div class="block-head"><h2>BTC Chart + POC</h2><span class="updated" id="chartUpdated"></span></div>
+    <div class="tf" id="tfBtns"></div>
+    <div class="chart" id="candle"></div>
+    <div class="poc-line" id="pocLine"></div>
+    <p class="src" id="chartSrc">Source: Binance public klines</p>
+  </section>
+
+  <section class="block reveal" aria-label="Market heatmap">
+    <div class="block-head"><h2>Market Heatmap</h2><span class="updated" id="heatUpdated"></span></div>
+    <div class="chartSm" id="heat"></div>
+    <div class="legend" id="heatLegend"></div>
+    <p class="src" id="heatSrc">Source: Binance public 24h tickers</p>
+  </section>
+
+  <section class="block reveal" aria-label="Dominance aur Fear Greed">
+    <div class="block-head"><h2>Dominance · Fear &amp; Greed</h2><span class="updated" id="duoUpdated"></span></div>
+    <div class="duo">
+      <div><div class="chartSm" id="donut"></div><div class="legend" id="donutLegend"></div><p class="src" id="donutSrc">Source: CoinGecko global</p></div>
+      <div><div class="chartSm" id="gauge"></div><p class="src" id="gaugeSrc">Source: alternative.me</p></div>
+    </div>
+  </section>
+
+  <section class="block reveal" aria-label="Private setup optional">
+    <div class="block-head"><h2>Private Setup — Optional</h2><span class="updated">sirf ek dafa</span></div>
     <div id="briefSetup">
       <div class="setupBox">
         <div class="lead">Private setup — sirf ek dafa, pehle ye karo.</div>
@@ -176,32 +206,6 @@ padding-top:18px;color:#ababab;font-size:12px;line-height:1.7}
         </div>
         <textarea id="pubKeyOut2" readonly rows="4" style="display:none"></textarea>
       </div>
-    </div>
-    <div id="briefBody"><div class="unavail">Briefing loading…</div></div>
-    <div class="src" id="briefSrc"></div>
-  </section>
-
-  <!-- REPO-MODEL CHARTS -->
-  <section class="block reveal" aria-label="BTC chart">
-    <div class="block-head"><h2>BTC Chart + POC</h2><span class="updated" id="chartUpdated"></span></div>
-    <div class="tf" id="tfBtns"></div>
-    <div class="chart" id="candle"></div>
-    <div class="poc-line" id="pocLine"></div>
-    <p class="src" id="chartSrc">Source: Binance public klines</p>
-  </section>
-
-  <section class="block reveal" aria-label="Market heatmap">
-    <div class="block-head"><h2>Market Heatmap</h2><span class="updated" id="heatUpdated"></span></div>
-    <div class="chartSm" id="heat"></div>
-    <div class="legend" id="heatLegend"></div>
-    <p class="src" id="heatSrc">Source: Binance public 24h tickers</p>
-  </section>
-
-  <section class="block reveal" aria-label="Dominance aur Fear Greed">
-    <div class="block-head"><h2>Dominance · Fear &amp; Greed</h2><span class="updated" id="duoUpdated"></span></div>
-    <div class="duo">
-      <div><div class="chartSm" id="donut"></div><div class="legend" id="donutLegend"></div><p class="src" id="donutSrc">Source: CoinGecko global</p></div>
-      <div><div class="chartSm" id="gauge"></div><p class="src" id="gaugeSrc">Source: alternative.me</p></div>
     </div>
   </section>
 
@@ -274,7 +278,7 @@ tickClock();setInterval(tickClock,20000);
 <script>
 /* private briefing v2: RSA-OAEP public-key wrap + AES-GCM; private key stays password-encrypted on this device */
 function renderBriefing(b){
-    let h='<div style="font-size:11px;color:var(--mut)">'+esc(b.dateLabel||'')+'</div>';
+    let h='<div style="font-size:11px;color:#ababab;font-family:&quot;JetBrains Mono&quot;,monospace">'+esc(b.dateLabel||'')+'</div>';
     h+='<div class="verdict">'+esc(b.verdict||'')+'</div>';
     if(b.snapshot&&b.snapshot.length){
       h+='<div class="tblwrap"><table><tr><th>Asset</th><th>Price</th><th>Trigger</th><th>Invalidation</th><th>If it happens</th></tr>';
@@ -344,14 +348,19 @@ function downloadBackup(stored){
   a.download='mz-terminal-key-backup.json';a.click();URL.revokeObjectURL(a.href);
 }
 const pubText=stored=>'MZ-TERMINAL-PUBLIC-KEY-v2:'+stored.publicKey;
+let openRendered=false;
 (async function(){
+  try{
+    const open=await jget('briefing.json?v='+Date.now());
+    if(open&&open.verdict){renderBriefing(open);openRendered=true}
+  }catch(e){}
   let enc;
   try{enc=await jget('briefing.enc.json?v='+Date.now())}
-  catch(e){$('briefBody').innerHTML='<div class="unavail">Briefing unavailable right now — encrypted briefing file could not be loaded.</div>';return}
+  catch(e){if(!openRendered)$('briefBody').innerHTML='<div class="unavail">Briefing unavailable right now — briefing file could not be loaded.</div>';return}
   const waiting=(enc.status==='waiting'||!enc.ciphertext);
   let stored=loadStoredKey();
   function showWaiting(){
-    if(waiting){
+    if(waiting&&!openRendered){
       $('briefBody').innerHTML='<div class="verdict">'+esc(enc.message||'Pehli briefing aaj 12:00 PKT par ayegi.')+'</div>';
       $('briefSrc').textContent='Private briefing · public-key encrypted · weekdays 12:00 PKT';
     }
@@ -362,7 +371,7 @@ const pubText=stored=>'MZ-TERMINAL-PUBLIC-KEY-v2:'+stored.publicKey;
   function showGate(){
     $('briefSetup').style.display='none';
     if(waiting){$('briefGate').style.display='none';showWaiting();return}
-    $('briefBody').innerHTML='';$('briefGate').style.display='block';
+    $('briefGate').style.display='block';
   }
   $('setupBtn').addEventListener('click',async()=>{
     const pw=$('setupPw').value,pw2=$('setupPw2').value,err=$('setupErr');
@@ -511,7 +520,7 @@ async function loadMarket(){
       $('btcChg').innerHTML='BTC 24h <span class="'+cls(chg)+'">'+sign(chg)+'</span>';
       $('btcSrc').textContent='Source: Binance public API · '+pkt();
       $('liveDot').className='live-dot on';$('liveLabel').textContent='LIVE';
-      $('mood').innerHTML='BTC aaj <strong>'+sign(chg)+'</strong> hai. Full briefing neeche hai — private, sirf aapke password se khulti hai.';
+      $('mood').innerHTML='BTC aaj <strong>'+sign(chg)+'</strong> hai. Full briefing neeche hai — market overview, latest developments, tweets, sab ek page par.';
     }
     if(t.length){
       const top10=[...t].sort((a,b)=>Number(b.quoteVolume)-Number(a.quoteVolume)).slice(0,10);
