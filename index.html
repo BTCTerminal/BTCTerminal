@@ -165,6 +165,65 @@ padding-top:18px;color:#ababab;font-size:12px;line-height:1.7}
     </div>
   </section>
 
+  <section class="block reveal" aria-label="BTC price lightweight charts">
+    <div class="block-head"><h2>BTC Price Chart</h2><span class="updated" id="lwUpdated"></span></div>
+    <div class="chartSm" id="lwChart" data-lazy="lw" style="height:300px"></div>
+    <p class="src" id="lwSrc">Lightweight Charts · Source: Binance public klines BTCUSDT 15m</p>
+  </section>
+
+  <section class="block reveal" aria-label="ETH SOL candles klinecharts">
+    <div class="block-head"><h2>ETH / SOL Candles</h2><span class="updated" id="klineUpdated"></span></div>
+    <div class="tf" id="klineTabs"><button data-sym="ETHUSDT" class="on">ETH</button><button data-sym="SOLUSDT">SOL</button></div>
+    <div class="chartSm" id="kline" data-lazy="kline" style="height:300px"></div>
+    <p class="src" id="klineSrc">KLineCharts · Source: Binance public klines 15m</p>
+  </section>
+
+  <section class="block reveal" aria-label="Depth aur order flow">
+    <div class="block-head"><h2>Depth · Order Flow</h2><span class="updated" id="depthUpdated"></span></div>
+    <div class="chartSm" id="depth" data-lazy="depth" style="height:260px"></div>
+    <div class="poc-line" id="flowLine"></div>
+    <p class="src" id="depthSrc">ECharts depth · Source: Binance public depth + aggTrades BTCUSDT</p>
+  </section>
+
+  <section class="block reveal" aria-label="Volume profile aur sector flow">
+    <div class="block-head"><h2>Volume Profile · Sector Flow</h2><span class="updated" id="vpUpdated"></span></div>
+    <div id="vp" data-lazy="vp"></div>
+    <div id="sector" style="margin-top:22px"></div>
+    <p class="src" id="vpSrc">D3 · Volume profile: Binance klines · Sector flow: CoinGecko categories</p>
+  </section>
+
+  <section class="block reveal" aria-label="Returns distribution plotly">
+    <div class="block-head"><h2>BTC Returns Distribution</h2><span class="updated" id="plotlyUpdated"></span></div>
+    <div class="chartSm" id="plotly" data-lazy="plotly" style="height:260px"></div>
+    <p class="src" id="plotlySrc">Plotly · Source: Binance BTCUSDT 1h klines, real hourly returns</p>
+  </section>
+
+  <section class="block reveal" aria-label="Watchlist sparklines uplot">
+    <div class="block-head"><h2>Watchlist Sparklines</h2><span class="updated" id="sparkUpdated"></span></div>
+    <div id="sparks" data-lazy="sparks"></div>
+    <p class="src" id="sparkSrc">uPlot · Source: Binance public klines 15m, 24h</p>
+  </section>
+
+  <section class="block reveal" aria-label="Correlation network">
+    <div class="block-head"><h2>Coin Correlation Network</h2><span class="updated" id="corrUpdated"></span></div>
+    <div id="corr" data-lazy="corr" style="height:320px;touch-action:pan-y"></div>
+    <div class="legend" id="corrLegend"></div>
+    <p class="src" id="corrSrc">3D Force Graph · real correlation computed from Binance 1h closes, 7 din</p>
+  </section>
+
+  <section class="block reveal" aria-label="Macro events openbb layer">
+    <div class="block-head"><h2>Macro · Aaj Ke Events</h2><span class="updated" id="macroUpdated"></span></div>
+    <div id="macro" data-lazy="macro"></div>
+    <p class="src" id="macroSrc">OpenBB macro layer · events briefing edition se, source har bullet ke saath</p>
+  </section>
+
+  <section class="block reveal" aria-label="Cross exchange check ccxt">
+    <div class="block-head"><h2>Cross-Exchange BTC Check</h2><span class="updated" id="ccxtUpdated"></span></div>
+    <button class="btn ghost" id="ccxtBtn">BINANCE · MEXC · OKX PRICE CHECK KARO</button>
+    <div id="ccxtOut" style="margin-top:16px"></div>
+    <p class="src" id="ccxtSrc">ccxt multi-exchange layer · button dabane par live fetch, page slow nahi hota</p>
+  </section>
+
   <section class="block reveal" aria-label="Private setup optional">
     <div class="block-head"><h2>Private Setup — Optional</h2><span class="updated">sirf ek dafa</span></div>
     <div id="briefSetup">
@@ -210,7 +269,7 @@ padding-top:18px;color:#ababab;font-size:12px;line-height:1.7}
   </section>
 
   <footer class="footer">
-    <span>MZ Terminal · Full Briefing · Research only, not financial advice</span>
+    <span>MZ Terminal · Full Briefing · Research only, not financial advice<br>Repos: Binance public data · ccxt · OpenBB macro layer · Lightweight Charts · KLineCharts · ECharts · D3 · Plotly · uPlot · 3D Force Graph · Three.js · Motion</span>
     <span class="mono" id="footerTime"></span>
   </footer>
 </main>
@@ -602,6 +661,244 @@ async function loadMarket(){
 loadMarket();
 setInterval(()=>{if(!document.hidden){loadMarket();loadChart()}},120000);
 window.addEventListener('resize',()=>candle.resize());
+</script>
+<script>
+/* All 12 repos, real usecases, lazy-loaded panels. Real data or labelled unavailable. */
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+const kCache={};
+async function klines(sym,interval,limit){
+  const key=sym+interval+limit;
+  if(!kCache[key])kCache[key]=jget(BIN+'/klines?symbol='+sym+'&interval='+interval+'&limit='+limit);
+  return kCache[key];
+}
+const unavail=(id,msg)=>{const e=$(id);if(e)e.innerHTML='<div class="unavail">'+msg+'</div>'};
+
+async function initLW(){
+  try{
+    await loadScript('https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js');
+    const raw=await klines('BTCUSDT','15m',96);
+    const el=$('lwChart');el.innerHTML='';
+    const chart=LightweightCharts.createChart(el,{width:el.clientWidth,height:300,
+      layout:{background:{color:'transparent'},textColor:'#ababab',fontFamily:'JetBrains Mono',fontSize:11},
+      grid:{vertLines:{color:'#1a1a1a'},horzLines:{color:'#1a1a1a'}},
+      timeScale:{timeVisible:true,borderColor:'#232323'},rightPriceScale:{borderColor:'#232323'},
+      handleScroll:{mouseWheel:false,pressedMouseMove:false,horzTouchDrag:false,vertTouchDrag:false},
+      handleScale:{mouseWheel:false,pinch:false}});
+    const ser=chart.addCandlestickSeries({upColor:'#3ddc84',downColor:'#ff5c5c',borderVisible:false,wickUpColor:'#3ddc84',wickDownColor:'#ff5c5c'});
+    ser.setData(raw.map(x=>({time:Math.floor(x[0]/1000),open:+x[1],high:+x[2],low:+x[3],close:+x[4]})));
+    chart.timeScale().fitContent();
+    window.addEventListener('resize',()=>chart.applyOptions({width:el.clientWidth}));
+    $('lwSrc').textContent='Lightweight Charts · Source: Binance public klines BTCUSDT 15m · '+pkt();
+    $('lwUpdated').textContent=pkt();
+  }catch(e){unavail('lwChart','BTC price chart unavailable — feed ya library load fail.')}
+}
+let kChart=null,kSym='ETHUSDT';
+async function drawKline(){
+  const raw=await klines(kSym,'15m',96);
+  const data=raw.map(x=>({timestamp:x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5]}));
+  if(!kChart){
+    kChart=klinecharts.init('kline');
+    kChart.setStyles({grid:{horizontal:{color:'#1a1a1a'},vertical:{color:'#1a1a1a'}},
+      candle:{bar:{upColor:'#3ddc84',downColor:'#ff5c5c',upBorderColor:'#3ddc84',downBorderColor:'#ff5c5c',upWickColor:'#3ddc84',downWickColor:'#ff5c5c'}},
+      xAxis:{axisLine:{color:'#232323'},tickText:{color:'#ababab'}},
+      yAxis:{axisLine:{color:'#232323'},tickText:{color:'#ababab'}},
+      separator:{color:'#232323'}});
+  }
+  kChart.applyNewData(data);
+  $('klineSrc').textContent='KLineCharts · Source: Binance public klines '+kSym+' 15m · '+pkt();
+  $('klineUpdated').textContent=pkt();
+}
+async function initKline(){
+  try{
+    await loadScript('https://cdn.jsdelivr.net/npm/klinecharts@9.8.0/dist/umd/klinecharts.min.js');
+    await drawKline();
+    document.querySelectorAll('#klineTabs button').forEach(b=>b.addEventListener('click',async()=>{
+      kSym=b.dataset.sym;
+      document.querySelectorAll('#klineTabs button').forEach(x=>x.classList.toggle('on',x===b));
+      try{await drawKline()}catch(e){unavail('kline','Candles unavailable — Binance feed fail.')}
+    }));
+  }catch(e){unavail('kline','ETH/SOL candles unavailable — feed ya library load fail.')}
+}
+async function initDepth(){
+  try{
+    const [d,trades]=await Promise.all([
+      jget(BIN+'/depth?symbol=BTCUSDT&limit=100'),
+      jget(BIN+'/aggTrades?symbol=BTCUSDT&limit=500')]);
+    let acc=0;const bids=d.bids.map(([p,q])=>[+p,acc+=+q]);
+    acc=0;const asks=d.asks.map(([p,q])=>[+p,acc+=+q]);
+    const ch=echarts.init($('depth'));allCharts.push(ch);
+    ch.setOption({backgroundColor:'transparent',
+      tooltip:{triggerOn:'click',backgroundColor:'#161616',borderColor:'#333',textStyle:{color:'#f5f5f5',fontFamily:'JetBrains Mono'},
+        formatter:p=>fmt$(p.value[0])+'<br>cumulative '+Number(p.value[1]).toFixed(2)+' BTC'},
+      grid:{left:10,right:52,top:14,bottom:28},
+      xAxis:{type:'value',scale:true,...AX,axisLabel:{color:'#ababab',fontSize:10,fontFamily:'JetBrains Mono',formatter:v=>'$'+Math.round(v/1000)+'k'}},
+      yAxis:{type:'value',position:'right',...AX},
+      series:[
+        {name:'Bids',type:'line',step:'end',data:bids,symbol:'none',lineStyle:{color:'#3ddc84',width:2},areaStyle:{color:'rgba(61,220,132,.16)'}},
+        {name:'Asks',type:'line',step:'end',data:asks,symbol:'none',lineStyle:{color:'#ff5c5c',width:2},areaStyle:{color:'rgba(255,92,92,.16)'}}]});
+    window.addEventListener('resize',()=>ch.resize());
+    let buy=0,sell=0;
+    trades.forEach(t=>{const v=+t.p*+t.q;if(t.m)sell+=v;else buy+=v});
+    const tot=buy+sell||1;
+    $('flowLine').innerHTML='Last 500 trades taker flow · Buy <b class="up">'+fmt$(buy)+'</b> ('+(buy/tot*100).toFixed(1)+'%) · Sell <b class="down">'+fmt$(sell)+'</b> ('+(sell/tot*100).toFixed(1)+'%)';
+    $('depthSrc').textContent='ECharts depth · Source: Binance public depth + aggTrades BTCUSDT · '+pkt();
+    $('depthUpdated').textContent=pkt();
+  }catch(e){unavail('depth','Depth/order flow unavailable — Binance feed fail.')}
+}
+async function initVP(){
+  try{
+    await loadScript('https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js');
+    const k=parseK(await klines('BTCUSDT','15m',96));
+    const B=24,lo=Math.min(...k.map(x=>x.l)),hi=Math.max(...k.map(x=>x.h)),step=(hi-lo)/B||1;
+    const bins=new Array(B).fill(0);
+    k.forEach(x=>{const tp=(x.h+x.l+x.c)/3;bins[Math.min(B-1,Math.max(0,Math.floor((tp-lo)/step)))]+=x.v});
+    const vp=volumeProfile(k),max=Math.max(...bins),W=$('vp').clientWidth||340,H=240;
+    const svg=d3.select('#vp').append('svg').attr('width',W).attr('height',H).attr('role','img');
+    const bw=(W-86)/max,bh=H/B;
+    bins.forEach((v,i)=>{
+      const price=lo+step*(i+.5),isPoc=Math.abs(price-vp.poc)<step;
+      svg.append('rect').attr('x',0).attr('y',H-(i+1)*bh+1).attr('width',Math.max(2,v*bw)).attr('height',bh-2)
+        .attr('fill',isPoc?'#f5f5f5':'#4a4a4a').attr('rx',2);
+      if(isPoc||Math.abs(price-vp.vah)<step||Math.abs(price-vp.val)<step){
+        const name=isPoc?'POC':(Math.abs(price-vp.vah)<step?'VAH':'VAL');
+        svg.append('text').attr('x',Math.max(2,v*bw)+8).attr('y',H-(i+.5)*bh+4)
+          .attr('fill','#f5f5f5').attr('font-size',11).attr('font-family','JetBrains Mono')
+          .text(name+' $'+(price/1000).toFixed(1)+'k');
+      }
+    });
+    /* sector flow bars, CoinGecko categories */
+    try{
+      const cats=await jget('https://api.coingecko.com/api/v3/coins/categories');
+      const rows=cats.filter(c=>isFinite(Number(c.market_cap_change_24h))&&Number(c.market_cap)>0)
+        .sort((a,b)=>Number(b.market_cap)-Number(a.market_cap)).slice(0,6);
+      const maxAbs=Math.max(...rows.map(r=>Math.abs(Number(r.market_cap_change_24h))),1);
+      $('sector').innerHTML='<div class="eyebrow" style="margin-bottom:12px">Sector flow 24h</div>'+rows.map(r=>{
+        const chg=Number(r.market_cap_change_24h),w=Math.max(4,Math.abs(chg)/maxAbs*100);
+        return '<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px">'
+          +'<span style="color:#d4d4d4">'+esc(r.name)+'</span><b class="mono '+cls(chg)+'">'+sign(chg)+'</b></div>'
+          +'<div style="height:6px;background:#1a1a1a;border-radius:3px;margin-top:5px"><div style="height:6px;width:'+w+'%;border-radius:3px;background:'
+          +(chg>=0?'#3ddc84':'#ff5c5c')+'"></div></div></div>'}).join('');
+    }catch(e){$('sector').innerHTML='<div class="unavail">Sector flow unavailable — CoinGecko categories feed fail.</div>'}
+    $('vpSrc').textContent='D3 · Volume profile Binance klines 15m · Sector flow CoinGecko categories · '+pkt();
+    $('vpUpdated').textContent=pkt();
+  }catch(e){unavail('vp','Volume profile unavailable — feed ya library load fail.')}
+}
+async function initPlotly(){
+  try{
+    await loadScript('https://cdn.plot.ly/plotly-basic-2.35.2.min.js');
+    const raw=await klines('BTCUSDT','1h',168);
+    const closes=raw.map(x=>+x[4]),rets=[];
+    for(let i=1;i<closes.length;i++)rets.push((closes[i]/closes[i-1]-1)*100);
+    await Plotly.newPlot('plotly',[{x:rets,type:'histogram',nbinsx:28,
+      marker:{color:'#c9c9c9',line:{color:'#050505',width:1}}}],
+      {paper_bgcolor:'transparent',plot_bgcolor:'transparent',margin:{l:42,r:14,t:10,b:42},
+       font:{color:'#ababab',family:'JetBrains Mono',size:11},
+       xaxis:{title:'hourly return %',gridcolor:'#1a1a1a',zerolinecolor:'#3a3a3a'},
+       yaxis:{title:'hours',gridcolor:'#1a1a1a'}},{displayModeBar:false,responsive:true});
+    const up=rets.filter(r=>r>0).length;
+    $('plotlySrc').textContent='Plotly · Binance BTCUSDT 1h, last 7 din · up hours '+up+'/'+rets.length+' · '+pkt();
+    $('plotlyUpdated').textContent=pkt();
+  }catch(e){unavail('plotly','Returns distribution unavailable — feed ya library load fail.')}
+}
+async function initSparks(){
+  try{
+    await loadScript('https://cdn.jsdelivr.net/npm/uplot@1.6.31/dist/uPlot.iife.min.js');
+    const syms=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT'];
+    $('sparks').innerHTML='';
+    for(const sym of syms){
+      const raw=await klines(sym,'15m',96);
+      const closes=raw.map(x=>+x[4]),chg=(closes[closes.length-1]/closes[0]-1)*100;
+      const row=document.createElement('div');
+      row.style.cssText='display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #1a1a1a';
+      row.innerHTML='<div style="width:64px;flex:none"><b>'+sym.replace('USDT','')+'</b><div class="mono '+cls(chg)+'" style="font-size:12px">'+sign(chg)+'</div></div>';
+      const holder=document.createElement('div');holder.style.cssText='flex:1;min-width:0';
+      row.appendChild(holder);$('sparks').appendChild(row);
+      new uPlot({width:holder.clientWidth||220,height:52,legend:{show:false},cursor:{show:false},
+        axes:[{show:false},{show:false}],scales:{x:{time:false}},
+        series:[{},{stroke:chg>=0?'#3ddc84':'#ff5c5c',width:2,fill:chg>=0?'rgba(61,220,132,.12)':'rgba(255,92,92,.12)'}]},
+        [closes.map((_,i)=>i),closes],holder);
+    }
+    $('sparkSrc').textContent='uPlot · Source: Binance public klines 15m, 24h · '+pkt();
+    $('sparkUpdated').textContent=pkt();
+  }catch(e){unavail('sparks','Watchlist sparklines unavailable — feed ya library load fail.')}
+}
+function corr(a,b){
+  const n=Math.min(a.length,b.length),ma=a.reduce((s,v)=>s+v,0)/n,mb=b.reduce((s,v)=>s+v,0)/n;
+  let num=0,da=0,db=0;
+  for(let i=0;i<n;i++){num+=(a[i]-ma)*(b[i]-mb);da+=(a[i]-ma)**2;db+=(b[i]-mb)**2}
+  return da&&db?num/Math.sqrt(da*db):0;
+}
+async function initCorr(){
+  try{
+    await loadScript('https://unpkg.com/3d-force-graph@1.73.0/dist/3d-force-graph.min.js');
+    const syms=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT','DOGEUSDT'];
+    const series={};
+    for(const sym of syms){
+      const raw=await klines(sym,'1h',168),c=raw.map(x=>+x[4]),r=[];
+      for(let i=1;i<c.length;i++)r.push(c[i]/c[i-1]-1);
+      series[sym]=r;
+    }
+    const nodes=syms.map(s=>({id:s.replace('USDT','')})),links=[],legend=[];
+    for(let i=0;i<syms.length;i++)for(let j=i+1;j<syms.length;j++){
+      const c=corr(series[syms[i]],series[syms[j]]);
+      if(Math.abs(c)>.35)links.push({source:nodes[i].id,target:nodes[j].id,value:Math.abs(c)});
+      if(syms[i]==='BTCUSDT')legend.push('<span><b>BTC–'+nodes[j].id+'</b> '+c.toFixed(2)+'</span>');
+    }
+    const el=$('corr');
+    const g=ForceGraph3D()(el).width(el.clientWidth).height(320)
+      .backgroundColor('#050505').graphData({nodes,links})
+      .nodeLabel('id').nodeColor(()=> '#f5f5f5').nodeRelSize(7)
+      .linkColor(()=> 'rgba(201,201,201,.55)').linkWidth(l=>l.value*3)
+      .enableNodeDrag(false).showNavInfo(false);
+    if(g.controls)g.controls().enableZoom=false;
+    $('corrLegend').innerHTML=legend.join('');
+    $('corrSrc').textContent='3D Force Graph · correlation Binance 1h returns, 7 din · line motai = correlation taqat · '+pkt();
+    $('corrUpdated').textContent=pkt();
+  }catch(e){unavail('corr','Correlation network unavailable — feed ya library load fail.')}
+}
+async function initMacro(){
+  try{
+    const b=await jget('briefing.json?v='+Date.now());
+    const sec=(b.sections||[]).find(x=>/Macro/i.test(x.heading));
+    if(!sec)throw new Error('no macro');
+    $('macro').innerHTML='<div class="sec" style="padding-top:0"><ul>'
+      +sec.bullets.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
+      +(sec.source?'<div class="src">'+esc(sec.source)+'</div>':'')+'</div>';
+    $('macroSrc').textContent='OpenBB macro layer: OpenBB ka free browser endpoint nahi hai, is liye events tested calendar/official sources se briefing edition mein ate hain — fake macro data nahi · '+pkt();
+    $('macroUpdated').textContent=pkt();
+  }catch(e){unavail('macro','Macro/events unavailable — briefing edition load fail.')}
+}
+$('ccxtBtn').addEventListener('click',async()=>{
+  const btn=$('ccxtBtn');btn.disabled=true;btn.textContent='CHECK HO RAHA HAI…';
+  try{
+    if(!window.ccxt)await loadScript('https://cdn.jsdelivr.net/npm/ccxt/dist/ccxt.browser.min.js');
+    const names=['binance','mexc','okx'];
+    const rows=await Promise.all(names.map(async n=>{
+      try{const ex=new ccxt[n]({enableRateLimit:true});const t=await ex.fetchTicker('BTC/USDT');
+        return{name:n,price:t.last,chg:t.percentage}}
+      catch(e){return{name:n,price:null}}
+    }));
+    const prices=rows.filter(r=>isFinite(r.price)).map(r=>r.price).sort((a,b)=>a-b);
+    const med=prices.length?prices[Math.floor(prices.length/2)]:null;
+    $('ccxtOut').innerHTML='<div class="tblwrap"><table><tr><th>Exchange</th><th>BTC/USDT</th><th>Median se farq</th><th>24h</th></tr>'
+      +rows.map(r=>'<tr><td><b>'+r.name.toUpperCase()+'</b></td><td class="mono">'
+        +(isFinite(r.price)?fmt$(r.price):'unavailable')+'</td><td class="mono">'
+        +(isFinite(r.price)&&med?sign((r.price/med-1)*100):'—')+'</td><td class="mono '
+        +(isFinite(r.chg)?cls(r.chg):'')+'">'+(isFinite(r.chg)?sign(r.chg):'—')+'</td></tr>').join('')
+      +'</table></div>';
+    $('ccxtSrc').textContent='ccxt multi-exchange layer · live fetch Binance/MEXC/OKX public tickers · '+pkt();
+    $('ccxtUpdated').textContent=pkt();
+  }catch(e){$('ccxtOut').innerHTML='<div class="unavail">Cross-exchange check unavailable — ccxt library ya exchange feed fail.</div>'}
+  btn.disabled=false;btn.textContent='DOBARA CHECK KARO';
+});
+const lazyInit={lw:initLW,kline:initKline,depth:initDepth,vp:initVP,plotly:initPlotly,sparks:initSparks,corr:initCorr,macro:initMacro};
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){const fn=lazyInit[en.target.dataset.lazy];
+      if(fn){io.unobserve(en.target);fn()}}
+  });
+},{rootMargin:'240px'});
+document.querySelectorAll('[data-lazy]').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>

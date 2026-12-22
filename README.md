@@ -14,3 +14,23 @@ Dense phone-first panel grid computed client-side from real public data: Binance
 
 ## Grey/Black Full Briefing merge (23 Dec 2026)
 Root page redesigned in the Daily Briefing v3 aesthetic grey/black look (deep black #050505, silver/white typography, hairline dividers, huge mono numbers, Inter + JetBrains Mono, green/red only on price changes). Order: hero greeting/clock/LIVE pill + silver Three.js coin → private setup panel → FULL BRIEFING (verdict, snapshot, sections, levels, scenarios, watchlist, sources) → repo-model charts: ECharts candlestick+volume+POC/VAH/VAL with timeframe switch, market heatmap, dominance donut, Fear & Greed gauge; Motion entrance animations. Simulated/backtest/approximation panels removed. Public-key setup/unlock flow, briefing.enc.json schema and encrypt helper unchanged. Daily page (/daily/) stays as is.
+
+## Doc-style full briefing + all 12 repos (23 Dec 2026, Mustafa final shape)
+"Doc ki tarha but repos advance charts and designs ke sath." Full briefing text/content (market overview, latest developments, tweets, all 11 sections) renders directly in the page from `briefing.json` (replaced daily Mon-Fri 12:00 PKT, previous day removed, email only the fixed link). Briefing is openly readable at the link per Mustafa's demand; private setup panel is optional at the page bottom and never blocks the briefing. Grey/black aesthetic, phone defect fixes (inside-left POC/VAH/VAL labels, no scroll trap, heatmap top-10 + legend, donut legend table, raised contrast, tightened spacing).
+
+| Repo | Real usecase in this page |
+|---|---|
+| binance-public-data | Data backbone: klines, 24h tickers, depth, aggTrades (Binance public API) |
+| ccxt | Cross-exchange BTC check panel (Binance/MEXC/OKX live tickers, loads on button tap) |
+| OpenBB | Macro/economic layer presentation; no free browser endpoint exists, so events run on tested calendar/official sources in the briefing edition — documented, never faked |
+| lightweight-charts | Main BTC price candlestick chart (15m) |
+| klinecharts | ETH/SOL candlestick tabs (15m) |
+| echarts | Candlestick+volume+POC/VAH/VAL, heatmap, dominance donut, Fear & Greed gauge, depth chart |
+| d3 | Volume profile POC/VAH/VAL visual + CoinGecko sector flow bars |
+| plotly | BTC hourly returns distribution (real 7-day klines) |
+| uPlot | Watchlist sparklines (BTC/ETH/SOL/BNB/XRP 24h) |
+| 3d-force-graph | Coin correlation network from real computed 7-day hourly-return correlations |
+| three.js | Hero silver ₿ coin accent |
+| motion | Entrance/micro animations |
+
+Heavy libraries lazy-load via IntersectionObserver (ccxt on tap) to protect phone performance. Every visual is real-data driven or labelled unavailable; source + PKT on every panel.
