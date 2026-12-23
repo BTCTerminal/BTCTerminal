@@ -3,222 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MZ Signal Terminal — POC + Volume</title>
+<title>MZ Terminal — Signals · Briefing · Strategies</title>
 <meta name="theme-color" content="#000000">
 <style>
-:root{--bg:#000;--panel:#111214;--panel2:#17181b;--line:#26282d;--txt:#f5f5f2;--mut:#9aa0a6;--org:#f7931a;--grn:#22c55e;--red:#ef4444;--yel:#eab308}
+:root{--bg:#000;--panel:#101113;--panel2:#17181c;--line:#26282f;--txt:#f6f6f3;--mut:#9aa0a8;--org:#f7931a;--grn:#22c55e;--red:#ef4444;--yel:#eab308;--cyn:#22d3ee}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px 12px 40px;max-width:760px;margin-inline:auto}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,rgba(247,147,26,.10),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(34,211,238,.05),transparent 60%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:760px;margin-inline:auto;padding:14px 12px 96px;overflow-x:hidden}
+#splash{position:fixed;inset:0;background:#000;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .45s ease,visibility .45s}
+#splash.gone{opacity:0;visibility:hidden}
+#splash .logo{font-size:74px;color:var(--org);animation:pulse 1s ease-in-out infinite alternate;text-shadow:0 0 42px rgba(247,147,26,.55)}
+#splash .t{font-size:22px;font-weight:800;letter-spacing:2px}
+#splash .s{color:var(--mut);font-size:13px;letter-spacing:1px}
+#splash .bar{width:170px;height:3px;background:#222;border-radius:99px;overflow:hidden}
+#splash .bar i{display:block;height:100%;width:40%;background:var(--org);border-radius:99px;animation:slide .8s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes slide{from{transform:translateX(-60%)}to{transform:translateX(220%)}}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-h1{font-size:26px;margin:0;letter-spacing:.2px}h1 .b{color:var(--org)}
-.sub{color:var(--mut);font-size:13px;margin-top:3px}
-.clock{text-align:right;font-size:13px;color:var(--mut)}.clock b{color:var(--txt);font-size:16px;display:block}
+h1{font-size:25px;margin:0;letter-spacing:.2px}h1 .b{color:var(--org)}
+.sub{color:var(--mut);font-size:13px;margin-top:3px;line-height:1.4}
+.clock{text-align:right;font-size:12px;color:var(--mut)}.clock b{color:var(--txt);font-size:16px;display:block}
 .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-.cell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0}
+.cell{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0}
 .cell .k{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cell .v{font-size:17px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.filters{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 12px;scrollbar-width:none}
-.filters button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+.cell .v{font-size:16px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page{display:none}.page.on{display:block;animation:pageIn .32s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 12px}
+.filters button,.chipbtn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:transform .15s,background .15s}
+.filters button:active,.chipbtn:active{transform:scale(.95)}
 .filters button.on{background:var(--org);color:#000;border-color:var(--org)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;cursor:pointer}
+.card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;cursor:pointer;animation:cardIn .4s ease both;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .card:active{border-color:var(--org)}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.coin{font-size:22px;font-weight:800}.price{font-size:18px;font-weight:700;text-align:right}
-.badge{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.5px}
+.coin{font-size:21px;font-weight:800}.price{font-size:17px;font-weight:700;text-align:right}
+.badge{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.5px;white-space:nowrap}
 .LONG{background:rgba(34,197,94,.16);color:var(--grn)}.SHORT{background:rgba(239,68,68,.16);color:var(--red)}.WAIT{background:rgba(234,179,8,.14);color:var(--yel)}
-.score{font-size:13px;color:var(--mut);text-align:right}.score b{font-size:20px;color:var(--org)}
+.score{font-size:12.5px;color:var(--mut);text-align:right}.score b{font-size:19px;color:var(--org)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.g{background:var(--panel2);border-radius:10px;padding:8px;min-width:0}
+.g{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.04);border-radius:10px;padding:8px;min-width:0}
 .g .k{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g .v{font-size:14.5px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g .v{font-size:14px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}
 .lv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-.note{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.45}
-.pos{color:var(--grn)}.neg{color:var(--red)}
-#status{font-size:13px;color:var(--mut);margin:6px 0 12px;line-height:1.5}
+@media(max-width:430px){.lv{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.5}
+.pos{color:var(--grn)}.neg{color:var(--red)}.err{color:var(--red)}
+.status{font-size:13px;color:var(--mut);margin:6px 0 12px;line-height:1.5}
 footer{color:var(--mut);font-size:12.5px;line-height:1.6;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
-#detail{display:none;position:fixed;inset:0;background:#000;z-index:20;overflow-y:auto;padding:14px 12px 40px}
+#detail{display:none;position:fixed;inset:0;background:#000;z-index:30;overflow-y:auto;padding:14px 12px 40px}
 #detail .wrap{max-width:760px;margin-inline:auto}
 .back{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer}
-.tf{display:flex;gap:8px;margin:12px 0}.tf button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer}
+.tf{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.tf button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer}
 .tf button.on{background:var(--org);color:#000;border-color:var(--org)}
 canvas{width:100%;display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-h3{font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.7px;margin:18px 0 8px}
-.err{color:var(--red)}
+h3{font-size:13.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.7px;margin:18px 0 8px}
+h2.sec{font-size:19px;margin:22px 0 4px}
+.skel{height:120px;border-radius:18px;margin-bottom:12px;background:linear-gradient(100deg,#111 40%,#1d1e22 50%,#111 60%);background-size:200% 100%;animation:shim 1.2s infinite}
+@keyframes shim{to{background-position:-200% 0}}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(8,8,10,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center}
+#tabbar .in{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:760px;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+#tabbar button{background:none;border:0;color:var(--mut);font-size:11.5px;font-weight:700;padding:7px 2px 4px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .2s,transform .15s}
+#tabbar button .ic{font-size:20px;line-height:1}
+#tabbar button.on{color:var(--org)}
+#tabbar button.on .ic{transform:translateY(-2px) scale(1.12);text-shadow:0 0 16px rgba(247,147,26,.6)}
+#tabbar button:active{transform:scale(.94)}
+.verdict{background:linear-gradient(150deg,rgba(247,147,26,.16),rgba(247,147,26,.03));border:1px solid rgba(247,147,26,.45);border-radius:18px;padding:16px;line-height:1.65;font-size:15px}
+.bsec{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px;animation:cardIn .4s ease both}
+.bsec h2{font-size:17.5px;margin:0 0 3px}
+.bsec .src{font-size:11.5px;color:var(--cyn);margin-bottom:10px;line-height:1.45}
+.bsec ul{margin:0;padding-left:18px}.bsec li{margin:7px 0;line-height:1.55;font-size:14.5px}
+.bsec li b{color:#fff}
+.tweet{border-left:3px solid var(--cyn);padding:8px 10px;margin:9px 0;background:rgba(34,211,238,.05);border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.55}
+.snap{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+.rule{display:flex;gap:9px;margin:8px 0;font-size:14px;line-height:1.55}.rule span:first-child{color:var(--org);font-weight:800}
+.zbar{height:10px;background:#1c1d21;border-radius:99px;position:relative;margin:12px 0 4px;overflow:hidden}
+.zbar i{position:absolute;top:0;bottom:0;left:50%;background:var(--org);border-radius:99px;transition:width .6s ease,left .6s ease}
+.zlab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut)}
+.refreshrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.spin{animation:rot .8s linear infinite;display:inline-block}@keyframes rot{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
+<div id="splash"><div class="logo">₿</div><div class="t">MZ TERMINAL</div><div class="s">SIGNALS · BRIEFING · STRATEGIES</div><div class="bar"><i></i></div></div>
 <header>
-  <div><h1><span class="b">₿</span> MZ Signal Terminal</h1>
-  <div class="sub">POC + Classic Volume strategy · paper signals</div></div>
+  <div><h1><span class="b">₿</span> MZ Terminal</h1>
+  <div class="sub" id="pageSub">POC + Classic Volume · paper signals</div></div>
   <div class="clock"><b id="clock">--:--:--</b>PKT · Asia/Karachi</div>
 </header>
-
 <div class="strip">
   <div class="cell"><div class="k">BTC price</div><div class="v" id="btcPrice">loading…</div></div>
   <div class="cell"><div class="k">BTC funding</div><div class="v" id="btcFund">—</div></div>
   <div class="cell"><div class="k">Setups live</div><div class="v" id="liveCount">—</div></div>
 </div>
 
-<div id="status">Loading real market data…</div>
+<section class="page on" id="page-signals">
+  <div class="status" id="status">Loading real market data…</div>
+  <div class="filters" id="filters">
+    <button data-f="ALL" class="on">All</button><button data-f="LONG">Long</button>
+    <button data-f="SHORT">Short</button><button data-f="WAIT">Wait</button><button data-f="S70">Score 70+</button>
+  </div>
+  <div id="cards"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <footer>Paper signals only — not financial advice. Mustafa's strategy: wait at POC, classic volume spike ≥1.8×,
+  OBV vs EMA20 confirmation, 1H trend filter. TP1 books 75%, TP2 the rest. No auto-trading, no keys, no login.
+  Data source labelled with PKT time; unavailable feeds say so — numbers are never simulated.</footer>
+</section>
 
-<div class="filters" id="filters">
-  <button data-f="ALL" class="on">All</button>
-  <button data-f="LONG">Long</button>
-  <button data-f="SHORT">Short</button>
-  <button data-f="WAIT">Wait</button>
-  <button data-f="S70">Score 70+</button>
-</div>
+<section class="page" id="page-briefing">
+  <div class="refreshrow"><button class="chipbtn" id="briefRefresh">↻ Refresh briefing</button>
+  <span class="status" id="briefStatus" style="margin:0">Daily edition loads fresh…</span></div>
+  <div id="briefBody"><div class="skel"></div><div class="skel"></div></div>
+  <footer>Briefing updates daily 12:00 PKT (Mon–Fri) from MZ Terminal. Research only, not financial advice.</footer>
+</section>
 
-<div id="cards"></div>
+<section class="page" id="page-strategies">
+  <div class="status" id="stratStatus">Two quant strategies from the X-post repos, running live on real data. Paper/research only — koi strategy 100% guaranteed nahi hoti.</div>
+  <div class="refreshrow"><button class="chipbtn" id="stratRefresh">↻ Rescan strategies</button></div>
+  <div id="stratBody"><div class="skel"></div><div class="skel"></div></div>
+  <footer>Strategies: Gatev pairs trading + Avellaneda–Lee style stat-arb (simplified, labelled).
+  Backtest numbers are simulations on past real candles with costs — past ≠ future. Paper only, Mustafa khud approve/execute karta hai.</footer>
+</section>
 
-<footer>
-  Paper signals only — not financial advice. Strategy: wait at POC, classic volume spike ≥1.8×,
-  OBV vs EMA20 confirmation, 1H trend filter. TP1 books 75%, TP2 the rest. No auto-trading, no keys, no login.<br>
-  Data source is labelled above with PKT time. If a feed is unavailable it says so — numbers are never simulated.
-</footer>
+<section class="page" id="page-more">
+  <div class="bsec"><h2>₿ MZ Terminal v1.2</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+    <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
+    <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
+    <div class="rule"><span>3</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
+    <div class="rule"><span>✓</span><div>Real data only, source + PKT har jagah. No keys, no login, no auto-trading.</div></div>
+  </div>
+  <div class="bsec"><h2>Risk rules</h2>
+    <div class="rule"><span>•</span><div>Paper pehle — live trade Mustafa khud approve aur execute karta hai.</div></div>
+    <div class="rule"><span>•</span><div>Wait at POC, chase kabhi nahi. Confirmation na ho to setup nahi.</div></div>
+    <div class="rule"><span>•</span><div>Koi strategy 100% working nahi hoti — jo app dikhaye wo research hai, guarantee nahi.</div></div>
+  </div>
+</section>
 
 <div id="detail"><div class="wrap">
   <button class="back" id="backBtn">← All signals</button>
   <h1 id="dTitle" style="margin-top:14px"></h1>
   <div class="sub" id="dSub"></div>
-  <div class="tf" id="tfBtns">
-    <button data-tf="5m" class="on">5m</button><button data-tf="15m">15m</button><button data-tf="1H">1H</button>
-  </div>
-  <h3>Price + Volume Profile (POC orange)</h3>
-  <canvas id="chart" height="300"></canvas>
-  <h3>Classic volume</h3>
-  <canvas id="volChart" height="110"></canvas>
-  <h3>OBV + EMA20</h3>
-  <canvas id="obvChart" height="110"></canvas>
+  <div class="tf" id="tfBtns"><button data-tf="5m" class="on">5m</button><button data-tf="15m">15m</button><button data-tf="1H">1H</button></div>
+  <h3>Price + Volume Profile (POC orange)</h3><canvas id="chart" height="300"></canvas>
+  <h3>Classic volume</h3><canvas id="volChart" height="110"></canvas>
+  <h3>OBV + EMA20</h3><canvas id="obvChart" height="110"></canvas>
   <div id="dLevels"></div>
 </div></div>
 
+<nav id="tabbar"><div class="in">
+  <button data-tab="signals" class="on"><span class="ic">◉</span>Signals</button>
+  <button data-tab="briefing"><span class="ic">▤</span>Briefing</button>
+  <button data-tab="strategies"><span class="ic">⚖</span>Strategies</button>
+  <button data-tab="more"><span class="ic">₿</span>More</button>
+</div></nav>
 <script>
 "use strict";
 const COINS=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","NEAR","SUI","LTC","BCH","DOT","UNI","ATOM","FIL","ARB","OP","INJ","TAO"];
-let filter="ALL", signals=[], sourceLabel="—", lastScan=0, detailCoin=null, detailTF="5m";
+let filter="ALL",signals=[],detailCoin=null,detailTF="5m",briefLoaded=false,stratLoaded=false;
 const $=id=>document.getElementById(id);
 const fmt=(n,d)=>{if(!isFinite(n))return"—";const a=Math.abs(n);const dec=d!==undefined?d:(a>=1000?1:a>=100?2:a>=1?3:5);return n.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});};
 const pkt=ts=>new Date(ts).toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi",hour12:false});
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 setInterval(()=>{$("clock").textContent=pkt(Date.now());},1000);$("clock").textContent=pkt(Date.now());
-
-async function fetchJSON(url,ms=9000){
-  const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
-  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json();}
-  finally{clearTimeout(t);}
-}
-/* Primary: Binance public data API (CORS *). Fallbacks: Gate spot (CORS *), OKX swap. All real, labelled. */
-async function candles(coin,tf){
-  const lim=tf==="5m"?288:tf==="15m"?192:120;
-  const iv={"5m":"5m","15m":"15m","1H":"1h"}[tf];
-  try{
-    const j=await fetchJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${coin}USDT&interval=${iv}&limit=${lim}`,8000);
+setTimeout(()=>$("splash").classList.add("gone"),950);
+$("splash").addEventListener("click",()=>$("splash").classList.add("gone"));
+const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",more:"MZ Terminal · ek app, sab kuch"};
+document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#tabbar button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+b.dataset.tab));
+  $("pageSub").textContent=SUBS[b.dataset.tab];window.scrollTo({top:0,behavior:"smooth"});
+  if(b.dataset.tab==="briefing"&&!briefLoaded)loadBriefing();
+  if(b.dataset.tab==="strategies"&&!stratLoaded)loadStrategies();
+});
+async function fetchJSON(url,ms=9000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json();}finally{clearTimeout(t);}}
+const candleCache={};
+async function candles(coin,tf,force){
+  const key=coin+tf;if(candleCache[key]&&!force)return candleCache[key];
+  const lim=tf==="5m"?288:tf==="15m"?288:160;
+  const iv={"5m":"5m","15m":"15m","1H":"1h"}[tf];let out;
+  try{const j=await fetchJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${coin}USDT&interval=${iv}&limit=${lim}`,8000);
     if(!Array.isArray(j)||j.length<60)throw new Error("short");
-    return{candles:j.map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]})),src:"Binance spot"};
-  }catch(e1){
-    try{
-      const giv={"5m":"5m","15m":"15m","1H":"1h"}[tf];
-      const j=await fetchJSON(`https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair=${coin}_USDT&interval=${giv}&limit=${lim}`,8000);
+    out={candles:j.map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]})),src:"Binance spot"};
+  }catch(e1){try{
+      const j=await fetchJSON(`https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair=${coin}_USDT&interval=${iv}&limit=${lim}`,8000);
       if(!Array.isArray(j)||j.length<60)throw new Error("short");
-      return{candles:j.map(r=>({t:+r[0]*1000,o:+r[5],h:+r[3],l:+r[4],c:+r[2],v:+r[6]})),src:"Gate spot (Binance fallback)"};
+      out={candles:j.map(r=>({t:+r[0]*1000,o:+r[5],h:+r[3],l:+r[4],c:+r[2],v:+r[6]})),src:"Gate spot (Binance fallback)"};
     }catch(e2){
       const bar={"5m":"5m","15m":"15m","1H":"1H"}[tf];
       const j=await fetchJSON(`https://www.okx.com/api/v5/market/candles?instId=${coin}-USDT-SWAP&bar=${bar}&limit=300`,8000);
-      if(!j.data||j.data.length<60)throw new Error("no data: "+(e1.message||e1));
-      const out=j.data.map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]})).reverse();
-      return{candles:out.slice(-lim),src:"OKX swap (fallback)"};
-    }
-  }
+      if(!j.data||j.data.length<60)throw new Error("no data");
+      out={candles:j.data.map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]})).reverse().slice(-lim),src:"OKX swap (fallback)"};
+    }}
+  candleCache[key]=out;return out;
 }
-async function funding(coin){
-  const j=await fetchJSON(`https://www.okx.com/api/v5/public/funding-rate?instId=${coin}-USDT-SWAP`,7000);
-  return +j.data[0].fundingRate;
-}
+async function funding(coin){const j=await fetchJSON(`https://www.okx.com/api/v5/public/funding-rate?instId=${coin}-USDT-SWAP`,7000);return +j.data[0].fundingRate;}
 async function btcPriceFast(){
-  try{const j=await fetchJSON("https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT",6000);
-    $("btcPrice").textContent="$"+fmt(+j.price,0);return;}
-  catch(e){}
-  try{const j=await fetchJSON("https://api.gateio.ws/api/v4/spot/tickers?currency_pair=BTC_USDT",6000);
-    $("btcPrice").textContent="$"+fmt(+j[0].last,0);}catch(e){}
+  try{const j=await fetchJSON("https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT",6000);$("btcPrice").textContent="$"+fmt(+j.price,0);return;}catch(e){}
+  try{const j=await fetchJSON("https://api.gateio.ws/api/v4/spot/tickers?currency_pair=BTC_USDT",6000);$("btcPrice").textContent="$"+fmt(+j[0].last,0);}catch(e){}
 }
-function pocVA(cs){
-  const lo=Math.min(...cs.map(c=>c.l)),hi=Math.max(...cs.map(c=>c.h)),rows=48,step=(hi-lo)/rows||1;
+function pocVA(cs){const lo=Math.min(...cs.map(c=>c.l)),hi=Math.max(...cs.map(c=>c.h)),rows=48,step=(hi-lo)/rows||1;
   const buckets=new Array(rows).fill(0);
   for(const c of cs){const tp=(c.h+c.l+c.c)/3;let i=Math.floor((tp-lo)/step);i=Math.max(0,Math.min(rows-1,i));buckets[i]+=c.v;}
   let pi=0;buckets.forEach((v,i)=>{if(v>buckets[pi])pi=i;});
   const total=buckets.reduce((a,b)=>a+b,0);let acc=buckets[pi],a=pi,b=pi;
-  while(acc<total*0.7&&(a>0||b<rows-1)){
-    const dn=a>0?buckets[a-1]:-1,up=b<rows-1?buckets[b+1]:-1;
-    if(up>=dn){b++;acc+=buckets[b];}else{a--;acc+=buckets[a];}
-  }
-  return{poc:lo+(pi+.5)*step,vah:lo+(b+1)*step,val:lo+a*step,buckets,lo,step,pi};
-}
-function obvEma(cs){
-  const obv=[0];
+  while(acc<total*0.7&&(a>0||b<rows-1)){const dn=a>0?buckets[a-1]:-1,up=b<rows-1?buckets[b+1]:-1;
+    if(up>=dn){b++;acc+=buckets[b];}else{a--;acc+=buckets[a];}}
+  return{poc:lo+(pi+.5)*step,vah:lo+(b+1)*step,val:lo+a*step,buckets,lo,step,pi};}
+function obvEma(cs){const obv=[0];
   for(let i=1;i<cs.length;i++)obv.push(obv[i-1]+(cs[i].c>cs[i-1].c?cs[i].v:cs[i].c<cs[i-1].c?-cs[i].v:0));
   const k=2/21;let ema=obv[0];const emas=[ema];
   for(let i=1;i<obv.length;i++){ema=obv[i]*k+ema*(1-k);emas.push(ema);}
-  return{obv,emas,above:obv[obv.length-1]>emas[emas.length-1]};
-}
+  return{obv,emas,above:obv[obv.length-1]>emas[emas.length-1]};}
 function analyse(coin,c5,c1h,src){
-  const price=c5[c5.length-1].c;
-  const{poc,vah,val}=pocVA(c5);
-  const dist=(price-poc)/poc*100;
-  const vols=c5.slice(-22,-2).map(c=>c.v);
-  const avg=vols.reduce((a,b)=>a+b,0)/vols.length;
-  /* last closed candle (forming candle understates early in its 5m) */
+  const price=c5[c5.length-1].c;const{poc,vah,val}=pocVA(c5);const dist=(price-poc)/poc*100;
+  const vols=c5.slice(-22,-2).map(c=>c.v);const avg=vols.reduce((a,b)=>a+b,0)/vols.length;
   const spike=avg>0?Math.max(c5[c5.length-2].v/avg,c5[c5.length-1].v/avg):0;
-  const ob=obvEma(c5);
-  const h1c=c1h.map(c=>c.c);
-  const ma=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  const ob=obvEma(c5);const h1c=c1h.map(c=>c.c);const ma=a=>a.reduce((x,y)=>x+y,0)/a.length;
   const trend1h=(h1c[h1c.length-1]>ma(h1c.slice(-20))&&ma(h1c.slice(-10))>ma(h1c.slice(-20)))?"UP":
-                (h1c[h1c.length-1]<ma(h1c.slice(-20))&&ma(h1c.slice(-10))<ma(h1c.slice(-20)))?"DOWN":"FLAT";
-  const near=Math.abs(dist)<=0.8;
-  let side="WAIT";
+    (h1c[h1c.length-1]<ma(h1c.slice(-20))&&ma(h1c.slice(-10))<ma(h1c.slice(-20)))?"DOWN":"FLAT";
+  const near=Math.abs(dist)<=0.8;let side="WAIT";
   if(near&&spike>=1.8&&price>=poc&&ob.above)side="LONG";
   else if(near&&spike>=1.8&&price<poc&&!ob.above)side="SHORT";
-  const prox=Math.max(0,30-Math.abs(dist)/0.8*30);
-  const volS=Math.min(30,spike/1.8*30);
+  const prox=Math.max(0,30-Math.abs(dist)/0.8*30),volS=Math.min(30,spike/1.8*30);
   const obvS=((side==="LONG"&&ob.above)||(side==="SHORT"&&!ob.above))?20:(near?(((ob.above&&price>=poc)||(!ob.above&&price<poc))?14:6):8);
   const align=(side==="LONG"&&trend1h==="UP")||(side==="SHORT"&&trend1h==="DOWN")?20:trend1h==="FLAT"?12:side==="WAIT"?10:4;
-  const score=Math.round(prox+volS+obvS+align);
-  const dir=side==="SHORT"?-1:1;
-  const entry=poc, sl=poc-dir*Math.max(Math.abs(vah-val)*0.35,poc*0.004);
-  const risk=Math.abs(entry-sl);
-  const tp1=entry+dir*risk*1.5, tp2=entry+dir*risk*2.5;
-  const counter=(side==="LONG"&&trend1h==="DOWN")||(side==="SHORT"&&trend1h==="UP");
-  return{coin,price,poc,vah,val,dist,spike,obvAbove:ob.above,trend1h,side,score,entry,sl,tp1,tp2,rr:2.5,counter,src,c5};
+  const score=Math.round(prox+volS+obvS+align);const dir=side==="SHORT"?-1:1;
+  const entry=poc,sl=poc-dir*Math.max(Math.abs(vah-val)*0.35,poc*0.004),risk=Math.abs(entry-sl);
+  return{coin,price,poc,vah,val,dist,spike,obvAbove:ob.above,trend1h,side,score,entry,sl,
+    tp1:entry+dir*risk*1.5,tp2:entry+dir*risk*2.5,rr:2.5,
+    counter:(side==="LONG"&&trend1h==="DOWN")||(side==="SHORT"&&trend1h==="UP"),src};
 }
 async function scan(){
-  $("status").textContent="Scanning 20 coins on real data…";
   const out=[];let srcs=new Set(),fails=0;
-  await Promise.all(COINS.map(async coin=>{
-    try{
-      const[a,b]=await Promise.all([candles(coin,"5m"),candles(coin,"1H")]);
-      srcs.add(a.src);out.push(analyse(coin,a.candles,b.candles,a.src));
-    }catch(e){fails++;}
-  }));
-  if(!out.length&&!scan._retried){scan._retried=true;$("status").textContent="Feed slow — retrying once…";return setTimeout(scan,3000);}
-  scan._retried=false;
-  signals=out.sort((x,y)=>y.score-x.score);
-  sourceLabel=[...srcs].join(" + ")||"unavailable";
-  lastScan=Date.now();
-  const btc=signals.find(s=>s.coin==="BTC");
-  if(btc)$("btcPrice").textContent="$"+fmt(btc.price,0);
+  await Promise.all(COINS.map(async coin=>{try{
+    const[a,b]=await Promise.all([candles(coin,"5m",true),candles(coin,"1H",true)]);
+    srcs.add(a.src);out.push(analyse(coin,a.candles,b.candles,a.src));}catch(e){fails++;}}));
+  if(!out.length&&!scan._r){scan._r=true;$("status").textContent="Feed slow — retrying once…";return setTimeout(scan,3000);}
+  scan._r=false;signals=out.sort((x,y)=>y.score-x.score);
+  const btc=signals.find(s=>s.coin==="BTC");if(btc)$("btcPrice").textContent="$"+fmt(btc.price,0);
   $("liveCount").textContent=signals.filter(s=>s.side!=="WAIT").length+" / "+signals.length;
-  $("status").innerHTML=`Source: <b>${sourceLabel}</b> · updated ${pkt(lastScan)} PKT · next scan in 60s`+
+  $("status").innerHTML=`Source: <b>${esc([...srcs].join(" + ")||"unavailable")}</b> · updated ${pkt(Date.now())} PKT · next scan 60s`+
     (fails?` · <span class="err">${fails} coin(s) data unavailable</span>`:"");
   render();
   funding("BTC").then(f=>{$("btcFund").textContent=(f*100).toFixed(4)+"%";}).catch(()=>{$("btcFund").textContent="no data";});
 }
-function cardHTML(s){
-  const badge=s.side==="WAIT"?"WAIT":s.side+" SETUP";
-  const note=s.side==="WAIT"
-    ?(Math.abs(s.dist)>0.8?`Price ${Math.abs(s.dist).toFixed(2)}% away from POC — wait, do not chase.`
-      :`At POC but confirmation missing: volume ${s.spike.toFixed(2)}× (need ≥1.8×), OBV ${s.obvAbove?"above":"below"} EMA20.`)
-    :`${s.side} at POC with volume spike ${s.spike.toFixed(2)}× and OBV confirmation.${s.counter?" Counter-trend vs 1H — extra care.":""}`;
-  return`<div class="card" data-coin="${s.coin}">
-   <div class="top"><div><span class="coin">${s.coin}</span> <span class="badge ${s.side}">${badge}</span></div>
+function cardHTML(s,i){
+  const note=s.side==="WAIT"?(Math.abs(s.dist)>0.8?`Price ${Math.abs(s.dist).toFixed(2)}% away from POC — wait, do not chase.`
+    :`At POC but confirmation missing: volume ${s.spike.toFixed(2)}× (need ≥1.8×), OBV ${s.obvAbove?"above":"below"} EMA20.`)
+    :`${s.side} at POC, volume spike ${s.spike.toFixed(2)}×, OBV confirmed.${s.counter?" Counter-trend vs 1H — extra care.":""}`;
+  return`<div class="card" data-coin="${s.coin}" style="animation-delay:${Math.min(i*45,450)}ms">
+   <div class="top"><div><span class="coin">${s.coin}</span> <span class="badge ${s.side}">${s.side==="WAIT"?"WAIT":s.side+" SETUP"}</span></div>
    <div><div class="price">$${fmt(s.price)}</div><div class="score">score <b>${s.score}</b>/100</div></div></div>
    <div class="grid">
      <div class="g"><div class="k">POC</div><div class="v">$${fmt(s.poc)}</div></div>
@@ -233,48 +268,31 @@ function cardHTML(s){
      <div class="g"><div class="k">SL</div><div class="v neg">$${fmt(s.sl)}</div></div>
      <div class="g"><div class="k">TP1 · 75%</div><div class="v pos">$${fmt(s.tp1)}</div></div>
      <div class="g"><div class="k">TP2 · RR 1:${s.rr}</div><div class="v pos">$${fmt(s.tp2)}</div></div>
-   </div>
-   <div class="note">${note}</div></div>`;
+   </div><div class="note">${note}</div></div>`;
 }
 function render(){
   const list=signals.filter(s=>filter==="ALL"||s.side===filter||(filter==="S70"&&s.score>=70));
   $("cards").innerHTML=list.length?list.map(cardHTML).join(""):`<div class="note">No coins match this filter right now. That is the strategy working — wait.</div>`;
-  document.querySelectorAll(".card").forEach(el=>el.onclick=()=>openDetail(el.dataset.coin));
+  document.querySelectorAll("#cards .card").forEach(el=>el.onclick=()=>openDetail(el.dataset.coin));
 }
-$("filters").addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  filter=b.dataset.f;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));render();
-});
-/* detail */
-function setupCanvas(cv,h){
-  const dpr=window.devicePixelRatio||1,w=cv.clientWidth;
-  cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+"px";
-  const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);return{ctx,w,h};
-}
-function drawDetail(cs,s){
-  const show=cs.slice(-90);
-  const{poc,buckets,lo,step,pi}=pocVA(cs);
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));render();});
+function setupCanvas(cv,h){const dpr=window.devicePixelRatio||1,w=cv.clientWidth||340;
+  cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+"px";const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);return{ctx,w,h};}
+function drawDetail(cs){
+  const show=cs.slice(-90);const{poc,buckets,lo,step,pi}=pocVA(cs);
   const hi=Math.max(...show.map(c=>c.h),poc),low=Math.min(...show.map(c=>c.l),poc);
-  const{ctx,w,h}=setupCanvas($("chart"),300);
-  const chartW=w-86,pad=8,y=p=>pad+(hi-p)/(hi-low||1)*(h-2*pad),bw=chartW/show.length;
-  ctx.strokeStyle="#26282d";ctx.fillStyle="#9aa0a6";ctx.font="11px system-ui";
-  for(let i=0;i<=4;i++){const p=low+(hi-low)*i/4;ctx.beginPath();ctx.moveTo(0,y(p));ctx.lineTo(chartW,y(p));ctx.stroke();ctx.fillText(fmt(p),chartW+34,y(p)+4);}
-  show.forEach((c,i)=>{
-    const x=i*bw+bw/2,col=c.c>=c.o?"#22c55e":"#ef4444";
-    ctx.strokeStyle=col;ctx.fillStyle=col;
+  const{ctx,w,h}=setupCanvas($("chart"),300);const chartW=w-92,pad=8,y=p=>pad+(hi-p)/(hi-low||1)*(h-2*pad),bw=chartW/show.length;
+  ctx.strokeStyle="#26282f";ctx.fillStyle="#9aa0a8";ctx.font="11px system-ui";
+  for(let i=0;i<=4;i++){const p=low+(hi-low)*i/4;ctx.beginPath();ctx.moveTo(0,y(p));ctx.lineTo(chartW,y(p));ctx.stroke();ctx.fillText(fmt(p),chartW+36,y(p)+4);}
+  show.forEach((c,i)=>{const x=i*bw+bw/2,col=c.c>=c.o?"#22c55e":"#ef4444";ctx.strokeStyle=col;ctx.fillStyle=col;
     ctx.beginPath();ctx.moveTo(x,y(c.h));ctx.lineTo(x,y(c.l));ctx.stroke();
-    const t=y(Math.max(c.o,c.c)),bt=y(Math.min(c.o,c.c));
-    ctx.fillRect(x-bw*0.32,t,Math.max(1,bw*0.64),Math.max(1,bt-t));
-  });
+    const t=y(Math.max(c.o,c.c)),bt=y(Math.min(c.o,c.c));ctx.fillRect(x-bw*0.32,t,Math.max(1,bw*0.64),Math.max(1,bt-t));});
   const maxB=Math.max(...buckets);
-  buckets.forEach((v,i)=>{
-    const price=lo+(i+.5)*step;if(price<low||price>hi)return;
-    ctx.fillStyle=i===pi?"#f7931a":"rgba(247,147,26,.35)";
-    ctx.fillRect(chartW+2,y(price)-2,(v/maxB)*30,4);
-  });
+  buckets.forEach((v,i)=>{const price=lo+(i+.5)*step;if(price<low||price>hi)return;
+    ctx.fillStyle=i===pi?"#f7931a":"rgba(247,147,26,.35)";ctx.fillRect(chartW+2,y(price)-2,(v/maxB)*30,4);});
   ctx.strokeStyle="#f7931a";ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(0,y(poc));ctx.lineTo(chartW,y(poc));ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle="#f7931a";ctx.font="bold 12px system-ui";ctx.fillText("POC "+fmt(poc),8,y(poc)-6);
-  /* volume */
   const v=setupCanvas($("volChart"),110),maxV=Math.max(...show.map(c=>c.v));
   const avg20=cs.slice(-21,-1).reduce((a,c)=>a+c.v,0)/20;
   show.forEach((c,i)=>{const bh=c.v/maxV*(v.h-16);v.ctx.fillStyle=c.c>=c.o?"rgba(34,197,94,.75)":"rgba(239,68,68,.75)";
@@ -282,30 +300,23 @@ function drawDetail(cs,s){
   const ay=v.h-(avg20*1.8/maxV)*(v.h-16);
   v.ctx.strokeStyle="#eab308";v.ctx.setLineDash([5,4]);v.ctx.beginPath();v.ctx.moveTo(0,ay);v.ctx.lineTo(v.w,ay);v.ctx.stroke();v.ctx.setLineDash([]);
   v.ctx.fillStyle="#eab308";v.ctx.font="11px system-ui";v.ctx.fillText("spike line 1.8× avg",8,Math.max(12,ay-5));
-  /* obv */
   const{obv,emas}=obvEma(cs),oShow=obv.slice(-90),eShow=emas.slice(-90);
   const o=setupCanvas($("obvChart"),110),mn=Math.min(...oShow,...eShow),mx=Math.max(...oShow,...eShow);
   const oy=x=>8+(mx-x)/((mx-mn)||1)*(o.h-16);
   const line=(arr,col)=>{o.ctx.strokeStyle=col;o.ctx.lineWidth=1.8;o.ctx.beginPath();
     arr.forEach((p,i)=>{const x=i/(arr.length-1)*o.w;i?o.ctx.lineTo(x,oy(p)):o.ctx.moveTo(x,oy(p));});o.ctx.stroke();o.ctx.lineWidth=1;};
-  line(eShow,"#f7931a");line(oShow,"#f5f5f2");
-  o.ctx.fillStyle="#f5f5f2";o.ctx.font="11px system-ui";o.ctx.fillText("OBV",8,16);
+  line(eShow,"#f7931a");line(oShow,"#f6f6f3");
+  o.ctx.fillStyle="#f6f6f3";o.ctx.font="11px system-ui";o.ctx.fillText("OBV",8,16);
   o.ctx.fillStyle="#f7931a";o.ctx.fillText("EMA20",44,16);
 }
-async function openDetail(coin){
-  detailCoin=coin;detailTF="5m";
+async function openDetail(coin){detailCoin=coin;detailTF="5m";
   document.querySelectorAll("#tfBtns button").forEach(x=>x.classList.toggle("on",x.dataset.tf==="5m"));
-  $("detail").style.display="block";window.scrollTo(0,0);
-  await loadDetail();
-}
+  $("detail").style.display="block";window.scrollTo(0,0);await loadDetail();}
 async function loadDetail(){
   const s=signals.find(x=>x.coin===detailCoin);
-  $("dTitle").textContent=detailCoin+" / USDT";
-  $("dSub").textContent="Loading real candles…";
-  try{
-    const{candles:cs,src}=await candles(detailCoin,detailTF);
-    $("dSub").textContent=`${detailTF} · source ${src} · ${pkt(Date.now())} PKT`;
-    drawDetail(cs,s);
+  $("dTitle").textContent=detailCoin+" / USDT";$("dSub").textContent="Loading real candles…";
+  try{const{candles:cs,src}=await candles(detailCoin,detailTF,true);
+    $("dSub").textContent=`${detailTF} · source ${src} · ${pkt(Date.now())} PKT`;drawDetail(cs);
     if(s)$("dLevels").innerHTML=`<h3>Signal levels</h3><div class="lv">
       <div class="g"><div class="k">Entry zone</div><div class="v">$${fmt(s.entry)}</div></div>
       <div class="g"><div class="k">SL</div><div class="v neg">$${fmt(s.sl)}</div></div>
@@ -315,14 +326,176 @@ async function loadDetail(){
   }catch(e){$("dSub").innerHTML=`<span class="err">Data unavailable for ${detailCoin} right now (${pkt(Date.now())} PKT). Nothing simulated.</span>`;}
 }
 $("backBtn").onclick=()=>{$("detail").style.display="none";};
-$("tfBtns").addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;detailTF=b.dataset.tf;
-  document.querySelectorAll("#tfBtns button").forEach(x=>x.classList.toggle("on",x===b));loadDetail();
-});
+$("tfBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;detailTF=b.dataset.tf;
+  document.querySelectorAll("#tfBtns button").forEach(x=>x.classList.toggle("on",x===b));loadDetail();});
+/* ---------- BRIEFING ---------- */
+async function loadBriefing(){
+  $("briefStatus").innerHTML=`<span class="spin">↻</span> Fresh edition la raha hun…`;
+  try{
+    const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/briefing.json?t="+Date.now(),12000);
+    briefLoaded=true;
+    $("briefStatus").innerHTML=`Edition: <b>${esc(d.dateLabel||"")}</b> · fetched ${pkt(Date.now())} PKT`;
+    let html=`<div class="verdict"><b style="color:var(--org)">🧭 VERDICT</b><br>${bold(d.verdict||"")}</div>`;
+    html+=`<h3>BTC last 24h · real candles</h3><canvas id="briefChart" height="130"></canvas><div class="status" id="briefChartNote"></div>`;
+    if(Array.isArray(d.snapshot)&&d.snapshot.length){
+      html+=`<h2 class="sec">📋 Decision Dashboard</h2><div class="snap">`+d.snapshot.map(s=>`
+      <div class="bsec" style="margin:0"><div class="top"><span class="coin">${esc(s.asset)}</span><span class="price">${esc(s.price)}</span></div>
+      <div class="grid" style="grid-template-columns:1fr">
+        <div class="g"><div class="k">Trigger</div><div class="v" style="font-size:13.5px">${esc(s.trigger)}</div></div>
+        <div class="g"><div class="k">Invalidation</div><div class="v" style="font-size:13.5px">${esc(s.invalidation)}</div></div>
+        <div class="g"><div class="k">Action</div><div class="v" style="font-size:13.5px">${esc(s.action)}</div></div>
+      </div></div>`).join("")+`</div>`;
+    }
+    for(const sec of (d.sections||[])){
+      const isTweets=/post|tweet/i.test(sec.heading||"");
+      html+=`<div class="bsec"><h2>${esc(sec.heading)}</h2>${sec.source?`<div class="src">${esc(sec.source)}</div>`:""}`+
+        (isTweets?(sec.bullets||[]).map(b=>`<div class="tweet">🐦 ${bold(b)}</div>`).join("")
+                 :`<ul>${(sec.bullets||[]).map(b=>`<li>${bold(b)}</li>`).join("")}</ul>`)+`</div>`;
+    }
+    if(Array.isArray(d.levels)&&d.levels.length){
+      html+=`<h2 class="sec">🎯 Levels</h2>`+d.levels.map(l=>`<div class="bsec"><div class="top"><span class="coin">${esc(l.asset)}</span></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="g"><div class="k">Support</div><div class="v pos" style="font-size:13.5px">${esc(l.support)}</div></div>
+        <div class="g"><div class="k">Resistance</div><div class="v neg" style="font-size:13.5px">${esc(l.resistance)}</div></div>
+      </div><div class="note">${esc(l.note||"")}</div></div>`).join("");
+    }
+    if(Array.isArray(d.scenarios)&&d.scenarios.length){
+      html+=`<h2 class="sec">🔀 Bull / Base / Bear</h2>`+d.scenarios.map(s=>`<div class="bsec"><h2>${esc(s.name)}</h2>
+      <div class="rule"><span>▶</span><div><b>Trigger:</b> ${esc(s.trigger)}</div></div>
+      <div class="rule"><span>✓</span><div><b>Confirmation:</b> ${esc(s.confirmation)}</div></div>
+      <div class="rule"><span>✕</span><div><b>Invalidation:</b> ${esc(s.invalidation)}</div></div></div>`).join("");
+    }
+    if(Array.isArray(d.watchlist)&&d.watchlist.length)
+      html+=`<div class="bsec"><h2>👀 Watchlist</h2><ul>${d.watchlist.map(w=>`<li>${bold(w)}</li>`).join("")}</ul></div>`;
+    if(Array.isArray(d.sources)&&d.sources.length)
+      html+=`<div class="bsec"><h2>📎 Sources</h2><ul>${d.sources.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`;
+    $("briefBody").innerHTML=html;
+    try{const{candles:cs,src}=await candles("BTC","15m",true);const show=cs.slice(-96);
+      const{ctx,w,h}=setupCanvas($("briefChart"),130);
+      const hi=Math.max(...show.map(c=>c.h)),lo=Math.min(...show.map(c=>c.l));
+      const y=p=>10+(hi-p)/((hi-lo)||1)*(h-24);
+      ctx.beginPath();show.forEach((c,i)=>{const x=i/(show.length-1)*w;i?ctx.lineTo(x,y(c.c)):ctx.moveTo(x,y(c.c));});
+      ctx.strokeStyle="#f7931a";ctx.lineWidth=2;ctx.stroke();
+      ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle="rgba(247,147,26,.12)";ctx.fill();
+      ctx.fillStyle="#9aa0a8";ctx.font="11px system-ui";
+      ctx.fillText("High $"+fmt(hi,0),8,16);ctx.fillText("Low $"+fmt(lo,0),8,h-6);
+      const chg=(show[show.length-1].c/show[0].c-1)*100;
+      $("briefChartNote").innerHTML=`BTC $${fmt(show[show.length-1].c,0)} · 24h <b class="${chg>=0?"pos":"neg"}">${chg>=0?"+":""}${chg.toFixed(2)}%</b> · source ${esc(src)} · ${pkt(Date.now())} PKT`;
+    }catch(e){$("briefChartNote").textContent="BTC chart data unavailable right now — briefing text above is complete.";}
+  }catch(e){
+    $("briefStatus").innerHTML=`<span class="err">Briefing fetch nahi hui (${pkt(Date.now())} PKT). Internet check karke Refresh dabao — purani edition fake nahi dikha raha.</span>`;
+    if(!briefLoaded)$("briefBody").innerHTML=`<div class="bsec"><h2>Briefing unavailable</h2><div class="note">Daily edition 12:00 PKT par update hoti hai. Refresh se dobara try karo.</div></div>`;
+  }
+}
+$("briefRefresh").onclick=loadBriefing;
+/* ---------- STRATEGIES: pairs + stat-arb ---------- */
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)*(x-m))))||1e-9;};
+function zSeries(spread,win){const z=[];for(let i=0;i<spread.length;i++){
+  if(i<win-1){z.push(0);continue;}const w=spread.slice(i-win+1,i+1);z.push((spread[i]-mean(w))/sd(w));}return z;}
+function backtestZ(z,spread,entryZ=2,exitZ=0.5,stopZ=3,cost=0.0008){
+  let pos=0,entrySpread=0,trades=0,wins=0,pnl=0;
+  for(let i=1;i<z.length;i++){
+    if(pos===0&&Math.abs(z[i])>=entryZ&&Math.abs(z[i])<stopZ){pos=z[i]>0?-1:1;entrySpread=spread[i];}
+    else if(pos!==0&&(Math.abs(z[i])<=exitZ||Math.abs(z[i])>=stopZ||i===z.length-1)){
+      const r=pos*(spread[i]-entrySpread)-cost;pnl+=r;trades++;if(r>0)wins++;pos=0;}
+  }
+  return{trades,wins,pnlPct:pnl*100};
+}
+function zBarHTML(z){
+  const cl=Math.max(-3,Math.min(3,z)),pct=Math.abs(cl)/3*50,left=cl>=0?50:50-pct;
+  const col=Math.abs(z)>=2?"var(--org)":"#3a3d44";
+  return`<div class="zbar"><i style="left:${left}%;width:${pct}%;background:${col}"></i></div>
+  <div class="zlab"><span>-3 stop</span><span>-2 entry</span><span>0 mean</span><span>+2 entry</span><span>+3 stop</span></div>`;
+}
+function drawZ(id,z){
+  const cv=$(id);if(!cv)return;const{ctx,w,h}=setupCanvas(cv,110);
+  const show=z.slice(-160),y=v=>8+(3-Math.max(-3.4,Math.min(3.4,v)))/6.8*(h-16);
+  ctx.strokeStyle="#26282f";ctx.fillStyle="#9aa0a8";ctx.font="10.5px system-ui";
+  [2,0,-2].forEach(v=>{ctx.beginPath();ctx.moveTo(0,y(v));ctx.lineTo(w,y(v));ctx.stroke();ctx.fillText((v>0?"+":"")+v,4,y(v)-3);});
+  ctx.beginPath();show.forEach((v,i)=>{const x=i/(show.length-1)*w;i?ctx.lineTo(x,y(v)):ctx.moveTo(x,y(v));});
+  ctx.strokeStyle="#22d3ee";ctx.lineWidth=1.8;ctx.stroke();
+  const last=show[show.length-1];ctx.fillStyle="#f7931a";ctx.beginPath();ctx.arc(w-3,y(last),4,0,7);ctx.fill();
+}
+const PAIRS=[["BTC","ETH"],["ETH","SOL"],["SOL","AVAX"],["LINK","UNI"],["NEAR","SUI"],["ARB","OP"],["LTC","BCH"],["ADA","DOT"]];
+async function loadStrategies(){
+  $("stratStatus").innerHTML=`<span class="spin">↻</span> Real 15m candles par dono strategies scan ho rahi hain…`;
+  try{
+    const need=[...new Set([...PAIRS.flat(),"BTC","ETH","SOL","XRP","DOGE","LINK","AVAX","NEAR","SUI","UNI","ARB","OP"])];
+    const data={};let src="Binance spot";
+    await Promise.all(need.map(async c=>{try{const r=await candles(c,"15m",true);data[c]=r.candles;src=r.src;}catch(e){}}));
+    if(!data.BTC)throw new Error("no data");
+    stratLoaded=true;
+    /* PAIRS */
+    const pairRows=[];
+    for(const[a,b]of PAIRS){if(!data[a]||!data[b])continue;
+      const n=Math.min(data[a].length,data[b].length);
+      const spread=[];for(let i=0;i<n;i++)spread.push(Math.log(data[a][data[a].length-n+i].c)-Math.log(data[b][data[b].length-n+i].c));
+      const z=zSeries(spread,96),lz=z[z.length-1],bt=backtestZ(z,spread);
+      const state=Math.abs(lz)>=2?"SETUP":Math.abs(lz)>=1.4?"WATCH":"WAIT";
+      const dir=lz>0?`Short ${a} / Long ${b}`:`Long ${a} / Short ${b}`;
+      pairRows.push({a,b,z:lz,state,dir,bt,zs:z});
+    }
+    pairRows.sort((x,y)=>Math.abs(y.z)-Math.abs(x.z));
+    /* STAT-ARB vs BTC */
+    const saCoins=["ETH","SOL","XRP","DOGE","LINK","AVAX","NEAR","SUI","UNI","ARB","OP"];
+    const saRows=[];const btcLog=data.BTC.map(c=>Math.log(c.c));
+    for(const c of saCoins){if(!data[c])continue;
+      const n=Math.min(data[c].length,btcLog.length);
+      const lc=data[c].slice(-n).map(x=>Math.log(x.c)),lb=btcLog.slice(-n);
+      const rc=[],rb=[];for(let i=1;i<n;i++){rc.push(lc[i]-lc[i-1]);rb.push(lb[i]-lb[i-1]);}
+      const beta=(mean(rc.map((v,i)=>v*rb[i]))-mean(rc)*mean(rb))/((sd(rb)*sd(rb))||1e-9);
+      const resid=lc.map((v,i)=>v-beta*lb[i]);
+      const z=zSeries(resid,96),lz=z[z.length-1],bt=backtestZ(z,resid);
+      const state=Math.abs(lz)>=2?"SETUP":Math.abs(lz)>=1.4?"WATCH":"WAIT";
+      saRows.push({c,z:lz,beta,state,bt,zs:z,dir:lz>0?`Short ${c} vs BTC hedge`:`Long ${c} vs BTC hedge`});
+    }
+    saRows.sort((x,y)=>Math.abs(y.z)-Math.abs(x.z));
+    const badge=s=>s==="SETUP"?'<span class="badge LONG">PAPER SETUP</span>':s==="WATCH"?'<span class="badge WAIT">WATCH</span>':'<span class="badge WAIT">WAIT</span>';
+    let html=`<div class="bsec"><h2>⚖ Strategy 1 — Pairs Trading (Gatev)</h2>
+      <div class="src">X-post repo: Carm1ne6/quant-strategies · 15m candles · source ${esc(src)} · ${pkt(Date.now())} PKT</div>
+      <div class="rule"><span>▶</span><div>Do correlated coins ka spread (log ratio) apni 24h average se <b>2 sigma</b> door jaye to ulta paper trade: mehenga short, sasta long.</div></div>
+      <div class="rule"><span>✓</span><div>Exit jab z wapas <b>±0.5</b> ke andar aye. Stop <b>|z| ≥ 3</b> — spread aur phailay to bahir.</div></div>
+      <div class="rule"><span>⚠</span><div>Risk: har leg barabar size, total risk chhota rakho. Ye mean-reversion hai, trend ke khilaf jata hai — POC strategy primary rehti hai.</div></div></div>`;
+    html+=pairRows.map((r,i)=>`<div class="card" style="cursor:default;animation-delay:${i*40}ms">
+      <div class="top"><div><span class="coin">${r.a} / ${r.b}</span> ${badge(r.state)}</div>
+      <div class="score">z-score <b>${r.z>=0?"+":""}${r.z.toFixed(2)}</b></div></div>
+      ${zBarHTML(r.z)}
+      <div class="note">${r.state==="SETUP"?`<b style="color:var(--org)">Paper signal:</b> ${r.dir} · exit z ±0.5 · stop |z| 3`
+        :r.state==="WATCH"?`Qareeb hai — |z| 2 par paper signal banega (${r.dir}).`:`Spread normal hai — wait, koi signal nahi.`}</div>
+      ${i===0?`<canvas id="zChartPairs" height="110" style="margin-top:10px"></canvas><div class="note">Sab se zyada stretched pair ka z-score chart (15m).</div>`:""}
+      <div class="note">Backtest (labelled simulation, pichle ~3 din 15m, costs shamil): ${r.bt.trades} trades, ${r.bt.wins} win, net ${r.bt.pnlPct>=0?"+":""}${r.bt.pnlPct.toFixed(2)}% spread move. Past ≠ future.</div>
+    </div>`).join("");
+    html+=`<div class="bsec"><h2>📐 Strategy 2 — Stat-Arb vs BTC (Avellaneda–Lee style)</h2>
+      <div class="src">Simplified residual version, labelled · 15m candles · source ${esc(src)} · ${pkt(Date.now())} PKT</div>
+      <div class="rule"><span>▶</span><div>Har coin ki BTC ke hisaab se expected move (beta) nikaal kar residual dekho. Residual <b>2 sigma</b> stretch ho to mean-reversion paper signal, BTC hedge ke saath.</div></div>
+      <div class="rule"><span>✓</span><div>Exit z <b>±0.5</b>, stop <b>|z| ≥ 3</b>. Beta har scan par fresh calculate hota hai.</div></div>
+      <div class="rule"><span>⚠</span><div>Asal Avellaneda–Lee PCA factors use karta hai; ye us ka simplified residual version hai — is liye paper pehle, daawa koi nahi.</div></div></div>`;
+    html+=saRows.map((r,i)=>`<div class="card" style="cursor:default;animation-delay:${i*40}ms">
+      <div class="top"><div><span class="coin">${r.c}</span> ${badge(r.state)}</div>
+      <div class="score">z <b>${r.z>=0?"+":""}${r.z.toFixed(2)}</b> · beta ${r.beta.toFixed(2)}</div></div>
+      ${zBarHTML(r.z)}
+      <div class="note">${r.state==="SETUP"?`<b style="color:var(--org)">Paper signal:</b> ${r.dir} · exit z ±0.5 · stop |z| 3`
+        :r.state==="WATCH"?`Qareeb hai — |z| 2 par signal (${r.dir}).`:`BTC ke hisaab se normal hai — wait.`}</div>
+      ${i===0?`<canvas id="zChartSA" height="110" style="margin-top:10px"></canvas><div class="note">Sab se zyada stretched coin ka residual z-score chart (15m).</div>`:""}
+      <div class="note">Backtest (labelled simulation, pichle ~3 din 15m, costs shamil): ${r.bt.trades} trades, ${r.bt.wins} win, net ${r.bt.pnlPct>=0?"+":""}${r.bt.pnlPct.toFixed(2)}%. Past ≠ future.</div>
+    </div>`).join("");
+    $("stratBody").innerHTML=html;
+    if(pairRows[0])drawZ("zChartPairs",pairRows[0].zs);
+    if(saRows[0])drawZ("zChartSA",saRows[0].zs);
+    const setups=pairRows.filter(r=>r.state==="SETUP").length+saRows.filter(r=>r.state==="SETUP").length;
+    $("stratStatus").innerHTML=`Scan complete ${pkt(Date.now())} PKT · source <b>${esc(src)}</b> · <b>${setups}</b> paper setup(s) abhi. Paper/research only — 100% guarantee koi nahi.`;
+  }catch(e){
+    $("stratStatus").innerHTML=`<span class="err">Strategy data unavailable right now (${pkt(Date.now())} PKT). Refresh dabao — fake numbers nahi dikha raha.</span>`;
+    if(!stratLoaded)$("stratBody").innerHTML=`<div class="bsec"><h2>Data unavailable</h2><div class="note">Feed wapas ate hi Rescan se dono strategies live ho jayengi.</div></div>`;
+  }
+}
+$("stratRefresh").onclick=loadStrategies;
 btcPriceFast();
 scan().catch(()=>setTimeout(scan,4000));
 setInterval(scan,60000);
 setInterval(btcPriceFast,15000);
+setInterval(()=>{if(briefLoaded)loadBriefing();},30*60000);
 </script>
 </body>
 </html>
