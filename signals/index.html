@@ -143,7 +143,7 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
 </section>
 
 <section class="page" id="page-more">
-  <div class="bsec"><h2>₿ MZ Terminal v1.4</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v1.5</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
@@ -202,9 +202,9 @@ document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{
 async function fetchJSON(url,ms=9000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json();}finally{clearTimeout(t);}}
 const candleCache={};
-async function candles(coin,tf,force){
-  const key=coin+tf;if(candleCache[key]&&!force)return candleCache[key];
-  const lim=tf==="5m"?288:tf==="15m"?288:160;
+async function candles(coin,tf,force,limOverride){
+  const lim=limOverride||(tf==="5m"?320:tf==="15m"?320:200);
+  const key=coin+tf+lim;if(candleCache[key]&&!force)return candleCache[key];
   const iv={"5m":"5m","15m":"15m","1H":"1h"}[tf];let out;
   try{const j=await fetchJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${coin}USDT&interval=${iv}&limit=${lim}`,8000);
     if(!Array.isArray(j)||j.length<60)throw new Error("short");
@@ -239,8 +239,15 @@ async function btcPriceFast(){
   try{const j=await fetchJSON("https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT",6000);show(+j.price);return;}catch(e){}
   try{const j=await fetchJSON("https://api.gateio.ws/api/v4/spot/tickers?currency_pair=BTC_USDT",6000);show(+j[0].last);}catch(e){}
 }
-function pocVA(cs){const lo=Math.min(...cs.map(c=>c.l)),hi=Math.max(...cs.map(c=>c.h)),rows=48,step=(hi-lo)/rows||1;
-  const buckets=new Array(rows).fill(0);
+/* ===== MZ STRATEGY CORE v1.5 (Phase 1 correctness) =====
+   ONE shared function for live signals AND backtest: same 5m timeframe,
+   POC window 288 closed 5m candles (24h), spike>=1.8x, OBV/EMA20, 1H trend,
+   entry=POC limit, SL beyond POC, TP1 1.5R book 75%, TP2 2.5R, fees 0.05%/side.
+   Closed candles only — in-progress candle dropped, no repainting. */
+const MZ_FEE=0.0005; /* taker 0.05%/side, labelled */
+function mzClosedCandles(cs,tfMs,now){now=now||Date.now();return cs.filter(c=>c.t+tfMs<=now);}
+function pocVA(cs){let lo=Infinity,hi=-Infinity;for(const c of cs){if(c.l<lo)lo=c.l;if(c.h>hi)hi=c.h;}
+  const rows=48,step=(hi-lo)/rows||1;const buckets=new Array(rows).fill(0);
   for(const c of cs){const tp=(c.h+c.l+c.c)/3;let i=Math.floor((tp-lo)/step);i=Math.max(0,Math.min(rows-1,i));buckets[i]+=c.v;}
   let pi=0;buckets.forEach((v,i)=>{if(v>buckets[pi])pi=i;});
   const total=buckets.reduce((a,b)=>a+b,0);let acc=buckets[pi],a=pi,b=pi;
@@ -252,7 +259,9 @@ function obvEma(cs){const obv=[0];
   const k=2/21;let ema=obv[0];const emas=[ema];
   for(let i=1;i<obv.length;i++){ema=obv[i]*k+ema*(1-k);emas.push(ema);}
   return{obv,emas,above:obv[obv.length-1]>emas[emas.length-1]};}
-function analyse(coin,c5,c1h,src){
+function mzStrategySignal(coin,c5raw,c1hraw,src,now){
+  const c5=mzClosedCandles(c5raw,300000,now).slice(-288);
+  const c1h=mzClosedCandles(c1hraw,3600000,now);
   const price=c5[c5.length-1].c;const{poc,vah,val}=pocVA(c5);const dist=(price-poc)/poc*100;
   const vols=c5.slice(-22,-2).map(c=>c.v);const avg=vols.reduce((a,b)=>a+b,0)/vols.length;
   const spike=avg>0?Math.max(c5[c5.length-2].v/avg,c5[c5.length-1].v/avg):0;
@@ -268,9 +277,57 @@ function analyse(coin,c5,c1h,src){
   const score=Math.round(prox+volS+obvS+align);const dir=side==="SHORT"?-1:1;
   const entry=poc,sl=poc-dir*Math.max(Math.abs(vah-val)*0.35,poc*0.004),risk=Math.abs(entry-sl);
   return{coin,price,poc,vah,val,dist,spike,obvAbove:ob.above,trend1h,side,score,entry,sl,
-    tp1:entry+dir*risk*1.5,tp2:entry+dir*risk*2.5,rr:2.5,
-    counter:(side==="LONG"&&trend1h==="DOWN")||(side==="SHORT"&&trend1h==="UP"),src};
-}
+    tp1:entry+dir*risk*1.5,tp2:entry+dir*risk*2.5,rr:2.5,feeRate:MZ_FEE,
+    signalCandleT:c5[c5.length-1].t,closedOnly:true,
+    counter:(side==="LONG"&&trend1h==="DOWN")||(side==="SHORT"&&trend1h==="UP"),src};}
+function analyse(coin,c5,c1h,src){return mzStrategySignal(coin,c5,c1h,src);}
+/* --- Pairs + Stat-Arb core: closed candles, timestamp-aligned, rolling beta (past only) --- */
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)*(x-m))))||1e-9;};
+function zSeries(spread,win){const z=[];for(let i=0;i<spread.length;i++){
+  if(i<win-1){z.push(0);continue;}const w=spread.slice(i-win+1,i+1);z.push((spread[i]-mean(w))/sd(w));}return z;}
+function mzAlign(aRaw,bRaw,tfMs,now){
+  const a=mzClosedCandles(aRaw,tfMs,now),b=mzClosedCandles(bRaw,tfMs,now);
+  const bm=new Map(b.map(c=>[c.t,c]));const A=[],B=[];
+  for(const c of a){const d=bm.get(c.t);if(d){A.push(c);B.push(d);}}
+  return{A,B};}
+function mzPairsSeries(aRaw,bRaw,now){
+  const{A,B}=mzAlign(aRaw,bRaw,900000,now);
+  const spread=A.map((c,i)=>Math.log(c.c)-Math.log(B[i].c));
+  const z=zSeries(spread,96);
+  return{spread,z,lastZ:z[z.length-1],candles:A.length};}
+function mzStatArbSeries(coinRaw,btcRaw,now,betaWin){
+  betaWin=betaWin||200;
+  const{A,B}=mzAlign(coinRaw,btcRaw,900000,now);
+  const lc=A.map(c=>Math.log(c.c)),lb=B.map(c=>Math.log(c.c));
+  const rc=[],rb=[];for(let i=1;i<lc.length;i++){rc.push(lc[i]-lc[i-1]);rb.push(lb[i]-lb[i-1]);}
+  /* rolling beta from PAST betaWin returns only (ending i-1) — no look-ahead.
+     residual return e_i = rc_i - beta_i*rb_i ; X = cumulative residual. */
+  const X=[0];let beta=1;
+  for(let i=0;i<rc.length;i++){
+    if(i>=betaWin){
+      const wc=rc.slice(i-betaWin,i),wb=rb.slice(i-betaWin,i);
+      const mb=mean(wb),mc=mean(wc);let cov=0,varb=0;
+      for(let j=0;j<betaWin;j++){cov+=(wb[j]-mb)*(wc[j]-mc);varb+=(wb[j]-mb)*(wb[j]-mb);}
+      beta=varb>0?cov/varb:1;
+      X.push(X[X.length-1]+(rc[i]-beta*rb[i]));
+    }else X.push(X[X.length-1]);
+  }
+  const z=zSeries(X,96);
+  return{resid:X,z,lastZ:z[z.length-1],beta,candles:A.length};}
+function mzBacktestZ(z,spread,entryZ,exitZ,stopZ,cost){
+  entryZ=entryZ||2;exitZ=exitZ||0.5;stopZ=stopZ||3;cost=(cost===undefined?0.002:cost);
+  /* cost 0.002 = 2 legs x entry+exit x 0.05% taker, labelled */
+  let pos=0,entrySpread=0,entryI=0,trades=0,wins=0,pnl=0;
+  for(let i=1;i<z.length;i++){
+    if(pos===0&&Math.abs(z[i])>=entryZ&&Math.abs(z[i])<stopZ){pos=z[i]>0?-1:1;entrySpread=spread[i];entryI=i;}
+    else if(pos!==0&&(Math.abs(z[i])<=exitZ||Math.abs(z[i])>=stopZ||i===z.length-1)){
+      const r=pos*(spread[i]-entrySpread)-cost;pnl+=r;trades++;if(r>0)wins++;pos=0;}
+  }
+  return{trades,wins,pnlPct:pnl*100};}
+function backtestZ(z,spread){return mzBacktestZ(z,spread);}
+/* ===== END MZ STRATEGY CORE ===== */
+
 async function scan(){
   if(busy.signals)return;busy.signals=true;
   try{await scanInner();}finally{busy.signals=false;}}
@@ -350,13 +407,17 @@ function drawDetail(cs){
   o.ctx.fillStyle="#f6f6f3";o.ctx.font="11px system-ui";o.ctx.fillText("OBV",8,16);
   o.ctx.fillStyle="#f7931a";o.ctx.fillText("EMA20",44,16);
 }
+function closeDetail(){$("detail").style.display="none";detailCoin=null;}
+window.mzHandleBack=function(){if($("detail").style.display==="block"){closeDetail();return true;}return false;};
+window.addEventListener("popstate",()=>{if($("detail").style.display==="block")closeDetail();});
 async function openDetail(coin){detailCoin=coin;detailTF="5m";
+  try{history.pushState({mzDetail:coin},"");}catch(e){}
   document.querySelectorAll("#tfBtns button").forEach(x=>x.classList.toggle("on",x.dataset.tf==="5m"));
   $("detail").style.display="block";window.scrollTo(0,0);await loadDetail();}
 async function loadDetail(){
   const s=signals.find(x=>x.coin===detailCoin);
   $("dTitle").textContent=detailCoin+" / USDT";$("dSub").textContent="Loading real candles…";
-  try{const{candles:cs,src}=await candles(detailCoin,detailTF,true);
+  try{const rawD=await candles(detailCoin,detailTF,true);const cs=mzClosedCandles(rawD.candles,detailTF==="5m"?300000:detailTF==="15m"?900000:3600000);const src=rawD.src;
     $("dSub").textContent=`${detailTF} · source ${src} · ${pkt(Date.now())} PKT`;drawDetail(cs);
     if(s)$("dLevels").innerHTML=`<h3>Signal levels</h3><div class="lv">
       <div class="g"><div class="k">Entry zone</div><div class="v">$${fmt(s.entry)}</div></div>
@@ -366,7 +427,7 @@ async function loadDetail(){
       <div class="note">Score ${s.score}/100 · ${s.side} · volume ${s.spike.toFixed(2)}× · OBV ${s.obvAbove?"above":"below"} EMA20 · 1H ${s.trend1h}</div>`;
   }catch(e){$("dSub").innerHTML=`<span class="err">Data unavailable for ${detailCoin} right now (${pkt(Date.now())} PKT). Nothing simulated.</span>`;}
 }
-$("backBtn").onclick=()=>{$("detail").style.display="none";};
+$("backBtn").onclick=()=>{closeDetail();try{history.back();}catch(e){}};
 $("tfBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;detailTF=b.dataset.tf;
   document.querySelectorAll("#tfBtns button").forEach(x=>x.classList.toggle("on",x===b));loadDetail();});
 /* ---------- BRIEFING ---------- */
@@ -436,19 +497,7 @@ async function loadBriefingInner(){
 }
 $("briefRefresh").onclick=loadBriefing;
 /* ---------- STRATEGIES: pairs + stat-arb ---------- */
-const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
-const sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)*(x-m))))||1e-9;};
-function zSeries(spread,win){const z=[];for(let i=0;i<spread.length;i++){
-  if(i<win-1){z.push(0);continue;}const w=spread.slice(i-win+1,i+1);z.push((spread[i]-mean(w))/sd(w));}return z;}
-function backtestZ(z,spread,entryZ=2,exitZ=0.5,stopZ=3,cost=0.0008){
-  let pos=0,entrySpread=0,trades=0,wins=0,pnl=0;
-  for(let i=1;i<z.length;i++){
-    if(pos===0&&Math.abs(z[i])>=entryZ&&Math.abs(z[i])<stopZ){pos=z[i]>0?-1:1;entrySpread=spread[i];}
-    else if(pos!==0&&(Math.abs(z[i])<=exitZ||Math.abs(z[i])>=stopZ||i===z.length-1)){
-      const r=pos*(spread[i]-entrySpread)-cost;pnl+=r;trades++;if(r>0)wins++;pos=0;}
-  }
-  return{trades,wins,pnlPct:pnl*100};
-}
+/* mean/sd/zSeries/backtestZ ab shared core mein hain (mzBacktestZ, cost 0.2% labelled) */
 function zBarHTML(z){
   const cl=Math.max(-3,Math.min(3,z)),pct=Math.abs(cl)/3*50,left=cl>=0?50:50-pct;
   const col=Math.abs(z)>=2?"var(--org)":"#3a3d44";
@@ -464,6 +513,7 @@ function drawZ(id,z){
   ctx.strokeStyle="#22d3ee";ctx.lineWidth=1.8;ctx.stroke();
   const last=show[show.length-1];ctx.fillStyle="#f7931a";ctx.beginPath();ctx.arc(w-3,y(last),4,0,7);ctx.fill();
 }
+const STRAT_BT={"generatedAt":"2026-12-23T17:51:54.719Z","period":"2025-12-01 to 2026-12-22 (1 saal+)","source":"Binance spot 15m closed candles (data.binance.vision archive)","method":"Pairs: log spread z96, entry |z|>=2 exit 0.5 stop 3. StatArb: rolling beta past 200 candles only, residual-return cumulative, z96, same entry/exit/stop. Costs 0.2% round-trip (2 legs x 0.05% x entry+exit).","pairs":{"BTC/ETH":{"trades":705,"wins":336,"pnlPct":-104.82216553368346},"ETH/SOL":{"trades":702,"wins":341,"pnlPct":-144.7646879422979},"SOL/AVAX":{"trades":708,"wins":380,"pnlPct":-113.90618959452028},"LINK/UNI":{"trades":717,"wins":372,"pnlPct":-161.3854450870391},"NEAR/SUI":{"trades":705,"wins":366,"pnlPct":-158.07171149808178},"ARB/OP":{"trades":757,"wins":378,"pnlPct":-134.6410001592735},"LTC/BCH":{"trades":724,"wins":390,"pnlPct":-78.31264034714114},"ADA/DOT":{"trades":729,"wins":396,"pnlPct":-74.69999579368049}},"statarb":{"ETH":{"trades":706,"wins":321,"pnlPct":-124.01334204061595,"beta":0.917},"SOL":{"trades":734,"wins":357,"pnlPct":-124.3041266096014,"beta":0.909},"XRP":{"trades":736,"wins":371,"pnlPct":-128.77520837265146,"beta":0.822},"DOGE":{"trades":685,"wins":338,"pnlPct":-145.96091115992496,"beta":0.986},"LINK":{"trades":726,"wins":355,"pnlPct":-140.16967425916263,"beta":0.814},"AVAX":{"trades":709,"wins":353,"pnlPct":-167.14754974859574,"beta":0.751},"NEAR":{"trades":719,"wins":360,"pnlPct":-215.7752567257818,"beta":0.808},"SUI":{"trades":725,"wins":360,"pnlPct":-146.50774335741582,"beta":0.831},"UNI":{"trades":702,"wins":344,"pnlPct":-166.01416764727637,"beta":0.913},"ARB":{"trades":691,"wins":318,"pnlPct":-169.1935322938668,"beta":0.857},"OP":{"trades":702,"wins":337,"pnlPct":-245.32950244540123,"beta":0.722}}};
 const PAIRS=[["BTC","ETH"],["ETH","SOL"],["SOL","AVAX"],["LINK","UNI"],["NEAR","SUI"],["ARB","OP"],["LTC","BCH"],["ADA","DOT"]];
 async function loadStrategies(){
   if(busy.strategies)return;busy.strategies=true;
@@ -474,15 +524,14 @@ async function loadStrategiesInner(){
     const need=[...new Set([...PAIRS.flat(),"BTC","ETH","SOL","XRP","DOGE","LINK","AVAX","NEAR","SUI","UNI","ARB","OP"])];
     const data={};let src="Binance spot";
     const forceC=Date.now()-lastAt.strategies>55000;
-    await Promise.all(need.map(async c=>{try{const r=await candles(c,"15m",forceC);data[c]=r.candles;src=r.src;}catch(e){}}));
+    await Promise.all(need.map(async c=>{try{const r=await candles(c,"15m",forceC,1000);data[c]=r.candles;src=r.src;}catch(e){}}));
     if(!data.BTC)throw new Error("no data");
     stratLoaded=true;
     /* PAIRS */
     const pairRows=[];
     for(const[a,b]of PAIRS){if(!data[a]||!data[b])continue;
-      const n=Math.min(data[a].length,data[b].length);
-      const spread=[];for(let i=0;i<n;i++)spread.push(Math.log(data[a][data[a].length-n+i].c)-Math.log(data[b][data[b].length-n+i].c));
-      const z=zSeries(spread,96),lz=z[z.length-1],bt=backtestZ(z,spread);
+      const{spread,z,lastZ:lz}=mzPairsSeries(data[a],data[b]);
+      const bt=(typeof STRAT_BT!=="undefined"&&STRAT_BT.pairs[a+"/"+b])||backtestZ(z,spread);
       const state=Math.abs(lz)>=2?"SETUP":Math.abs(lz)>=1.4?"WATCH":"WAIT";
       const dir=lz>0?`Short ${a} / Long ${b}`:`Long ${a} / Short ${b}`;
       pairRows.push({a,b,z:lz,state,dir,bt,zs:z});
@@ -490,14 +539,10 @@ async function loadStrategiesInner(){
     pairRows.sort((x,y)=>Math.abs(y.z)-Math.abs(x.z));
     /* STAT-ARB vs BTC */
     const saCoins=["ETH","SOL","XRP","DOGE","LINK","AVAX","NEAR","SUI","UNI","ARB","OP"];
-    const saRows=[];const btcLog=data.BTC.map(c=>Math.log(c.c));
+    const saRows=[];
     for(const c of saCoins){if(!data[c])continue;
-      const n=Math.min(data[c].length,btcLog.length);
-      const lc=data[c].slice(-n).map(x=>Math.log(x.c)),lb=btcLog.slice(-n);
-      const rc=[],rb=[];for(let i=1;i<n;i++){rc.push(lc[i]-lc[i-1]);rb.push(lb[i]-lb[i-1]);}
-      const beta=(mean(rc.map((v,i)=>v*rb[i]))-mean(rc)*mean(rb))/((sd(rb)*sd(rb))||1e-9);
-      const resid=lc.map((v,i)=>v-beta*lb[i]);
-      const z=zSeries(resid,96),lz=z[z.length-1],bt=backtestZ(z,resid);
+      const{resid,z,lastZ:lz,beta}=mzStatArbSeries(data[c],data.BTC);
+      const bt=(typeof STRAT_BT!=="undefined"&&STRAT_BT.statarb[c])||backtestZ(z,resid);
       const state=Math.abs(lz)>=2?"SETUP":Math.abs(lz)>=1.4?"WATCH":"WAIT";
       saRows.push({c,z:lz,beta,state,bt,zs:z,dir:lz>0?`Short ${c} vs BTC hedge`:`Long ${c} vs BTC hedge`});
     }
@@ -515,12 +560,12 @@ async function loadStrategiesInner(){
       <div class="note">${r.state==="SETUP"?`<b style="color:var(--org)">Paper signal:</b> ${r.dir} · exit z ±0.5 · stop |z| 3`
         :r.state==="WATCH"?`Qareeb hai — |z| 2 par paper signal banega (${r.dir}).`:`Spread normal hai — wait, koi signal nahi.`}</div>
       ${i===0?`<canvas id="zChartPairs" height="110" style="margin-top:10px"></canvas><div class="note">Sab se zyada stretched pair ka z-score chart (15m).</div>`:""}
-      <div class="note">Backtest (labelled simulation, pichle ~3 din 15m, costs shamil): ${r.bt.trades} trades, ${r.bt.wins} win, net ${r.bt.pnlPct>=0?"+":""}${r.bt.pnlPct.toFixed(2)}% spread move. Past ≠ future.</div>
+      <div class="note">Backtest 1 saal (labelled simulation, Dec 2025–Dec 2026, 15m closed candles, costs 0.2% round-trip shamil): ${r.bt.trades} trades, ${r.bt.wins} win, net ${r.bt.pnlPct>=0?"+":""}${r.bt.pnlPct.toFixed(2)}% spread move. Past ≠ future.</div>
     </div>`).join("");
     html+=`<div class="bsec"><h2>📐 Strategy 2 — Stat-Arb vs BTC (Avellaneda–Lee style)</h2>
       <div class="src">Simplified residual version, labelled · 15m candles · source ${esc(src)} · ${pkt(Date.now())} PKT</div>
       <div class="rule"><span>▶</span><div>Har coin ki BTC ke hisaab se expected move (beta) nikaal kar residual dekho. Residual <b>2 sigma</b> stretch ho to mean-reversion paper signal, BTC hedge ke saath.</div></div>
-      <div class="rule"><span>✓</span><div>Exit z <b>±0.5</b>, stop <b>|z| ≥ 3</b>. Beta har scan par fresh calculate hota hai.</div></div>
+      <div class="rule"><span>✓</span><div>Exit z <b>±0.5</b>, stop <b>|z| ≥ 3</b>. Beta rolling hai — sirf pichli 200 candles se, future data bilkul nahi (look-ahead fix v1.5).</div></div>
       <div class="rule"><span>⚠</span><div>Asal Avellaneda–Lee PCA factors use karta hai; ye us ka simplified residual version hai — is liye paper pehle, daawa koi nahi.</div></div></div>`;
     html+=saRows.map((r,i)=>`<div class="card" style="cursor:default;animation-delay:${i*40}ms">
       <div class="top"><div><span class="coin">${r.c}</span> ${badge(r.state)}</div>
@@ -529,7 +574,7 @@ async function loadStrategiesInner(){
       <div class="note">${r.state==="SETUP"?`<b style="color:var(--org)">Paper signal:</b> ${r.dir} · exit z ±0.5 · stop |z| 3`
         :r.state==="WATCH"?`Qareeb hai — |z| 2 par signal (${r.dir}).`:`BTC ke hisaab se normal hai — wait.`}</div>
       ${i===0?`<canvas id="zChartSA" height="110" style="margin-top:10px"></canvas><div class="note">Sab se zyada stretched coin ka residual z-score chart (15m).</div>`:""}
-      <div class="note">Backtest (labelled simulation, pichle ~3 din 15m, costs shamil): ${r.bt.trades} trades, ${r.bt.wins} win, net ${r.bt.pnlPct>=0?"+":""}${r.bt.pnlPct.toFixed(2)}%. Past ≠ future.</div>
+      <div class="note">Backtest 1 saal (labelled simulation, Dec 2025–Dec 2026, 15m closed candles, rolling beta past-only, costs 0.2% shamil): ${r.bt.trades} trades, ${r.bt.wins} win, net ${r.bt.pnlPct>=0?"+":""}${r.bt.pnlPct.toFixed(2)}%. Past ≠ future.</div>
     </div>`).join("");
     $("stratBody").innerHTML=html;
     if(pairRows[0])drawZ("zChartPairs",pairRows[0].zs);
@@ -545,7 +590,7 @@ async function loadStrategiesInner(){
 $("stratRefresh").onclick=loadStrategies;
 
 /* ---------- BACKTEST 2021-2026 (precomputed, real Binance data) ---------- */
-const BT={"generatedAt":"2026-12-23T10:05:40.378777+00:00","period":"2021-01-01 to 2026-12-23","source":"Binance spot public data (data-api.binance.vision), 15m candles","method":"POC 24h rolling (96x15m), dist<=0.8%, spike>=1.8x, OBV>EMA20 confirm, 1H trend filter, entry next open, SL beyond POC, TP1 1.5R book 75%, TP2 2.5R, SL-first same candle, max hold 24h, fees 0.05%/side, one position at a time","assets":{"BTCUSDT":{"trades":2267,"wins":906,"losses":1361,"winRate":40.0,"netR":-241.24,"profitFactor":0.83,"maxDrawdownR":253.72,"avgWinR":1.278,"avgLossR":-1.028,"expectancyR":-0.106,"years":{"2021":{"trades":259,"wins":87,"losses":172,"winRate":33.6,"netR":-63.39},"2022":{"trades":364,"wins":145,"losses":219,"winRate":39.8,"netR":-36.29},"2023":{"trades":410,"wins":155,"losses":255,"winRate":37.8,"netR":-62.59},"2024":{"trades":406,"wins":166,"losses":240,"winRate":40.9,"netR":-26.44},"2025":{"trades":398,"wins":163,"losses":235,"winRate":41.0,"netR":-36.28},"2026":{"trades":430,"wins":190,"losses":240,"winRate":44.2,"netR":-16.25}},"long":{"trades":1065,"wins":420,"losses":645,"winRate":39.4,"netR":-139.46},"short":{"trades":1202,"wins":486,"losses":716,"winRate":40.4,"netR":-101.78},"outcomes":{"TP2":481,"SL":1204,"TP1+SL":139,"TIME":261,"TP1+TIME":182},"equityCurve":[[1609965000000,1.69],[1614243600000,-3.13],[1616239800000,-6.84],[1617465600000,-12.31],[1618653600000,-12.01],[1621181700000,-11.55],[1623866400000,-17.53],[1625334300000,-10.9],[1626688800000,-19.06],[1628373600000,-17.83],[1629820800000,-24.75],[1630910700000,-30.44],[1631943900000,-41.36],[1633418100000,-40.38],[1635168600000,-45.9],[1636279200000,-47.34],[1637422200000,-45.77],[1638509400000,-56.71],[1640178000000,-61.23],[1641524400000,-64.51],[1642392900000,-72.8],[1643807700000,-73.49],[1645089300000,-80.85],[1646607600000,-85.6],[1647243900000,-90.92],[1648414800000,-88.22],[1649379600000,-91.62],[1650204900000,-102.09],[1651431600000,-97.06],[1653030000000,-93.64],[1653940800000,-94.53],[1654767000000,-98.94],[1656684000000,-87.09],[1658028600000,-86.11],[1659447000000,-91.17],[1661022900000,-92.12],[1662191100000,-89.35],[1663657200000,-99.34],[1665123300000,-102.25],[1666209600000,-98.31],[1667384100000,-101.96],[1669047300000,-90.66],[1669981500000,-92.38],[1671006600000,-95.61],[1672020900000,-97.75],[1673192700000,-100.2],[1674596700000,-101.15],[1675693800000,-101.84],[1676825100000,-106.82],[1678068900000,-113.4],[1679819400000,-113.14],[1681023600000,-113.76],[1682006400000,-114.93],[1682948700000,-121.22],[1684025100000,-119.34],[1684979100000,-120.5],[1685821500000,-122.17],[1687004100000,-122.02],[1687913100000,-124.91],[1688864400000,-124.87],[1689962400000,-123.56],[1691071200000,-128.8],[1692126900000,-134.93],[1693264500000,-134.08],[1694385000000,-140.62],[1695218400000,-142.88],[1696087800000,-148.77],[1697094000000,-156.57],[1698225300000,-144.39],[1699247700000,-154.83],[1700226900000,-158.96],[1701147600000,-163.4],[1702364400000,-158.67],[1703323800000,-164.45],[1704400200000,-164.04],[1705344300000,-161.48],[1706255100000,-163.56],[1707299100000,-174.33],[1708157700000,-178.05],[1709356500000,-181.63],[1710532800000,-173.58],[1712329200000,-168.56],[1713883500000,-170.21],[1714899600000,-174.36],[1715760900000,-176.12],[1716634800000,-177.94],[1717675200000,-180.55],[1718672400000,-187.55],[1719842400000,-182.2],[1720968300000,-172.14],[1721808900000,-177.8],[1722951000000,-182.93],[1724161500000,-188.49],[1725407100000,-184.96],[1726228800000,-189.29],[1727342100000,-191.23],[1728308700000,-193.54],[1729350900000,-195.66],[1730465100000,-193.09],[1731572100000,-187.0],[1732946400000,-182.27],[1733904900000,-186.94],[1734917400000,-185.57],[1735829100000,-189.54],[1736768700000,-194.49],[1738339200000,-196.98],[1739553300000,-197.23],[1740708900000,-192.58],[1742391900000,-184.04],[1743372900000,-188.9],[1744639200000,-186.14],[1745889300000,-181.63],[1746719100000,-177.4],[1747985400000,-174.67],[1749046500000,-180.16],[1750119300000,-180.93],[1751291100000,-181.41],[1752452100000,-182.21],[1753333200000,-192.5],[1754595000000,-195.01],[1755576900000,-198.13],[1756819800000,-197.8],[1757885400000,-203.02],[1758763800000,-206.02],[1759804200000,-204.72],[1760679900000,-209.46],[1761762600000,-214.91],[1762875000000,-213.79],[1764079200000,-214.76],[1765008900000,-215.36],[1766065500000,-220.97],[1767082500000,-223.74],[1768110300000,-221.1],[1769178600000,-219.67],[1770219900000,-214.41],[1771422300000,-214.19],[1772425800000,-208.52],[1773323100000,-209.46],[1774328400000,-210.39],[1775251800000,-207.75],[1776259800000,-205.61],[1777015800000,-210.51],[1778022000000,-209.6],[1778774400000,-211.02],[1779718500000,-214.54],[1780718400000,-213.74],[1781713800000,-215.48],[1782652500000,-221.28],[1783471500000,-223.66],[1784506500000,-226.69],[1785580200000,-227.64],[1786460400000,-236.75],[1787617800000,-237.22],[1788736500000,-235.72],[1789722000000,-231.78],[1790343000000,-236.24],[1791457200000,-233.75],[1792454400000,-239.19],[1793447100000,-241.85],[1794475800000,-248.81],[1795439700000,-242.48],[1797172200000,-241.8],[1797861600000,-241.24]],"candles":209443},"ETHUSDT":{"trades":2207,"wins":935,"losses":1272,"winRate":42.4,"netR":-118.51,"profitFactor":0.91,"maxDrawdownR":174.87,"avgWinR":1.326,"avgLossR":-1.068,"expectancyR":-0.054,"years":{"2021":{"trades":222,"wins":103,"losses":119,"winRate":46.4,"netR":20.46},"2022":{"trades":343,"wins":147,"losses":196,"winRate":42.9,"netR":-7.57},"2023":{"trades":433,"wins":180,"losses":253,"winRate":41.6,"netR":-40.18},"2024":{"trades":401,"wins":165,"losses":236,"winRate":41.1,"netR":-39.39},"2025":{"trades":380,"wins":155,"losses":225,"winRate":40.8,"netR":-36.57},"2026":{"trades":428,"wins":185,"losses":243,"winRate":43.2,"netR":-15.26}},"long":{"trades":1023,"wins":425,"losses":598,"winRate":41.5,"netR":-72.91},"short":{"trades":1184,"wins":510,"losses":674,"winRate":43.1,"netR":-45.6},"outcomes":{"SL":1208,"TP2":552,"TP1+SL":168,"TP1+TIME":144,"TIME":135},"equityCurve":[[1609574400000,-1.11],[1613213100000,-7.62],[1616084100000,-11.62],[1617630300000,-0.35],[1619471700000,3.95],[1622765700000,0.99],[1625616900000,5.48],[1627460100000,7.74],[1629047700000,9.61],[1630285200000,9.97],[1632049200000,16.08],[1633773600000,17.47],[1635058800000,26.5],[1636228800000,27.34],[1637146800000,25.37],[1638716400000,27.83],[1639962900000,24.53],[1640936700000,20.46],[1642251600000,26.96],[1643555700000,20.88],[1644729300000,14.89],[1646498700000,14.13],[1647298800000,7.27],[1648259100000,0.54],[1649102400000,3.14],[1650182400000,7.51],[1651158000000,2.85],[1652276700000,5.19],[1654092900000,10.34],[1655451000000,17.12],[1657367100000,21.58],[1659186000000,14.94],[1660659300000,11.8],[1662273900000,20.44],[1663941600000,18.69],[1664958600000,20.88],[1665979200000,28.08],[1666840500000,27.71],[1667691900000,20.86],[1668755700000,24.51],[1669680900000,20.36],[1670491800000,21.0],[1671389100000,21.84],[1672152300000,14.09],[1673190900000,15.81],[1673965800000,16.03],[1674997200000,13.33],[1676218500000,9.34],[1677246300000,13.53],[1678201200000,11.4],[1679495400000,11.02],[1680545700000,12.3],[1681544700000,13.15],[1682235000000,18.37],[1683095400000,17.24],[1683809100000,18.14],[1684742400000,9.19],[1685638800000,4.52],[1686365100000,1.34],[1687179600000,-3.14],[1688022900000,-2.16],[1689060600000,-0.79],[1689966900000,-2.64],[1690817400000,-6.5],[1691913600000,-15.69],[1692774000000,-13.85],[1693840500000,-22.27],[1694908800000,-22.64],[1695862800000,-23.28],[1696692600000,-28.32],[1697853600000,-28.42],[1698818400000,-28.89],[1699461000000,-30.73],[1700752500000,-33.64],[1701542700000,-32.01],[1702387800000,-29.86],[1703278800000,-26.94],[1704275100000,-28.95],[1705394700000,-30.36],[1706195700000,-31.62],[1706919300000,-40.36],[1707597000000,-48.83],[1708633800000,-47.17],[1710252000000,-48.48],[1711547100000,-39.26],[1712488500000,-38.45],[1713748500000,-44.53],[1714616100000,-46.48],[1715352300000,-43.32],[1716487200000,-46.44],[1717159500000,-50.77],[1718001900000,-61.32],[1719153900000,-65.15],[1719929700000,-61.65],[1721056500000,-50.52],[1721575800000,-63.62],[1722265200000,-66.49],[1724025600000,-61.18],[1725200100000,-62.59],[1726182000000,-62.39],[1727052300000,-57.45],[1728156600000,-50.57],[1728659700000,-52.15],[1729776600000,-50.03],[1730682900000,-49.71],[1732104000000,-58.21],[1733365800000,-59.84],[1735050600000,-60.54],[1736108100000,-67.18],[1737418500000,-65.26],[1738180800000,-68.61],[1739731500000,-63.54],[1741768200000,-62.51],[1742697900000,-62.7],[1743608700000,-61.51],[1744902000000,-70.26],[1746108000000,-70.95],[1747056600000,-75.08],[1748274300000,-77.31],[1749132000000,-84.26],[1750347900000,-83.79],[1751346000000,-82.74],[1752583500000,-80.15],[1753887600000,-78.21],[1754975700000,-76.3],[1755956700000,-80.16],[1757264400000,-78.64],[1757910600000,-79.85],[1758640500000,-82.97],[1759239900000,-82.47],[1760019300000,-87.5],[1761408000000,-91.78],[1762437600000,-88.44],[1763297100000,-90.76],[1764490500000,-91.99],[1765705500000,-92.05],[1766564100000,-100.24],[1767345300000,-101.18],[1768313700000,-98.93],[1769312700000,-96.98],[1770821100000,-92.91],[1771930800000,-94.05],[1773155700000,-96.86],[1774166400000,-94.79],[1775314800000,-97.27],[1776087000000,-101.38],[1776775500000,-104.39],[1777634100000,-103.07],[1778346900000,-108.57],[1779359400000,-109.15],[1780118100000,-113.5],[1781198100000,-115.01],[1782058500000,-113.12],[1782805500000,-119.06],[1783576800000,-118.15],[1784506500000,-119.99],[1785238200000,-121.71],[1785863700000,-131.18],[1786463100000,-137.76],[1787518800000,-142.32],[1788611400000,-136.7],[1789403400000,-139.0],[1790328600000,-135.13],[1791208800000,-138.94],[1792010700000,-134.78],[1792964700000,-134.32],[1793953800000,-133.68],[1794842100000,-132.1],[1795918500000,-127.0],[1797089400000,-122.4],[1797952500000,-118.51]],"candles":209443}}};
+const BT={"generatedAt":"2026-12-23T17:49:34.577Z","period":"2021-01-01 to 2026-12-23","source":"Binance spot public data (data-api.binance.vision), 5m candles","method":"Shared mzStrategySignal() \u2014 same function as live: 288 closed 5m POC (24h), dist<=0.8%, spike>=1.8x, OBV/EMA20, 1H trend shown (counter-trend signals included, same as live), limit entry at POC fill within 12 candles else NO_FILL, SL beyond POC, TP1 1.5R book 75%, TP2 2.5R, SL-first same candle, max hold 288 candles (24h), taker fees 0.05%/side, one position at a time, closed candles only","assets":{"BTCUSDT":{"trades":3121,"signals":7246,"noFill":4125,"wins":1268,"losses":1853,"winRate":40.6,"netR":-536.57,"profitFactor":0.75,"maxDrawdownR":558.78,"avgWinR":1.26,"avgLossR":-1.152,"expectancyR":-0.172,"years":{"2021":{"trades":544,"wins":207,"losses":337,"winRate":38.1,"netR":-103.11},"2022":{"trades":518,"wins":215,"losses":303,"winRate":41.5,"netR":-70.85},"2023":{"trades":496,"wins":203,"losses":293,"winRate":40.9,"netR":-97.68},"2024":{"trades":542,"wins":216,"losses":326,"winRate":39.9,"netR":-100.54},"2025":{"trades":507,"wins":211,"losses":296,"winRate":41.6,"netR":-80.96},"2026":{"trades":514,"wins":216,"losses":298,"winRate":42,"netR":-83.43}},"long":{"trades":1521,"wins":618,"losses":903,"winRate":40.6,"netR":-266.75},"short":{"trades":1600,"wins":650,"losses":950,"winRate":40.6,"netR":-269.82},"outcomes":{"SL":1810,"TP1+SL":288,"TP2":762,"TP1+TIME":144,"TIME":117},"equityCurve":[[1609682700000,-1.04],[1610928000000,-6.76],[1612145700000,-6.32],[1613817300000,3.47],[1615293000000,3.27],[1616540100000,3.03],[1617536400000,-1.53],[1618967400000,-6.23],[1619950200000,-15.59],[1621442400000,-19.47],[1622810400000,-22.16],[1623787500000,-20.14],[1624873500000,-20.39],[1625930700000,-26.05],[1626645900000,-36.1],[1627512300000,-44.19],[1628297400000,-50.47],[1629247200000,-57.92],[1630249200000,-64.67],[1631139300000,-61.62],[1631805900000,-66.25],[1633019400000,-68.27],[1634137500000,-66.84],[1635167100000,-78.31],[1636186500000,-88.34],[1637236800000,-78.34],[1638385800000,-82.49],[1639251600000,-89.72],[1640205900000,-97.26],[1641251400000,-102.59],[1642298700000,-109.03],[1643311800000,-109.57],[1644157800000,-115.1],[1644994500000,-119.02],[1646028300000,-121.8],[1647032400000,-120.59],[1647888600000,-128.6],[1648726500000,-134.94],[1649802600000,-146.57],[1650957000000,-153.58],[1652149800000,-149.07],[1653205500000,-150.32],[1654308900000,-152.4],[1655496300000,-143.36],[1656683100000,-138.82],[1658188800000,-144.39],[1659450600000,-142.12],[1660695000000,-138.11],[1661724300000,-136.95],[1662940800000,-138.35],[1664469600000,-150.09],[1665883800000,-146.25],[1667408100000,-153.47],[1668870000000,-154.92],[1669676400000,-162.44],[1671177300000,-172.48],[1672725600000,-177.7],[1674225000000,-181.93],[1675278300000,-198.24],[1676554200000,-200.09],[1677562500000,-201.1],[1679391600000,-194.79],[1680525300000,-202.46],[1681716900000,-202.08],[1683135600000,-207.77],[1684300500000,-211.08],[1685495700000,-214.78],[1686536400000,-214.97],[1687638000000,-223.72],[1688597100000,-223.69],[1689690000000,-229.09],[1690977600000,-228.06],[1692631500000,-226.9],[1693839000000,-233.05],[1694838900000,-240.62],[1696074000000,-243.41],[1697562900000,-242.58],[1698368700000,-251.81],[1699330500000,-263.4],[1700659800000,-267.77],[1701840900000,-269.99],[1703185500000,-272.14],[1704092700000,-270.14],[1704968700000,-270.6],[1705937100000,-279.07],[1707079800000,-287.93],[1708147800000,-288.28],[1709303400000,-288.09],[1710588300000,-281.47],[1711775100000,-291],[1712864400000,-291.67],[1713941400000,-291.69],[1715255100000,-288.64],[1716199500000,-293.21],[1717355700000,-305.2],[1718569500000,-306.02],[1720052100000,-302.57],[1721374500000,-303.95],[1722112200000,-313.26],[1723488300000,-321.09],[1724611200000,-327.25],[1725517200000,-332.89],[1726619700000,-341.26],[1727622000000,-343.92],[1728853800000,-350.51],[1729942200000,-354.38],[1731002700000,-355.67],[1731995700000,-359.79],[1733110500000,-354.23],[1733939700000,-372.01],[1735088100000,-375.02],[1736175600000,-376.39],[1737639300000,-373.71],[1738767600000,-369.66],[1739829000000,-370.14],[1741011900000,-363.24],[1742218500000,-369.11],[1743361200000,-382.31],[1744445400000,-387.84],[1745263800000,-394.44],[1746292500000,-394.98],[1747487400000,-400.12],[1748493600000,-408.48],[1749948600000,-412.58],[1751007000000,-417.32],[1752103500000,-425.18],[1753365900000,-435.95],[1754553600000,-433.07],[1755495600000,-444.36],[1756777800000,-440.39],[1758248400000,-436.56],[1760178300000,-438.19],[1761514200000,-445.44],[1762759800000,-437.24],[1763942700000,-440.04],[1764826800000,-443.68],[1766141100000,-441.78],[1767104400000,-449.49],[1767972600000,-461.84],[1769048400000,-458.21],[1770043500000,-470.28],[1771422300000,-476.41],[1772850000000,-470.84],[1773781800000,-468.59],[1774920000000,-465.54],[1775981400000,-469.72],[1777120500000,-479.49],[1778204100000,-473.69],[1779150300000,-474.89],[1780428900000,-473.08],[1781719500000,-469.75],[1782734700000,-471.24],[1783707000000,-477.51],[1784919300000,-482.09],[1786347000000,-492.83],[1787555700000,-501.28],[1788827100000,-505.87],[1789980000000,-509.77],[1790749500000,-517.11],[1791898200000,-527.12],[1793095800000,-541.51],[1794055200000,-548.28],[1795041900000,-549.03],[1796238000000,-540.4],[1797604800000,-536.26],[1798028700000,-536.57]],"candles":628417},"ETHUSDT":{"trades":3325,"signals":6717,"noFill":3392,"wins":1369,"losses":1956,"winRate":41.2,"netR":-394.57,"profitFactor":0.82,"maxDrawdownR":401.29,"avgWinR":1.327,"avgLossR":-1.13,"expectancyR":-0.119,"years":{"2021":{"trades":494,"wins":198,"losses":296,"winRate":40.1,"netR":-46.34},"2022":{"trades":566,"wins":221,"losses":345,"winRate":39,"netR":-89.23},"2023":{"trades":552,"wins":223,"losses":329,"winRate":40.4,"netR":-98.98},"2024":{"trades":580,"wins":257,"losses":323,"winRate":44.3,"netR":-30.22},"2025":{"trades":571,"wins":231,"losses":340,"winRate":40.5,"netR":-65.37},"2026":{"trades":562,"wins":239,"losses":323,"winRate":42.5,"netR":-64.43}},"long":{"trades":1544,"wins":631,"losses":913,"winRate":40.9,"netR":-206.4},"short":{"trades":1781,"wins":738,"losses":1043,"winRate":41.4,"netR":-188.17},"outcomes":{"SL":1915,"TP1+SL":308,"TP2":892,"TP1+TIME":118,"TIME":92},"equityCurve":[[1609581000000,-1.16],[1610927400000,-4.57],[1612339800000,-8.95],[1613547900000,-2.74],[1615227600000,-2.35],[1616271000000,-3.42],[1617440700000,-1.68],[1619058000000,-5.69],[1620426900000,-9.76],[1622375400000,-2.34],[1623747600000,-7.19],[1625334000000,-5.9],[1626912600000,-6.85],[1627886700000,-6.6],[1629210300000,-11.05],[1630291800000,-17.08],[1631017800000,-24.58],[1632119700000,-28.66],[1633525800000,-15.71],[1634543400000,-17.53],[1635785700000,-19.22],[1636776900000,-28.91],[1638308400000,-27.36],[1639316400000,-39.9],[1640225100000,-45.97],[1641393000000,-43.68],[1642337100000,-58.13],[1643000700000,-66.42],[1644080100000,-75.23],[1645445100000,-78.74],[1646541900000,-77.6],[1647561900000,-81.81],[1648811700000,-86.41],[1649980800000,-79.57],[1651066500000,-88.89],[1652246100000,-90.09],[1653663000000,-91.2],[1654830000000,-90.98],[1656055800000,-93.3],[1657281600000,-95.44],[1658304000000,-89.35],[1659447000000,-87.23],[1660673100000,-97.04],[1661702700000,-103.7],[1662939900000,-109.03],[1664015100000,-117.6],[1664835300000,-123.78],[1665986400000,-125.61],[1667167500000,-126.45],[1668130200000,-133.64],[1669372500000,-128.47],[1670425800000,-132.08],[1671610800000,-131.96],[1672621500000,-136.81],[1673856900000,-140.47],[1674592800000,-147],[1675696800000,-154.72],[1676792700000,-157.01],[1677999600000,-152.87],[1679140200000,-151.25],[1680144300000,-158.39],[1681020000000,-160.4],[1682346000000,-164.42],[1683533100000,-163.53],[1684681200000,-165.41],[1685666100000,-171.27],[1686659100000,-177.75],[1687568700000,-185.14],[1688970000000,-187.1],[1690063200000,-203.31],[1691586000000,-214.58],[1693201200000,-208.18],[1694134500000,-217.71],[1695244500000,-216.7],[1696426800000,-224.92],[1697475900000,-220.92],[1698674700000,-224.67],[1699514400000,-216.37],[1700995500000,-225.83],[1702083900000,-230.46],[1703357700000,-231.83],[1704532800000,-234.37],[1706051400000,-232.49],[1707148500000,-228.69],[1708255200000,-233.81],[1709141700000,-242.53],[1710165000000,-236.48],[1711547700000,-233.48],[1712648400000,-232.07],[1714161300000,-231.71],[1715440800000,-229.89],[1716216600000,-235.44],[1717171200000,-235.92],[1718034900000,-240.07],[1719366900000,-232.35],[1720571700000,-237.53],[1721584200000,-236.95],[1722687600000,-236.68],[1724068800000,-236.33],[1725025800000,-246.22],[1725977400000,-245.45],[1727046000000,-254.42],[1728227100000,-250.58],[1729107600000,-257.02],[1729797900000,-260.53],[1730873400000,-255.56],[1731957000000,-264.67],[1732860900000,-260.22],[1733754600000,-260.34],[1735107300000,-261.98],[1736108400000,-270.69],[1737491700000,-260.23],[1738646400000,-270.59],[1739986500000,-270.08],[1741377000000,-268.57],[1742260500000,-261.06],[1743170700000,-267.7],[1744430100000,-281.74],[1745696700000,-282.82],[1746579600000,-278.72],[1748110800000,-282.67],[1749131100000,-282.35],[1750200900000,-279.55],[1751097300000,-285.62],[1752472800000,-284.89],[1753427400000,-289.45],[1755156000000,-287.34],[1756296900000,-287.01],[1757241300000,-287.67],[1758133200000,-287.46],[1759011600000,-295.85],[1759815300000,-303.34],[1760967900000,-297.56],[1761917700000,-299.92],[1763040900000,-305.08],[1763994600000,-315.31],[1765099200000,-325.64],[1766166900000,-329.4],[1767189000000,-327.63],[1768083600000,-327.96],[1769516400000,-324.81],[1770601500000,-327.29],[1771594800000,-336.05],[1772759400000,-335.35],[1774247700000,-336.92],[1775633100000,-336.16],[1776800400000,-328.01],[1777858200000,-332.32],[1779036900000,-340.92],[1779881100000,-338.88],[1781181300000,-338.38],[1782100500000,-350.75],[1782978600000,-357.67],[1783901400000,-365.28],[1784877000000,-371.83],[1785852300000,-373.99],[1786624500000,-390.96],[1787664900000,-388.9],[1788791700000,-389.11],[1790002200000,-392.07],[1790795700000,-392.59],[1792073700000,-394.65],[1793055900000,-396.56],[1794157800000,-394.9],[1795310100000,-391.53],[1796223300000,-395.68],[1797798900000,-394.73],[1798010700000,-394.57]],"candles":628417}},"makerComparison":{"BTCUSDT":{"feePerSide":"0.02% maker","netR":-217.47},"ETHUSDT":{"feePerSide":"0.02% maker","netR":-103.75}}};
 function loadBacktest(){btLoaded=true;renderBacktest();}
 $("btAssets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;btAsset=b.dataset.a;
   document.querySelectorAll("#btAssets button").forEach(x=>x.classList.toggle("on",x===b));renderBacktest();});
@@ -581,10 +626,11 @@ function renderBacktest(){
   </table></div>
   <div class="note">Outcomes: ${Object.entries(a.outcomes).map(([k,v])=>k+" "+v).join(" · ")}</div></div>
   <div class="bsec"><h2>🔬 Tareeqa (methodology)</h2>
-    <div class="rule"><span>•</span><div>Data: <b>Binance spot 15m candles</b>, 1 Jan 2021 – 23 Dec 2026, ${a.candles.toLocaleString()} candles. 5m ki 6 saal history bohat bari hai, is liye 15m use hua — POC window wahi 24 ghante (96×15m = app ke 288×5m ke barabar).</div></div>
-    <div class="rule"><span>•</span><div>Signal: price POC ke 0.8% andar + volume spike ≥1.8× + OBV vs EMA20 confirm + 1H trend filter. Entry agli candle open — look-ahead nahi.</div></div>
-    <div class="rule"><span>•</span><div>SL POC ke doosri taraf, TP1 1.5R par 75% book, TP2 2.5R. Ek candle mein SL+TP dono hon to SL pehle mana (sakht hisaab). Max hold 24 ghante, ek waqt mein ek position.</div></div>
-    <div class="rule"><span>•</span><div>Fees 0.05% har side shamil. Slippage alag se nahi — asal result is se thoda bura ho sakta hai.</div></div>
+    <div class="rule"><span>•</span><div>Data: <b>Binance spot 5m candles</b>, 1 Jan 2021 – 23 Dec 2026, ${a.candles.toLocaleString()} candles. Live aur backtest <b>ek hi function</b> (mzStrategySignal) use karte hain — same 5m, same entry/SL/TP/fees.</div></div>
+    <div class="rule"><span>•</span><div>Signal sirf <b>closed candle</b> par (repainting nahi): price POC ke 0.8% andar + volume spike ≥1.8× + OBV vs EMA20. Entry POC par limit — 12 candles (1 ghanta) mein fill na ho to trade nahi (NO_FILL alag gina). Counter-trend signals bhi shamil hain, bilkul live jaisay.</div></div>
+    <div class="rule"><span>•</span><div>SL POC ke doosri taraf, TP1 1.5R par 75% book, TP2 2.5R. Ek candle mein SL+TP dono hon to SL pehle mana (sakht hisaab). Max hold 288 candles (24 ghante), ek waqt mein ek position.</div></div>
+    <div class="rule"><span>•</span><div>Fees taker 0.05% har side shamil. Maker (0.02%) par net result alag se neeche diya hai. Slippage alag se nahi — asal result thoda bura ho sakta hai.</div></div>
+    <div class="rule"><span>•</span><div>Signals ${a.signals.toLocaleString()}, filled trades ${a.trades.toLocaleString()}, NO_FILL ${a.noFill.toLocaleString()} (POC limit 1 ghante mein fill nahi hua). Maker fee 0.02%/side par net <b>${BT.makerComparison[btAsset].netR}R</b> hota.</div></div>
     <div class="rule"><span>⚠</span><div>Ye <b>mechanical</b> test hai: har signal liya. Mustafa asal mein wait karta hai, retest dekhta hai, news dekhta hai — wo discretion number mein nahi. Past performance future ki guarantee nahi.</div></div>
   </div>`;
   const cv=$("btChart"),{ctx,w,h}=setupCanvas(cv,160),pts=a.equityCurve;
