@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MZ Signal Terminal — POC + Volume</title>
+<meta name="theme-color" content="#000000">
+<style>
+:root{--bg:#000;--panel:#111214;--panel2:#17181b;--line:#26282d;--txt:#f5f5f2;--mut:#9aa0a6;--org:#f7931a;--grn:#22c55e;--red:#ef4444;--yel:#eab308}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px 12px 40px;max-width:760px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+h1{font-size:26px;margin:0;letter-spacing:.2px}h1 .b{color:var(--org)}
+.sub{color:var(--mut);font-size:13px;margin-top:3px}
+.clock{text-align:right;font-size:13px;color:var(--mut)}.clock b{color:var(--txt);font-size:16px;display:block}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0}
+.cell .k{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .v{font-size:18px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.filters button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+.filters button.on{background:var(--org);color:#000;border-color:var(--org)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;cursor:pointer}
+.card:active{border-color:var(--org)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.coin{font-size:22px;font-weight:800}.price{font-size:18px;font-weight:700;text-align:right}
+.badge{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.5px}
+.LONG{background:rgba(34,197,94,.16);color:var(--grn)}.SHORT{background:rgba(239,68,68,.16);color:var(--red)}.WAIT{background:rgba(234,179,8,.14);color:var(--yel)}
+.score{font-size:13px;color:var(--mut);text-align:right}.score b{font-size:20px;color:var(--org)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.g{background:var(--panel2);border-radius:10px;padding:8px;min-width:0}
+.g .k{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g .v{font-size:14.5px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.45}
+.pos{color:var(--grn)}.neg{color:var(--red)}
+#status{font-size:13px;color:var(--mut);margin:6px 0 12px;line-height:1.5}
+footer{color:var(--mut);font-size:12.5px;line-height:1.6;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+#detail{display:none;position:fixed;inset:0;background:#000;z-index:20;overflow-y:auto;padding:14px 12px 40px}
+#detail .wrap{max-width:760px;margin-inline:auto}
+.back{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer}
+.tf{display:flex;gap:8px;margin:12px 0}.tf button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer}
+.tf button.on{background:var(--org);color:#000;border-color:var(--org)}
+canvas{width:100%;display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+h3{font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.7px;margin:18px 0 8px}
+.err{color:var(--red)}
+</style>
+</head>
+<body>
+<header>
+  <div><h1><span class="b">₿</span> MZ Signal Terminal</h1>
+  <div class="sub">POC + Classic Volume strategy · paper signals</div></div>
+  <div class="clock"><b id="clock">--:--:--</b>PKT · Asia/Karachi</div>
+</header>
+
+<div class="strip">
+  <div class="cell"><div class="k">BTC price</div><div class="v" id="btcPrice">loading…</div></div>
+  <div class="cell"><div class="k">BTC funding</div><div class="v" id="btcFund">—</div></div>
+  <div class="cell"><div class="k">Setups live</div><div class="v" id="liveCount">—</div></div>
+</div>
+
+<div id="status">Loading real market data…</div>
+
+<div class="filters" id="filters">
+  <button data-f="ALL" class="on">All</button>
+  <button data-f="LONG">Long</button>
+  <button data-f="SHORT">Short</button>
+  <button data-f="WAIT">Wait</button>
+  <button data-f="S70">Score 70+</button>
+</div>
+
+<div id="cards"></div>
+
+<footer>
+  Paper signals only — not financial advice. Strategy: wait at POC, classic volume spike ≥1.8×,
+  OBV vs EMA20 confirmation, 1H trend filter. TP1 books 75%, TP2 the rest. No auto-trading, no keys, no login.<br>
+  Data source is labelled above with PKT time. If a feed is unavailable it says so — numbers are never simulated.
+</footer>
+
+<div id="detail"><div class="wrap">
+  <button class="back" id="backBtn">← All signals</button>
+  <h1 id="dTitle" style="margin-top:14px"></h1>
+  <div class="sub" id="dSub"></div>
+  <div class="tf" id="tfBtns">
+    <button data-tf="5m" class="on">5m</button><button data-tf="15m">15m</button><button data-tf="1H">1H</button>
+  </div>
+  <h3>Price + Volume Profile (POC orange)</h3>
+  <canvas id="chart" height="300"></canvas>
+  <h3>Classic volume</h3>
+  <canvas id="volChart" height="110"></canvas>
+  <h3>OBV + EMA20</h3>
+  <canvas id="obvChart" height="110"></canvas>
+  <div id="dLevels"></div>
+</div></div>
+
+<script>
+"use strict";
+const COINS=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","NEAR","SUI","LTC","BCH","DOT","UNI","ATOM","FIL","ARB","OP","INJ","TAO"];
+let filter="ALL", signals=[], sourceLabel="—", lastScan=0, detailCoin=null, detailTF="5m";
+const $=id=>document.getElementById(id);
+const fmt=(n,d)=>{if(!isFinite(n))return"—";const a=Math.abs(n);const dec=d!==undefined?d:(a>=1000?1:a>=100?2:a>=1?3:5);return n.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});};
+const pkt=ts=>new Date(ts).toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi",hour12:false});
+setInterval(()=>{$("clock").textContent=pkt(Date.now());},1000);$("clock").textContent=pkt(Date.now());
+
+async function fetchJSON(url,ms=9000){
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json();}
+  finally{clearTimeout(t);}
+}
+/* MEXC first (his exchange); browser CORS may block it, then OKX public labelled fallback. */
+async function candles(coin,tf){
+  const mexcTf={"5m":"Min5","15m":"Min15","1H":"Min60"}[tf];
+  try{
+    const j=await fetchJSON(`https://contract.mexc.com/api/v1/contract/kline/${coin}_USDT?interval=${mexcTf}`,7000);
+    const d=j.data;if(!d||!d.close||d.close.length<60)throw new Error("short");
+    const n=d.close.length,lim=tf==="5m"?288:tf==="15m"?192:120,s=Math.max(0,n-lim),out=[];
+    for(let i=s;i<n;i++)out.push({t:d.time[i]*1000,o:+d.open[i],h:+d.high[i],l:+d.low[i],c:+d.close[i],v:+d.vol[i]});
+    return{candles:out,src:"MEXC futures"};
+  }catch(e){
+    const bar={"5m":"5m","15m":"15m","1H":"1H"}[tf];
+    const j=await fetchJSON(`https://www.okx.com/api/v5/market/candles?instId=${coin}-USDT-SWAP&bar=${bar}&limit=300`);
+    if(!j.data||j.data.length<60)throw new Error("no data");
+    const out=j.data.map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]})).reverse();
+    return{candles:tf==="5m"?out.slice(-288):tf==="15m"?out.slice(-192):out.slice(-120),src:"OKX swap (MEXC browser-blocked)"};
+  }
+}
+async function funding(coin){
+  try{const j=await fetchJSON(`https://contract.mexc.com/api/v1/contract/funding_rate/${coin}_USDT`,6000);return +j.data.fundingRate;}
+  catch(e){const j=await fetchJSON(`https://www.okx.com/api/v5/public/funding-rate?instId=${coin}-USDT-SWAP`);return +j.data[0].fundingRate;}
+}
+function pocVA(cs){
+  const lo=Math.min(...cs.map(c=>c.l)),hi=Math.max(...cs.map(c=>c.h)),rows=48,step=(hi-lo)/rows||1;
+  const buckets=new Array(rows).fill(0);
+  for(const c of cs){const tp=(c.h+c.l+c.c)/3;let i=Math.floor((tp-lo)/step);i=Math.max(0,Math.min(rows-1,i));buckets[i]+=c.v;}
+  let pi=0;buckets.forEach((v,i)=>{if(v>buckets[pi])pi=i;});
+  const total=buckets.reduce((a,b)=>a+b,0);let acc=buckets[pi],a=pi,b=pi;
+  while(acc<total*0.7&&(a>0||b<rows-1)){
+    const dn=a>0?buckets[a-1]:-1,up=b<rows-1?buckets[b+1]:-1;
+    if(up>=dn){b++;acc+=buckets[b];}else{a--;acc+=buckets[a];}
+  }
+  return{poc:lo+(pi+.5)*step,vah:lo+(b+1)*step,val:lo+a*step,buckets,lo,step,pi};
+}
+function obvEma(cs){
+  const obv=[0];
+  for(let i=1;i<cs.length;i++)obv.push(obv[i-1]+(cs[i].c>cs[i-1].c?cs[i].v:cs[i].c<cs[i-1].c?-cs[i].v:0));
+  const k=2/21;let ema=obv[0];const emas=[ema];
+  for(let i=1;i<obv.length;i++){ema=obv[i]*k+ema*(1-k);emas.push(ema);}
+  return{obv,emas,above:obv[obv.length-1]>emas[emas.length-1]};
+}
+function analyse(coin,c5,c1h,src){
+  const price=c5[c5.length-1].c;
+  const{poc,vah,val}=pocVA(c5);
+  const dist=(price-poc)/poc*100;
+  const vols=c5.slice(-22,-2).map(c=>c.v);
+  const avg=vols.reduce((a,b)=>a+b,0)/vols.length;
+  /* last closed candle (forming candle understates early in its 5m) */
+  const spike=avg>0?Math.max(c5[c5.length-2].v/avg,c5[c5.length-1].v/avg):0;
+  const ob=obvEma(c5);
+  const h1c=c1h.map(c=>c.c);
+  const ma=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  const trend1h=(h1c[h1c.length-1]>ma(h1c.slice(-20))&&ma(h1c.slice(-10))>ma(h1c.slice(-20)))?"UP":
+                (h1c[h1c.length-1]<ma(h1c.slice(-20))&&ma(h1c.slice(-10))<ma(h1c.slice(-20)))?"DOWN":"FLAT";
+  const near=Math.abs(dist)<=0.8;
+  let side="WAIT";
+  if(near&&spike>=1.8&&price>=poc&&ob.above)side="LONG";
+  else if(near&&spike>=1.8&&price<poc&&!ob.above)side="SHORT";
+  const prox=Math.max(0,30-Math.abs(dist)/0.8*30);
+  const volS=Math.min(30,spike/1.8*30);
+  const obvS=((side==="LONG"&&ob.above)||(side==="SHORT"&&!ob.above))?20:(near?(((ob.above&&price>=poc)||(!ob.above&&price<poc))?14:6):8);
+  const align=(side==="LONG"&&trend1h==="UP")||(side==="SHORT"&&trend1h==="DOWN")?20:trend1h==="FLAT"?12:side==="WAIT"?10:4;
+  const score=Math.round(prox+volS+obvS+align);
+  const dir=side==="SHORT"?-1:1;
+  const entry=poc, sl=poc-dir*Math.max(Math.abs(vah-val)*0.35,poc*0.004);
+  const risk=Math.abs(entry-sl);
+  const tp1=entry+dir*risk*1.5, tp2=entry+dir*risk*2.5;
+  const counter=(side==="LONG"&&trend1h==="DOWN")||(side==="SHORT"&&trend1h==="UP");
+  return{coin,price,poc,vah,val,dist,spike,obvAbove:ob.above,trend1h,side,score,entry,sl,tp1,tp2,rr:2.5,counter,src,c5};
+}
+async function scan(){
+  $("status").textContent="Scanning 20 coins on real data…";
+  const out=[];let srcs=new Set(),fails=0;
+  await Promise.all(COINS.map(async coin=>{
+    try{
+      const[a,b]=await Promise.all([candles(coin,"5m"),candles(coin,"1H")]);
+      srcs.add(a.src);out.push(analyse(coin,a.candles,b.candles,a.src));
+    }catch(e){fails++;}
+  }));
+  signals=out.sort((x,y)=>y.score-x.score);
+  sourceLabel=[...srcs].join(" + ")||"unavailable";
+  lastScan=Date.now();
+  const btc=signals.find(s=>s.coin==="BTC");
+  if(btc)$("btcPrice").textContent="$"+fmt(btc.price,0);
+  $("liveCount").textContent=signals.filter(s=>s.side!=="WAIT").length+" / "+signals.length;
+  $("status").innerHTML=`Source: <b>${sourceLabel}</b> · updated ${pkt(lastScan)} PKT · next scan in 60s`+
+    (fails?` · <span class="err">${fails} coin(s) data unavailable</span>`:"");
+  render();
+  funding("BTC").then(f=>{$("btcFund").textContent=(f*100).toFixed(4)+"%";}).catch(()=>{$("btcFund").textContent="unavailable";});
+}
+function cardHTML(s){
+  const badge=s.side==="WAIT"?"WAIT":s.side+" SETUP";
+  const note=s.side==="WAIT"
+    ?(Math.abs(s.dist)>0.8?`Price ${Math.abs(s.dist).toFixed(2)}% away from POC — wait, do not chase.`
+      :`At POC but confirmation missing: volume ${s.spike.toFixed(2)}× (need ≥1.8×), OBV ${s.obvAbove?"above":"below"} EMA20.`)
+    :`${s.side} at POC with volume spike ${s.spike.toFixed(2)}× and OBV confirmation.${s.counter?" Counter-trend vs 1H — extra care.":""}`;
+  return`<div class="card" data-coin="${s.coin}">
+   <div class="top"><div><span class="coin">${s.coin}</span> <span class="badge ${s.side}">${badge}</span></div>
+   <div><div class="price">$${fmt(s.price)}</div><div class="score">score <b>${s.score}</b>/100</div></div></div>
+   <div class="grid">
+     <div class="g"><div class="k">POC</div><div class="v">$${fmt(s.poc)}</div></div>
+     <div class="g"><div class="k">Dist to POC</div><div class="v ${s.dist>=0?"pos":"neg"}">${s.dist>=0?"+":""}${s.dist.toFixed(2)}%</div></div>
+     <div class="g"><div class="k">Volume spike</div><div class="v">${s.spike.toFixed(2)}×</div></div>
+     <div class="g"><div class="k">OBV vs EMA20</div><div class="v ${s.obvAbove?"pos":"neg"}">${s.obvAbove?"Above ▲":"Below ▼"}</div></div>
+     <div class="g"><div class="k">1H trend</div><div class="v">${s.trend1h}${s.counter?" ⚠":""}</div></div>
+     <div class="g"><div class="k">Value area</div><div class="v">${fmt(s.val)}–${fmt(s.vah)}</div></div>
+   </div>
+   <div class="lv">
+     <div class="g"><div class="k">Entry zone</div><div class="v">$${fmt(s.entry)}</div></div>
+     <div class="g"><div class="k">SL</div><div class="v neg">$${fmt(s.sl)}</div></div>
+     <div class="g"><div class="k">TP1 · 75%</div><div class="v pos">$${fmt(s.tp1)}</div></div>
+     <div class="g"><div class="k">TP2 · RR 1:${s.rr}</div><div class="v pos">$${fmt(s.tp2)}</div></div>
+   </div>
+   <div class="note">${note}</div></div>`;
+}
+function render(){
+  const list=signals.filter(s=>filter==="ALL"||s.side===filter||(filter==="S70"&&s.score>=70));
+  $("cards").innerHTML=list.length?list.map(cardHTML).join(""):`<div class="note">No coins match this filter right now. That is the strategy working — wait.</div>`;
+  document.querySelectorAll(".card").forEach(el=>el.onclick=()=>openDetail(el.dataset.coin));
+}
+$("filters").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  filter=b.dataset.f;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));render();
+});
+/* detail */
+function setupCanvas(cv,h){
+  const dpr=window.devicePixelRatio||1,w=cv.clientWidth;
+  cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+"px";
+  const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);return{ctx,w,h};
+}
+function drawDetail(cs,s){
+  const show=cs.slice(-90);
+  const{poc,buckets,lo,step,pi}=pocVA(cs);
+  const hi=Math.max(...show.map(c=>c.h),poc),low=Math.min(...show.map(c=>c.l),poc);
+  const{ctx,w,h}=setupCanvas($("chart"),300);
+  const chartW=w-86,pad=8,y=p=>pad+(hi-p)/(hi-low||1)*(h-2*pad),bw=chartW/show.length;
+  ctx.strokeStyle="#26282d";ctx.fillStyle="#9aa0a6";ctx.font="11px system-ui";
+  for(let i=0;i<=4;i++){const p=low+(hi-low)*i/4;ctx.beginPath();ctx.moveTo(0,y(p));ctx.lineTo(chartW,y(p));ctx.stroke();ctx.fillText(fmt(p),chartW+34,y(p)+4);}
+  show.forEach((c,i)=>{
+    const x=i*bw+bw/2,col=c.c>=c.o?"#22c55e":"#ef4444";
+    ctx.strokeStyle=col;ctx.fillStyle=col;
+    ctx.beginPath();ctx.moveTo(x,y(c.h));ctx.lineTo(x,y(c.l));ctx.stroke();
+    const t=y(Math.max(c.o,c.c)),bt=y(Math.min(c.o,c.c));
+    ctx.fillRect(x-bw*0.32,t,Math.max(1,bw*0.64),Math.max(1,bt-t));
+  });
+  const maxB=Math.max(...buckets);
+  buckets.forEach((v,i)=>{
+    const price=lo+(i+.5)*step;if(price<low||price>hi)return;
+    ctx.fillStyle=i===pi?"#f7931a":"rgba(247,147,26,.35)";
+    ctx.fillRect(chartW+2,y(price)-2,(v/maxB)*30,4);
+  });
+  ctx.strokeStyle="#f7931a";ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(0,y(poc));ctx.lineTo(chartW,y(poc));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#f7931a";ctx.font="bold 12px system-ui";ctx.fillText("POC "+fmt(poc),8,y(poc)-6);
+  /* volume */
+  const v=setupCanvas($("volChart"),110),maxV=Math.max(...show.map(c=>c.v));
+  const avg20=cs.slice(-21,-1).reduce((a,c)=>a+c.v,0)/20;
+  show.forEach((c,i)=>{const bh=c.v/maxV*(v.h-16);v.ctx.fillStyle=c.c>=c.o?"rgba(34,197,94,.75)":"rgba(239,68,68,.75)";
+    v.ctx.fillRect(i*(v.w/show.length),v.h-bh,Math.max(1,v.w/show.length-1),bh);});
+  const ay=v.h-(avg20*1.8/maxV)*(v.h-16);
+  v.ctx.strokeStyle="#eab308";v.ctx.setLineDash([5,4]);v.ctx.beginPath();v.ctx.moveTo(0,ay);v.ctx.lineTo(v.w,ay);v.ctx.stroke();v.ctx.setLineDash([]);
+  v.ctx.fillStyle="#eab308";v.ctx.font="11px system-ui";v.ctx.fillText("spike line 1.8× avg",8,Math.max(12,ay-5));
+  /* obv */
+  const{obv,emas}=obvEma(cs),oShow=obv.slice(-90),eShow=emas.slice(-90);
+  const o=setupCanvas($("obvChart"),110),mn=Math.min(...oShow,...eShow),mx=Math.max(...oShow,...eShow);
+  const oy=x=>8+(mx-x)/((mx-mn)||1)*(o.h-16);
+  const line=(arr,col)=>{o.ctx.strokeStyle=col;o.ctx.lineWidth=1.8;o.ctx.beginPath();
+    arr.forEach((p,i)=>{const x=i/(arr.length-1)*o.w;i?o.ctx.lineTo(x,oy(p)):o.ctx.moveTo(x,oy(p));});o.ctx.stroke();o.ctx.lineWidth=1;};
+  line(eShow,"#f7931a");line(oShow,"#f5f5f2");
+  o.ctx.fillStyle="#f5f5f2";o.ctx.font="11px system-ui";o.ctx.fillText("OBV",8,16);
+  o.ctx.fillStyle="#f7931a";o.ctx.fillText("EMA20",44,16);
+}
+async function openDetail(coin){
+  detailCoin=coin;detailTF="5m";
+  document.querySelectorAll("#tfBtns button").forEach(x=>x.classList.toggle("on",x.dataset.tf==="5m"));
+  $("detail").style.display="block";window.scrollTo(0,0);
+  await loadDetail();
+}
+async function loadDetail(){
+  const s=signals.find(x=>x.coin===detailCoin);
+  $("dTitle").textContent=detailCoin+" / USDT";
+  $("dSub").textContent="Loading real candles…";
+  try{
+    const{candles:cs,src}=await candles(detailCoin,detailTF);
+    $("dSub").textContent=`${detailTF} · source ${src} · ${pkt(Date.now())} PKT`;
+    drawDetail(cs,s);
+    if(s)$("dLevels").innerHTML=`<h3>Signal levels</h3><div class="lv">
+      <div class="g"><div class="k">Entry zone</div><div class="v">$${fmt(s.entry)}</div></div>
+      <div class="g"><div class="k">SL</div><div class="v neg">$${fmt(s.sl)}</div></div>
+      <div class="g"><div class="k">TP1 · 75%</div><div class="v pos">$${fmt(s.tp1)}</div></div>
+      <div class="g"><div class="k">TP2</div><div class="v pos">$${fmt(s.tp2)}</div></div></div>
+      <div class="note">Score ${s.score}/100 · ${s.side} · volume ${s.spike.toFixed(2)}× · OBV ${s.obvAbove?"above":"below"} EMA20 · 1H ${s.trend1h}</div>`;
+  }catch(e){$("dSub").innerHTML=`<span class="err">Data unavailable for ${detailCoin} right now (${pkt(Date.now())} PKT). Nothing simulated.</span>`;}
+}
+$("backBtn").onclick=()=>{$("detail").style.display="none";};
+$("tfBtns").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;detailTF=b.dataset.tf;
+  document.querySelectorAll("#tfBtns button").forEach(x=>x.classList.toggle("on",x===b));loadDetail();
+});
+scan();
+setInterval(scan,60000);
+setInterval(async()=>{ /* 15s BTC price refresh */
+  try{const{candles:cs}=await candles("BTC","5m");$("btcPrice").textContent="$"+fmt(cs[cs.length-1].c,0);}catch(e){}
+},15000);
+</script>
+</body>
+</html>
