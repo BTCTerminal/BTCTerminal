@@ -45,7 +45,7 @@ h1{font-size:25px;margin:0;letter-spacing:.2px}h1 .b{color:var(--org)}
 .g{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.04);border-radius:10px;padding:8px;min-width:0}
 .g .k{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .g .v{font-size:14px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}
-.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.lv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
 @media(max-width:430px){.lv{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
 .note{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.5}
 .pos{color:var(--grn)}.neg{color:var(--red)}.err{color:var(--red)}
@@ -62,8 +62,8 @@ h2.sec{font-size:19px;margin:22px 0 4px}
 .skel{height:120px;border-radius:18px;margin-bottom:12px;background:linear-gradient(100deg,#111 40%,#1d1e22 50%,#111 60%);background-size:200% 100%;animation:shim 1.2s infinite}
 @keyframes shim{to{background-position:-200% 0}}
 #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(8,8,10,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center}
-#tabbar .in{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:760px;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
-#tabbar button{background:none;border:0;color:var(--mut);font-size:11.5px;font-weight:700;padding:7px 2px 4px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .2s,transform .15s}
+#tabbar .in{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:760px;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+#tabbar button{font-size:10.5px;background:none;border:0;color:var(--mut);font-size:11.5px;font-weight:700;padding:7px 2px 4px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .2s,transform .15s}
 #tabbar button .ic{font-size:20px;line-height:1}
 #tabbar button.on{color:var(--org)}
 #tabbar button.on .ic{transform:translateY(-2px) scale(1.12);text-shadow:0 0 16px rgba(247,147,26,.6)}
@@ -81,6 +81,13 @@ h2.sec{font-size:19px;margin:22px 0 4px}
 .zbar i{position:absolute;top:0;bottom:0;left:50%;background:var(--org);border-radius:99px;transition:width .6s ease,left .6s ease}
 .zlab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut)}
 .refreshrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.btbig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.btbig .cell{text-align:center}.btbig .v{font-size:24px}
+table.bt{width:100%;border-collapse:collapse;font-size:13.5px}
+table.bt th,table.bt td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.bt th:first-child,table.bt td:first-child{text-align:left}
+table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.btasset{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .spin{animation:rot .8s linear infinite;display:inline-block}@keyframes rot{to{transform:rotate(360deg)}}
 </style>
 </head>
@@ -124,11 +131,22 @@ h2.sec{font-size:19px;margin:22px 0 4px}
   Backtest numbers are simulations on past real candles with costs — past ≠ future. Paper only, Mustafa khud approve/execute karta hai.</footer>
 </section>
 
+
+<section class="page" id="page-backtest">
+  <div class="status">Mustafa ki native POC + classic volume strategy ka <b>2021–2026 backtest</b> — asal Binance data par, har signal liya gaya, koi cherry-pick nahi.</div>
+  <div class="btasset filters" id="btAssets" style="padding:0">
+    <button data-a="BTCUSDT" class="on">BTC</button><button data-a="ETHUSDT">ETH</button>
+  </div>
+  <div id="btBody"></div>
+  <footer>Backtest = past simulation, future ki guarantee nahi. Mechanical rules har signal par lage — Mustafa ki manual discretion (wait, retest quality, news) is mein shamil nahi. Paper/research only.</footer>
+</section>
+
 <section class="page" id="page-more">
-  <div class="bsec"><h2>₿ MZ Terminal v1.2</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v1.3</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
-    <div class="rule"><span>3</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
+    <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
+    <div class="rule"><span>4</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
     <div class="rule"><span>✓</span><div>Real data only, source + PKT har jagah. No keys, no login, no auto-trading.</div></div>
   </div>
   <div class="bsec"><h2>Risk rules</h2>
@@ -153,12 +171,13 @@ h2.sec{font-size:19px;margin:22px 0 4px}
   <button data-tab="signals" class="on"><span class="ic">◉</span>Signals</button>
   <button data-tab="briefing"><span class="ic">▤</span>Briefing</button>
   <button data-tab="strategies"><span class="ic">⚖</span>Strategies</button>
+  <button data-tab="backtest"><span class="ic">↺</span>Backtest</button>
   <button data-tab="more"><span class="ic">₿</span>More</button>
 </div></nav>
 <script>
 "use strict";
 const COINS=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","NEAR","SUI","LTC","BCH","DOT","UNI","ATOM","FIL","ARB","OP","INJ","TAO"];
-let filter="ALL",signals=[],detailCoin=null,detailTF="5m",briefLoaded=false,stratLoaded=false;
+let filter="ALL",signals=[],detailCoin=null,detailTF="5m",briefLoaded=false,stratLoaded=false,btLoaded=false,btAsset="BTCUSDT";
 const $=id=>document.getElementById(id);
 const fmt=(n,d)=>{if(!isFinite(n))return"—";const a=Math.abs(n);const dec=d!==undefined?d:(a>=1000?1:a>=100?2:a>=1?3:5);return n.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});};
 const pkt=ts=>new Date(ts).toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi",hour12:false});
@@ -167,13 +186,14 @@ const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 setInterval(()=>{$("clock").textContent=pkt(Date.now());},1000);$("clock").textContent=pkt(Date.now());
 setTimeout(()=>$("splash").classList.add("gone"),950);
 $("splash").addEventListener("click",()=>$("splash").classList.add("gone"));
-const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",more:"MZ Terminal · ek app, sab kuch"};
+const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",more:"MZ Terminal · ek app, sab kuch"};
 document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("#tabbar button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+b.dataset.tab));
   $("pageSub").textContent=SUBS[b.dataset.tab];window.scrollTo({top:0,behavior:"smooth"});
   if(b.dataset.tab==="briefing"&&!briefLoaded)loadBriefing();
   if(b.dataset.tab==="strategies"&&!stratLoaded)loadStrategies();
+  if(b.dataset.tab==="backtest"&&!btLoaded)loadBacktest();
 });
 async function fetchJSON(url,ms=9000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json();}finally{clearTimeout(t);}}
@@ -491,6 +511,61 @@ async function loadStrategies(){
   }
 }
 $("stratRefresh").onclick=loadStrategies;
+
+/* ---------- BACKTEST 2021-2026 (precomputed, real Binance data) ---------- */
+const BT={"generatedAt":"2026-12-23T10:05:40.378777+00:00","period":"2021-01-01 to 2026-12-23","source":"Binance spot public data (data-api.binance.vision), 15m candles","method":"POC 24h rolling (96x15m), dist<=0.8%, spike>=1.8x, OBV>EMA20 confirm, 1H trend filter, entry next open, SL beyond POC, TP1 1.5R book 75%, TP2 2.5R, SL-first same candle, max hold 24h, fees 0.05%/side, one position at a time","assets":{"BTCUSDT":{"trades":2267,"wins":906,"losses":1361,"winRate":40.0,"netR":-241.24,"profitFactor":0.83,"maxDrawdownR":253.72,"avgWinR":1.278,"avgLossR":-1.028,"expectancyR":-0.106,"years":{"2021":{"trades":259,"wins":87,"losses":172,"winRate":33.6,"netR":-63.39},"2022":{"trades":364,"wins":145,"losses":219,"winRate":39.8,"netR":-36.29},"2023":{"trades":410,"wins":155,"losses":255,"winRate":37.8,"netR":-62.59},"2024":{"trades":406,"wins":166,"losses":240,"winRate":40.9,"netR":-26.44},"2025":{"trades":398,"wins":163,"losses":235,"winRate":41.0,"netR":-36.28},"2026":{"trades":430,"wins":190,"losses":240,"winRate":44.2,"netR":-16.25}},"long":{"trades":1065,"wins":420,"losses":645,"winRate":39.4,"netR":-139.46},"short":{"trades":1202,"wins":486,"losses":716,"winRate":40.4,"netR":-101.78},"outcomes":{"TP2":481,"SL":1204,"TP1+SL":139,"TIME":261,"TP1+TIME":182},"equityCurve":[[1609965000000,1.69],[1614243600000,-3.13],[1616239800000,-6.84],[1617465600000,-12.31],[1618653600000,-12.01],[1621181700000,-11.55],[1623866400000,-17.53],[1625334300000,-10.9],[1626688800000,-19.06],[1628373600000,-17.83],[1629820800000,-24.75],[1630910700000,-30.44],[1631943900000,-41.36],[1633418100000,-40.38],[1635168600000,-45.9],[1636279200000,-47.34],[1637422200000,-45.77],[1638509400000,-56.71],[1640178000000,-61.23],[1641524400000,-64.51],[1642392900000,-72.8],[1643807700000,-73.49],[1645089300000,-80.85],[1646607600000,-85.6],[1647243900000,-90.92],[1648414800000,-88.22],[1649379600000,-91.62],[1650204900000,-102.09],[1651431600000,-97.06],[1653030000000,-93.64],[1653940800000,-94.53],[1654767000000,-98.94],[1656684000000,-87.09],[1658028600000,-86.11],[1659447000000,-91.17],[1661022900000,-92.12],[1662191100000,-89.35],[1663657200000,-99.34],[1665123300000,-102.25],[1666209600000,-98.31],[1667384100000,-101.96],[1669047300000,-90.66],[1669981500000,-92.38],[1671006600000,-95.61],[1672020900000,-97.75],[1673192700000,-100.2],[1674596700000,-101.15],[1675693800000,-101.84],[1676825100000,-106.82],[1678068900000,-113.4],[1679819400000,-113.14],[1681023600000,-113.76],[1682006400000,-114.93],[1682948700000,-121.22],[1684025100000,-119.34],[1684979100000,-120.5],[1685821500000,-122.17],[1687004100000,-122.02],[1687913100000,-124.91],[1688864400000,-124.87],[1689962400000,-123.56],[1691071200000,-128.8],[1692126900000,-134.93],[1693264500000,-134.08],[1694385000000,-140.62],[1695218400000,-142.88],[1696087800000,-148.77],[1697094000000,-156.57],[1698225300000,-144.39],[1699247700000,-154.83],[1700226900000,-158.96],[1701147600000,-163.4],[1702364400000,-158.67],[1703323800000,-164.45],[1704400200000,-164.04],[1705344300000,-161.48],[1706255100000,-163.56],[1707299100000,-174.33],[1708157700000,-178.05],[1709356500000,-181.63],[1710532800000,-173.58],[1712329200000,-168.56],[1713883500000,-170.21],[1714899600000,-174.36],[1715760900000,-176.12],[1716634800000,-177.94],[1717675200000,-180.55],[1718672400000,-187.55],[1719842400000,-182.2],[1720968300000,-172.14],[1721808900000,-177.8],[1722951000000,-182.93],[1724161500000,-188.49],[1725407100000,-184.96],[1726228800000,-189.29],[1727342100000,-191.23],[1728308700000,-193.54],[1729350900000,-195.66],[1730465100000,-193.09],[1731572100000,-187.0],[1732946400000,-182.27],[1733904900000,-186.94],[1734917400000,-185.57],[1735829100000,-189.54],[1736768700000,-194.49],[1738339200000,-196.98],[1739553300000,-197.23],[1740708900000,-192.58],[1742391900000,-184.04],[1743372900000,-188.9],[1744639200000,-186.14],[1745889300000,-181.63],[1746719100000,-177.4],[1747985400000,-174.67],[1749046500000,-180.16],[1750119300000,-180.93],[1751291100000,-181.41],[1752452100000,-182.21],[1753333200000,-192.5],[1754595000000,-195.01],[1755576900000,-198.13],[1756819800000,-197.8],[1757885400000,-203.02],[1758763800000,-206.02],[1759804200000,-204.72],[1760679900000,-209.46],[1761762600000,-214.91],[1762875000000,-213.79],[1764079200000,-214.76],[1765008900000,-215.36],[1766065500000,-220.97],[1767082500000,-223.74],[1768110300000,-221.1],[1769178600000,-219.67],[1770219900000,-214.41],[1771422300000,-214.19],[1772425800000,-208.52],[1773323100000,-209.46],[1774328400000,-210.39],[1775251800000,-207.75],[1776259800000,-205.61],[1777015800000,-210.51],[1778022000000,-209.6],[1778774400000,-211.02],[1779718500000,-214.54],[1780718400000,-213.74],[1781713800000,-215.48],[1782652500000,-221.28],[1783471500000,-223.66],[1784506500000,-226.69],[1785580200000,-227.64],[1786460400000,-236.75],[1787617800000,-237.22],[1788736500000,-235.72],[1789722000000,-231.78],[1790343000000,-236.24],[1791457200000,-233.75],[1792454400000,-239.19],[1793447100000,-241.85],[1794475800000,-248.81],[1795439700000,-242.48],[1797172200000,-241.8],[1797861600000,-241.24]],"candles":209443},"ETHUSDT":{"trades":2207,"wins":935,"losses":1272,"winRate":42.4,"netR":-118.51,"profitFactor":0.91,"maxDrawdownR":174.87,"avgWinR":1.326,"avgLossR":-1.068,"expectancyR":-0.054,"years":{"2021":{"trades":222,"wins":103,"losses":119,"winRate":46.4,"netR":20.46},"2022":{"trades":343,"wins":147,"losses":196,"winRate":42.9,"netR":-7.57},"2023":{"trades":433,"wins":180,"losses":253,"winRate":41.6,"netR":-40.18},"2024":{"trades":401,"wins":165,"losses":236,"winRate":41.1,"netR":-39.39},"2025":{"trades":380,"wins":155,"losses":225,"winRate":40.8,"netR":-36.57},"2026":{"trades":428,"wins":185,"losses":243,"winRate":43.2,"netR":-15.26}},"long":{"trades":1023,"wins":425,"losses":598,"winRate":41.5,"netR":-72.91},"short":{"trades":1184,"wins":510,"losses":674,"winRate":43.1,"netR":-45.6},"outcomes":{"SL":1208,"TP2":552,"TP1+SL":168,"TP1+TIME":144,"TIME":135},"equityCurve":[[1609574400000,-1.11],[1613213100000,-7.62],[1616084100000,-11.62],[1617630300000,-0.35],[1619471700000,3.95],[1622765700000,0.99],[1625616900000,5.48],[1627460100000,7.74],[1629047700000,9.61],[1630285200000,9.97],[1632049200000,16.08],[1633773600000,17.47],[1635058800000,26.5],[1636228800000,27.34],[1637146800000,25.37],[1638716400000,27.83],[1639962900000,24.53],[1640936700000,20.46],[1642251600000,26.96],[1643555700000,20.88],[1644729300000,14.89],[1646498700000,14.13],[1647298800000,7.27],[1648259100000,0.54],[1649102400000,3.14],[1650182400000,7.51],[1651158000000,2.85],[1652276700000,5.19],[1654092900000,10.34],[1655451000000,17.12],[1657367100000,21.58],[1659186000000,14.94],[1660659300000,11.8],[1662273900000,20.44],[1663941600000,18.69],[1664958600000,20.88],[1665979200000,28.08],[1666840500000,27.71],[1667691900000,20.86],[1668755700000,24.51],[1669680900000,20.36],[1670491800000,21.0],[1671389100000,21.84],[1672152300000,14.09],[1673190900000,15.81],[1673965800000,16.03],[1674997200000,13.33],[1676218500000,9.34],[1677246300000,13.53],[1678201200000,11.4],[1679495400000,11.02],[1680545700000,12.3],[1681544700000,13.15],[1682235000000,18.37],[1683095400000,17.24],[1683809100000,18.14],[1684742400000,9.19],[1685638800000,4.52],[1686365100000,1.34],[1687179600000,-3.14],[1688022900000,-2.16],[1689060600000,-0.79],[1689966900000,-2.64],[1690817400000,-6.5],[1691913600000,-15.69],[1692774000000,-13.85],[1693840500000,-22.27],[1694908800000,-22.64],[1695862800000,-23.28],[1696692600000,-28.32],[1697853600000,-28.42],[1698818400000,-28.89],[1699461000000,-30.73],[1700752500000,-33.64],[1701542700000,-32.01],[1702387800000,-29.86],[1703278800000,-26.94],[1704275100000,-28.95],[1705394700000,-30.36],[1706195700000,-31.62],[1706919300000,-40.36],[1707597000000,-48.83],[1708633800000,-47.17],[1710252000000,-48.48],[1711547100000,-39.26],[1712488500000,-38.45],[1713748500000,-44.53],[1714616100000,-46.48],[1715352300000,-43.32],[1716487200000,-46.44],[1717159500000,-50.77],[1718001900000,-61.32],[1719153900000,-65.15],[1719929700000,-61.65],[1721056500000,-50.52],[1721575800000,-63.62],[1722265200000,-66.49],[1724025600000,-61.18],[1725200100000,-62.59],[1726182000000,-62.39],[1727052300000,-57.45],[1728156600000,-50.57],[1728659700000,-52.15],[1729776600000,-50.03],[1730682900000,-49.71],[1732104000000,-58.21],[1733365800000,-59.84],[1735050600000,-60.54],[1736108100000,-67.18],[1737418500000,-65.26],[1738180800000,-68.61],[1739731500000,-63.54],[1741768200000,-62.51],[1742697900000,-62.7],[1743608700000,-61.51],[1744902000000,-70.26],[1746108000000,-70.95],[1747056600000,-75.08],[1748274300000,-77.31],[1749132000000,-84.26],[1750347900000,-83.79],[1751346000000,-82.74],[1752583500000,-80.15],[1753887600000,-78.21],[1754975700000,-76.3],[1755956700000,-80.16],[1757264400000,-78.64],[1757910600000,-79.85],[1758640500000,-82.97],[1759239900000,-82.47],[1760019300000,-87.5],[1761408000000,-91.78],[1762437600000,-88.44],[1763297100000,-90.76],[1764490500000,-91.99],[1765705500000,-92.05],[1766564100000,-100.24],[1767345300000,-101.18],[1768313700000,-98.93],[1769312700000,-96.98],[1770821100000,-92.91],[1771930800000,-94.05],[1773155700000,-96.86],[1774166400000,-94.79],[1775314800000,-97.27],[1776087000000,-101.38],[1776775500000,-104.39],[1777634100000,-103.07],[1778346900000,-108.57],[1779359400000,-109.15],[1780118100000,-113.5],[1781198100000,-115.01],[1782058500000,-113.12],[1782805500000,-119.06],[1783576800000,-118.15],[1784506500000,-119.99],[1785238200000,-121.71],[1785863700000,-131.18],[1786463100000,-137.76],[1787518800000,-142.32],[1788611400000,-136.7],[1789403400000,-139.0],[1790328600000,-135.13],[1791208800000,-138.94],[1792010700000,-134.78],[1792964700000,-134.32],[1793953800000,-133.68],[1794842100000,-132.1],[1795918500000,-127.0],[1797089400000,-122.4],[1797952500000,-118.51]],"candles":209443}}};
+function loadBacktest(){btLoaded=true;renderBacktest();}
+$("btAssets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;btAsset=b.dataset.a;
+  document.querySelectorAll("#btAssets button").forEach(x=>x.classList.toggle("on",x===b));renderBacktest();});
+function renderBacktest(){
+  const a=BT.assets[btAsset];if(!a)return;
+  const sign=v=>(v>0?"+":"")+v;
+  const years=Object.keys(a.years).map(y=>{const r=a.years[y];
+    return`<tr><td><b>${y}</b></td><td>${r.trades}</td><td class="pos">${r.wins}</td><td class="neg">${r.losses}</td><td>${r.winRate}%</td><td class="${r.netR>=0?"pos":"neg"}"><b>${sign(r.netR)}R</b></td></tr>`;}).join("");
+  $("btBody").innerHTML=`
+  <div class="verdict"><b style="color:var(--org)">📊 ${btAsset.replace("USDT","")} · 2021–2026 RESULT</b><br>
+  ${a.trades.toLocaleString()} trades mein <b class="pos">${a.wins.toLocaleString()} kamyab</b>, <b class="neg">${a.losses.toLocaleString()} fail</b> — win rate <b>${a.winRate}%</b>, net <b class="${a.netR>=0?"pos":"neg"}">${sign(a.netR)}R</b>.
+  ${a.netR<0?"Sach ye hai: har signal mechanical tareeqe se lene par ye strategy is period mein paisa nahi banati. Mustafa ki manual wait/retest discretion is test mein nahi hai — wahi asal edge ho sakta hai, lekin number yahi hai, chhupaya nahi.":""}</div>
+  <div class="btbig">
+    <div class="cell"><div class="k">Kamyab ✓</div><div class="v pos">${a.wins.toLocaleString()}</div></div>
+    <div class="cell"><div class="k">Fail ✕</div><div class="v neg">${a.losses.toLocaleString()}</div></div>
+    <div class="cell"><div class="k">Win rate</div><div class="v">${a.winRate}%</div></div>
+    <div class="cell"><div class="k">Net result</div><div class="v ${a.netR>=0?"pos":"neg"}">${sign(a.netR)}R</div></div>
+    <div class="cell"><div class="k">Profit factor</div><div class="v">${a.profitFactor}</div></div>
+    <div class="cell"><div class="k">Max drawdown</div><div class="v neg">-${a.maxDrawdownR}R</div></div>
+    <div class="cell"><div class="k">Avg win</div><div class="v pos">+${a.avgWinR}R</div></div>
+    <div class="cell"><div class="k">Avg loss</div><div class="v neg">${a.avgLossR}R</div></div>
+    <div class="cell"><div class="k">Per trade</div><div class="v ${a.expectancyR>=0?"pos":"neg"}">${sign(a.expectancyR)}R</div></div>
+  </div>
+  <h3>Equity curve · cumulative R (2021 → 2026)</h3>
+  <canvas id="btChart" height="160"></canvas>
+  <div class="status">R = ek trade ka risk. 1R risk par +2R matlab risk ka dugna munafa. Fees shamil hain.</div>
+  <div class="bsec"><h2>📅 Saal dar saal</h2><div style="overflow-x:auto"><table class="bt">
+    <tr><th>Saal</th><th>Trades</th><th>Win</th><th>Fail</th><th>Win%</th><th>Net</th></tr>${years}</table></div></div>
+  <div class="bsec"><h2>↕ Long vs Short</h2><div style="overflow-x:auto"><table class="bt">
+    <tr><th>Side</th><th>Trades</th><th>Win</th><th>Fail</th><th>Win%</th><th>Net</th></tr>
+    <tr><td><b class="pos">Long</b></td><td>${a.long.trades}</td><td>${a.long.wins}</td><td>${a.long.losses}</td><td>${a.long.winRate}%</td><td class="${a.long.netR>=0?"pos":"neg"}"><b>${sign(a.long.netR)}R</b></td></tr>
+    <tr><td><b class="neg">Short</b></td><td>${a.short.trades}</td><td>${a.short.wins}</td><td>${a.short.losses}</td><td>${a.short.winRate}%</td><td class="${a.short.netR>=0?"pos":"neg"}"><b>${sign(a.short.netR)}R</b></td></tr>
+  </table></div>
+  <div class="note">Outcomes: ${Object.entries(a.outcomes).map(([k,v])=>k+" "+v).join(" · ")}</div></div>
+  <div class="bsec"><h2>🔬 Tareeqa (methodology)</h2>
+    <div class="rule"><span>•</span><div>Data: <b>Binance spot 15m candles</b>, 1 Jan 2021 – 23 Dec 2026, ${a.candles.toLocaleString()} candles. 5m ki 6 saal history bohat bari hai, is liye 15m use hua — POC window wahi 24 ghante (96×15m = app ke 288×5m ke barabar).</div></div>
+    <div class="rule"><span>•</span><div>Signal: price POC ke 0.8% andar + volume spike ≥1.8× + OBV vs EMA20 confirm + 1H trend filter. Entry agli candle open — look-ahead nahi.</div></div>
+    <div class="rule"><span>•</span><div>SL POC ke doosri taraf, TP1 1.5R par 75% book, TP2 2.5R. Ek candle mein SL+TP dono hon to SL pehle mana (sakht hisaab). Max hold 24 ghante, ek waqt mein ek position.</div></div>
+    <div class="rule"><span>•</span><div>Fees 0.05% har side shamil. Slippage alag se nahi — asal result is se thoda bura ho sakta hai.</div></div>
+    <div class="rule"><span>⚠</span><div>Ye <b>mechanical</b> test hai: har signal liya. Mustafa asal mein wait karta hai, retest dekhta hai, news dekhta hai — wo discretion number mein nahi. Past performance future ki guarantee nahi.</div></div>
+  </div>`;
+  const cv=$("btChart"),{ctx,w,h}=setupCanvas(cv,160),pts=a.equityCurve;
+  const mx=Math.max(...pts.map(p=>p[1]),0),mn=Math.min(...pts.map(p=>p[1]),0);
+  const y=v=>12+(mx-v)/((mx-mn)||1)*(h-28),x=i=>i/(pts.length-1)*w;
+  ctx.strokeStyle="#3a3d44";ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(0,y(0));ctx.lineTo(w,y(0));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#9aa0a8";ctx.font="11px system-ui";ctx.fillText("0R",6,y(0)-5);
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(x(i),y(p[1])):ctx.moveTo(x(i),y(p[1])));
+  ctx.strokeStyle=a.netR>=0?"#22c55e":"#ef4444";ctx.lineWidth=2;ctx.stroke();ctx.lineWidth=1;
+  ctx.fillStyle="#f6f6f3";ctx.fillText("2021",6,h-6);
+  const end="2026 · "+sign(a.netR)+"R";ctx.fillText(end,w-ctx.measureText(end).width-6,h-6);
+}
+
 btcPriceFast();
 scan().catch(()=>setTimeout(scan,4000));
 setInterval(scan,60000);
