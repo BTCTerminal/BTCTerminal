@@ -103,6 +103,7 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
   <div class="cell"><div class="k">BTC funding</div><div class="v" id="btcFund">—</div></div>
   <div class="cell"><div class="k">Setups live</div><div class="v" id="liveCount">—</div></div>
 </div>
+<div class="status" id="autoStatus" style="margin:2px 0 0">↻ Auto-refresh on — app khulte hi data fresh</div>
 
 <section class="page on" id="page-signals">
   <div class="status" id="status">Loading real market data…</div>
@@ -142,11 +143,12 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
 </section>
 
 <section class="page" id="page-more">
-  <div class="bsec"><h2>₿ MZ Terminal v1.3</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v1.4</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
     <div class="rule"><span>4</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
+    <div class="rule"><span>↻</span><div><b>Auto-refresh</b> — app dobara kholo ya wapas ao, data khud fresh ho jata hai. Manual refresh ki zaroorat nahi.</div></div>
     <div class="rule"><span>✓</span><div>Real data only, source + PKT har jagah. No keys, no login, no auto-trading.</div></div>
   </div>
   <div class="bsec"><h2>Risk rules</h2>
@@ -177,7 +179,11 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
 <script>
 "use strict";
 const COINS=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","NEAR","SUI","LTC","BCH","DOT","UNI","ATOM","FIL","ARB","OP","INJ","TAO"];
-let filter="ALL",signals=[],detailCoin=null,detailTF="5m",briefLoaded=false,stratLoaded=false,btLoaded=false,btAsset="BTCUSDT";
+let filter="ALL",signals=[],detailCoin=null,detailTF="5m",briefLoaded=false,stratLoaded=false,btLoaded=false,btAsset="BTCUSDT",activeTab="signals";
+const lastAt={signals:0,briefing:0,strategies:0,price:0};let briefEdition="";const busy={};
+const cacheGet=k=>{try{const v=localStorage.getItem("mz14_"+k);return v?JSON.parse(v):null;}catch(e){return null;}};
+const cacheSet=(k,v)=>{try{localStorage.setItem("mz14_"+k,JSON.stringify(v));}catch(e){}};
+function autoNote(msg){const el=$("autoStatus");if(el)el.textContent=msg;}
 const $=id=>document.getElementById(id);
 const fmt=(n,d)=>{if(!isFinite(n))return"—";const a=Math.abs(n);const dec=d!==undefined?d:(a>=1000?1:a>=100?2:a>=1?3:5);return n.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});};
 const pkt=ts=>new Date(ts).toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi",hour12:false});
@@ -190,10 +196,8 @@ const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily brie
 document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("#tabbar button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+b.dataset.tab));
-  $("pageSub").textContent=SUBS[b.dataset.tab];window.scrollTo({top:0,behavior:"smooth"});
-  if(b.dataset.tab==="briefing"&&!briefLoaded)loadBriefing();
-  if(b.dataset.tab==="strategies"&&!stratLoaded)loadStrategies();
-  if(b.dataset.tab==="backtest"&&!btLoaded)loadBacktest();
+  $("pageSub").textContent=SUBS[b.dataset.tab];activeTab=b.dataset.tab;window.scrollTo({top:0,behavior:"smooth"});
+  refreshTab(activeTab,false);
 });
 async function fetchJSON(url,ms=9000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json();}finally{clearTimeout(t);}}
@@ -217,10 +221,23 @@ async function candles(coin,tf,force){
     }}
   candleCache[key]=out;return out;
 }
-async function funding(coin){const j=await fetchJSON(`https://www.okx.com/api/v5/public/funding-rate?instId=${coin}-USDT-SWAP`,7000);return +j.data[0].fundingRate;}
+async function funding(coin){
+  try{const j=await fetchJSON(`https://api.bitget.com/api/v2/mix/market/current-fund-rate?symbol=${coin}USDT&productType=USDT-FUTURES`,6000);
+    const f=+j.data[0].fundingRate;if(isFinite(f))return{f,src:"Bitget"};}catch(e){}
+  try{const j=await fetchJSON(`https://api.gateio.ws/api/v4/futures/usdt/contracts/${coin}_USDT`,6000);
+    const f=+j.funding_rate_indicative;if(isFinite(f))return{f,src:"Gate"};}catch(e){}
+  const j=await fetchJSON(`https://www.okx.com/api/v5/public/funding-rate?instId=${coin}-USDT-SWAP`,6000);
+  return{f:+j.data[0].fundingRate,src:"OKX"};}
+async function loadFunding(){
+  try{const{f,src}=await funding("BTC");$("btcFund").textContent=(f*100).toFixed(4)+"%";
+    $("btcFund").title="source "+src;cacheSet("fund",{f,src,at:Date.now()});}
+  catch(e){const c=cacheGet("fund");
+    if(c)$("btcFund").textContent=(c.f*100).toFixed(4)+"% · "+pkt(c.at);
+    else $("btcFund").textContent="no data";}}
 async function btcPriceFast(){
-  try{const j=await fetchJSON("https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT",6000);$("btcPrice").textContent="$"+fmt(+j.price,0);return;}catch(e){}
-  try{const j=await fetchJSON("https://api.gateio.ws/api/v4/spot/tickers?currency_pair=BTC_USDT",6000);$("btcPrice").textContent="$"+fmt(+j[0].last,0);}catch(e){}
+  const show=v=>{$("btcPrice").textContent="$"+fmt(v,0);lastAt.price=Date.now();cacheSet("btc",{v,at:Date.now()});};
+  try{const j=await fetchJSON("https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT",6000);show(+j.price);return;}catch(e){}
+  try{const j=await fetchJSON("https://api.gateio.ws/api/v4/spot/tickers?currency_pair=BTC_USDT",6000);show(+j[0].last);}catch(e){}
 }
 function pocVA(cs){const lo=Math.min(...cs.map(c=>c.l)),hi=Math.max(...cs.map(c=>c.h)),rows=48,step=(hi-lo)/rows||1;
   const buckets=new Array(rows).fill(0);
@@ -255,6 +272,9 @@ function analyse(coin,c5,c1h,src){
     counter:(side==="LONG"&&trend1h==="DOWN")||(side==="SHORT"&&trend1h==="UP"),src};
 }
 async function scan(){
+  if(busy.signals)return;busy.signals=true;
+  try{await scanInner();}finally{busy.signals=false;}}
+async function scanInner(){
   const out=[];let srcs=new Set(),fails=0;
   await Promise.all(COINS.map(async coin=>{try{
     const[a,b]=await Promise.all([candles(coin,"5m",true),candles(coin,"1H",true)]);
@@ -263,10 +283,11 @@ async function scan(){
   scan._r=false;signals=out.sort((x,y)=>y.score-x.score);
   const btc=signals.find(s=>s.coin==="BTC");if(btc)$("btcPrice").textContent="$"+fmt(btc.price,0);
   $("liveCount").textContent=signals.filter(s=>s.side!=="WAIT").length+" / "+signals.length;
-  $("status").innerHTML=`Source: <b>${esc([...srcs].join(" + ")||"unavailable")}</b> · updated ${pkt(Date.now())} PKT · next scan 60s`+
+  lastAt.signals=Date.now();cacheSet("signals",{at:lastAt.signals,list:signals});
+  $("status").innerHTML=`Source: <b>${esc([...srcs].join(" + ")||"unavailable")}</b> · updated ${pkt(Date.now())} PKT · auto-refresh on`+
     (fails?` · <span class="err">${fails} coin(s) data unavailable</span>`:"");
   render();
-  funding("BTC").then(f=>{$("btcFund").textContent=(f*100).toFixed(4)+"%";}).catch(()=>{$("btcFund").textContent="no data";});
+  loadFunding();
 }
 function cardHTML(s,i){
   const note=s.side==="WAIT"?(Math.abs(s.dist)>0.8?`Price ${Math.abs(s.dist).toFixed(2)}% away from POC — wait, do not chase.`
@@ -350,10 +371,16 @@ $("tfBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!
   document.querySelectorAll("#tfBtns button").forEach(x=>x.classList.toggle("on",x===b));loadDetail();});
 /* ---------- BRIEFING ---------- */
 async function loadBriefing(){
+  if(busy.briefing)return;busy.briefing=true;
+  try{await loadBriefingInner();}finally{busy.briefing=false;}}
+async function loadBriefingInner(){
   $("briefStatus").innerHTML=`<span class="spin">↻</span> Fresh edition la raha hun…`;
   try{
     const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/briefing.json?t="+Date.now(),12000);
-    briefLoaded=true;
+    briefLoaded=true;lastAt.briefing=Date.now();
+    const newEd=briefEdition&&d.dateLabel&&d.dateLabel!==briefEdition;briefEdition=d.dateLabel||briefEdition;
+    cacheSet("briefing",{at:lastAt.briefing,d});
+    if(newEd)autoNote("↻ Nayi briefing edition aa gayi — "+pkt(Date.now())+" PKT");
     $("briefStatus").innerHTML=`Edition: <b>${esc(d.dateLabel||"")}</b> · fetched ${pkt(Date.now())} PKT`;
     let html=`<div class="verdict"><b style="color:var(--org)">🧭 VERDICT</b><br>${bold(d.verdict||"")}</div>`;
     html+=`<h3>BTC last 24h · real candles</h3><canvas id="briefChart" height="130"></canvas><div class="status" id="briefChartNote"></div>`;
@@ -390,7 +417,7 @@ async function loadBriefing(){
     if(Array.isArray(d.sources)&&d.sources.length)
       html+=`<div class="bsec"><h2>📎 Sources</h2><ul>${d.sources.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`;
     $("briefBody").innerHTML=html;
-    try{const{candles:cs,src}=await candles("BTC","15m",true);const show=cs.slice(-96);
+    try{const{candles:cs,src}=await candles("BTC","15m",Date.now()-lastAt.signals>55000);const show=cs.slice(-96);
       const{ctx,w,h}=setupCanvas($("briefChart"),130);
       const hi=Math.max(...show.map(c=>c.h)),lo=Math.min(...show.map(c=>c.l));
       const y=p=>10+(hi-p)/((hi-lo)||1)*(h-24);
@@ -403,7 +430,7 @@ async function loadBriefing(){
       $("briefChartNote").innerHTML=`BTC $${fmt(show[show.length-1].c,0)} · 24h <b class="${chg>=0?"pos":"neg"}">${chg>=0?"+":""}${chg.toFixed(2)}%</b> · source ${esc(src)} · ${pkt(Date.now())} PKT`;
     }catch(e){$("briefChartNote").textContent="BTC chart data unavailable right now — briefing text above is complete.";}
   }catch(e){
-    $("briefStatus").innerHTML=`<span class="err">Briefing fetch nahi hui (${pkt(Date.now())} PKT). Internet check karke Refresh dabao — purani edition fake nahi dikha raha.</span>`;
+    $("briefStatus").innerHTML=`<span class="err">Briefing fetch nahi hui (${pkt(Date.now())} PKT) — auto-refresh dobara try karega, purani edition fake nahi dikha raha.</span>`;
     if(!briefLoaded)$("briefBody").innerHTML=`<div class="bsec"><h2>Briefing unavailable</h2><div class="note">Daily edition 12:00 PKT par update hoti hai. Refresh se dobara try karo.</div></div>`;
   }
 }
@@ -439,11 +466,15 @@ function drawZ(id,z){
 }
 const PAIRS=[["BTC","ETH"],["ETH","SOL"],["SOL","AVAX"],["LINK","UNI"],["NEAR","SUI"],["ARB","OP"],["LTC","BCH"],["ADA","DOT"]];
 async function loadStrategies(){
+  if(busy.strategies)return;busy.strategies=true;
+  try{await loadStrategiesInner();}finally{busy.strategies=false;}}
+async function loadStrategiesInner(){
   $("stratStatus").innerHTML=`<span class="spin">↻</span> Real 15m candles par dono strategies scan ho rahi hain…`;
   try{
     const need=[...new Set([...PAIRS.flat(),"BTC","ETH","SOL","XRP","DOGE","LINK","AVAX","NEAR","SUI","UNI","ARB","OP"])];
     const data={};let src="Binance spot";
-    await Promise.all(need.map(async c=>{try{const r=await candles(c,"15m",true);data[c]=r.candles;src=r.src;}catch(e){}}));
+    const forceC=Date.now()-lastAt.strategies>55000;
+    await Promise.all(need.map(async c=>{try{const r=await candles(c,"15m",forceC);data[c]=r.candles;src=r.src;}catch(e){}}));
     if(!data.BTC)throw new Error("no data");
     stratLoaded=true;
     /* PAIRS */
@@ -504,9 +535,10 @@ async function loadStrategies(){
     if(pairRows[0])drawZ("zChartPairs",pairRows[0].zs);
     if(saRows[0])drawZ("zChartSA",saRows[0].zs);
     const setups=pairRows.filter(r=>r.state==="SETUP").length+saRows.filter(r=>r.state==="SETUP").length;
-    $("stratStatus").innerHTML=`Scan complete ${pkt(Date.now())} PKT · source <b>${esc(src)}</b> · <b>${setups}</b> paper setup(s) abhi. Paper/research only — 100% guarantee koi nahi.`;
+    lastAt.strategies=Date.now();
+    $("stratStatus").innerHTML=`Scan complete ${pkt(Date.now())} PKT · auto-refresh on · · source <b>${esc(src)}</b> · <b>${setups}</b> paper setup(s) abhi. Paper/research only — 100% guarantee koi nahi.`;
   }catch(e){
-    $("stratStatus").innerHTML=`<span class="err">Strategy data unavailable right now (${pkt(Date.now())} PKT). Refresh dabao — fake numbers nahi dikha raha.</span>`;
+    $("stratStatus").innerHTML=`<span class="err">Strategy data unavailable right now (${pkt(Date.now())} PKT) — auto-refresh dobara try karega, fake numbers nahi.</span>`;
     if(!stratLoaded)$("stratBody").innerHTML=`<div class="bsec"><h2>Data unavailable</h2><div class="note">Feed wapas ate hi Rescan se dono strategies live ho jayengi.</div></div>`;
   }
 }
@@ -566,11 +598,46 @@ function renderBacktest(){
   const end="2026 · "+sign(a.netR)+"R";ctx.fillText(end,w-ctx.measureText(end).width-6,h-6);
 }
 
-btcPriceFast();
-scan().catch(()=>setTimeout(scan,4000));
-setInterval(scan,60000);
-setInterval(btcPriceFast,15000);
-setInterval(()=>{if(briefLoaded)loadBriefing();},30*60000);
+/* ---------- AUTO-REFRESH + CACHE (v1.4) ---------- */
+function refreshTab(tab,force){
+  const stale=t=>force||Date.now()-(lastAt[t]||0)>60000;
+  if(tab==="signals"&&stale("signals"))scan().catch(()=>{});
+  if(tab==="briefing"&&(!briefLoaded||stale("briefing")))loadBriefing();
+  if(tab==="strategies"&&(!stratLoaded||stale("strategies")))loadStrategies();
+  if(tab==="backtest"&&!btLoaded)loadBacktest();
+}
+function onForeground(){
+  if(document.hidden)return;
+  autoNote("↻ Auto-refresh — data fresh ho raha hai "+pkt(Date.now())+" PKT");
+  btcPriceFast();loadFunding();
+  refreshTab(activeTab,false);
+  if(activeTab!=="briefing"&&briefLoaded&&Date.now()-lastAt.briefing>30*60000)loadBriefing();
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)onForeground();});
+window.addEventListener("focus",onForeground);
+window.addEventListener("pageshow",onForeground);
+window.addEventListener("online",()=>refreshTab(activeTab,true));
+/* intervals pause automatically when hidden (battery/data saving) */
+setInterval(()=>{if(!document.hidden)btcPriceFast();},15000);
+setInterval(()=>{if(!document.hidden&&activeTab==="signals")scan().catch(()=>{});},60000);
+setInterval(()=>{if(!document.hidden&&activeTab==="strategies"&&stratLoaded)loadStrategies();},120000);
+setInterval(()=>{if(!document.hidden&&briefLoaded)loadBriefing();},30*60000);
+/* instant paint from last-good cache, then fresh data in background */
+(function boot(){
+  const b=cacheGet("btc");if(b)$("btcPrice").textContent="$"+fmt(b.v,0);
+  const f=cacheGet("fund");if(f)$("btcFund").textContent=(f.f*100).toFixed(4)+"%";
+  const sg=cacheGet("signals");
+  if(sg&&Array.isArray(sg.list)&&sg.list.length){signals=sg.list;render();
+    $("liveCount").textContent=signals.filter(x=>x.side!=="WAIT").length+" / "+signals.length;
+    $("status").innerHTML="Last saved data "+pkt(sg.at)+" PKT — fresh scan chal raha hai…";}
+  const br=cacheGet("briefing");
+  if(br&&br.d){briefEdition=br.d.dateLabel||"";}
+  btcPriceFast();loadFunding();
+  scan().catch(()=>setTimeout(scan,4000));
+  /* briefing/strategies load lazily on first tab open or idle prefetch */
+  const idle=window.requestIdleCallback||(fn=>setTimeout(fn,2500));
+  idle(()=>{if(!document.hidden&&!briefLoaded)loadBriefing();});
+})();
 </script>
 </body>
 </html>
