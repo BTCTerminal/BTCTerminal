@@ -498,6 +498,7 @@ function cardHTML(s,i){
 }
 function render(){
   try{renderLocked();}catch(e){}
+  try{mzMigrateTaken();mzRepostTaken();mzCheckTakenAck();}catch(e){}
   try{mzPullNative();mzSyncNative();}catch(e){}
   const lockedCoins=new Set(mzLocked.map(L=>L.coin)); /* v2.6: locked coin analysing mein kabhi nahi, kisi direction mein nahi */
   const list=signals.filter(s=>!lockedCoins.has(s.coin)&&(filter==="ALL"||s.side===filter||(filter==="S70"&&s.score>=70)));
@@ -1116,10 +1117,40 @@ function mzFireLockEvents(events){
 }
 const pktDate=ts=>new Date(ts).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
 let mzTaken=cacheGet("takenSignals")||{};
+/* v2.8 PERMANENT FIX: taken payload queue persist hoti hai jab tak Muse ack na kare.
+   Notification dismiss ho jaye to bhi trade gum nahi hoga — har app open / scan par
+   non-dismissible notification dobara post hogi, ack file se confirm hone tak. */
+let mzTakenQueue=cacheGet("takenQueue");if(!Array.isArray(mzTakenQueue))mzTakenQueue=[];
+let mzTakenAcked=cacheGet("takenAcked")||{};
+function mzSaveTakenQueue(){cacheSet("takenQueue",mzTakenQueue);cacheSet("takenAcked",mzTakenAcked);cacheSet("takenSignals",mzTaken);}
+function mzQueueTaken(payload){
+  if(mzTakenAcked[payload.id])return;
+  if(!mzTakenQueue.find(x=>x.id===payload.id))mzTakenQueue.push(payload);
+  mzSaveTakenQueue();mzRepostTaken();}
+function mzRepostTaken(){
+  mzTakenQueue=mzTakenQueue.filter(x=>!mzTakenAcked[x.id]);mzSaveTakenQueue();
+  try{if(window.MZNative&&MZNative.repostTakenQueue){MZNative.repostTakenQueue(JSON.stringify(mzTakenQueue));return;}}catch(e){}
+  /* web fallback: har pending par ek notification (browser) */
+  mzTakenQueue.forEach(pl=>{if(window.__mzTakenNotified&&window.__mzTakenNotified[pl.id])return;(window.__mzTakenNotified=window.__mzTakenNotified||{})[pl.id]=1;try{mzNotify("⏳ MZ TRADE PENDING CONFIRM "+pl.coin+" "+pl.direction,
+    pl.coin+" "+pl.direction+" entry $"+fmt(pl.entry)+" TP1 $"+fmt(pl.tp1)+" SL $"+fmt(pl.sl)+" score "+pl.score+"\nMZ_TAKEN_JSON:"+JSON.stringify(pl),pl.coin);}catch(e){}});}
+async function mzCheckTakenAck(){
+  try{const r=await fetch("https://btcterminal.github.io/BTCTerminal/signals/taken-ack.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)return;const d=await r.json();const ids=Array.isArray(d)?d:(d.acked||[]);
+    let changed=false;ids.forEach(id=>{if(!mzTakenAcked[id]){mzTakenAcked[id]=Date.now();changed=true;}});
+    if(changed){mzTakenQueue=mzTakenQueue.filter(x=>!mzTakenAcked[x.id]);mzSaveTakenQueue();mzRepostTaken();try{renderLocked();}catch(e){}}
+  }catch(e){}}
+function mzMigrateTaken(){
+  /* purane taken (LTC jaisay gum-shuda) locked/history se payload bana kar dobara queue */
+  Object.keys(mzTaken).forEach(id=>{
+    if(mzTakenAcked[id]||mzTakenQueue.find(x=>x.id===id))return;
+    const L=mzLocked.find(x=>x.id===id)||mzLockHist.find(x=>x.id===id);
+    if(L)mzTakenQueue.push({type:"TAKEN",id:L.id,coin:L.coin,direction:L.direction,entry:L.entry,sl:L.sl,tp1:L.tp1,score:L.score,lockedAt:L.lockedAt,takenAt:mzTaken[id].takenAt||Date.now()});});
+  mzSaveTakenQueue();}
 function mzTakenHTML(L){
   const t=mzTaken[L.id];
-  if(t)return `<div class="takenbadge">✅ TRADE LIYA GAYA — Muse monitor kar raha hai<br>
-    <span style="font-weight:600;color:var(--mut)">Sirf TP1 target $${fmt(L.tp1)} · SL $${fmt(L.sl)} · liya ${pktDate(t.takenAt)} PKT · win/loss Sheet journal mein auto record hoga. Notification dismiss na karein jab tak Muse confirm na kare.</span></div>`;
+  if(t){const acked=!!mzTakenAcked[L.id];
+    return `<div class="takenbadge">${acked?"✅ TRADE LIYA GAYA — Muse ne confirm kar diya, monitor kar raha hai":"⏳ TRADE LIYA GAYA — Muse confirm pending hai"}<br>
+    <span style="font-weight:600;color:var(--mut)">Sirf TP1 target $${fmt(L.tp1)} · SL $${fmt(L.sl)} · liya ${pktDate(t.takenAt)} PKT · ${acked?"win/loss Sheet journal mein auto record hoga.":"payload phone par save hai, notification dismiss ho jaye to bhi dobara ayegi jab tak Muse confirm na kare — trade gum nahi hoga."}</span></div>`;}
   return `<div class="slidetrade" data-slide="${esc(L.id)}"><div class="stfill"></div>
     <div class="stlab">SLIDE TO TRADE — maine ye trade liya ➜</div><div class="stthumb">➜➜</div></div>
     <div class="note">Slide karne ka matlab: ye trade aap ne liya, Muse TP1/SL monitor karke journal + balance update karega. Slide na karein to ye sirf locked signal rahega, aapka trade nahi gina jayega.</div>`;
@@ -1128,10 +1159,9 @@ function mzConfirmTaken(L){
   if(mzTaken[L.id])return;
   const takenAt=Date.now();
   mzTaken[L.id]={takenAt,coin:L.coin,direction:L.direction};
-  cacheSet("takenSignals",mzTaken);
   const payload={type:"TAKEN",id:L.id,coin:L.coin,direction:L.direction,entry:L.entry,sl:L.sl,tp1:L.tp1,score:L.score,lockedAt:L.lockedAt,takenAt};
-  try{mzNotify("✅ MZ TRADE TAKEN "+L.coin+" "+L.direction,
-    L.coin+" "+L.direction+" entry $"+fmt(L.entry)+" TP1 $"+fmt(L.tp1)+" SL $"+fmt(L.sl)+" score "+L.score+" · Muse monitor kar raha hai, sirf TP1 target.\nMZ_TAKEN_JSON:"+JSON.stringify(payload),L.coin);}catch(e){}
+  mzQueueTaken(payload); /* persist + non-dismissible notification, ack tak dobara */
+  mzCheckTakenAck();
   try{if(MZ_ALERT.vibrate&&window.MZNative&&MZNative.vibrate)MZNative.vibrate();}catch(e){}
   renderLocked();
 }
@@ -1199,7 +1229,7 @@ function renderLocked(){
      <div class="score">score <b>${L.score}</b>/100</div></div></div>
      <div class="note">Entry $${fmt(L.entry)} · SL $${fmt(L.sl)} · TP1 $${fmt(L.tp1)}${L.tp1Hit?" (hit ✓)":""} · TP2 $${fmt(L.tp2)} · close $${fmt(L.closePrice)}<br>
      Locked ${pktDate(L.lockedAt)} PKT → closed ${pktDate(L.closedAt)} PKT · result fees ke baad${L.note?"<br>"+esc(L.note):""}</div>
-     ${mzTaken[L.id]?`<div class="takenbadge">${L.tp1Hit?"🏆 AAPKA TRADE: WIN (TP1 hit)":"🛑 AAPKA TRADE: LOSS (SL hit)"} — journal mein record ho gaya</div>`:""}
+     ${mzTaken[L.id]?`<div class="takenbadge">${L.tp1Hit?"🏆 AAPKA TRADE: WIN (TP1 hit)":"🛑 AAPKA TRADE: LOSS (SL hit)"} — ${mzTakenAcked[L.id]?"journal mein record ho gaya":"⏳ Muse confirm pending, payload save hai"}</div>`:""}
      <div class="refreshrow"><button class="dismiss" data-dismiss="${esc(L.id)}">✕ History se hatao</button></div></div>`;}).join("");
   hb.querySelectorAll("[data-dismiss]").forEach(b=>b.onclick=()=>{
     mzLockHist=mzLockHist.filter(x=>x.id!==b.dataset.dismiss);mzSaveLocks();renderLocked();});
@@ -1453,7 +1483,7 @@ function refreshTab(tab,force){
 }
 function onForeground(){
   if(document.hidden)return;
-  try{mzPullNative();}catch(e){}
+  try{mzPullNative();mzMigrateTaken();mzRepostTaken();mzCheckTakenAck();}catch(e){}
   autoNote("↻ Auto-refresh — data fresh ho raha hai "+pkt(Date.now())+" PKT");
   btcPriceFast();loadFunding();
   refreshTab(activeTab,false);
