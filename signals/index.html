@@ -215,7 +215,7 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
     <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote">🌙 <b>Background scan (APK v2.4):</b> app band ho, phone lock ho — halka scan har <b>3 minute</b> chalta rahega aur signal par MZ voice alert bolegi. Upar notification mein "MZ Terminal scan chal raha hai" dikhega, yehi saboot hai ke service zinda hai. Battery sach: bilkul zero nahi, lekin bohat halki — sirf chand second network har scan mein, GPS bilkul nahi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote">🌙 <b>Background scan (APK v2.5):</b> app band ho, phone lock ho — halka scan har <b>3 minute</b> chalta rahega aur signal par MZ voice alert bolegi. Upar notification mein "MZ Terminal scan chal raha hai" dikhega, yehi saboot hai ke service zinda hai. Battery sach: bilkul zero nahi, lekin bohat halki — sirf chand second network har scan mein, GPS bilkul nahi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
   <div class="bsec"><h2>📱 App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi. Settings phone par save rehti hain.</div>
     <div id="sectionSwitches"></div>
@@ -931,14 +931,34 @@ function mzLockResultR(lock,outcome){
   const risk=Math.abs(lock.entry-lock.sl)||1e-9;
   const feeR=2*0.0005*lock.entry/risk; /* taker 0.05%/side, labelled */
   let gross;
-  if(outcome==="TP2")gross=0.75*1.5+0.25*2.5;
+  if(outcome==="TP1")gross=1.5; /* v2.5 Mustafa rule: sirf TP1, hit = full close WIN */
+  else if(outcome==="TP2")gross=0.75*1.5+0.25*2.5;
   else if(lock.tp1Hit)gross=0.75*1.5+0.25*(-1);
   else gross=-1;
   return Math.round((gross-feeR)*100)/100;}
 function mzApplyLocks(state,list,now){
-  const active=JSON.parse(JSON.stringify(state.active||[]));
+  let active=JSON.parse(JSON.stringify(state.active||[]));
   const history=JSON.parse(JSON.stringify(state.history||[]));
   const events=[];const priceOf={};
+  /* v2.5 migration: ek coin par LONG+SHORT dono locked = bug. Pehla
+     (earlier lockedAt, tie par higher score) rakho, opposite duplicate
+     history mein INVALIDATED note ke saath bhejo — kabhi dobara nahi. */
+  {const byCoin={};
+   for(const L of active)(byCoin[L.coin]=byCoin[L.coin]||[]).push(L);
+   const keep=[];
+   for(const coin in byCoin){
+     const arr=byCoin[coin].sort((x,y)=>(x.lockedAt-y.lockedAt)||(y.score-x.score));
+     keep.push(arr[0]);
+     for(let i=1;i<arr.length;i++){
+       const dup=arr[i];
+       if(dup.direction!==arr[0].direction){
+         dup.status="INVALIDATED";dup.closedAt=now;dup.closePrice=dup.lastPrice||dup.entry;
+         dup.resultR=0;dup.note="Opposite lock bug fix v2.5 — pehla "+arr[0].direction+" lock active tha, ye duplicate hataya gaya";
+         history.unshift(dup);events.push({type:"INVALIDATED",lock:dup});
+       }else keep.push(dup);
+     }
+   }
+   active=keep;}
   for(const s of list)priceOf[s.coin]=s.price;
   /* 1) existing locked track karo — TP/SL hit par history, warna ACTIVE rehta hai */
   for(let i=active.length-1;i>=0;i--){
@@ -948,23 +968,26 @@ function mzApplyLocks(state,list,now){
     const hitTP2=dir>0?price>=L.tp2:price<=L.tp2;
     const hitTP1=dir>0?price>=L.tp1:price<=L.tp1;
     const hitSL=dir>0?price<=L.sl:price>=L.sl;
-    if(hitTP2||hitSL){
-      const outcome=hitTP2?"TP2":"SL";
-      if(hitTP2&&!L.tp1Hit){L.tp1Hit=true;L.tp1HitAt=now;}
+    if(hitTP1||hitSL){
+      /* v2.5: TP1 hit = trade CLOSE, locked list se bahar, history WIN, slot free.
+         SL hit bhi waisa hi. TP ke baad ACTIVE latka nahi rahega. */
+      const outcome=hitSL&&!hitTP1?"SL":"TP1";
+      if(outcome==="TP1"){L.tp1Hit=true;L.tp1HitAt=now;}
       L.status=outcome+" HIT";L.closedAt=now;L.closePrice=price;
       L.resultR=mzLockResultR(L,outcome);
       active.splice(i,1);history.unshift(L);
       events.push({type:outcome,lock:L});
-    }else if(hitTP1&&!L.tp1Hit){
-      L.tp1Hit=true;L.tp1HitAt=now;
-      events.push({type:"TP1",lock:L});
     }
   }
   /* 2) naye 75+ setups lock karo, max 5 — dedupe same coin+direction */
   const queue=[];
   const cands=list.filter(mzLockEligible).sort((a,b)=>b.score-a.score);
   for(const s of cands){
-    if(active.some(L=>L.coin===s.coin&&L.direction===s.side))continue;
+    const existing=active.find(L=>L.coin===s.coin);
+    if(existing&&existing.direction===s.side)continue;
+    if(existing){ /* v2.5: opposite direction lock NAHI hoga jab tak pehla TP/SL na ho */
+      queue.push(s.coin+" "+s.side+" ("+s.score+") — opposite setup, pehla "+existing.direction+" lock active hai");
+      continue;}
     if(active.length>=MZ_LOCK_MAX){queue.push(s.coin+" "+s.side+" ("+s.score+")");continue;}
     const L=mzMakeLock(s,now);active.push(L);
     events.push({type:"LOCK",lock:L});
@@ -974,14 +997,43 @@ function mzApplyLocks(state,list,now){
 let mzLocked=cacheGet("lockedSignals");if(!Array.isArray(mzLocked))mzLocked=[];
 let mzLockHist=cacheGet("lockedHistory");if(!Array.isArray(mzLockHist))mzLockHist=[];
 let mzLockQueue=[];const mzJustLocked={};
+/* mzAlerted/mzSilentMarkExisting neeche define hote hain (function hoisting
+   sirf declarations par hai) — asal silent-sync pehle scan se pehle
+   mzAlertEngine/mzFireLockEvents guard se hota hai, aur boot par: */
+setTimeout(()=>{try{mzSilentMarkExisting();}catch(e){}},0);
 function mzSaveLocks(){cacheSet("lockedSignals",mzLocked);cacheSet("lockedHistory",mzLockHist);try{mzSyncNative();}catch(e){}}
 function mzUpdateLocks(list){
   const r=mzApplyLocks({active:mzLocked,history:mzLockHist},list,Date.now());
   mzLocked=r.active;mzLockHist=r.history;mzLockQueue=r.queue;mzSaveLocks();
   for(const ev of r.events)if(ev.type==="LOCK")mzJustLocked[ev.lock.coin]=Date.now();
   return r.events;}
+/* v2.5 notification baarish fix: har event (lock id + type) sirf EK dafa
+   alert hoga — persistent alerted-state, app reopen par silent sync,
+   ek scan batch mein max 1 notification (summary), voice sirf naye event par. */
+let mzAlerted=cacheGet("alertedEvents")||{};
+function mzMarkAlerted(key){mzAlerted[key]=Date.now();
+  const ks=Object.keys(mzAlerted);if(ks.length>300)ks.sort((a,b)=>mzAlerted[a]-mzAlerted[b]).slice(0,ks.length-300).forEach(k=>delete mzAlerted[k]);
+  cacheSet("alertedEvents",mzAlerted);}
+function mzSilentMarkExisting(){
+  for(const L of mzLocked){mzAlerted[L.id+"|LOCK"]=mzAlerted[L.id+"|LOCK"]||Date.now();
+    if(L.tp1Hit)mzAlerted[L.id+"|TP1"]=mzAlerted[L.id+"|TP1"]||Date.now();}
+  for(const L of mzLockHist){mzAlerted[L.id+"|LOCK"]=mzAlerted[L.id+"|LOCK"]||Date.now();
+    mzAlerted[L.id+"|"+(L.status||"").replace(" HIT","")]=Date.now();}
+  cacheSet("alertedEvents",mzAlerted);}
 function mzFireLockEvents(events){
-  if(!MZ_ALERT.on)return;
+  events=events.filter(ev=>ev.type!=="INVALIDATED"&&!mzAlerted[ev.lock.id+"|"+ev.type]);
+  for(const ev of events)mzMarkAlerted(ev.lock.id+"|"+ev.type);
+  if(!MZ_ALERT.on||!events.length)return;
+  if(events.length>1){ /* batch summary: ek hi notification + ek voice */
+    const prio={SL:0,TP2:1,TP1:2,LOCK:3};
+    const top=[...events].sort((a,b)=>prio[a.type]-prio[b.type])[0];
+    const lines=events.map(ev=>ev.lock.coin+" "+ev.lock.direction+" "+ev.type).join(" · ");
+    mzFireAlert(top.lock.coin,"batch","🔔 "+events.length+" signal updates",
+      lines+" · "+pkt(Date.now())+" PKT",
+      top.lock.coin+" "+top.type.toLowerCase()+" update. "+events.length+" signal updates in total.",
+      top.type==="LOCK"?["boss_lock","coin_"+top.lock.coin,top.lock.direction.toLowerCase(),mzScoreClip(top.lock.score)]
+        :["coin_"+top.lock.coin,top.type.toLowerCase()]);
+    return;}
   for(const ev of events){
     const L=ev.lock;
     if(ev.type==="LOCK")
@@ -990,9 +1042,9 @@ function mzFireLockEvents(events){
         `${L.coin} ${L.direction.toLowerCase()} signal locked. Score ${L.score}. Entry ${fmt(L.entry)}.`,
         ["boss_lock","coin_"+L.coin,L.direction.toLowerCase(),mzScoreClip(L.score)]);
     else if(ev.type==="TP1")
-      mzFireAlert(L.coin,"tp1",`🎯 ${L.coin} TP1 HIT · 75% book karo`,
-        `Price $${fmt(L.lastPrice)} · TP1 $${fmt(L.tp1)} hit · baaki 25% TP2 $${fmt(L.tp2)} tak locked · ${pkt(Date.now())} PKT`,
-        `${L.coin} T P 1 hit. Book seventy five percent.`,["coin_"+L.coin,"tp1"]);
+      mzFireAlert(L.coin,"tp1",`🎯 ${L.coin} TP1 HIT · WIN · signal closed ${L.resultR>=0?"+":""}${L.resultR}R`,
+        `Price $${fmt(L.closePrice)} · TP1 $${fmt(L.tp1)} hit · trade locked list se nikal gaya, history mein WIN, slot free · ${pkt(Date.now())} PKT`,
+        `${L.coin} T P 1 hit. Win. Signal closed.`,["coin_"+L.coin,"tp1"]);
     else if(ev.type==="TP2")
       mzFireAlert(L.coin,"tp2",`🏆 ${L.coin} TP2 HIT · signal closed ${L.resultR>=0?"+":""}${L.resultR}R`,
         `Price $${fmt(L.closePrice)} · TP2 $${fmt(L.tp2)} · result ${L.resultR}R (fees ke baad) · history mein save · ${pkt(Date.now())} PKT`,
@@ -1073,7 +1125,7 @@ function renderLocked(){
   html+=mzLocked.length?mzLocked.map(lockCardHTML).join("")
     :`<div class="bsec"><div class="note" style="margin:0">Abhi koi locked signal nahi. Score 75+ setup bante hi yahan lock ho jayega aur TP/SL tak rahega.</div></div>`;
   if(mzLockQueue.length)
-    html+=`<div class="note" style="margin:0 0 12px">⏳ Queue (analysing, ${MZ_LOCK_MAX} full hain — slot khali hote hi lock): <b>${esc(mzLockQueue.join(" · "))}</b></div>`;
+    html+=`<div class="note" style="margin:0 0 12px">⏳ Analysing queue (lock nahi hua — wajah saath likhi hai): <b>${esc(mzLockQueue.join(" · "))}</b></div>`;
   box.innerHTML=html;
   box.querySelectorAll(".lockcard").forEach(el=>el.onclick=()=>openDetail(el.dataset.coin));
   mzWireSliders(box);
@@ -1087,7 +1139,7 @@ function renderLocked(){
      <div><div class="price ${win?"pos":"neg"}">${win?"+":""}${L.resultR}R</div>
      <div class="score">score <b>${L.score}</b>/100</div></div></div>
      <div class="note">Entry $${fmt(L.entry)} · SL $${fmt(L.sl)} · TP1 $${fmt(L.tp1)}${L.tp1Hit?" (hit ✓)":""} · TP2 $${fmt(L.tp2)} · close $${fmt(L.closePrice)}<br>
-     Locked ${pktDate(L.lockedAt)} PKT → closed ${pktDate(L.closedAt)} PKT · result fees ke baad</div>
+     Locked ${pktDate(L.lockedAt)} PKT → closed ${pktDate(L.closedAt)} PKT · result fees ke baad${L.note?"<br>"+esc(L.note):""}</div>
      ${mzTaken[L.id]?`<div class="takenbadge">${L.tp1Hit?"🏆 AAPKA TRADE: WIN (TP1 hit)":"🛑 AAPKA TRADE: LOSS (SL hit)"} — journal mein record ho gaya</div>`:""}
      <div class="refreshrow"><button class="dismiss" data-dismiss="${esc(L.id)}">✕ History se hatao</button></div></div>`;}).join("");
   hb.querySelectorAll("[data-dismiss]").forEach(b=>b.onclick=()=>{
@@ -1100,17 +1152,21 @@ function renderLocked(){
    Dedupe: same coin+type 30 min mein dobara nahi, score 10+ jump ho to dobara. */
 const MZ_ALERT_DEF={on:true,voice:true,voiceMode:"mz",vibrate:true,minScore:70,newSetup:true,nearPoc:true,reclaim:true,bg:true,bgInterval:3};
 let MZ_ALERT=Object.assign({},MZ_ALERT_DEF,cacheGet("alertSettings")||{});
-const mzPrev={}; /* coin -> {side,dist,score} */
+const mzPrev=cacheGet("alertPrev")||{}; /* coin -> {side,dist,score}, persisted v2.5 */
+let mzEngineFirstRun=true; /* app open par pehla scan silent baseline — baarish band */
 let mzAlertLog=cacheGet("alertLog")||{}; /* key coin|type -> {at,score} */
 function mzSaveAlertSettings(){cacheSet("alertSettings",MZ_ALERT);renderAlertSettings();mzSyncNative();}
 function mzSyncNative(){try{if(window.MZNative&&MZNative.syncState)
-  MZNative.syncState(JSON.stringify(MZ_ALERT),JSON.stringify(mzLocked),JSON.stringify(mzLockHist));}catch(e){}}
+  MZNative.syncState(JSON.stringify(MZ_ALERT),JSON.stringify(mzLocked),JSON.stringify(mzLockHist),JSON.stringify(mzAlerted));}catch(e){}}
 function mzPullNative(){try{if(!(window.MZNative&&MZNative.getNativeState))return;
   const st=JSON.parse(MZNative.getNativeState()||"{}");
   const seen=cacheGet("nativeSeenAt")||0;
+  if(st.alerted&&typeof st.alerted==="object"){Object.assign(mzAlerted,st.alerted);cacheSet("alertedEvents",mzAlerted);}
   if(st.nativeUpdatedAt&&st.nativeUpdatedAt>seen&&Array.isArray(st.locked)){
     mzLocked=st.locked;if(Array.isArray(st.history))mzLockHist=st.history;
-    cacheSet("nativeSeenAt",st.nativeUpdatedAt);mzSaveLocks();
+    cacheSet("nativeSeenAt",st.nativeUpdatedAt);
+    mzSilentMarkExisting(); /* native ne jo alert kar diya, JS dobara nahi karega */
+    mzSaveLocks();
     try{renderLocked();}catch(e){}
   try{mzPullNative();mzSyncNative();}catch(e){}}
   mzBgStatusLine(st);}catch(e){}}
@@ -1216,39 +1272,52 @@ function mzFireAlert(coin,type,title,desc,voiceText,clipSeq){
 }
 function mzAlertAllowed(coin,type,score){
   const k=coin+"|"+type,prev=mzAlertLog[k],now=Date.now();
+  if(prev&&now-prev.at<10*60000)return false; /* hard cooldown v2.5 */
   if(prev&&now-prev.at<30*60000&&score<(prev.score||0)+10)return false;
   mzAlertLog[k]={at:now,score};cacheSet("alertLog",mzAlertLog);return true;}
 function mzAlertEngine(list){
+  if(mzEngineFirstRun){ /* silent sync: existing setups ko baseline bana lo, alert NAHI */
+    mzEngineFirstRun=false;
+    for(const s of list){mzPrev[s.coin]={side:s.side,dist:s.dist,score:s.score};
+      if(s.side!=="WAIT")mzAlertLog[s.coin+"|setup"+s.side]={at:Date.now(),score:s.score};
+      mzAlertLog[s.coin+"|near"]={at:Date.now(),score:s.score};}
+    cacheSet("alertPrev",mzPrev);cacheSet("alertLog",mzAlertLog);
+    try{mzSilentMarkExisting();}catch(e){}
+    return;}
   if(!MZ_ALERT.on)return;
+  const batch=[]; /* v2.5: ek scan mein max 1 notification */
+  const fire=(prio,fn)=>batch.push({prio,fn});
   for(const s of list){
     const prev=mzPrev[s.coin];
     /* 1) naya setup */
     if(MZ_ALERT.newSetup&&s.side!=="WAIT"&&s.score>=MZ_ALERT.minScore&&!(mzJustLocked[s.coin]&&Date.now()-mzJustLocked[s.coin]<120000)&&(!prev||prev.side!==s.side||prev.score<MZ_ALERT.minScore)){
       if(mzAlertAllowed(s.coin,"setup"+s.side,s.score))
-        mzFireAlert(s.coin,"setup",`🚨 ${s.coin} ${s.side} SETUP · score ${s.score}/100`,
+        fire(0,()=>mzFireAlert(s.coin,"setup",`🚨 ${s.coin} ${s.side} SETUP · score ${s.score}/100`,
           `Price $${fmt(s.price)} · POC $${fmt(s.poc)} · volume ${s.spike.toFixed(2)}× · Entry $${fmt(s.entry)} SL $${fmt(s.sl)} TP1 $${fmt(s.tp1)} · ${pkt(Date.now())} PKT`,
           `${s.coin} ${s.side.toLowerCase()} setup. Score ${s.score}. P O C ${fmt(s.poc)}. Volume spike ${s.spike.toFixed(1)} times.`,
-          ["boss_setup","coin_"+s.coin,s.side.toLowerCase(),mzScoreClip(s.score)]);
+          ["boss_setup","coin_"+s.coin,s.side.toLowerCase(),mzScoreClip(s.score)]));
     }
     /* 2) early warning: POC ke qareeb, volume building, setup abhi nahi */
     else if(MZ_ALERT.nearPoc&&s.side==="WAIT"&&Math.abs(s.dist)<=0.3&&s.spike>=1.2&&s.score>=55){
       if(mzAlertAllowed(s.coin,"near",s.score))
-        mzFireAlert(s.coin,"near",`⏰ ${s.coin} POC ke qareeb hai`,
+        fire(2,()=>mzFireAlert(s.coin,"near",`⏰ ${s.coin} POC ke qareeb hai`,
           `Price $${fmt(s.price)} · POC $${fmt(s.poc)} (${s.dist>=0?"+":""}${s.dist.toFixed(2)}%) · volume ${s.spike.toFixed(2)}× building · score ${s.score} · tayyar raho, ${pkt(Date.now())} PKT`,
           `${s.coin} is near P O C. Price ${fmt(s.price)}. Volume building. Get ready.`,
-          ["boss_near","coin_"+s.coin,"near_tail"]);
+          ["boss_near","coin_"+s.coin,"near_tail"]));
     }
     /* 3) POC reclaim / reject */
     if(MZ_ALERT.reclaim&&prev&&prev.dist!==undefined){
       const reclaim=prev.dist<0&&s.dist>=0&&s.spike>=1.5,reject=prev.dist>=0&&s.dist<0&&s.spike>=1.5;
       if((reclaim||reject)&&mzAlertAllowed(s.coin,reclaim?"reclaim":"reject",s.score))
-        mzFireAlert(s.coin,"poc",`${reclaim?"🟢":"🔴"} ${s.coin} POC ${reclaim?"reclaim":"reject"}`,
+        fire(1,()=>mzFireAlert(s.coin,"poc",`${reclaim?"🟢":"🔴"} ${s.coin} POC ${reclaim?"reclaim":"reject"}`,
           `Price $${fmt(s.price)} · POC $${fmt(s.poc)} · volume ${s.spike.toFixed(2)}× · score ${s.score} · ${pkt(Date.now())} PKT`,
           `${s.coin} P O C ${reclaim?"reclaim":"reject"}. Score ${s.score}.`,
-          ["coin_"+s.coin,reclaim?"reclaim":"reject",mzScoreClip(s.score)]);
+          ["coin_"+s.coin,reclaim?"reclaim":"reject",mzScoreClip(s.score)]));
     }
     mzPrev[s.coin]={side:s.side,dist:s.dist,score:s.score};
   }
+  cacheSet("alertPrev",mzPrev);
+  if(batch.length){batch.sort((a,b)=>a.prio-b.prio);batch[0].fn();}
 }
 document.addEventListener("click",e=>{
   if(e.target&&e.target.id==="alertTest")
