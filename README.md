@@ -34,3 +34,6 @@ Root page redesigned in the Daily Briefing v3 aesthetic grey/black look (deep bl
 | motion | Entrance/micro animations |
 
 Heavy libraries lazy-load via IntersectionObserver (ccxt on tap) to protect phone performance. Every visual is real-data driven or labelled unavailable; source + PKT on every panel.
+
+## 10000x upgrade (24 Dec 2026, before 12:00 briefing)
+Briefing **bold** markdown now renders as real bold (was literal `**`); snapshot/levels/scenarios are phone cards (no horizontal-scroll tables); sticky section nav, reading progress, back-to-top, BTC/ETH/SOL hero stat cards; ECharts + Three.js lazy-loaded (no render-blocking scripts), chart instances reused on refresh, fetch timeouts; skeleton placeholders on every panel; reveal animation fail-safe (content visible even if Motion CDN fails); precise $x.xk axis labels, staggered POC/VAH/VAL labels, volume-profile labels in a fixed column (no clipping), heatmap label truncation, gauge label room; Lightweight Charts/KLineCharts times in PKT; sparkline last prices; correlation node labels (SpriteText, guarded); LIVE/STALE freshness pill. Real data or labelled unavailable everywhere; daily/ and briefing.enc.json untouched.

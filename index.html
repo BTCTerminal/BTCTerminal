@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://data-api.binance.vision">
 <style>
 :root{--bg:#050505;--surface:#101010;--surface2:#161616;--line:#232323;--line-soft:#1a1a1a;
 --text:#f5f5f5;--silver:#d4d4d4;--muted:#b0b0b0;--faint:#9c9c9c;--green:#3ddc84;--red:#ff5c5c;--radius:20px}
@@ -21,8 +21,9 @@ body{background:radial-gradient(120% 60% at 50% -10%,#1c1c1c 0%,var(--bg) 55%),v
 color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;min-height:100dvh}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .page{max-width:640px;margin:0 auto;padding:20px 20px 40px}
-.reveal{opacity:0;transform:translateY(14px)}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+.reveal{animation:rise .65s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none}}
 .hero{padding:8px 0 22px}
 .hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -42,13 +43,13 @@ background:linear-gradient(180deg,#fff,#a8a8a8);-webkit-background-clip:text;bac
 .btc-price{font-size:clamp(34px,10vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .btc-chg{font-size:16px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
 .up{color:var(--green)}.down{color:var(--red)}
-.clocks{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;color:var(--faint);font-size:12px}
+.clocks{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;color:#c2c2c2;font-size:12.5px}
 .clocks b{color:var(--silver);font-family:"JetBrains Mono",monospace;font-size:14px;margin-right:6px}
 .block{border-top:1px solid var(--line);padding:22px 0 24px}
 .block-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
 .block-head h2{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.updated{font-size:11px;color:#ababab;font-family:"JetBrains Mono",monospace;white-space:nowrap}
-.src{color:#ababab;font-size:12.5px;margin-top:10px;line-height:1.6}
+.updated{font-size:11.5px;color:#c2c2c2;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.src{color:#c2c2c2;font-size:13px;margin-top:10px;line-height:1.6}
 .unavail{color:var(--silver);font-size:15px;line-height:1.6;padding:8px 0}
 /* private setup / gate — grey, no amber */
 .setupBox{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid #333;
@@ -84,8 +85,8 @@ border-radius:var(--radius);padding:24px;margin:16px 0 8px}
 .sec li{font-size:16px;line-height:1.55;color:var(--silver);padding:9px 0 9px 22px;position:relative}
 .sec li::before{content:"";position:absolute;left:2px;top:19px;width:6px;height:6px;border-radius:50%;background:#4a4a4a}
 .sec li b{color:#fff}
-.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px -22px;padding:0 22px}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:0;word-break:break-word}
 td,th{border-bottom:1px solid var(--line-soft);padding:12px 10px;text-align:left;vertical-align:top;color:var(--silver)}
 th{color:#ababab;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
 td b{color:#fff}
@@ -105,11 +106,51 @@ font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;padding:10
 .duo{display:grid;grid-template-columns:1fr;gap:8px}
 @media(min-width:560px){.duo{grid-template-columns:1fr 1fr}}
 .footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);
-padding-top:18px;color:#ababab;font-size:12px;line-height:1.7}
+padding-top:18px;color:#c2c2c2;font-size:12.5px;line-height:1.7}
+.progress{position:fixed;top:0;left:0;height:3px;background:#f5f5f5;width:0;z-index:50}
+.nav{position:sticky;top:0;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:0 -20px;padding-left:20px;padding-right:20px;
+background:rgba(5,5,5,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:var(--silver);text-decoration:none;border:1px solid var(--line);border-radius:999px;
+padding:9px 16px;font-size:13px;font-weight:600;background:var(--surface)}
+.nav a:active{background:#f5f5f5;color:#050505}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:14px 12px;min-width:0}
+.stat .k{font-size:11px;letter-spacing:.16em;color:var(--faint);font-weight:700}
+.stat .v{font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:700;margin-top:5px;white-space:nowrap}
+.stat .c{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;margin-top:2px}
+.snap{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 4px}
+@media(min-width:560px){.snap{grid-template-columns:repeat(3,1fr)}}
+.snapcard{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:18px;padding:18px}
+.snapcard .asset{font-size:12px;letter-spacing:.2em;color:var(--faint);font-weight:800}
+.snapcard .price{font-family:"JetBrains Mono",monospace;font-size:21px;font-weight:700;margin:6px 0 12px;line-height:1.3}
+.kv{font-size:14px;line-height:1.55;color:var(--silver);padding:8px 0;border-top:1px solid var(--line-soft)}
+.kv span{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:2px}
+.kv b{color:#fff}
+.scen{border:1px solid var(--line);border-left:4px solid #8a8a8a;border-radius:16px;padding:16px 18px;margin:12px 0;background:var(--surface)}
+.scen.bull{border-left-color:var(--green)}.scen.bear{border-left-color:var(--red)}
+.scen h4{font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.scen .kv:first-of-type{border-top:none}
+.skel{border:1px solid var(--line-soft);border-radius:16px;padding:18px;color:var(--faint);font-size:14px;
+background:linear-gradient(100deg,var(--surface) 40%,#1d1d1d 50%,var(--surface) 60%);background-size:200% 100%;animation:shim 1.6s infinite}
+@keyframes shim{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+.fresh{font-size:11px;color:#ababab;font-family:"JetBrains Mono",monospace}
+.fresh.stale{color:var(--red)}
+#toTop{position:fixed;right:18px;bottom:22px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
+background:#f5f5f5;color:#050505;font-size:19px;font-weight:800;cursor:pointer;display:none;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+.sec li b,.verdict b{color:#fff}
+.watch li{padding-left:30px}
+.watch li::before{content:"◉";background:none;width:auto;height:auto;top:9px;left:4px;color:#8a8a8a;font-size:13px}
+.u-legend{display:none!important}
+#sparks>div{overflow:hidden}
+@media(max-width:560px){.field-row input[type=password]{flex:1 1 100%}}
+.restore input[type=file]{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0a0a0a;width:100%}
 @media(max-width:380px){.page{padding:18px 16px 36px}#coin3d{width:72px;height:72px}.chart{height:320px;width:calc(100% + 32px);margin:0 -16px}#heat{width:calc(100% + 32px);margin:0 -16px}}
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 <main class="page">
 
   <!-- HERO -->
@@ -127,97 +168,104 @@ padding-top:18px;color:#ababab;font-size:12px;line-height:1.7}
     </div>
     <p class="mood" id="mood">Full briefing neeche hai — market overview, latest developments, tweets, sab ek page par.</p>
     <div class="btc-line">
-      <div class="btc-price mono" id="btcPrice">—</div>
-      <div class="btc-chg mono" id="btcChg">BTC 24h —</div>
+      <div class="btc-price mono" id="btcPrice" style="color:#8a8a8a">BTC load…</div>
+      <div class="btc-chg mono" id="btcChg">24h load ho raha hai</div>
     </div>
+    <div class="statgrid" id="statGrid" aria-label="Majors 24h"></div>
     <div class="clocks mono" id="clocks"></div>
     <p class="src" id="btcSrc">Source: Binance public API</p>
   </header>
 
+  <nav class="nav" aria-label="Sections">
+    <a href="#briefing">Briefing</a><a href="#chart">BTC Chart</a><a href="#heatmap">Heatmap</a>
+    <a href="#dominance">Dominance</a><a href="#depth">Depth</a><a href="#watchlist">Watchlist</a>
+    <a href="#macro-sec">Macro</a><a href="#xcheck">Cross-Exchange</a>
+  </nav>
+
   <!-- FULL BRIEFING (Doc-style, direct) -->
-  <section class="block reveal" aria-label="Full briefing">
+  <section class="block reveal" id="briefing" aria-label="Full briefing">
     <div class="block-head"><h2>Full Briefing</h2><span class="updated">weekdays 12:00 PKT</span></div>
     <div id="briefBody"><div class="unavail">Briefing loading…</div></div>
     <div class="src" id="briefSrc"></div>
   </section>
 
   <!-- REPO-MODEL CHARTS -->
-  <section class="block reveal" aria-label="BTC chart">
+  <section class="block reveal" id="chart" aria-label="BTC chart">
     <div class="block-head"><h2>BTC Chart + POC</h2><span class="updated" id="chartUpdated"></span></div>
     <div class="tf" id="tfBtns"></div>
-    <div class="chart" id="candle"></div>
+    <div class="chart" id="candle"><div class="skel">BTC chart load ho raha hai…</div></div>
     <div class="poc-line" id="pocLine"></div>
     <p class="src" id="chartSrc">Source: Binance public klines</p>
   </section>
 
-  <section class="block reveal" aria-label="Market heatmap">
+  <section class="block reveal" id="heatmap" aria-label="Market heatmap">
     <div class="block-head"><h2>Market Heatmap</h2><span class="updated" id="heatUpdated"></span></div>
-    <div class="chartSm" id="heat"></div>
+    <div class="chartSm" id="heat"><div class="skel">Heatmap load ho raha hai…</div></div>
     <div class="legend" id="heatLegend"></div>
     <p class="src" id="heatSrc">Source: Binance public 24h tickers</p>
   </section>
 
-  <section class="block reveal" aria-label="Dominance aur Fear Greed">
+  <section class="block reveal" id="dominance" aria-label="Dominance aur Fear Greed">
     <div class="block-head"><h2>Dominance · Fear &amp; Greed</h2><span class="updated" id="duoUpdated"></span></div>
     <div class="duo">
-      <div><div class="chartSm" id="donut"></div><div class="legend" id="donutLegend"></div><p class="src" id="donutSrc">Source: CoinGecko global</p></div>
-      <div><div class="chartSm" id="gauge"></div><p class="src" id="gaugeSrc">Source: alternative.me</p></div>
+      <div><div class="chartSm" id="donut"><div class="skel">Dominance load ho raha hai…</div></div><div class="legend" id="donutLegend"></div><p class="src" id="donutSrc">Source: CoinGecko global</p></div>
+      <div><div class="chartSm" id="gauge"><div class="skel">Fear &amp; Greed load ho raha hai…</div></div><p class="src" id="gaugeSrc">Source: alternative.me</p></div>
     </div>
   </section>
 
   <section class="block reveal" aria-label="BTC price lightweight charts">
     <div class="block-head"><h2>BTC Price Chart</h2><span class="updated" id="lwUpdated"></span></div>
-    <div class="chartSm" id="lwChart" data-lazy="lw" style="height:300px"></div>
+    <div class="chartSm" id="lwChart" data-lazy="lw" style="height:300px"><div class="skel">BTC price chart — scroll par load hoga (real Binance data)</div></div>
     <p class="src" id="lwSrc">Lightweight Charts · Source: Binance public klines BTCUSDT 15m</p>
   </section>
 
   <section class="block reveal" aria-label="ETH SOL candles klinecharts">
     <div class="block-head"><h2>ETH / SOL Candles</h2><span class="updated" id="klineUpdated"></span></div>
     <div class="tf" id="klineTabs"><button data-sym="ETHUSDT" class="on">ETH</button><button data-sym="SOLUSDT">SOL</button></div>
-    <div class="chartSm" id="kline" data-lazy="kline" style="height:300px"></div>
+    <div class="chartSm" id="kline" data-lazy="kline" style="height:300px"><div class="skel">ETH/SOL candles — scroll par load hoga (real Binance data)</div></div>
     <p class="src" id="klineSrc">KLineCharts · Source: Binance public klines 15m</p>
   </section>
 
-  <section class="block reveal" aria-label="Depth aur order flow">
+  <section class="block reveal" id="depth" aria-label="Depth aur order flow">
     <div class="block-head"><h2>Depth · Order Flow</h2><span class="updated" id="depthUpdated"></span></div>
-    <div class="chartSm" id="depth" data-lazy="depth" style="height:260px"></div>
+    <div class="chartSm" id="depth" data-lazy="depth" style="height:260px"><div class="skel">Depth/order flow — scroll par load hoga (real Binance data)</div></div>
     <div class="poc-line" id="flowLine"></div>
     <p class="src" id="depthSrc">ECharts depth · Source: Binance public depth + aggTrades BTCUSDT</p>
   </section>
 
   <section class="block reveal" aria-label="Volume profile aur sector flow">
     <div class="block-head"><h2>Volume Profile · Sector Flow</h2><span class="updated" id="vpUpdated"></span></div>
-    <div id="vp" data-lazy="vp"></div>
+    <div id="vp" data-lazy="vp"><div class="skel">Volume profile — scroll par load hoga (real Binance data)</div></div>
     <div id="sector" style="margin-top:22px"></div>
     <p class="src" id="vpSrc">D3 · Volume profile: Binance klines · Sector flow: CoinGecko categories</p>
   </section>
 
   <section class="block reveal" aria-label="Returns distribution plotly">
     <div class="block-head"><h2>BTC Returns Distribution</h2><span class="updated" id="plotlyUpdated"></span></div>
-    <div class="chartSm" id="plotly" data-lazy="plotly" style="height:260px"></div>
+    <div class="chartSm" id="plotly" data-lazy="plotly" style="height:260px"><div class="skel">Returns distribution — scroll par load hoga (real Binance data)</div></div>
     <p class="src" id="plotlySrc">Plotly · Source: Binance BTCUSDT 1h klines, real hourly returns</p>
   </section>
 
-  <section class="block reveal" aria-label="Watchlist sparklines uplot">
+  <section class="block reveal" id="watchlist" aria-label="Watchlist sparklines uplot">
     <div class="block-head"><h2>Watchlist Sparklines</h2><span class="updated" id="sparkUpdated"></span></div>
-    <div id="sparks" data-lazy="sparks"></div>
+    <div id="sparks" data-lazy="sparks"><div class="skel">Watchlist sparklines — scroll par load hoga (real Binance data)</div></div>
     <p class="src" id="sparkSrc">uPlot · Source: Binance public klines 15m, 24h</p>
   </section>
 
   <section class="block reveal" aria-label="Correlation network">
     <div class="block-head"><h2>Coin Correlation Network</h2><span class="updated" id="corrUpdated"></span></div>
-    <div id="corr" data-lazy="corr" style="height:320px;touch-action:pan-y"></div>
+    <div id="corr" data-lazy="corr" style="height:320px;touch-action:pan-y"><div class="skel">Correlation network — scroll par load hoga (real Binance data)</div></div>
     <div class="legend" id="corrLegend"></div>
     <p class="src" id="corrSrc">3D Force Graph · real correlation computed from Binance 1h closes, 7 din</p>
   </section>
 
-  <section class="block reveal" aria-label="Macro events openbb layer">
+  <section class="block reveal" id="macro-sec" aria-label="Macro events openbb layer">
     <div class="block-head"><h2>Macro · Aaj Ke Events</h2><span class="updated" id="macroUpdated"></span></div>
-    <div id="macro" data-lazy="macro"></div>
+    <div id="macro" data-lazy="macro"><div class="skel">Macro events load ho rahe hain…</div></div>
     <p class="src" id="macroSrc">OpenBB macro layer · events briefing edition se, source har bullet ke saath</p>
   </section>
 
-  <section class="block reveal" aria-label="Cross exchange check ccxt">
+  <section class="block reveal" id="xcheck" aria-label="Cross exchange check ccxt">
     <div class="block-head"><h2>Cross-Exchange BTC Check</h2><span class="updated" id="ccxtUpdated"></span></div>
     <button class="btn ghost" id="ccxtBtn">BINANCE · MEXC · OKX PRICE CHECK KARO</button>
     <div id="ccxtOut" style="margin-top:16px"></div>
@@ -273,11 +321,13 @@ padding-top:18px;color:#ababab;font-size:12px;line-height:1.7}
     <span class="mono" id="footerTime"></span>
   </footer>
 </main>
+<button id="toTop" aria-label="Upar jao">↑</button>
 
 <script type="module">
 import { animate } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
-document.querySelectorAll('.reveal').forEach((el,i)=>{
-  animate(el,{opacity:[0,1],y:[14,0]},{duration:.65,delay:i*.07,easing:[.22,1,.36,1]});
+document.querySelectorAll('.block.reveal').forEach(el=>{
+  el.style.animation='none';
+  animate(el,{opacity:[0,1],y:[14,0]},{duration:.65,easing:[.22,1,.36,1]});
 });
 </script>
 <script>
@@ -287,7 +337,10 @@ const fmt$=v=>'$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
 const cls=v=>Number(v)>=0?'up':'down';
 const sign=v=>(Number(v)>=0?'+':'')+Number(v).toFixed(2)+'%';
 const esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function jget(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.json()}
+async function jget(url){const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),14000);
+  try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error(r.status);return await r.json()}
+  finally{clearTimeout(to)}}
+const rich=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 
 /* hero clock, greeting, world clocks */
 function tickClock(){
@@ -302,9 +355,11 @@ function tickClock(){
 }
 tickClock();setInterval(tickClock,20000);
 
-/* three.js subtle silver coin */
-(function(){
+/* three.js subtle silver coin — lazy, pauses off-screen */
+const loadScriptEarly=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+(async function(){
   try{
+    await loadScriptEarly('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
     const el=$('coin3d'),scene=new THREE.Scene();
     const cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=4.2;
     const ren=new THREE.WebGLRenderer({alpha:true,antialias:true});
@@ -328,7 +383,10 @@ tickClock();setInterval(tickClock,20000);
     scene.add(new THREE.AmbientLight(0xffffff,.8));
     const pl=new THREE.PointLight(0xffffff,1.4,20);pl.position.set(3,3,4);scene.add(pl);
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let coinVisible=true;
+    new IntersectionObserver(en=>{coinVisible=en[0].isIntersecting}).observe(el);
     (function loop(t){if(!reduced)requestAnimationFrame(loop);
+      if(!coinVisible||document.hidden)return;
       grp.rotation.y=t*.0011;grp.position.y=Math.sin(t*.002)*.09;
       ring.rotation.x=t*.0006;ring.rotation.y=t*.0009;ren.render(scene,cam)})(0);
   }catch(e){$('coin3d').innerHTML='<div style="font-size:56px;color:#c9c9c9;text-align:center;line-height:92px">₿</div>'}
@@ -337,30 +395,39 @@ tickClock();setInterval(tickClock,20000);
 <script>
 /* private briefing v2: RSA-OAEP public-key wrap + AES-GCM; private key stays password-encrypted on this device */
 function renderBriefing(b){
-    let h='<div style="font-size:11px;color:#ababab;font-family:&quot;JetBrains Mono&quot;,monospace">'+esc(b.dateLabel||'')+'</div>';
-    h+='<div class="verdict">'+esc(b.verdict||'')+'</div>';
+    let h='<div style="font-size:11.5px;color:#c9c9c9;font-family:&quot;JetBrains Mono&quot;,monospace;line-height:1.7">'+esc(b.dateLabel||'')+'</div>';
+    h+='<div class="verdict">'+rich(b.verdict||'')+'</div>';
     if(b.snapshot&&b.snapshot.length){
-      h+='<div class="tblwrap"><table><tr><th>Asset</th><th>Price</th><th>Trigger</th><th>Invalidation</th><th>If it happens</th></tr>';
-      b.snapshot.forEach(r=>{h+='<tr><td><b>'+esc(r.asset)+'</b></td><td>'+esc(r.price)+'</td><td>'+esc(r.trigger||'')+'</td><td>'+esc(r.invalidation||'')+'</td><td>'+esc(r.action||'')+'</td></tr>'});
-      h+='</table></div>';
+      h+='<div class="snap">'+b.snapshot.map(r=>
+        '<div class="snapcard"><div class="asset">'+esc(r.asset)+'</div><div class="price">'+rich(r.price)+'</div>'
+        +'<div class="kv"><span>Trigger</span>'+rich(r.trigger||'')+'</div>'
+        +'<div class="kv"><span>Invalidation</span>'+rich(r.invalidation||'')+'</div>'
+        +'<div class="kv"><span>If it happens</span>'+rich(r.action||'')+'</div></div>').join('')+'</div>';
     }
     (b.sections||[]).forEach(sec=>{
-      h+='<div class="sec"><h3>'+esc(sec.heading)+'</h3><ul>'+(sec.bullets||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+      h+='<div class="sec"><h3>'+esc(sec.heading)+'</h3><ul>'+(sec.bullets||[]).map(x=>'<li>'+rich(x)+'</li>').join('')+'</ul>';
       if(sec.source)h+='<div class="src">'+esc(sec.source)+'</div>';h+='</div>';
     });
     if(b.levels&&b.levels.length){
-      h+='<div class="sec"><h3>Levels</h3><div class="tblwrap"><table><tr><th>Asset</th><th>Support</th><th>Resistance</th><th>Note</th></tr>';
-      b.levels.forEach(r=>{h+='<tr><td>'+esc(r.asset)+'</td><td>'+esc(r.support||'')+'</td><td>'+esc(r.resistance||'')+'</td><td>'+esc(r.note||'')+'</td></tr>'});
-      h+='</table></div></div>';
+      h+='<div class="sec"><h3>Levels</h3><div class="snap">'+b.levels.map(r=>
+        '<div class="snapcard"><div class="asset">'+esc(r.asset)+'</div>'
+        +'<div class="kv" style="margin-top:10px"><span>Support</span>'+rich(r.support||'')+'</div>'
+        +'<div class="kv"><span>Resistance</span>'+rich(r.resistance||'')+'</div>'
+        +(r.note?'<div class="kv"><span>Note</span>'+rich(r.note)+'</div>':'')+'</div>').join('')+'</div></div>';
     }
     if(b.scenarios&&b.scenarios.length){
-      h+='<div class="sec"><h3>Scenarios</h3><ul>'+b.scenarios.map(x=>'<li><b>'+esc(x.name)+'</b> — trigger: '+esc(x.trigger)+'; confirmation: '+esc(x.confirmation)+'; invalidation: '+esc(x.invalidation)+'</li>').join('')+'</ul></div>';
+      h+='<div class="sec"><h3>Scenarios — Bull / Base / Bear</h3>'+b.scenarios.map(x=>{
+        const k=/bull/i.test(x.name)?'bull':/bear/i.test(x.name)?'bear':'base';
+        return '<div class="scen '+k+'"><h4>'+esc(x.name)+'</h4>'
+          +'<div class="kv"><span>Trigger</span>'+rich(x.trigger)+'</div>'
+          +'<div class="kv"><span>Confirmation</span>'+rich(x.confirmation)+'</div>'
+          +'<div class="kv"><span>Invalidation</span>'+rich(x.invalidation)+'</div></div>'}).join('')+'</div>';
     }
     if(b.watchlist&&b.watchlist.length){
-      h+='<div class="sec"><h3>Watchlist</h3><ul>'+b.watchlist.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul></div>';
+      h+='<div class="sec watch"><h3>Watchlist</h3><ul>'+b.watchlist.map(w=>'<li>'+rich(w)+'</li>').join('')+'</ul></div>';
     }
     $('briefBody').innerHTML=h;
-    $('briefSrc').textContent=(b.sources||[]).join(' · ');
+    $('briefSrc').innerHTML='<b style="color:#c9c9c9">Sources</b><br>'+(b.sources||[]).map(esc).join('<br>');
 }
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const b64e=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
@@ -522,31 +589,37 @@ function volumeProfile(k,B=40){
   return{poc,vah:lo+step*(b+1),val:lo+step*a};
 }
 const allCharts=[];
+const chartById={};
+function getChart(id){if(!chartById[id]){chartById[id]=echarts.init($(id));allCharts.push(chartById[id])}return chartById[id]}
+let echartsReady=null;
+function ensureEcharts(){if(!echartsReady)echartsReady=loadScriptEarly('https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js');return echartsReady}
+const kfmt1=v=>'$'+(v/1000).toFixed(1)+'k';
 let scrollTick=false;
 window.addEventListener('scroll',()=>{if(scrollTick)return;scrollTick=true;requestAnimationFrame(()=>{scrollTick=false;allCharts.forEach(c=>{try{c.dispatchAction({type:'hideTip'})}catch(e){}})} )},{passive:true});
 let curTf='15m';
-const candle=echarts.init($('candle'));allCharts.push(candle);
+let candle=null;
 async function loadChart(){
   try{
+    await ensureEcharts(); if(!candle)candle=getChart('candle');
     const k=parseK(await jget(BIN+'/klines?symbol=BTCUSDT&interval='+curTf+'&limit=96'));
     if(!k.length)throw new Error('empty');
     const vp=volumeProfile(k);
     const kfmt=v=>'$'+(v/1000).toFixed(1)+'k';
     candle.setOption({backgroundColor:'transparent',animation:true,tooltip:TT,
       axisPointer:{link:[{xAxisIndex:'all'}]},
-      grid:[{left:10,right:52,top:14,height:'58%'},{left:10,right:52,top:'72%',height:'16%'}],
+      grid:[{left:30,right:56,top:16,height:'63%'},{left:30,right:56,top:'79%',height:'13%'}],
       xAxis:[{type:'category',data:k.map(x=>x.t),...AX,axisLabel:{...AX.axisLabel,hideOverlap:true}},
              {type:'category',data:k.map(x=>x.t),gridIndex:1,axisLabel:{show:false},axisLine:{lineStyle:{color:'#232323'}}}],
-      yAxis:[{scale:true,position:'right',...AX,axisLabel:{color:'#c9c9c9',fontSize:10,fontFamily:'JetBrains Mono',formatter:v=>'$'+Math.round(v/1000)+'k'}},
+      yAxis:[{scale:true,position:'right',...AX,axisLabel:{color:'#c9c9c9',fontSize:10.5,fontFamily:'JetBrains Mono',formatter:kfmt1}},
              {gridIndex:1,splitLine:{show:false},axisLabel:{show:false}}],
       series:[
         {type:'candlestick',data:k.map(x=>[x.o,x.c,x.l,x.h]),
          itemStyle:{color:'#3ddc84',color0:'#ff5c5c',borderColor:'#3ddc84',borderColor0:'#ff5c5c'},
-         markLine:{symbol:'none',silent:true,label:{position:'insideStartTop',distance:6,color:'#f5f5f5',fontFamily:'JetBrains Mono',fontSize:11,fontWeight:700,backgroundColor:'rgba(5,5,5,.72)',padding:[2,5],borderRadius:4},
+         markLine:{symbol:'none',silent:true,label:{distance:6,color:'#f5f5f5',fontFamily:'JetBrains Mono',fontSize:11,fontWeight:700,backgroundColor:'rgba(5,5,5,.78)',padding:[2,5],borderRadius:4},
            lineStyle:{color:'#c9c9c9',type:'dashed'},
-           data:[{yAxis:vp.poc,label:{formatter:'POC '+kfmt(vp.poc)}},
-                 {yAxis:vp.vah,label:{formatter:'VAH '+kfmt(vp.vah)},lineStyle:{color:'#8a8a8a',type:'dotted'}},
-                 {yAxis:vp.val,label:{formatter:'VAL '+kfmt(vp.val)},lineStyle:{color:'#8a8a8a',type:'dotted'}}]}},
+           data:[{yAxis:vp.poc,label:{position:'insideStartTop',formatter:'POC '+kfmt(vp.poc)}},
+                 {yAxis:vp.vah,label:{position:'insideStartBottom',formatter:'VAH '+kfmt(vp.vah)},lineStyle:{color:'#8a8a8a',type:'dotted'}},
+                 {yAxis:vp.val,label:{position:'insideStartTop',formatter:'VAL '+kfmt(vp.val)},lineStyle:{color:'#8a8a8a',type:'dotted'}}]}},
         {type:'bar',xAxisIndex:1,yAxisIndex:1,data:k.map(x=>x.v),
          itemStyle:{color:p=>k[p.dataIndex].c>=k[p.dataIndex].o?'rgba(61,220,132,.5)':'rgba(255,92,92,.5)'}}
       ]},true);
@@ -567,6 +640,7 @@ async function loadChart(){
 });
 loadChart();
 
+let lastLiveAt=0;
 async function loadMarket(){
   /* hero price + heatmap from Binance tickers, NaN-safe */
   try{
@@ -574,30 +648,37 @@ async function loadMarket(){
     const t=raw.filter(x=>isFinite(Number(x.lastPrice))&&isFinite(Number(x.priceChangePercent))&&isFinite(Number(x.quoteVolume)));
     const btc=t.find(x=>x.symbol==='BTCUSDT');
     if(btc){
-      $('btcPrice').textContent=fmt$(btc.lastPrice);
+      $('btcPrice').textContent=fmt$(btc.lastPrice);$('btcPrice').style.color='';
       const chg=Number(btc.priceChangePercent);
       $('btcChg').innerHTML='BTC 24h <span class="'+cls(chg)+'">'+sign(chg)+'</span>';
       $('btcSrc').textContent='Source: Binance public API · '+pkt();
       $('liveDot').className='live-dot on';$('liveLabel').textContent='LIVE';
       $('mood').innerHTML='BTC aaj <strong>'+sign(chg)+'</strong> hai. Full briefing neeche hai — market overview, latest developments, tweets, sab ek page par.';
+      lastLiveAt=Date.now();
     }
+    const majors=['BTCUSDT','ETHUSDT','SOLUSDT'].map(sym=>t.find(x=>x.symbol===sym)).filter(Boolean);
+    if(majors.length)$('statGrid').innerHTML=majors.map(x=>{const c=Number(x.priceChangePercent);
+      return '<div class="stat"><div class="k">'+x.symbol.replace('USDT','')+' / USDT</div><div class="v">'+fmt$(x.lastPrice)
+      +'</div><div class="c '+cls(c)+'">'+sign(c)+' 24h</div></div>'}).join('');
     if(t.length){
       const top10=[...t].sort((a,b)=>Number(b.quoteVolume)-Number(a.quoteVolume)).slice(0,10);
-      const heat=echarts.init($('heat'));allCharts.push(heat);
+      await ensureEcharts();const heat=getChart('heat');
       heat.setOption({backgroundColor:'transparent',
         tooltip:{triggerOn:'click',backgroundColor:'#161616',borderColor:'#333',textStyle:{color:'#f5f5f5',fontFamily:'JetBrains Mono'},
           formatter:p=>p.name+'<br>24h '+sign(p.data.chg)+'<br>'+fmt$(p.data.price)},
         series:[{type:'treemap',roam:false,nodeClick:false,breadcrumb:{show:false},
-          label:{show:true,color:'#ffffff',fontFamily:'JetBrains Mono',fontSize:13,fontWeight:700,lineHeight:17,
+          label:{show:true,color:'#ffffff',fontFamily:'JetBrains Mono',fontSize:12,fontWeight:700,lineHeight:15,overflow:'truncate',
             formatter:p=>p.name+'\n'+sign(p.data.chg)},
           itemStyle:{borderColor:'#050505',borderWidth:2,gapWidth:2},
-          data:top10.map(x=>{const chg=Number(x.priceChangePercent);
-            const a=Math.min(.85,.18+Math.abs(chg)/14);
-            return{name:x.symbol.replace('USDT',''),value:Math.max(Number(x.quoteVolume),1),
+          data:(()=>{const tot=top10.reduce((sum,x)=>sum+Number(x.quoteVolume),0)||1;
+            return top10.map(x=>{const chg=Number(x.priceChangePercent);
+            const a=Math.min(.85,.18+Math.abs(chg)/14),share=Number(x.quoteVolume)/tot;
+            const nm=x.symbol.replace('USDT','');
+            return{name:nm,value:Math.max(Number(x.quoteVolume),1),
               chg,price:Number(x.lastPrice),
-              itemStyle:{color:chg>=0?'rgba(61,220,132,'+a+')':'rgba(255,92,92,'+a+')'}}})}]});
+              label:share<.025?{show:false}:share<.06?{show:true,fontSize:10,formatter:nm}:{show:true},
+              itemStyle:{color:chg>=0?'rgba(61,220,132,'+a+')':'rgba(255,92,92,'+a+')'}}})})()}]});
       $('heatLegend').innerHTML=top10.map(x=>{const chg=Number(x.priceChangePercent);return '<span><b>'+x.symbol.replace('USDT','')+'</b> <span class="'+cls(chg)+'">'+sign(chg)+'</span></span>'}).join('');
-      window.addEventListener('resize',()=>heat.resize());
       $('heatSrc').textContent='Source: Binance public 24h tickers · size = quote volume · rang = 24h change · '+pkt();
       $('heatUpdated').textContent=pkt();
     }
@@ -612,9 +693,9 @@ async function loadMarket(){
     const pct=g&&g.data&&g.data.market_cap_percentage;
     const rows=pct?Object.entries(pct).filter(([,v])=>isFinite(Number(v))).sort((a,b)=>b[1]-a[1]):[];
     if(!rows.length)throw new Error('empty');
-    const top=rows.slice(0,5),rest=rows.slice(5).reduce((s,[,v])=>s+Number(v),0);
-    const greys=['#f5f5f5','#bdbdbd','#8a8a8a','#5c5c5c','#3a3a3a','#262626'];
-    const donut=echarts.init($('donut'));allCharts.push(donut);
+    const top=rows.slice(0,5);const rest=Math.max(rows.slice(5).reduce((s,[,v])=>s+Number(v),0),100-top.reduce((s,[,v])=>s+Number(v),0));
+    const greys=['#f5f5f5','#c9c9c9','#9a9a9a','#6e6e6e','#4d4d4d','#383838'];
+    await ensureEcharts();const donut=getChart('donut');
     donut.setOption({backgroundColor:'transparent',
       tooltip:{triggerOn:'click',backgroundColor:'#161616',borderColor:'#333',textStyle:{color:'#f5f5f5',fontFamily:'JetBrains Mono'},
         formatter:p=>p.name.toUpperCase()+' '+Number(p.value).toFixed(1)+'%'},
@@ -624,7 +705,6 @@ async function loadMarket(){
           .concat(rest>0?[{name:'others',value:rest,itemStyle:{color:greys[5]}}]:[])}]});
     const dRows=top.map(([n,v],i)=>({n,v:Number(v),c:greys[i]})).concat(rest>0?[{n:'others',v:rest,c:greys[5]}]:[]);
     $('donutLegend').innerHTML=dRows.map(r=>'<span><span class="sw" style="background:'+r.c+'"></span><b>'+r.n.toUpperCase()+'</b> '+r.v.toFixed(1)+'%</span>').join('');
-    window.addEventListener('resize',()=>donut.resize());
     $('donutSrc').textContent='Source: CoinGecko global dominance · '+pkt();
   }catch(e){
     $('donut').innerHTML='<div class="unavail">Dominance unavailable — CoinGecko global feed fail ho gaya.</div>';
@@ -636,9 +716,9 @@ async function loadMarket(){
     const d=f&&f.data&&f.data[0];
     const val=d?Number(d.value):NaN;
     if(!isFinite(val))throw new Error('empty');
-    const gauge=echarts.init($('gauge'));allCharts.push(gauge);
+    await ensureEcharts();const gauge=getChart('gauge');
     gauge.setOption({backgroundColor:'transparent',
-      series:[{type:'gauge',min:0,max:100,startAngle:200,endAngle:-20,radius:'92%',center:['50%','58%'],
+      series:[{type:'gauge',min:0,max:100,startAngle:200,endAngle:-20,radius:'86%',center:['50%','56%'],
         progress:{show:true,width:14,itemStyle:{color:'#f5f5f5'}},
         axisLine:{lineStyle:{width:14,color:[[1,'#262626']]}},
         axisTick:{show:false},splitLine:{show:false},
@@ -648,7 +728,6 @@ async function loadMarket(){
           offsetCenter:[0,'-8%'],formatter:'{value}'},
         title:{color:'#c9c9c9',fontSize:13,offsetCenter:[0,'26%']},
         data:[{value:val,name:d.value_classification||''}]}]});
-    window.addEventListener('resize',()=>gauge.resize());
     const when=d.timestamp?new Date(Number(d.timestamp)*1000)
       .toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' PKT':'';
     $('gaugeSrc').textContent='Source: alternative.me Fear & Greed'+(when?' · value '+when:'')+' · roz update hota hai, intraday pump se peeche reh sakta hai · '+pkt();
@@ -660,7 +739,7 @@ async function loadMarket(){
 }
 loadMarket();
 setInterval(()=>{if(!document.hidden){loadMarket();loadChart()}},120000);
-window.addEventListener('resize',()=>candle.resize());
+window.addEventListener('resize',()=>{allCharts.forEach(c=>{try{c.resize()}catch(e){}})});
 </script>
 <script>
 /* All 12 repos, real usecases, lazy-loaded panels. Real data or labelled unavailable. */
@@ -678,12 +757,13 @@ async function initLW(){
     await loadScript('https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js');
     const raw=await klines('BTCUSDT','15m',96);
     const el=$('lwChart');el.innerHTML='';
-    const chart=LightweightCharts.createChart(el,{width:el.clientWidth,height:300,
+    const chart=LightweightCharts.createChart(el,{width:el.clientWidth,height:288,
       layout:{background:{color:'transparent'},textColor:'#ababab',fontFamily:'JetBrains Mono',fontSize:11},
       grid:{vertLines:{color:'#1a1a1a'},horzLines:{color:'#1a1a1a'}},
-      timeScale:{timeVisible:true,borderColor:'#232323'},rightPriceScale:{borderColor:'#232323'},
+      timeScale:{timeVisible:true,borderColor:'#232323',rightOffset:3,fixLeftEdge:true,fixRightEdge:true},rightPriceScale:{borderColor:'#232323'},
       handleScroll:{mouseWheel:false,pressedMouseMove:false,horzTouchDrag:false,vertTouchDrag:false},
-      handleScale:{mouseWheel:false,pinch:false}});
+      handleScale:{mouseWheel:false,pinch:false},
+      localization:{timeFormatter:t=>new Date(t*1000).toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' PKT'}});
     const ser=chart.addCandlestickSeries({upColor:'#3ddc84',downColor:'#ff5c5c',borderVisible:false,wickUpColor:'#3ddc84',wickDownColor:'#ff5c5c'});
     ser.setData(raw.map(x=>({time:Math.floor(x[0]/1000),open:+x[1],high:+x[2],low:+x[3],close:+x[4]})));
     chart.timeScale().fitContent();
@@ -702,8 +782,11 @@ async function drawKline(){
       candle:{bar:{upColor:'#3ddc84',downColor:'#ff5c5c',upBorderColor:'#3ddc84',downBorderColor:'#ff5c5c',upWickColor:'#3ddc84',downWickColor:'#ff5c5c'}},
       xAxis:{axisLine:{color:'#232323'},tickText:{color:'#ababab'}},
       yAxis:{axisLine:{color:'#232323'},tickText:{color:'#ababab'}},
-      separator:{color:'#232323'}});
+      separator:{color:'#232323'},
+      candle:{tooltip:{showRule:'always',text:{color:'#d4d4d4',size:12,family:'JetBrains Mono'}}},
+      indicator:{tooltip:{text:{color:'#d4d4d4',size:12,family:'JetBrains Mono'}}}});
   }
+  try{kChart.setTimezone('Asia/Karachi')}catch(e){}
   kChart.applyNewData(data);
   $('klineSrc').textContent='KLineCharts · Source: Binance public klines '+kSym+' 15m · '+pkt();
   $('klineUpdated').textContent=pkt();
@@ -726,17 +809,18 @@ async function initDepth(){
       jget(BIN+'/aggTrades?symbol=BTCUSDT&limit=500')]);
     let acc=0;const bids=d.bids.map(([p,q])=>[+p,acc+=+q]);
     acc=0;const asks=d.asks.map(([p,q])=>[+p,acc+=+q]);
-    const ch=echarts.init($('depth'));allCharts.push(ch);
+    await ensureEcharts();const ch=getChart('depth');
     ch.setOption({backgroundColor:'transparent',
       tooltip:{triggerOn:'click',backgroundColor:'#161616',borderColor:'#333',textStyle:{color:'#f5f5f5',fontFamily:'JetBrains Mono'},
         formatter:p=>fmt$(p.value[0])+'<br>cumulative '+Number(p.value[1]).toFixed(2)+' BTC'},
       grid:{left:10,right:52,top:14,bottom:28},
-      xAxis:{type:'value',scale:true,...AX,axisLabel:{color:'#ababab',fontSize:10,fontFamily:'JetBrains Mono',formatter:v=>'$'+Math.round(v/1000)+'k'}},
+      xAxis:{type:'value',scale:true,...AX,axisLabel:{color:'#c2c2c2',fontSize:10.5,fontFamily:'JetBrains Mono',
+        formatter:v=>{const lo=bids.length?bids[0][0]:v,hi=asks.length?asks[asks.length-1][0]:v;
+          return (hi-lo)<1500?'$'+Math.round(v).toLocaleString('en-US'):kfmt1(v)}}},
       yAxis:{type:'value',position:'right',...AX},
       series:[
         {name:'Bids',type:'line',step:'end',data:bids,symbol:'none',lineStyle:{color:'#3ddc84',width:2},areaStyle:{color:'rgba(61,220,132,.16)'}},
         {name:'Asks',type:'line',step:'end',data:asks,symbol:'none',lineStyle:{color:'#ff5c5c',width:2},areaStyle:{color:'rgba(255,92,92,.16)'}}]});
-    window.addEventListener('resize',()=>ch.resize());
     let buy=0,sell=0;
     trades.forEach(t=>{const v=+t.p*+t.q;if(t.m)sell+=v;else buy+=v});
     const tot=buy+sell||1;
@@ -753,18 +837,17 @@ async function initVP(){
     const bins=new Array(B).fill(0);
     k.forEach(x=>{const tp=(x.h+x.l+x.c)/3;bins[Math.min(B-1,Math.max(0,Math.floor((tp-lo)/step)))]+=x.v});
     const vp=volumeProfile(k),max=Math.max(...bins),W=$('vp').clientWidth||340,H=240;
-    const svg=d3.select('#vp').append('svg').attr('width',W).attr('height',H).attr('role','img');
+    $('vp').innerHTML='';const svg=d3.select('#vp').append('svg').attr('width',W).attr('height',H).attr('role','img');
     const bw=(W-86)/max,bh=H/B;
+    const closest=target=>{let bi=0,bd=1e18;bins.forEach((v,i)=>{const d=Math.abs(lo+step*(i+.5)-target);if(d<bd){bd=d;bi=i}});return bi};
+    const labelAt={};labelAt[closest(vp.poc)]='POC '+kfmt1(vp.poc);
+    labelAt[closest(vp.vah)]='VAH '+kfmt1(vp.vah);labelAt[closest(vp.val)]='VAL '+kfmt1(vp.val);
     bins.forEach((v,i)=>{
-      const price=lo+step*(i+.5),isPoc=Math.abs(price-vp.poc)<step;
+      const isPoc=i===closest(vp.poc);
       svg.append('rect').attr('x',0).attr('y',H-(i+1)*bh+1).attr('width',Math.max(2,v*bw)).attr('height',bh-2)
         .attr('fill',isPoc?'#f5f5f5':'#4a4a4a').attr('rx',2);
-      if(isPoc||Math.abs(price-vp.vah)<step||Math.abs(price-vp.val)<step){
-        const name=isPoc?'POC':(Math.abs(price-vp.vah)<step?'VAH':'VAL');
-        svg.append('text').attr('x',Math.max(2,v*bw)+8).attr('y',H-(i+.5)*bh+4)
-          .attr('fill','#f5f5f5').attr('font-size',11).attr('font-family','JetBrains Mono')
-          .text(name+' $'+(price/1000).toFixed(1)+'k');
-      }
+      if(labelAt[i])svg.append('text').attr('x',W-82).attr('y',H-(i+.5)*bh+4)
+        .attr('fill','#f5f5f5').attr('font-size',11).attr('font-family','JetBrains Mono').text(labelAt[i]);
     });
     /* sector flow bars, CoinGecko categories */
     try{
@@ -789,12 +872,15 @@ async function initPlotly(){
     const raw=await klines('BTCUSDT','1h',168);
     const closes=raw.map(x=>+x[4]),rets=[];
     for(let i=1;i<closes.length;i++)rets.push((closes[i]/closes[i-1]-1)*100);
-    await Plotly.newPlot('plotly',[{x:rets,type:'histogram',nbinsx:28,
+    const rMin=Math.min(...rets),rMax=Math.max(...rets),binW=(rMax-rMin)/24||.1;
+    await Plotly.newPlot('plotly',[{x:rets,type:'histogram',
+      xbins:{start:rMin,end:rMax,size:binW},autobinx:false,
       marker:{color:'#c9c9c9',line:{color:'#050505',width:1}}}],
-      {paper_bgcolor:'transparent',plot_bgcolor:'transparent',margin:{l:42,r:14,t:10,b:42},
-       font:{color:'#ababab',family:'JetBrains Mono',size:11},
-       xaxis:{title:'hourly return %',gridcolor:'#1a1a1a',zerolinecolor:'#3a3a3a'},
-       yaxis:{title:'hours',gridcolor:'#1a1a1a'}},{displayModeBar:false,responsive:true});
+      {paper_bgcolor:'transparent',plot_bgcolor:'transparent',margin:{l:42,r:14,t:10,b:42},bargap:.06,
+       font:{color:'#c2c2c2',family:'JetBrains Mono',size:11},
+       xaxis:{title:'hourly return %',gridcolor:'#1a1a1a',zerolinecolor:'#3a3a3a',range:[rMin,rMax]},
+       yaxis:{title:'hours',gridcolor:'#1a1a1a',rangemode:'tozero',fixedrange:true}},
+      {displayModeBar:false,responsive:true,scrollZoom:false});
     const up=rets.filter(r=>r>0).length;
     $('plotlySrc').textContent='Plotly · Binance BTCUSDT 1h, last 7 din · up hours '+up+'/'+rets.length+' · '+pkt();
     $('plotlyUpdated').textContent=pkt();
@@ -810,7 +896,7 @@ async function initSparks(){
       const closes=raw.map(x=>+x[4]),chg=(closes[closes.length-1]/closes[0]-1)*100;
       const row=document.createElement('div');
       row.style.cssText='display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #1a1a1a';
-      row.innerHTML='<div style="width:64px;flex:none"><b>'+sym.replace('USDT','')+'</b><div class="mono '+cls(chg)+'" style="font-size:12px">'+sign(chg)+'</div></div>';
+      row.innerHTML='<div style="width:104px;flex:none"><b>'+sym.replace('USDT','')+'</b><div class="mono" style="font-size:13px;color:#f5f5f5">'+fmt$(closes[closes.length-1])+'</div><div class="mono '+cls(chg)+'" style="font-size:12px">'+sign(chg)+' 24h</div></div>';
       const holder=document.createElement('div');holder.style.cssText='flex:1;min-width:0';
       row.appendChild(holder);$('sparks').appendChild(row);
       new uPlot({width:holder.clientWidth||220,height:52,legend:{show:false},cursor:{show:false},
@@ -831,6 +917,7 @@ function corr(a,b){
 async function initCorr(){
   try{
     await loadScript('https://unpkg.com/3d-force-graph@1.73.0/dist/3d-force-graph.min.js');
+    try{await loadScript('https://unpkg.com/three-spritetext@1.8.2/dist/three-spritetext.min.js')}catch(e){}
     const syms=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT','DOGEUSDT'];
     const series={};
     for(const sym of syms){
@@ -844,13 +931,16 @@ async function initCorr(){
       if(Math.abs(c)>.35)links.push({source:nodes[i].id,target:nodes[j].id,value:Math.abs(c)});
       if(syms[i]==='BTCUSDT')legend.push('<span><b>BTC–'+nodes[j].id+'</b> '+c.toFixed(2)+'</span>');
     }
-    const el=$('corr');
+    const el=$('corr');el.innerHTML='';
     const g=ForceGraph3D()(el).width(el.clientWidth).height(320)
       .backgroundColor('#050505').graphData({nodes,links})
       .nodeLabel('id').nodeColor(()=> '#f5f5f5').nodeRelSize(7)
       .linkColor(()=> 'rgba(201,201,201,.55)').linkWidth(l=>l.value*3)
       .enableNodeDrag(false).showNavInfo(false);
+    if(window.SpriteText)g.nodeThreeObject(n=>{const sp=new SpriteText(n.id);sp.color='#f5f5f5';sp.textHeight=7;sp.fontFace='JetBrains Mono';return sp}).nodeThreeObjectExtend(true);
     if(g.controls)g.controls().enableZoom=false;
+    try{g.d3Force('charge').strength(-160);g.d3Force('link').distance(70);
+      g.cameraPosition({x:0,y:0,z:230})}catch(e){}
     $('corrLegend').innerHTML=legend.join('');
     $('corrSrc').textContent='3D Force Graph · correlation Binance 1h returns, 7 din · line motai = correlation taqat · '+pkt();
     $('corrUpdated').textContent=pkt();
@@ -861,8 +951,10 @@ async function initMacro(){
     const b=await jget('briefing.json?v='+Date.now());
     const sec=(b.sections||[]).find(x=>/Macro/i.test(x.heading));
     if(!sec)throw new Error('no macro');
-    $('macro').innerHTML='<div class="sec" style="padding-top:0"><ul>'
-      +sec.bullets.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
+    const timed=sec.bullets.filter(x=>/\d{1,2}:\d{2}/.test(x));
+    const show=timed.length?timed:sec.bullets;
+    $('macro').innerHTML='<div class="src" style="margin:0 0 6px">Aaj ke timed events (PKT) — poori macro tafseel briefing mein hai.</div><div class="sec" style="padding-top:0"><ul>'
+      +show.map(x=>'<li>'+rich(x)+'</li>').join('')+'</ul>'
       +(sec.source?'<div class="src">'+esc(sec.source)+'</div>':'')+'</div>';
     $('macroSrc').textContent='OpenBB macro layer: OpenBB ka free browser endpoint nahi hai, is liye events tested calendar/official sources se briefing edition mein ate hain — fake macro data nahi · '+pkt();
     $('macroUpdated').textContent=pkt();
@@ -891,6 +983,16 @@ $('ccxtBtn').addEventListener('click',async()=>{
   }catch(e){$('ccxtOut').innerHTML='<div class="unavail">Cross-exchange check unavailable — ccxt library ya exchange feed fail.</div>'}
   btn.disabled=false;btn.textContent='DOBARA CHECK KARO';
 });
+setInterval(()=>{const el=$('liveLabel');if(!lastLiveAt)return;
+  const mins=Math.floor((Date.now()-lastLiveAt)/60000);
+  el.textContent=mins<3?'LIVE':'STALE '+mins+'m';
+  $('liveDot').className='live-dot'+(mins<3?' on':'')},30000);
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  $('progress').style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  $('toTop').style.display=h.scrollTop>900?'block':'none';
+},{passive:true});
+$('toTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 const lazyInit={lw:initLW,kline:initKline,depth:initDepth,vp:initVP,plotly:initPlotly,sparks:initSparks,corr:initCorr,macro:initMacro};
 const io=new IntersectionObserver(entries=>{
   entries.forEach(en=>{
