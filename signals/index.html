@@ -116,6 +116,14 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
 .tgl i{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#9aa0a8;transition:left .2s,background .2s}
 .tgl.on{background:var(--org)}.tgl.on i{left:26px;background:#111}
 input[type=range].setrange{width:150px;accent-color:var(--org)}
+.lockcard{border:1.5px solid var(--org);background:linear-gradient(165deg,rgba(247,147,26,.13),var(--panel));cursor:pointer}
+.lockbar{position:relative;height:12px;background:#1c1d21;border-radius:99px;margin:14px 0 4px}
+.lockbar .fill{position:absolute;top:0;bottom:0;left:0;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--yel),var(--grn));transition:width .6s ease}
+.lockbar .mk{position:absolute;top:-3px;width:3px;height:18px;background:#fff;border-radius:2px;transform:translateX(-50%)}
+.lockbar .mk.tp1{background:var(--cyn)}
+.locklab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut)}
+.histcard{opacity:.92}
+.dismiss{background:var(--panel2);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -135,11 +143,14 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
 
 <section class="page on" id="page-signals">
   <div class="status" id="status">Loading real market data…</div>
+  <div id="lockedBox"></div>
+  <h2 class="sec">📊 Analysing <span style="color:var(--mut);font-size:13px">(baaki coins — setup bante hi lock hoga)</span></h2>
   <div class="filters" id="filters">
     <button data-f="ALL" class="on">All</button><button data-f="LONG">Long</button>
     <button data-f="SHORT">Short</button><button data-f="WAIT">Wait</button><button data-f="S70">Score 70+</button>
   </div>
   <div id="cards"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <div id="lockHistory"></div>
   <footer>Paper signals only — not financial advice. Mustafa's strategy: wait at POC, classic volume spike ≥1.8×,
   OBV vs EMA20 confirmation, 1H trend filter. TP1 books 75%, TP2 the rest. No auto-trading, no keys, no login.
   Data source labelled with PKT time; unavailable feeds say so — numbers are never simulated.</footer>
@@ -201,8 +212,9 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
     <div class="note" id="alertPermNote"></div>
     <div class="note">⚠ Sach baat: app <b>khuli ho ya background mein ho</b> to scan har 60 second chalta hai aur alert aata hai. App <b>bilkul band</b> ho to scan nahi chalta — band app mein alert ke liye server-side watch chahiye hoga, wo alag se kehna parega.</div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v1.9</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v2.0</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
+    <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
     <div class="rule"><span>4</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
@@ -413,8 +425,11 @@ async function scanInner(){
   lastAt.signals=Date.now();cacheSet("signals",{at:lastAt.signals,list:signals});
   $("status").innerHTML=`Source: <b>${esc([...srcs].join(" + ")||"unavailable")}</b> · updated ${pkt(Date.now())} PKT · auto-refresh on`+
     (fails?` · <span class="err">${fails} coin(s) data unavailable</span>`:"");
+  let lockEvents=[];
+  try{lockEvents=mzUpdateLocks(signals);}catch(e){}
   render();
   try{mzAlertEngine(signals);}catch(e){}
+  try{mzFireLockEvents(lockEvents);}catch(e){}
   loadFunding();
 }
 function cardHTML(s,i){
@@ -440,6 +455,7 @@ function cardHTML(s,i){
    </div><div class="note">${note}</div></div>`;
 }
 function render(){
+  try{renderLocked();}catch(e){}
   const list=signals.filter(s=>filter==="ALL"||s.side===filter||(filter==="S70"&&s.score>=70));
   $("cards").innerHTML=list.length?list.map(cardHTML).join(""):`<div class="note">No coins match this filter right now. That is the strategy working — wait.</div>`;
   document.querySelectorAll("#cards .card").forEach(el=>el.onclick=()=>openDetail(el.dataset.coin));
@@ -889,6 +905,144 @@ async function loadCR7(){
 }
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="cr7Refresh")loadCR7();});
 
+
+/* ===== LOCKED SIGNALS (v2.0) =====
+   Score 75+ setup LOCK ho jata hai: TP/SL hit honay tak gayab nahi hota,
+   app band karke kholo tab bhi rehta hai (localStorage). Max 5 active,
+   baaki analysing queue mein. Closed history mein jata hai, khud dismiss karo. */
+/* MZ_LOCK_CORE_START */
+const MZ_LOCK_MAX=5,MZ_LOCK_MIN=75;
+function mzLockEligible(s){return !!(s&&(s.side==="LONG"||s.side==="SHORT")&&s.score>=MZ_LOCK_MIN&&s.spike>=1.8);}
+function mzMakeLock(s,now){
+  return{id:s.coin+"-"+s.side+"-"+now,coin:s.coin,direction:s.side,entry:s.entry,sl:s.sl,
+    tp1:s.tp1,tp2:s.tp2,score:s.score,spike:s.spike,poc:s.poc,lockedAt:now,
+    lastPrice:s.price,status:"ACTIVE",tp1Hit:false,tp1HitAt:null,closedAt:null,resultR:null};}
+function mzLockResultR(lock,outcome){
+  const risk=Math.abs(lock.entry-lock.sl)||1e-9;
+  const feeR=2*0.0005*lock.entry/risk; /* taker 0.05%/side, labelled */
+  let gross;
+  if(outcome==="TP2")gross=0.75*1.5+0.25*2.5;
+  else if(lock.tp1Hit)gross=0.75*1.5+0.25*(-1);
+  else gross=-1;
+  return Math.round((gross-feeR)*100)/100;}
+function mzApplyLocks(state,list,now){
+  const active=JSON.parse(JSON.stringify(state.active||[]));
+  const history=JSON.parse(JSON.stringify(state.history||[]));
+  const events=[];const priceOf={};
+  for(const s of list)priceOf[s.coin]=s.price;
+  /* 1) existing locked track karo — TP/SL hit par history, warna ACTIVE rehta hai */
+  for(let i=active.length-1;i>=0;i--){
+    const L=active[i],price=priceOf[L.coin];
+    if(price===undefined||!isFinite(price))continue; /* feed miss: lock waisa hi rehta hai */
+    L.lastPrice=price;const dir=L.direction==="LONG"?1:-1;
+    const hitTP2=dir>0?price>=L.tp2:price<=L.tp2;
+    const hitTP1=dir>0?price>=L.tp1:price<=L.tp1;
+    const hitSL=dir>0?price<=L.sl:price>=L.sl;
+    if(hitTP2||hitSL){
+      const outcome=hitTP2?"TP2":"SL";
+      if(hitTP2&&!L.tp1Hit){L.tp1Hit=true;L.tp1HitAt=now;}
+      L.status=outcome+" HIT";L.closedAt=now;L.closePrice=price;
+      L.resultR=mzLockResultR(L,outcome);
+      active.splice(i,1);history.unshift(L);
+      events.push({type:outcome,lock:L});
+    }else if(hitTP1&&!L.tp1Hit){
+      L.tp1Hit=true;L.tp1HitAt=now;
+      events.push({type:"TP1",lock:L});
+    }
+  }
+  /* 2) naye 75+ setups lock karo, max 5 — dedupe same coin+direction */
+  const queue=[];
+  const cands=list.filter(mzLockEligible).sort((a,b)=>b.score-a.score);
+  for(const s of cands){
+    if(active.some(L=>L.coin===s.coin&&L.direction===s.side))continue;
+    if(active.length>=MZ_LOCK_MAX){queue.push(s.coin+" "+s.side+" ("+s.score+")");continue;}
+    const L=mzMakeLock(s,now);active.push(L);
+    events.push({type:"LOCK",lock:L});
+  }
+  return{active,history,events,queue};}
+/* MZ_LOCK_CORE_END */
+let mzLocked=cacheGet("lockedSignals");if(!Array.isArray(mzLocked))mzLocked=[];
+let mzLockHist=cacheGet("lockedHistory");if(!Array.isArray(mzLockHist))mzLockHist=[];
+let mzLockQueue=[];const mzJustLocked={};
+function mzSaveLocks(){cacheSet("lockedSignals",mzLocked);cacheSet("lockedHistory",mzLockHist);}
+function mzUpdateLocks(list){
+  const r=mzApplyLocks({active:mzLocked,history:mzLockHist},list,Date.now());
+  mzLocked=r.active;mzLockHist=r.history;mzLockQueue=r.queue;mzSaveLocks();
+  for(const ev of r.events)if(ev.type==="LOCK")mzJustLocked[ev.lock.coin]=Date.now();
+  return r.events;}
+function mzFireLockEvents(events){
+  if(!MZ_ALERT.on)return;
+  for(const ev of events){
+    const L=ev.lock;
+    if(ev.type==="LOCK")
+      mzFireAlert(L.coin,"lock",`🔒 ${L.coin} ${L.direction} LOCKED · score ${L.score}/100`,
+        `Entry $${fmt(L.entry)} · SL $${fmt(L.sl)} · TP1 $${fmt(L.tp1)} · TP2 $${fmt(L.tp2)} · TP/SL tak locked rahega · ${pkt(Date.now())} PKT`,
+        `${L.coin} ${L.direction.toLowerCase()} signal locked. Score ${L.score}. Entry ${fmt(L.entry)}.`);
+    else if(ev.type==="TP1")
+      mzFireAlert(L.coin,"tp1",`🎯 ${L.coin} TP1 HIT · 75% book karo`,
+        `Price $${fmt(L.lastPrice)} · TP1 $${fmt(L.tp1)} hit · baaki 25% TP2 $${fmt(L.tp2)} tak locked · ${pkt(Date.now())} PKT`,
+        `${L.coin} T P 1 hit. Book seventy five percent.`);
+    else if(ev.type==="TP2")
+      mzFireAlert(L.coin,"tp2",`🏆 ${L.coin} TP2 HIT · signal closed ${L.resultR>=0?"+":""}${L.resultR}R`,
+        `Price $${fmt(L.closePrice)} · TP2 $${fmt(L.tp2)} · result ${L.resultR}R (fees ke baad) · history mein save · ${pkt(Date.now())} PKT`,
+        `${L.coin} T P 2 hit. Signal closed. Result ${L.resultR} R.`);
+    else if(ev.type==="SL")
+      mzFireAlert(L.coin,"sl",`🛑 ${L.coin} SL HIT · signal closed ${L.resultR>=0?"+":""}${L.resultR}R`,
+        `Price $${fmt(L.closePrice)} · SL $${fmt(L.sl)}${L.tp1Hit?" · TP1 pehle hit tha, 75% booked":""} · result ${L.resultR}R (fees ke baad) · history mein save · ${pkt(Date.now())} PKT`,
+        `${L.coin} stop loss hit. Signal closed. Result ${L.resultR} R.`);
+  }
+}
+const pktDate=ts=>new Date(ts).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+function lockCardHTML(L){
+  const dir=L.direction==="LONG"?1:-1,price=L.lastPrice||L.entry;
+  const risk=Math.abs(L.entry-L.sl)||1e-9;
+  const pnl=dir*(price-L.entry)/L.entry*100,curR=dir*(price-L.entry)/risk;
+  const pct=v=>Math.max(0,Math.min(100,(v-L.sl)/(L.tp2-L.sl)*100));
+  const toTP1=dir*(L.tp1-price)/price*100,toTP2=dir*(L.tp2-price)/price*100,toSL=dir*(price-L.sl)/price*100;
+  return`<div class="card lockcard" data-coin="${L.coin}">
+   <div class="top"><div><span class="coin">🔒 ${L.coin}</span> <span class="badge ${L.direction}">${L.direction}</span>
+   <span class="badge ${L.tp1Hit?"LONG":"WAIT"}">${L.tp1Hit?"TP1 HIT · 75% BOOK":"ACTIVE"}</span></div>
+   <div><div class="price">$${fmt(price)}</div><div class="score">score <b>${L.score}</b>/100</div></div></div>
+   <div class="grid">
+     <div class="g"><div class="k">Entry (POC)</div><div class="v">$${fmt(L.entry)}</div></div>
+     <div class="g"><div class="k">Live PnL</div><div class="v ${pnl>=0?"pos":"neg"}">${pnl>=0?"+":""}${pnl.toFixed(2)}% · ${curR>=0?"+":""}${curR.toFixed(2)}R</div></div>
+     <div class="g"><div class="k">Locked</div><div class="v" style="font-size:12.5px">${pktDate(L.lockedAt)} PKT</div></div>
+     <div class="g"><div class="k">SL $${fmt(L.sl)}</div><div class="v neg">${toSL.toFixed(2)}% door</div></div>
+     <div class="g"><div class="k">TP1 $${fmt(L.tp1)} · 75%</div><div class="v pos">${L.tp1Hit?"HIT ✓":toTP1.toFixed(2)+"% baaki"}</div></div>
+     <div class="g"><div class="k">TP2 $${fmt(L.tp2)}</div><div class="v pos">${toTP2.toFixed(2)}% baaki</div></div>
+   </div>
+   <div class="lockbar"><div class="fill" style="width:${pct(price)}%"></div>
+     <div class="mk" style="left:${pct(L.entry)}%" title="Entry"></div>
+     <div class="mk tp1" style="left:${pct(L.tp1)}%" title="TP1"></div></div>
+   <div class="locklab"><span>SL $${fmt(L.sl)}</span><span>Entry $${fmt(L.entry)}</span><span>TP1</span><span>TP2 $${fmt(L.tp2)}</span></div>
+   <div class="note">Ye signal lock hai — score gir jaye ya app band karke kholo, TP ya SL hit honay tak yahi rahega.</div></div>`;
+}
+function renderLocked(){
+  const box=$("lockedBox");if(!box)return;
+  let html=`<h2 class="sec">🔒 Locked Signals (${mzLocked.length}/${MZ_LOCK_MAX})</h2>
+  <div class="status" style="margin:2px 0 10px">Score <b>75+</b> setup lock ho jata hai, TP/SL tak gayab nahi hota. Max ${MZ_LOCK_MAX} ek waqt mein.</div>`;
+  html+=mzLocked.length?mzLocked.map(lockCardHTML).join("")
+    :`<div class="bsec"><div class="note" style="margin:0">Abhi koi locked signal nahi. Score 75+ setup bante hi yahan lock ho jayega aur TP/SL tak rahega.</div></div>`;
+  if(mzLockQueue.length)
+    html+=`<div class="note" style="margin:0 0 12px">⏳ Queue (analysing, ${MZ_LOCK_MAX} full hain — slot khali hote hi lock): <b>${esc(mzLockQueue.join(" · "))}</b></div>`;
+  box.innerHTML=html;
+  box.querySelectorAll(".lockcard").forEach(el=>el.onclick=()=>openDetail(el.dataset.coin));
+  const hb=$("lockHistory");if(!hb)return;
+  if(!mzLockHist.length){hb.innerHTML="";return;}
+  hb.innerHTML=`<h2 class="sec">🗂 Locked Signal History</h2>`+mzLockHist.map(L=>{
+    const win=L.resultR>=0;
+    return`<div class="card histcard">
+     <div class="top"><div><span class="coin" style="font-size:17px">${L.coin}</span> <span class="badge ${L.direction}">${L.direction}</span>
+     <span class="badge ${L.status==="TP2 HIT"?"LONG":"SHORT"}">${esc(L.status)}</span></div>
+     <div><div class="price ${win?"pos":"neg"}">${win?"+":""}${L.resultR}R</div>
+     <div class="score">score <b>${L.score}</b>/100</div></div></div>
+     <div class="note">Entry $${fmt(L.entry)} · SL $${fmt(L.sl)} · TP1 $${fmt(L.tp1)}${L.tp1Hit?" (hit ✓)":""} · TP2 $${fmt(L.tp2)} · close $${fmt(L.closePrice)}<br>
+     Locked ${pktDate(L.lockedAt)} PKT → closed ${pktDate(L.closedAt)} PKT · result fees ke baad</div>
+     <div class="refreshrow"><button class="dismiss" data-dismiss="${esc(L.id)}">✕ History se hatao</button></div></div>`;}).join("");
+  hb.querySelectorAll("[data-dismiss]").forEach(b=>b.onclick=()=>{
+    mzLockHist=mzLockHist.filter(x=>x.id!==b.dataset.dismiss);mzSaveLocks();renderLocked();});
+}
+
 /* ===== SIGNAL ALERTS + VOICE (v1.9) =====
    Setup trigger par foran alert: banner + beep + vibration + voice (toggle).
    Early warning: price POC ke 0.3% andar + volume building = rocket se pehle khabar.
@@ -957,7 +1111,7 @@ function mzAlertEngine(list){
   for(const s of list){
     const prev=mzPrev[s.coin];
     /* 1) naya setup */
-    if(MZ_ALERT.newSetup&&s.side!=="WAIT"&&s.score>=MZ_ALERT.minScore&&(!prev||prev.side!==s.side||prev.score<MZ_ALERT.minScore)){
+    if(MZ_ALERT.newSetup&&s.side!=="WAIT"&&s.score>=MZ_ALERT.minScore&&!(mzJustLocked[s.coin]&&Date.now()-mzJustLocked[s.coin]<120000)&&(!prev||prev.side!==s.side||prev.score<MZ_ALERT.minScore)){
       if(mzAlertAllowed(s.coin,"setup"+s.side,s.score))
         mzFireAlert(s.coin,"setup",`🚨 ${s.coin} ${s.side} SETUP · score ${s.score}/100`,
           `Price $${fmt(s.price)} · POC $${fmt(s.poc)} · volume ${s.spike.toFixed(2)}× · Entry $${fmt(s.entry)} SL $${fmt(s.sl)} TP1 $${fmt(s.tp1)} · ${pkt(Date.now())} PKT`,
@@ -1029,6 +1183,7 @@ setInterval(()=>{if(!document.hidden&&activeTab==="briefing"){loadNews();loadAud
   if(sg&&Array.isArray(sg.list)&&sg.list.length){signals=sg.list;render();
     $("liveCount").textContent=signals.filter(x=>x.side!=="WAIT").length+" / "+signals.length;
     $("status").innerHTML="Last saved data "+pkt(sg.at)+" PKT — fresh scan chal raha hai…";}
+  try{renderLocked();}catch(e){}
   const br=cacheGet("briefing");
   if(br&&br.d){briefEdition=br.d.dateLabel||"";}
   btcPriceFast();loadFunding();
