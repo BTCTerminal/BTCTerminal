@@ -359,17 +359,47 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
 .riskrow input{width:100%;box-sizing:border-box;margin-top:5px;padding:11px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-size:16px;font-weight:800;outline:none;font-variant-numeric:tabular-nums}
 .riskrow input:focus{border-color:var(--org)}
 @media(max-width:380px){.riskrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.riskrow input{padding:10px 7px;font-size:15px}}
+
+/* ===== v4.0 professional polish — top header capsule gaya, slim title, smoothness pehle ===== */
+body{padding:calc(10px + env(safe-area-inset-top)) 14px calc(112px + env(safe-area-inset-bottom))}
+#topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 12px}
+.tbtext{min-width:0}
+#pageTitle{font-size:26px;font-weight:900;letter-spacing:-.4px;line-height:1.1;white-space:nowrap}
+#pageSub{font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+.tbright{display:flex;align-items:center;gap:10px;flex:none}
+#clockWrap{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+#clock{color:var(--txt);font-weight:800;font-size:12px}
+#gearBtn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:transform .18s cubic-bezier(.32,1.25,.36,1)}
+#gearBtn svg{width:20px;height:20px}
+#gearBtn:active{transform:scale(.92)}
+/* consistent spacing / typography / cards */
+.page{padding-top:2px}
+.card,.bsec,.verdict{border-radius:20px;padding:16px;margin:0 0 12px}
+h2.sec,.sec{font-size:17px;font-weight:900;letter-spacing:-.2px;margin:20px 2px 10px}
+h3{font-size:12px;letter-spacing:.8px;margin:18px 2px 8px}
+.status{font-size:13px;margin:4px 2px 12px}
+.strip{margin:2px 0 10px}
+#autoStatus{margin:0 2px 10px!important;font-size:12.5px}
+.filters{top:calc(6px + env(safe-area-inset-top))}
+.refreshrow{margin:2px 0 12px}
+footer{margin-top:18px;padding:14px 2px 4px}
+.newsitem{margin:0 0 10px}
+.cell{border-radius:16px}
+.g{border-radius:14px}
+#morePop{bottom:calc(92px + env(safe-area-inset-bottom))}
+/* blur sirf bottom capsule */
+.glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+#tabbar.glass{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+@media(max-width:380px){#pageTitle{font-size:23px}.card,.bsec,.verdict{padding:14px}#pageSub{max-width:56vw}}
 </style>
 </head>
 <body>
 <div id="alertBanner" class="glass"><div class="t" id="alertTitle"></div><div class="d" id="alertDesc"></div></div>
 <div id="splash"><div class="logo">₿</div><div class="t">MZ TERMINAL</div><div class="s">SIGNALS · BRIEFING · STRATEGIES</div><div class="bar"><i></i></div></div>
-<header class="glass">
-  <div class="headleft"><img class="logotile" alt="MZ Terminal logo" src="data:image/jpeg;base64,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"><div><h1>MZ Terminal</h1>
-  <div class="sub" id="pageSub">POC + Classic Volume · paper signals</div></div></div>
-  <div class="headright"><div class="clock"><b id="clock">--:--:--</b>PKT · Asia/Karachi</div>
-  <button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span class="dot"></span></button></div>
-</header>
+<div id="topbar">
+  <div class="tbtext"><div id="pageTitle">Signals</div><div id="pageSub">POC + Classic Volume · paper signals</div></div>
+  <div class="tbright"><span id="clockWrap"><span id="clock">--:--:--</span> PKT</span><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span class="dot"></span></button></div>
+</div>
 <div class="strip">
   <div class="cell"><div class="k">BTC price</div><div class="v" id="btcPrice">loading…</div></div>
   <div class="cell"><div class="k">BTC funding</div><div class="v" id="btcFund">—</div></div>
@@ -380,7 +410,7 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
 <section class="page on" id="page-signals">
   <div class="status" id="status">Loading real market data…</div>
   <div id="lockedBox"></div>
-  <h2 class="sec">📊 Analysing <span style="color:var(--mut);font-size:13px">(baaki coins — setup bante hi lock hoga)</span></h2>
+  <h2 class="sec"> Analysing <span style="color:var(--mut);font-size:13px">(baaki coins — setup bante hi lock hoga)</span></h2>
   <div class="filters" id="filters">
     <button data-f="ALL" class="on">All</button><button data-f="LONG">Long</button>
     <button data-f="SHORT">Short</button><button data-f="WAIT">Wait</button><button data-f="S70">Score 70+</button>
@@ -445,7 +475,7 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
   <div class="status" id="cr7Status">CR7 data load ho raha hai…</div>
   <div class="refreshrow"><button class="chipbtn" id="cr7Refresh">↻ Refresh CR7</button></div>
   <div id="cr7Body"><div class="skel"></div></div>
-  <footer>CR7 Tracker: asal fixtures, source + date ke saath. Kickoff PKT mein. Siuuu 🐐</footer>
+  <footer>CR7 Tracker: asal fixtures, source + date ke saath. Kickoff PKT mein. Siuuu </footer>
 </section>
 
 
@@ -457,22 +487,22 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
 </section>
 
 <section class="page" id="page-settings">
-  <div class="bsec"><h2>⚙ Settings</h2><div class="src">Sab on/off yahan hai boss — voice, alerts, sections. Settings phone par save rehti hain.</div>
-    <button id="classModeBtn">🤫 Class Mode / Sab khamosh — OFF<small>Ek tap: voice + vibration + sound band, notification khamosh. Class mein alert nahi bajega 😂</small></button>
+  <div class="bsec"><h2> Settings</h2><div class="src">Sab on/off yahan hai boss — voice, alerts, sections. Settings phone par save rehti hain.</div>
+    <button id="classModeBtn"> Class Mode / Sab khamosh — OFF<small>Ek tap: voice + vibration + sound band, notification khamosh. Class mein alert nahi bajega </small></button>
     <div class="note" id="classModeNote"></div>
   </div>
-  <div class="bsec setgroup" id="alertGroup"><h2>🔔 Signal Alert Settings</h2><div class="src">Setup trigger ho to foran alert — entry miss nahi hogi.</div>
+  <div class="bsec setgroup" id="alertGroup"><h2> Signal Alert Settings</h2><div class="src">Setup trigger ho to foran alert — entry miss nahi hogi.</div>
     <div id="alertSettings"></div>
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
     <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote">🌙 <b>Background scan (APK v3.7):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote"> <b>Background scan (APK v3.7):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
-  <div class="bsec"><h2>📱 App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi.</div>
+  <div class="bsec"><h2> App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi.</div>
     <div id="sectionSwitches"></div>
     <div class="note">Ye switches sirf display control karte hain. Server par ek hi merged 12:00 run hai — briefing, audio, news aur insider sab usi mein app mein ate hain. Chat automation band hai.</div>
   </div>
-  <div class="bsec" id="riskGroup"><h2>🧮 Risk / Position Size Calculator</h2><div class="src">Har locked signal aur Journal card par foran hisaab: kitna risk $, kitni position, kitna margin. Setting phone par save rehti hai.</div>
+  <div class="bsec" id="riskGroup"><h2> Risk / Position Size Calculator</h2><div class="src">Har locked signal aur Journal card par foran hisaab: kitna risk $, kitni position, kitna margin. Setting phone par save rehti hai.</div>
     <div class="riskrow">
       <div><label for="riskBalance">Balance $</label><input id="riskBalance" type="number" inputmode="decimal" min="1" step="1" value="237"></div>
       <div><label for="riskPct">Risk % / trade</label><input id="riskPct" type="number" inputmode="decimal" min="0.1" max="10" step="0.25" value="1"></div>
@@ -489,18 +519,18 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
 </section>
 
 <section class="page" id="page-more">
-  <div class="bsec"><h2>⚙ Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
-    <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn">⚙ Settings kholo</button></div>
+  <div class="bsec"><h2> Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
+    <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn"> Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v3.7</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v4.0</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
-    <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
-    <div class="rule"><span>🧭</span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
-    <div class="rule"><span>🎯</span><div><b>Accuracy v3.0</b> — setup sirf jab <b>1H + 4H trend dono aligned</b> hon; counter-trend ab WAIT hai, lock nahi. SL <b>1.5× wider</b> (noise se bachne ke liye — position size $ risk ke hisaab se chhota rakho). Backtest 2021–2026 (fees shamil): purana BTC win 40.7% / −533R → naya <b>48.3% / +73.6R</b>; ETH 41.2% / −394R → <b>47.4% / +78.8R</b>. Edge patla hai, guarantee nahi — paper-forward test chal raha hai. 24 Dec live journal (purane rules): locked 2W/3L, taken 0W/2L.</div></div>
-    <div class="rule"><span>📓</span><div><b>Journal (v3.1)</b> — More ⋯ mein sab se upar. Slider marte hi trade Journal mein <b>PENDING</b> ajata hai, MZ confirm kare to <b>MONITORING</b>, TP1 hit = <b>WIN</b>, SL hit = <b>LOSS</b> — sab yahi, Google Sheet kholne ki zaroorat nahi. Summary: W/L, total R, win rate, balance base $237.</div></div>
-    <div class="rule"><span>⚡</span><div><b>Live price (v3.2)</b> — locked aur taken trade ki price ab <b>1 second ke andar</b> live update hoti hai, TP1/SL cross hote hi foran WIN/LOSS + MZ voice alert. Pehle price last closed 5m candle ki thi, is liye Bybit par TP1 hit ho jata tha aur app purani price dikhata tha — wo masla khatam. Signal <b>banana</b> ab bhi closed 5m candle par hai (repaint nahi, strategy same), sirf locked/taken ki price live hai. <b>Live price: Binance spot · Bybit se mamuli farq ho sakta hai.</b> App band ho to locked check background mein har <b>1 minute</b>. Token <b>0</b> — ye check app khud karti hai, Muse sirf event par.</div></div>
-    <div class="rule"><span>🧮</span><div><b>Risk Calculator (v3.6)</b> — Settings mein balance / risk% / leverage set karo, har locked signal aur Journal card par risk $, position $, quantity, margin $, TP1 profit $ aur SL loss $ foran dikhega. Slider par risk $ journal mein record hota hai, WIN/LOSS par $ PnL bhi ayega. Paper only, order place nahi hota.</div></div>
-    <div class="rule"><span>◐</span><div><b>Dark Liquid Glass (v3.5)</b> — poori app dark glass mein hai: har tab, floating capsule tab bar sliding lens ke saath, glass header/More menu, Settings mein <b>Clear ↔ Tinted</b> slider. Smoothness ke liye blur sirf floating controls par hai, cards halke translucent hain taake scroll makhan jaisa rahe. Ye sirf look + smoothness hai: signals, journal, alerts aur data bilkul waisay hi hain.</div></div>
+    <div class="rule"><span></span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
+    <div class="rule"><span></span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
+    <div class="rule"><span></span><div><b>Accuracy v3.0</b> — setup sirf jab <b>1H + 4H trend dono aligned</b> hon; counter-trend ab WAIT hai, lock nahi. SL <b>1.5× wider</b> (noise se bachne ke liye — position size $ risk ke hisaab se chhota rakho). Backtest 2021–2026 (fees shamil): purana BTC win 40.7% / −533R → naya <b>48.3% / +73.6R</b>; ETH 41.2% / −394R → <b>47.4% / +78.8R</b>. Edge patla hai, guarantee nahi — paper-forward test chal raha hai. 24 Dec live journal (purane rules): locked 2W/3L, taken 0W/2L.</div></div>
+    <div class="rule"><span></span><div><b>Journal (v3.1)</b> — More ⋯ mein sab se upar. Slider marte hi trade Journal mein <b>PENDING</b> ajata hai, MZ confirm kare to <b>MONITORING</b>, TP1 hit = <b>WIN</b>, SL hit = <b>LOSS</b> — sab yahi, Google Sheet kholne ki zaroorat nahi. Summary: W/L, total R, win rate, balance base $237.</div></div>
+    <div class="rule"><span></span><div><b>Live price (v3.2)</b> — locked aur taken trade ki price ab <b>1 second ke andar</b> live update hoti hai, TP1/SL cross hote hi foran WIN/LOSS + MZ voice alert. Pehle price last closed 5m candle ki thi, is liye Bybit par TP1 hit ho jata tha aur app purani price dikhata tha — wo masla khatam. Signal <b>banana</b> ab bhi closed 5m candle par hai (repaint nahi, strategy same), sirf locked/taken ki price live hai. <b>Live price: Binance spot · Bybit se mamuli farq ho sakta hai.</b> App band ho to locked check background mein har <b>1 minute</b>. Token <b>0</b> — ye check app khud karti hai, Muse sirf event par.</div></div>
+    <div class="rule"><span></span><div><b>Risk Calculator (v3.6)</b> — Settings mein balance / risk% / leverage set karo, har locked signal aur Journal card par risk $, position $, quantity, margin $, TP1 profit $ aur SL loss $ foran dikhega. Slider par risk $ journal mein record hota hai, WIN/LOSS par $ PnL bhi ayega. Paper only, order place nahi hota.</div></div>
+    <div class="rule"><span>◐</span><div><b>Dark Liquid Glass (v4.0)</b> — poori app dark glass mein hai: har tab, floating capsule tab bar sliding lens ke saath, saaf chhota title har tab par, Settings mein <b>Clear ↔ Tinted</b> slider. Smoothness ke liye blur sirf floating controls par hai, cards halke translucent hain taake scroll makhan jaisa rahe. Ye sirf look + smoothness hai: signals, journal, alerts aur data bilkul waisay hi hain.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
     <div class="rule"><span>4</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
@@ -557,14 +587,15 @@ const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 setInterval(()=>{if(document.hidden)return;const _t=pkt(Date.now());if($("clock").textContent!==_t)$("clock").textContent=_t;},1000);$("clock").textContent=pkt(Date.now());
 setTimeout(()=>$("splash").classList.add("gone"),950);
 $("splash").addEventListener("click",()=>$("splash").classList.add("gone"));
-const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book heatmap · walls · delta · free data",insider:"SEC Form 4 buys (code P)",markets:"Distill Markets · yield curve · economy · SEC",cr7:"Cristiano Ronaldo · next match + birthday",journal:"📓 Journal · meri trades + locked signals",more:"MZ Terminal · ek app, sab kuch",settings:"⚙ Settings · sab on/off yahan"};
+const TITLES={signals:"Signals",briefing:"Briefing",strategies:"Strategies",backtest:"Backtest",orderflow:"Flow",insider:"Insider",markets:"Markets",cr7:"CR7",journal:"Journal",more:"Guide",settings:"Settings"};
+const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book heatmap · walls · delta · free data",insider:"SEC Form 4 buys (code P)",markets:"Distill Markets · yield curve · economy · SEC",cr7:"Cristiano Ronaldo · next match + birthday",journal:"Meri trades + locked signals",more:"MZ Terminal · ek app, sab kuch",settings:"Sab on/off yahan"};
 function goTab(tab){
   document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab));
   const inPop=[...document.querySelectorAll("#morePop button")].some(x=>x.dataset.tab===tab);
   $("moreBtn").classList.toggle("on",inPop);
   $("morePop").classList.remove("open");
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+tab));
-  $("pageSub").textContent=SUBS[tab];activeTab=tab;window.scrollTo(0,0);
+  $("pageSub").textContent=SUBS[tab];$("pageTitle").textContent=TITLES[tab]||"MZ Terminal";activeTab=tab;window.scrollTo(0,0);
   refreshTab(activeTab,false);
 }
 document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
@@ -838,7 +869,7 @@ async function loadAudio(){
     const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/audio.json?t="+Date.now(),12000);
     if(audMeta&&audMeta.dateLabel===d.dateLabel&&audEl)return;
     audMeta=d;
-    $("audioBox").innerHTML=`<div class="bsec audcard"><h2>🎧 Audio Briefing — roz 12:00 PKT</h2>
+    $("audioBox").innerHTML=`<div class="bsec audcard"><h2> Audio Briefing — roz 12:00 PKT</h2>
       <div class="src">${esc(d.title||"")} · ${esc(d.dateLabel||"")} PKT</div>
       <div class="aud"><button id="audBtn" aria-label="Play">▶</button>
       <input type="range" id="audSeek" min="0" max="1000" value="0">
@@ -864,7 +895,7 @@ async function loadAudio(){
     seek.oninput=()=>{if(audEl.duration)audEl.currentTime=seek.value/1000*audEl.duration;};
     lastAt.audio=Date.now();
   }catch(e){
-    if(!audEl)$("audioBox").innerHTML=`<div class="bsec audcard"><h2>🎧 Audio Briefing</h2><div class="note">Audio abhi load nahi hua (${pkt(Date.now())} PKT) — roz 12:00 PKT nayi edition app mein aati hai, auto-refresh dobara try karega.</div></div>`;
+    if(!audEl)$("audioBox").innerHTML=`<div class="bsec audcard"><h2> Audio Briefing</h2><div class="note">Audio abhi load nahi hua (${pkt(Date.now())} PKT) — roz 12:00 PKT nayi edition app mein aati hai, auto-refresh dobara try karega.</div></div>`;
   }finally{busy.audio=false;}
 }
 async function loadNews(){
@@ -872,7 +903,7 @@ async function loadNews(){
   try{
     const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/news.json?t="+Date.now(),12000);
     const items=Array.isArray(d.items)?d.items:[];
-    $("newsBox").innerHTML=`<div class="bsec"><h2>📰 Taza News — updated rakhi hui</h2>
+    $("newsBox").innerHTML=`<div class="bsec"><h2> Taza News — updated rakhi hui</h2>
       <div class="src">Updated ${esc(d.updatedPKT||"")} PKT · 12:00 briefing + 9:00 PM report se fresh hoti hai</div>
       ${items.length?items.map(n=>`<div class="newsitem"><span class="age ${/aaj|today/i.test(n.ageLabel||"")?"today":""}">${esc(n.ageLabel||"")}</span>
         <div style="margin-top:5px">${bold(n.title||"")}</div>
@@ -880,7 +911,7 @@ async function loadNews(){
       :`<div class="note">Abhi koi news item nahi — 12:00 / 21:00 update par ayegi. Fake news nahi.</div>`}</div>`;
     lastAt.news=Date.now();
   }catch(e){
-    if(!lastAt.news)$("newsBox").innerHTML=`<div class="bsec"><h2>📰 Taza News</h2><div class="note">News load nahi hui (${pkt(Date.now())} PKT) — auto-refresh dobara try karega.</div></div>`;
+    if(!lastAt.news)$("newsBox").innerHTML=`<div class="bsec"><h2> Taza News</h2><div class="note">News load nahi hui (${pkt(Date.now())} PKT) — auto-refresh dobara try karega.</div></div>`;
   }finally{busy.news=false;}
 }
 /* ---------- BRIEFING ---------- */
@@ -897,10 +928,10 @@ async function loadBriefingInner(){
     cacheSet("briefing",{at:lastAt.briefing,d});
     if(newEd)autoNote("↻ Nayi briefing edition aa gayi — "+pkt(Date.now())+" PKT");
     $("briefStatus").innerHTML=`Edition: <b>${esc(d.dateLabel||"")}</b> · fetched ${pkt(Date.now())} PKT`;
-    let html=`<div class="verdict"><b style="color:var(--org)">🧭 VERDICT</b><br>${bold(d.verdict||"")}</div>`;
+    let html=`<div class="verdict"><b style="color:var(--org)"> VERDICT</b><br>${bold(d.verdict||"")}</div>`;
     html+=`<h3>BTC last 24h · real candles</h3><canvas id="briefChart" height="130"></canvas><div class="status" id="briefChartNote"></div>`;
     if(Array.isArray(d.snapshot)&&d.snapshot.length){
-      html+=`<h2 class="sec">📋 Decision Dashboard</h2><div class="snap">`+d.snapshot.map(s=>`
+      html+=`<h2 class="sec"> Decision Dashboard</h2><div class="snap">`+d.snapshot.map(s=>`
       <div class="bsec" style="margin:0"><div class="top"><span class="coin">${esc(s.asset)}</span><span class="price">${esc(s.price)}</span></div>
       <div class="grid" style="grid-template-columns:1fr">
         <div class="g"><div class="k">Trigger</div><div class="v" style="font-size:13.5px">${esc(s.trigger)}</div></div>
@@ -911,26 +942,26 @@ async function loadBriefingInner(){
     for(const sec of (d.sections||[])){
       const isTweets=/post|tweet/i.test(sec.heading||"");
       html+=`<div class="bsec"><h2>${esc(sec.heading)}</h2>${sec.source?`<div class="src">${esc(sec.source)}</div>`:""}`+
-        (isTweets?(sec.bullets||[]).map(b=>`<div class="tweet">🐦 ${bold(b)}</div>`).join("")
+        (isTweets?(sec.bullets||[]).map(b=>`<div class="tweet"> ${bold(b)}</div>`).join("")
                  :`<ul>${(sec.bullets||[]).map(b=>`<li>${bold(b)}</li>`).join("")}</ul>`)+`</div>`;
     }
     if(Array.isArray(d.levels)&&d.levels.length){
-      html+=`<h2 class="sec">🎯 Levels</h2>`+d.levels.map(l=>`<div class="bsec"><div class="top"><span class="coin">${esc(l.asset)}</span></div>
+      html+=`<h2 class="sec"> Levels</h2>`+d.levels.map(l=>`<div class="bsec"><div class="top"><span class="coin">${esc(l.asset)}</span></div>
       <div class="grid" style="grid-template-columns:1fr 1fr">
         <div class="g"><div class="k">Support</div><div class="v pos" style="font-size:13.5px">${esc(l.support)}</div></div>
         <div class="g"><div class="k">Resistance</div><div class="v neg" style="font-size:13.5px">${esc(l.resistance)}</div></div>
       </div><div class="note">${esc(l.note||"")}</div></div>`).join("");
     }
     if(Array.isArray(d.scenarios)&&d.scenarios.length){
-      html+=`<h2 class="sec">🔀 Bull / Base / Bear</h2>`+d.scenarios.map(s=>`<div class="bsec"><h2>${esc(s.name)}</h2>
+      html+=`<h2 class="sec"> Bull / Base / Bear</h2>`+d.scenarios.map(s=>`<div class="bsec"><h2>${esc(s.name)}</h2>
       <div class="rule"><span>▶</span><div><b>Trigger:</b> ${esc(s.trigger)}</div></div>
       <div class="rule"><span>✓</span><div><b>Confirmation:</b> ${esc(s.confirmation)}</div></div>
       <div class="rule"><span>✕</span><div><b>Invalidation:</b> ${esc(s.invalidation)}</div></div></div>`).join("");
     }
     if(Array.isArray(d.watchlist)&&d.watchlist.length)
-      html+=`<div class="bsec"><h2>👀 Watchlist</h2><ul>${d.watchlist.map(w=>`<li>${bold(w)}</li>`).join("")}</ul></div>`;
+      html+=`<div class="bsec"><h2> Watchlist</h2><ul>${d.watchlist.map(w=>`<li>${bold(w)}</li>`).join("")}</ul></div>`;
     if(Array.isArray(d.sources)&&d.sources.length)
-      html+=`<div class="bsec"><h2>📎 Sources</h2><ul>${d.sources.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`;
+      html+=`<div class="bsec"><h2> Sources</h2><ul>${d.sources.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`;
     $("briefBody").innerHTML=html;
     try{const{candles:cs,src}=await candles("BTC","15m",Date.now()-lastAt.signals>55000);const show=cs.slice(-96);
       const{ctx,w,h}=setupCanvas($("briefChart"),130);
@@ -1002,7 +1033,7 @@ async function loadStrategiesInner(){
     }
     saRows.sort((x,y)=>Math.abs(y.z)-Math.abs(x.z));
     const badge=s=>s==="SETUP"?'<span class="badge LONG">PAPER SETUP</span>':s==="WATCH"?'<span class="badge WAIT">WATCH</span>':'<span class="badge WAIT">WAIT</span>';
-    let html=`<div class="bsec"><h2>⚖ Strategy 1 — Pairs Trading (Gatev)</h2>
+    let html=`<div class="bsec"><h2> Strategy 1 — Pairs Trading (Gatev)</h2>
       <div class="src">X-post repo: Carm1ne6/quant-strategies · 15m candles · source ${esc(src)} · ${pkt(Date.now())} PKT</div>
       <div class="rule"><span>▶</span><div>Do correlated coins ka spread (log ratio) apni 24h average se <b>2 sigma</b> door jaye to ulta paper trade: mehenga short, sasta long.</div></div>
       <div class="rule"><span>✓</span><div>Exit jab z wapas <b>±0.5</b> ke andar aye. Stop <b>|z| ≥ 3</b> — spread aur phailay to bahir.</div></div>
@@ -1016,7 +1047,7 @@ async function loadStrategiesInner(){
       ${i===0?`<canvas id="zChartPairs" height="110" style="margin-top:10px"></canvas><div class="note">Sab se zyada stretched pair ka z-score chart (15m).</div>`:""}
       <div class="note">Backtest 1 saal (labelled simulation, Dec 2025–Dec 2026, 15m closed candles, costs 0.2% round-trip shamil): ${r.bt.trades} trades, ${r.bt.wins} win, net ${r.bt.pnlPct>=0?"+":""}${r.bt.pnlPct.toFixed(2)}% spread move. Past ≠ future.</div>
     </div>`).join("");
-    html+=`<div class="bsec"><h2>📐 Strategy 2 — Stat-Arb vs BTC (Avellaneda–Lee style)</h2>
+    html+=`<div class="bsec"><h2> Strategy 2 — Stat-Arb vs BTC (Avellaneda–Lee style)</h2>
       <div class="src">Simplified residual version, labelled · 15m candles · source ${esc(src)} · ${pkt(Date.now())} PKT</div>
       <div class="rule"><span>▶</span><div>Har coin ki BTC ke hisaab se expected move (beta) nikaal kar residual dekho. Residual <b>2 sigma</b> stretch ho to mean-reversion paper signal, BTC hedge ke saath.</div></div>
       <div class="rule"><span>✓</span><div>Exit z <b>±0.5</b>, stop <b>|z| ≥ 3</b>. Beta rolling hai — sirf pichli 200 candles se, future data bilkul nahi (look-ahead fix v1.5).</div></div>
@@ -2571,7 +2602,7 @@ function renderBacktest(){
   const years=Object.keys(a.years).map(y=>{const r=a.years[y];
     return`<tr><td><b>${y}</b></td><td>${r.trades}</td><td class="pos">${r.wins}</td><td class="neg">${r.losses}</td><td>${r.winRate}%</td><td class="${r.netR>=0?"pos":"neg"}"><b>${sign(r.netR)}R</b></td></tr>`;}).join("");
   $("btBody").innerHTML=`
-  <div class="verdict"><b style="color:var(--org)">📊 ${btAsset.replace("USDT","")} · 2021–2026 RESULT</b><br>
+  <div class="verdict"><b style="color:var(--org)"> ${btAsset.replace("USDT","")} · 2021–2026 RESULT</b><br>
   ${a.trades.toLocaleString()} trades mein <b class="pos">${a.wins.toLocaleString()} kamyab</b>, <b class="neg">${a.losses.toLocaleString()} fail</b> — win rate <b>${a.winRate}%</b>, net <b class="${a.netR>=0?"pos":"neg"}">${sign(a.netR)}R</b>.
   ${a.netR<0?"Sach ye hai: har signal mechanical tareeqe se lene par ye strategy is period mein paisa nahi banati. Mustafa ki manual wait/retest discretion is test mein nahi hai — wahi asal edge ho sakta hai, lekin number yahi hai, chhupaya nahi.":""}</div>
   <div class="btbig">
@@ -2588,7 +2619,7 @@ function renderBacktest(){
   <h3>Equity curve · cumulative R (2021 → 2026)</h3>
   <canvas id="btChart" height="160"></canvas>
   <div class="status">R = ek trade ka risk. 1R risk par +2R matlab risk ka dugna munafa. Fees shamil hain.</div>
-  <div class="bsec"><h2>📅 Saal dar saal</h2><div style="overflow-x:auto"><table class="bt">
+  <div class="bsec"><h2> Saal dar saal</h2><div style="overflow-x:auto"><table class="bt">
     <tr><th>Saal</th><th>Trades</th><th>Win</th><th>Fail</th><th>Win%</th><th>Net</th></tr>${years}</table></div></div>
   <div class="bsec"><h2>↕ Long vs Short</h2><div style="overflow-x:auto"><table class="bt">
     <tr><th>Side</th><th>Trades</th><th>Win</th><th>Fail</th><th>Win%</th><th>Net</th></tr>
@@ -2596,7 +2627,7 @@ function renderBacktest(){
     <tr><td><b class="neg">Short</b></td><td>${a.short.trades}</td><td>${a.short.wins}</td><td>${a.short.losses}</td><td>${a.short.winRate}%</td><td class="${a.short.netR>=0?"pos":"neg"}"><b>${sign(a.short.netR)}R</b></td></tr>
   </table></div>
   <div class="note">Outcomes: ${Object.entries(a.outcomes).map(([k,v])=>k+" "+v).join(" · ")}</div></div>
-  <div class="bsec"><h2>🔬 Tareeqa (methodology)</h2>
+  <div class="bsec"><h2> Tareeqa (methodology)</h2>
     <div class="rule"><span>•</span><div>Data: <b>Binance spot 5m candles</b>, 1 Jan 2021 – 23 Dec 2026, ${a.candles.toLocaleString()} candles. Ye <b>v3.0 current rules</b> ka rerun hai (24 Dec 2026): setup sirf <b>1H + 4H trend aligned</b>, SL 1.5× wider — bilkul live rules, Python replication se (baseline par JS se ~3R ka halka farq dekha gaya, ye uncertainty note kar lo).</div></div>
     <div class="rule"><span>•</span><div>Signal sirf <b>closed candle</b> par (repainting nahi): price POC ke 0.8% andar + volume spike ≥1.8× + OBV vs EMA20. Entry POC par limit — 12 candles (1 ghanta) mein fill na ho to trade nahi (NO_FILL alag gina). Counter-trend / FLAT chop signals <b>shamil nahi</b> — v3.0 mein wo WAIT hain, lock nahi.</div></div>
     <div class="rule"><span>•</span><div>SL POC ke doosri taraf 1.5× wider (min 0.6%), TP1 1.5R par 75% book, TP2 2.5R. Ek candle mein SL+TP dono hon to SL pehle mana (sakht hisaab). Max hold 288 candles (24 ghante), ek waqt mein ek position.</div></div>
@@ -2642,14 +2673,14 @@ async function loadOrderFlow(){
       <div class="src">Source: Binance spot depth (free public) · ${pkt(Date.now())} PKT · mid $${fmt(mid,0)} · teal = bids, purple = asks</div>
       <canvas id="ofHeat" height="260" style="width:100%"></canvas>
       <div class="note">Bid total (500 levels): <b>${fmt(bidTot,1)} BTC</b> · Ask total: <b>${fmt(askTot,1)} BTC</b> · ratio <b>${(bidTot/Math.max(askTot,1e-9)).toFixed(2)}</b></div></div>
-    <div class="bsec"><h2>🧱 Badi Walls</h2><div class="src">Sab se bade orders — wall pull/eat hona signal hai, guarantee nahi</div>
+    <div class="bsec"><h2> Badi Walls</h2><div class="src">Sab se bade orders — wall pull/eat hona signal hai, guarantee nahi</div>
       <h3>Bid walls (support)</h3>${wall(bids,"BID")}<h3>Ask walls (resistance)</h3>${wall(asks,"ASK")}</div>
     <div class="bsec"><h2>Δ Delta + OI + Funding</h2>
       <div class="src">Delta: Binance aggTrades last 500 · OI/funding: ${esc(oiSrc||"unavailable")} · ${pkt(Date.now())} PKT</div>
       <div class="rule"><span>Δ</span><div>Delta <b class="${delta>=0?"pos":"neg"}">${delta>=0?"+":""}${fmt(delta,2)} BTC</b> (buy ${fmt(buyV,2)} vs sell ${fmt(sellV,2)}) — ${delta>=0?"buyers aggressive":"sellers aggressive"}</div></div>
       <div class="rule"><span>OI</span><div>Open Interest <b>${oi!=null?fmt(oi,0)+" BTC":"unavailable"}</b></div></div>
       <div class="rule"><span>%</span><div>Funding <b>${fund?(fund.f*100).toFixed(4)+"% ("+esc(fund.src)+")":"unavailable"}</b></div></div></div>
-    <div class="bsec"><h2>🎯 Naked Levels (24h)</h2><div class="src">Source: ${esc(c5.src)} closed 5m candles · ${pkt(Date.now())} PKT</div>
+    <div class="bsec"><h2> Naked Levels (24h)</h2><div class="src">Source: ${esc(c5.src)} closed 5m candles · ${pkt(Date.now())} PKT</div>
       <div class="rule"><span>POC</span><div><b>$${fmt(poc,0)}</b> — sab se zyada volume yahan</div></div>
       <div class="rule"><span>VAH</span><div>$${fmt(vah,0)}</div></div>
       <div class="rule"><span>VAL</span><div>$${fmt(val,0)}</div></div>
@@ -2688,12 +2719,12 @@ async function loadInsider(){
   try{
     const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/insider.json?t="+Date.now(),12000);
     const buys=Array.isArray(d.buys)?d.buys:[];
-    const lines=buys.length?buys.map(b=>`<div class="rule"><span>${esc(b.ticker)}</span><div><b>${esc(b.owner)}</b> | ${esc(b.ticker)} | $${fmt(b.value,0)} | $${fmt(b.price,2)} | ${esc(b.date)}${b.cluster?' | <b class="pos">CLUSTER ⚑</b>':""} | <a href="${esc(b.link)}" target="_blank" rel="noopener">filing</a></div></div>`).join("")
+    const lines=buys.length?buys.map(b=>`<div class="rule"><span>${esc(b.ticker)}</span><div><b>${esc(b.owner)}</b> | ${esc(b.ticker)} | $${fmt(b.value,0)} | $${fmt(b.price,2)} | ${esc(b.date)}${b.cluster?' | <b class="pos">CLUSTER </b>':""} | <a href="${esc(b.link)}" target="_blank" rel="noopener">filing</a></div></div>`).join("")
       :`<div class="note"><b>Koi buy nahi</b> — pichle ${d.days||30} din mein in tickers (${esc((d.tickers||[]).join(", "))}) mein ek bhi insider open-market buy (code P) nahi hui. Ye sach hai, line banane ke liye kuch invent nahi kiya. Mega-cap insiders khareedte kam, bechte zyada hain.</div>`;
-    $("insBody").innerHTML=`<div class="bsec"><h2>👁 Insider Buys — pichle ${d.days||30} din</h2>
+    $("insBody").innerHTML=`<div class="bsec"><h2> Insider Buys — pichle ${d.days||30} din</h2>
       <div class="src">Source: SEC EDGAR Form 4 (code P sirf) · updated ${esc(d.updatedPKT||"")} PKT · tickers: ${esc((d.tickers||[]).join(", "))}</div>
       ${lines}
-      <div class="note">Cluster ⚑ = 3+ insiders ne same stock 30 din mein khareeda. Roz weekday 5:00 PM PKT check hota hai, nayi buy par chat alert.</div></div>`;
+      <div class="note">Cluster  = 3+ insiders ne same stock 30 din mein khareeda. Roz weekday 5:00 PM PKT check hota hai, nayi buy par chat alert.</div></div>`;
     insLoaded=true;lastAt.insider=Date.now();
     $("insStatus").innerHTML=`Source: <b>SEC EDGAR</b> · updated ${esc(d.updatedPKT||pkt(Date.now()))} PKT · ${buys.length} buy(s)`;
   }catch(e){
@@ -2725,7 +2756,7 @@ function renderDistill(d,staleNote){
     <div class="rule"><span>Earn</span><div>Agli earnings <b>${esc(c.nextEarnings||"unavailable")}</b> (${esc(c.nextEarningsStatus||"projected")}, ${esc(c.nextEarningsConfidence||"")} confidence — company announcement nahi)</div></div>
     <div class="rule"><span>Ins</span><div>${insLine}</div></div>
     <div class="rule"><span>8-K</span><div>${evLine}</div></div></div>`;}).join("");
-  $("distillBody").innerHTML=`<div class="bsec"><h2>🇺🇸 US Stocks — SEC Desk</h2>
+  $("distillBody").innerHTML=`<div class="bsec"><h2>US US Stocks — SEC Desk</h2>
     <div class="src">Source: ${esc(d.source||"Distill Markets")} · updated ${esc(d.updatedPKT||"")} PKT${staleNote?" · "+staleNote:""} · roz 12:00 briefing run mein fresh</div>
     <div class="note">Watchlist: ${esc((d.watchlist||[]).join(", "))}. ${esc(d.note||"")} Research only, buy/sell mashwara nahi.</div></div>`+cards;
 }
@@ -2737,7 +2768,7 @@ async function loadDistill(){
   }catch(e){
     try{const c=JSON.parse(localStorage.getItem("mz38_distill")||"null");
       if(c){renderDistill(c,"purana data — fresh load nahi hua");return;}}catch(_){}
-    $("distillBody").innerHTML=`<div class="bsec"><h2>🇺🇸 US Stocks — SEC Desk</h2><div class="note">Distill data unavailable right now — fake numbers nahi. Refresh se dobara try karo.</div></div>`;
+    $("distillBody").innerHTML=`<div class="bsec"><h2>US US Stocks — SEC Desk</h2><div class="note">Distill data unavailable right now — fake numbers nahi. Refresh se dobara try karo.</div></div>`;
   }
 }
 
@@ -2757,7 +2788,7 @@ function renderMarkets(d,staleNote){
   if(yc&&yc.points&&yc.points.length){
     const pts=yc.points.map(p=>[p.tenor,p.yield]);
     const inv=yc.shape==="INVERTED";
-    html+=`<div class="bsec"><h2>📉 Bond Yield Curve — US Treasury</h2>
+    html+=`<div class="bsec"><h2> Bond Yield Curve — US Treasury</h2>
     <div class="src">Source: FRED (US government series) · ${esc(yc.date)}${staleNote?" · "+staleNote:""}</div>
     <div class="note">Curve <b class="${inv?"neg":"pos"}">${inv?"INVERTED hai":"NORMAL hai"}</b> · 10Y-2Y spread <b>${yc.spread10y2y!=null?yc.spread10y2y+"%":"unavailable"}</b>${inv?" — lambi muddat ka yield chhoti se kam, recession warning samjha jata hai":" — lambi muddat ka yield zyada, normal halat"}</div>
     ${svgLine(pts,340,150,inv?"#ff5c5c":"#f7931a")}
@@ -2770,13 +2801,13 @@ function renderMarkets(d,staleNote){
   const macro=d.macro||[];
   if(macro.length){
     const groups={};macro.forEach(m=>{(groups[m.group||"Macro"]=groups[m.group||"Macro"]||[]).push(m);});
-    html+=`<div class="bsec"><h2>🌐 Macro Panel — Distill Markets</h2><div class="src">Government-sourced indicators · updated ${esc(d.updatedPKT||"")} PKT</div>`+
+    html+=`<div class="bsec"><h2> Macro Panel — Distill Markets</h2><div class="src">Government-sourced indicators · updated ${esc(d.updatedPKT||"")} PKT</div>`+
       Object.keys(groups).map(g=>`<div class="note" style="margin-top:10px"><b>${esc(g)}</b></div>`+
         groups[g].map(m=>`<div class="rule"><span>${esc(m.trend==="Rising"?"▲":m.trend==="Falling"?"▼":"●")}</span><div>${esc(m.name)}: <b>${m.value}</b> <span style="color:var(--mut)">${esc(m.date||"")}${m.yoy!=null?" · YoY "+(+m.yoy).toFixed(1)+"%":""}</span></div></div>`).join("")).join("")+`</div>`;
   }
   const rf=d.recentFilings||[];
   if(rf.length){
-    html+=`<div class="bsec"><h2>🗂 Taza SEC Filings — market-wide</h2><div class="src">Source: Distill Markets / SEC EDGAR · window ${esc((d.filingsWindow||[]).join(" → "))}</div>`+
+    html+=`<div class="bsec"><h2> Taza SEC Filings — market-wide</h2><div class="src">Source: Distill Markets / SEC EDGAR · window ${esc((d.filingsWindow||[]).join(" → "))}</div>`+
       rf.map(r=>`<div class="rule"><span>${esc(r.kind||"")}</span><div><b>${esc(r.ticker||"")}</b> ${esc(r.company||"")} — ${esc(r.category||(r.items||[]).join(", "))} <span style="color:var(--mut)">${esc(r.filedAt||"")}</span>${r.url?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">SEC</a>`:""}</div></div>`).join("")+`</div>`;
   }
   $("mktBody").innerHTML=html||`<div class="bsec"><h2>Markets data unavailable</h2><div class="note">Fake numbers nahi — Refresh se dobara try karo.</div></div>`;
@@ -2791,7 +2822,7 @@ async function loadMarkets(){
   }catch(e){
     try{const c=JSON.parse(localStorage.getItem("mz39_markets")||"null");
       if(c){renderMarkets(c,"purana data — fresh load nahi hua");busy.markets=false;loadDistill();return;}}catch(_){}
-    $("mktBody").innerHTML=`<div class="bsec"><h2>📈 Distill Markets</h2><div class="note">Markets data unavailable right now — fake numbers nahi. Refresh se dobara try karo.</div></div>`;
+    $("mktBody").innerHTML=`<div class="bsec"><h2> Distill Markets</h2><div class="note">Markets data unavailable right now — fake numbers nahi. Refresh se dobara try karo.</div></div>`;
     $("mktStatus").textContent="Markets data load nahi hua";
   }
   busy.markets=false;loadDistill();
@@ -2807,14 +2838,14 @@ async function loadCR7(){
     if(bd<=now)bd=new Date(now.getFullYear()+1,1,5);
     const days=Math.ceil((bd-now)/86400000),age=bd.getFullYear()-1985;
     const nx=d.nextMatch||{};
-    const ups=(d.upcoming||[]).map(m=>`<div class="rule"><span>⚽</span><div><b>${esc(m.home)} vs ${esc(m.away)}</b> — ${esc(m.competition)}<br>${esc(m.dateLabel)} · kickoff <b>${esc(m.kickoffPKT)} PKT</b>${m.venue?" · "+esc(m.venue):""}</div></div>`).join("");
+    const ups=(d.upcoming||[]).map(m=>`<div class="rule"><span></span><div><b>${esc(m.home)} vs ${esc(m.away)}</b> — ${esc(m.competition)}<br>${esc(m.dateLabel)} · kickoff <b>${esc(m.kickoffPKT)} PKT</b>${m.venue?" · "+esc(m.venue):""}</div></div>`).join("");
     $("cr7Body").innerHTML=`
-    <div class="verdict"><b style="color:var(--org)">🐐 CR7 — Cristiano Ronaldo</b><br>
+    <div class="verdict"><b style="color:var(--org)"> CR7 — Cristiano Ronaldo</b><br>
       Agla match: <b>${esc(nx.home||"")} vs ${esc(nx.away||"")}</b> · ${esc(nx.competition||"")}<br>
       <b>${esc(nx.dateLabel||"")}</b> · kickoff <b>${esc(nx.kickoffPKT||"")} PKT</b>${nx.venue?" · "+esc(nx.venue):""}</div>
-    <div class="bsec"><h2>🎂 Birthday countdown</h2>
-      <div class="rule"><span>🎉</span><div>Ronaldo ki birthday <b>5 February</b> hai — abhi <b>${days} din</b> baaki hain. Wo <b>${age} saal</b> ke ho jayenge. Siuuu!</div></div></div>
-    <div class="bsec"><h2>📅 Aane walay matches</h2>${ups||'<div class="note">Fixture confirm nahi — invent nahi kar raha.</div>'}
+    <div class="bsec"><h2> Birthday countdown</h2>
+      <div class="rule"><span></span><div>Ronaldo ki birthday <b>5 February</b> hai — abhi <b>${days} din</b> baaki hain. Wo <b>${age} saal</b> ke ho jayenge. Siuuu!</div></div></div>
+    <div class="bsec"><h2> Aane walay matches</h2>${ups||'<div class="note">Fixture confirm nahi — invent nahi kar raha.</div>'}
       <div class="src">Source: ${esc(d.source||"")} · checked ${esc(d.updatedPKT||"")} PKT${d.note?" · "+esc(d.note):""}</div></div>`;
     cr7Loaded=true;lastAt.cr7=Date.now();
     $("cr7Status").innerHTML=`Agla match <b>${esc(nx.dateLabel||"")}</b> · birthday mein <b>${days} din</b> · updated ${esc(d.updatedPKT||"")} PKT`;
@@ -2963,7 +2994,7 @@ function mzFireLockEvents(events){
     const prio={SL:0,TP2:1,TP1:2,LOCK:3};
     const top=[...events].sort((a,b)=>prio[a.type]-prio[b.type])[0];
     const lines=events.map(ev=>ev.lock.coin+" "+ev.lock.direction+" "+ev.type).join(" · ");
-    mzFireAlert(top.lock.coin,"batch","🔔 "+events.length+" signal updates",
+    mzFireAlert(top.lock.coin,"batch"," "+events.length+" signal updates",
       lines+" · "+pkt(Date.now())+" PKT",
       top.lock.coin+" "+top.type.toLowerCase()+" update. "+events.length+" signal updates in total.",
       top.type==="LOCK"?["boss_lock","coin_"+top.lock.coin,top.lock.direction.toLowerCase(),mzScoreClip(top.lock.score)]
@@ -2972,20 +3003,20 @@ function mzFireLockEvents(events){
   for(const ev of events){
     const L=ev.lock;
     if(ev.type==="LOCK")
-      mzFireAlert(L.coin,"lock",`🔒 ${L.coin} ${L.direction} LOCKED · score ${L.score}/100`,
+      mzFireAlert(L.coin,"lock",` ${L.coin} ${L.direction} LOCKED · score ${L.score}/100`,
         `Entry $${fmt(L.entry)} · SL $${fmt(L.sl)} · TP1 $${fmt(L.tp1)} · TP2 $${fmt(L.tp2)} · TP/SL tak locked rahega · ${pkt(Date.now())} PKT`,
         `${L.coin} ${L.direction.toLowerCase()} signal locked. Score ${L.score}. Entry ${fmt(L.entry)}.`,
         ["boss_lock","coin_"+L.coin,L.direction.toLowerCase(),mzScoreClip(L.score)]);
     else if(ev.type==="TP1")
-      mzFireAlert(L.coin,"tp1",`🎯 ${L.coin} TP1 HIT · WIN · signal closed ${L.resultR>=0?"+":""}${L.resultR}R`,
+      mzFireAlert(L.coin,"tp1",` ${L.coin} TP1 HIT · WIN · signal closed ${L.resultR>=0?"+":""}${L.resultR}R`,
         `Price $${fmt(L.closePrice)} · TP1 $${fmt(L.tp1)} hit · trade locked list se nikal gaya, history mein WIN, slot free · ${pkt(Date.now())} PKT`,
         `${L.coin} T P 1 hit. Win. Signal closed.`,["coin_"+L.coin,"tp1"]);
     else if(ev.type==="TP2")
-      mzFireAlert(L.coin,"tp2",`🏆 ${L.coin} TP2 HIT · signal closed ${L.resultR>=0?"+":""}${L.resultR}R`,
+      mzFireAlert(L.coin,"tp2",` ${L.coin} TP2 HIT · signal closed ${L.resultR>=0?"+":""}${L.resultR}R`,
         `Price $${fmt(L.closePrice)} · TP2 $${fmt(L.tp2)} · result ${L.resultR}R (fees ke baad) · history mein save · ${pkt(Date.now())} PKT`,
         `${L.coin} T P 2 hit. Signal closed. Result ${L.resultR} R.`,["coin_"+L.coin,"tp2"]);
     else if(ev.type==="SL")
-      mzFireAlert(L.coin,"sl",`🛑 ${L.coin} SL HIT · signal closed ${L.resultR>=0?"+":""}${L.resultR}R`,
+      mzFireAlert(L.coin,"sl",` ${L.coin} SL HIT · signal closed ${L.resultR>=0?"+":""}${L.resultR}R`,
         `Price $${fmt(L.closePrice)} · SL $${fmt(L.sl)}${L.tp1Hit?" · TP1 pehle hit tha, 75% booked":""} · result ${L.resultR}R (fees ke baad) · history mein save · ${pkt(Date.now())} PKT`,
         `${L.coin} stop loss hit. Signal closed. Result ${L.resultR} R.`,["coin_"+L.coin,"sl"]);
   }
@@ -3050,7 +3081,7 @@ const mzUsd=n=>(n<0?"-$":"$")+fmt(Math.abs(n),2);
 function mzRiskHTML(entry,sl,tp1,direction,coin,recorded){
   const c=mzRiskCalc(entry,sl,tp1,direction);if(!c)return "";
   const rec=recorded&&recorded.riskUsd!=null;
-  return `<div class="riskcalc"><h3>🧮 Risk hisaab — balance $${fmt(c.balance,0)} · risk ${c.riskPct}% · ${c.lev}x</h3>
+  return `<div class="riskcalc"><h3> Risk hisaab — balance $${fmt(c.balance,0)} · risk ${c.riskPct}% · ${c.lev}x</h3>
    <div class="grid">
      <div class="g"><div class="k">Risk $ (SL hit)</div><div class="v neg">${mzUsd(c.slLoss)}</div></div>
      <div class="g"><div class="k">TP1 profit $</div><div class="v pos">+${mzUsd(c.tpProfit)}</div></div>
@@ -3063,7 +3094,7 @@ function mzRiskHTML(entry,sl,tp1,direction,coin,recorded){
 function mzTakenHTML(L){
   const t=mzTaken[L.id];
   if(t){const acked=!!mzTakenAcked[L.id];
-    return `<div class="takenbadge">${acked?"✅ TRADE LIYA GAYA — Muse ne confirm kar diya, monitor kar raha hai":"⏳ TRADE LIYA GAYA — Muse confirm pending hai"}<br>
+    return `<div class="takenbadge">${acked?" TRADE LIYA GAYA — Muse ne confirm kar diya, monitor kar raha hai":"⏳ TRADE LIYA GAYA — Muse confirm pending hai"}<br>
     <span style="font-weight:600;color:var(--mut)">Sirf TP1 target $${fmt(L.tp1)} · SL $${fmt(L.sl)} · liya ${pktDate(t.takenAt)} PKT · ${acked?"win/loss Journal tab mein auto record hoga.":"payload phone par save hai, notification sirf ek dafa ayi hai, Muse khud check karke confirm karega."}</span></div>`;}
   return `<div class="slidetrade" data-slide="${esc(L.id)}"><div class="stfill"></div>
     <div class="stlab">SLIDE TO TRADE — maine ye trade liya ➜</div><div class="stthumb">➜➜</div></div>
@@ -3113,8 +3144,8 @@ async function loadJournal(){
 }
 function jrStatusBadge(st){
   const cls=st==="WIN"?"LONG":st==="LOSS"?"SHORT":"WAIT";
-  const lab={WIN:"🏆 WIN",LOSS:"🛑 LOSS",MONITORING:"👀 MONITORING — MZ dekh raha hai",
-    PENDING:"⏳ PENDING — MZ confirm kar raha hai",ACTIVE:"🔒 ACTIVE",
+  const lab={WIN:" WIN",LOSS:" LOSS",MONITORING:" MONITORING — MZ dekh raha hai",
+    PENDING:"⏳ PENDING — MZ confirm kar raha hai",ACTIVE:" ACTIVE",
     INVALIDATED:"✕ INVALIDATED"}[st]||st;
   return `<span class="badge ${cls}">${lab}</span>`;}
 function jrCard(t,isTaken){
@@ -3133,7 +3164,7 @@ function jrCard(t,isTaken){
      <div class="g"><div class="k">TP1 ${isTaken?"(target)":""}</div><div class="v pos">$${fmt(t.tp1)}</div></div>
      <div class="g"><div class="k">TP2 (display)</div><div class="v pos">$${fmt(t.tp2)}</div></div>
    </div>
-   <div class="note">Locked ${t.lockedAt?pktDate(t.lockedAt)+" PKT":"—"}${isTaken&&t.takenAt?" · liya "+pktDate(t.takenAt)+" PKT":""}${closed&&t.closedAt?" · close $"+fmt(t.closePrice)+" · "+pktDate(t.closedAt)+" PKT":""}${open?` · <span data-jr-live="${esc(t.coin)}">${lp?"⚡ Live $"+fmt(lp)+" · Live price: Binance spot · Bybit se mamuli farq ho sakta hai":(t.lastPrice?"abhi price $"+fmt(t.lastPrice)+" · live connect ho raha hai…":"live price connect ho raha hai…")}</span>`:""}${t.note?"<br>"+esc(t.note):""}</div>
+   <div class="note">Locked ${t.lockedAt?pktDate(t.lockedAt)+" PKT":"—"}${isTaken&&t.takenAt?" · liya "+pktDate(t.takenAt)+" PKT":""}${closed&&t.closedAt?" · close $"+fmt(t.closePrice)+" · "+pktDate(t.closedAt)+" PKT":""}${open?` · <span data-jr-live="${esc(t.coin)}">${lp?" Live $"+fmt(lp)+" · Live price: Binance spot · Bybit se mamuli farq ho sakta hai":(t.lastPrice?"abhi price $"+fmt(t.lastPrice)+" · live connect ho raha hai…":"live price connect ho raha hai…")}</span>`:""}${t.note?"<br>"+esc(t.note):""}</div>
    ${mzRiskHTML(t.entry,t.sl,t.tp1,t.direction,t.coin,t)}
   </div>`;}
 function renderJournal(){
@@ -3160,10 +3191,10 @@ function renderJournal(){
                  .reduce((a,l)=>a+(l.resultR||0),0);
   const wr=(tw+tl)?Math.round(tw/(tw+tl)*100)+"%":"—";
   status.innerHTML=mzJournalStale
-    ?"⚠️ Server se fresh journal nahi aya — <b>purana data</b> dikha raha hoon"+(d.updatedAt?" ("+esc(String(d.updatedAt).replace("T"," ").slice(0,16))+" PKT ka)":"")+". Internet ate hi refresh ho jayega."
-    :"📓 Journal fresh hai"+(d.updatedAt?" · MZ update "+esc(String(d.updatedAt).replace("T"," ").slice(0,16))+" PKT":"")+" · paper trading";
+    ?"⚠ Server se fresh journal nahi aya — <b>purana data</b> dikha raha hoon"+(d.updatedAt?" ("+esc(String(d.updatedAt).replace("T"," ").slice(0,16))+" PKT ka)":"")+". Internet ate hi refresh ho jayega."
+    :" Journal fresh hai"+(d.updatedAt?" · MZ update "+esc(String(d.updatedAt).replace("T"," ").slice(0,16))+" PKT":"")+" · paper trading";
   body.innerHTML=
-   `<div class="bsec"><h2>📓 Meri Trades — Summary</h2>
+   `<div class="bsec"><h2> Meri Trades — Summary</h2>
     <div class="grid">
       <div class="g"><div class="k">Win / Loss</div><div class="v">${tw}W / ${tl}L</div></div>
       <div class="g"><div class="k">Win rate</div><div class="v">${wr}</div></div>
@@ -3173,10 +3204,10 @@ function renderJournal(){
       <div class="g"><div class="k">Locked signals</div><div class="v">${lw}W / ${ll}L · ${lr>=0?"+":""}${lr.toFixed(2)}R${lact?" · "+lact+" active":""}</div></div>
     </div>
     <div class="note">Slider marte hi trade yahan PENDING ajata hai. MZ confirm kare to MONITORING, TP1 hit = WIN, SL hit = LOSS. Open trade ki price <b>live (1 sec ke andar)</b> hai — Live price: Binance spot · Bybit se mamuli farq ho sakta hai. TP1/SL app foran detect karke yahi likh deti hai, MZ server baad mein confirm karta hai. Nayi trades par slider ke waqt risk $ record hota hai, WIN/LOSS par $ PnL bhi ayega; purani trades ka $ khaali rahega jab tak confirm na ho.</div></div>
-    <h2 class="sec">🎚 Meri Trades (${taken.length})</h2>`+
+    <h2 class="sec"> Meri Trades (${taken.length})</h2>`+
    (taken.length?taken.map(t=>jrCard(t,true)).join("")
      :`<div class="bsec"><div class="note" style="margin:0">Abhi koi taken trade nahi. Locked signal par slider maro, trade foran yahan ajayega.</div></div>`)+
-   `<h2 class="sec">🔒 Locked Signals (${locked.length})</h2>`+
+   `<h2 class="sec"> Locked Signals (${locked.length})</h2>`+
    (locked.length?locked.map(l=>jrCard(l,false)).join("")
      :`<div class="bsec"><div class="note" style="margin:0">Abhi koi locked signal record nahi.</div></div>`);
 }
@@ -3207,7 +3238,7 @@ function lockCardHTML(L){
   const pct=v=>Math.max(0,Math.min(100,(v-L.sl)/(L.tp2-L.sl)*100));
   const toTP1=dir*(L.tp1-price)/price*100,toTP2=dir*(L.tp2-price)/price*100,toSL=dir*(price-L.sl)/price*100;
   return`<div class="card lockcard" data-coin="${L.coin}" data-live-id="${esc(L.id)}">
-   <div class="top"><div><span class="coin">🔒 ${L.coin}</span> <span class="badge ${L.direction}">${L.direction}</span>
+   <div class="top"><div><span class="coin"> ${L.coin}</span> <span class="badge ${L.direction}">${L.direction}</span>
    <span class="badge ${L.tp1Hit?"LONG":"WAIT"}">${L.tp1Hit?"TP1 HIT · 75% BOOK":"ACTIVE"}</span></div>
    <div><div class="price" data-live-price>$${fmt(price)}</div><div class="score">Score <b>${L.score}</b></div></div></div>
    <div class="grid">
@@ -3222,7 +3253,7 @@ function lockCardHTML(L){
      <div class="mk" style="left:${pct(L.entry)}%" title="Entry"></div>
      <div class="mk tp1" style="left:${pct(L.tp1)}%" title="TP1"></div></div>
    <div class="locklab"><span>SL $${fmt(L.sl)}</span><span>Entry $${fmt(L.entry)}</span><span>TP1</span><span>TP2 $${fmt(L.tp2)}</span></div>
-   <div class="note">Ye signal lock hai — score gir jaye ya app band karke kholo, TP ya SL hit honay tak yahi rahega.<br><span data-live-src>${live?"⚡ Live price: Binance spot · Bybit se mamuli farq ho sakta hai · "+pkt(live.at)+" PKT":"⚡ Live price connect ho raha hai… Live price: Binance spot · Bybit se mamuli farq ho sakta hai"}</span></div>
+   <div class="note">Ye signal lock hai — score gir jaye ya app band karke kholo, TP ya SL hit honay tak yahi rahega.<br><span data-live-src>${live?" Live price: Binance spot · Bybit se mamuli farq ho sakta hai · "+pkt(live.at)+" PKT":" Live price connect ho raha hai… Live price: Binance spot · Bybit se mamuli farq ho sakta hai"}</span></div>
    ${mzRiskHTML(L.entry,L.sl,L.tp1,L.direction,L.coin,mzTaken[L.id])}
    ${mzTakenHTML(L)}</div>`;
 }
@@ -3244,9 +3275,9 @@ function mzNoLockReason(){
 }
 function renderLocked(){
   const box=$("lockedBox");if(!box)return;
-  let html=`<h2 class="sec">🔒 Locked Signals (${mzLocked.length}/${MZ_LOCK_MAX})</h2>
+  let html=`<h2 class="sec"> Locked Signals (${mzLocked.length}/${MZ_LOCK_MAX})</h2>
   <div class="status" style="margin:2px 0 10px">Score <b>75+</b> setup lock ho jata hai, TP/SL tak gayab nahi hota. Max ${MZ_LOCK_MAX} ek waqt mein.</div>
-  <div class="status" id="mzLiveStatus" style="margin:2px 0 10px">⚡ Live price: Binance spot · Bybit se mamuli farq ho sakta hai${mzLocked.length?" · locked/taken price 1 sec ke andar update, TP1/SL foran detect":""}</div>`;
+  <div class="status" id="mzLiveStatus" style="margin:2px 0 10px"> Live price: Binance spot · Bybit se mamuli farq ho sakta hai${mzLocked.length?" · locked/taken price 1 sec ke andar update, TP1/SL foran detect":""}</div>`;
   html+=mzLocked.length?mzLocked.map(lockCardHTML).join("")
     :`<div class="bsec"><div class="note" style="margin:0">Abhi koi locked signal nahi. ${mzNoLockReason()}</div></div>`;
   if(mzLockQueue.length)
@@ -3257,7 +3288,7 @@ function renderLocked(){
   mzWireSliders(box);}
   const hb=$("lockHistory");if(!hb)return;
   if(!mzLockHist.length){hb.innerHTML="";return;}
-  hb.innerHTML=`<h2 class="sec">🗂 Locked Signal History</h2>`+mzLockHist.map(L=>{
+  hb.innerHTML=`<h2 class="sec"> Locked Signal History</h2>`+mzLockHist.map(L=>{
     const win=L.resultR>=0;
     return`<div class="card histcard">
      <div class="top"><div><span class="coin" style="font-size:17px">${L.coin}</span> <span class="badge ${L.direction}">${L.direction}</span>
@@ -3266,7 +3297,7 @@ function renderLocked(){
      <div class="score">Score <b>${L.score}</b></div></div></div>
      <div class="note">Entry $${fmt(L.entry)} · SL $${fmt(L.sl)} · TP1 $${fmt(L.tp1)}${L.tp1Hit?" (hit ✓)":""} · TP2 $${fmt(L.tp2)} · close $${fmt(L.closePrice)}<br>
      Locked ${pktDate(L.lockedAt)} PKT → closed ${pktDate(L.closedAt)} PKT · result fees ke baad${L.note?"<br>"+esc(L.note):""}</div>
-     ${mzTaken[L.id]?`<div class="takenbadge">${L.tp1Hit?"🏆 AAPKA TRADE: WIN (TP1 hit)":"🛑 AAPKA TRADE: LOSS (SL hit)"} — ${mzTakenAcked[L.id]?"journal mein record ho gaya":"⏳ Muse confirm pending, payload save hai"}</div>`:""}
+     ${mzTaken[L.id]?`<div class="takenbadge">${L.tp1Hit?" AAPKA TRADE: WIN (TP1 hit)":" AAPKA TRADE: LOSS (SL hit)"} — ${mzTakenAcked[L.id]?"journal mein record ho gaya":"⏳ Muse confirm pending, payload save hai"}</div>`:""}
      <div class="refreshrow"><button class="dismiss" data-dismiss="${esc(L.id)}">✕ History se hatao</button></div></div>`;}).join("");
   hb.querySelectorAll("[data-dismiss]").forEach(b=>b.onclick=()=>{
     mzLockHist=mzLockHist.filter(x=>x.id!==b.dataset.dismiss);mzSaveLocks();renderLocked();});
@@ -3302,9 +3333,9 @@ function mzLiveWantedCoins(){
   srv.forEach(t=>{if(t&&t.coin&&t.status==="MONITORING")set.add(t.coin);});
   return[...set].sort();}
 function mzLiveStatusText(){
-  if(mzLiveMode==="ws")return"🟢 "+MZ_LIVE_LABEL+" · websocket live, 1 sec ke andar update";
-  if(mzLiveMode==="poll")return"🟡 "+MZ_LIVE_LABEL+" · websocket band hai, har 3 sec polling fallback chal raha hai";
-  return"⚡ "+MZ_LIVE_LABEL;}
+  if(mzLiveMode==="ws")return" "+MZ_LIVE_LABEL+" · websocket live, 1 sec ke andar update";
+  if(mzLiveMode==="poll")return" "+MZ_LIVE_LABEL+" · websocket band hai, har 3 sec polling fallback chal raha hai";
+  return" "+MZ_LIVE_LABEL;}
 function mzLivePaintStatus(){
   const el=$("mzLiveStatus");if(el)el.innerHTML=mzLiveStatusText()+
     (mzLocked.length?" · TP1/SL foran detect hoga":"");}
@@ -3406,10 +3437,10 @@ function mzLiveDomUpdate(){
     set("[data-live-totp2]",(dir*(L.tp2-price)/price*100).toFixed(2)+"% baaki");
     const fill=card.querySelector("[data-live-fill]");
     if(fill)fill.style.width=Math.max(0,Math.min(100,(price-L.sl)/(L.tp2-L.sl)*100))+"%";
-    set("[data-live-src]","⚡ "+MZ_LIVE_LABEL+" · "+pkt(live.at)+" PKT");});
+    set("[data-live-src]"," "+MZ_LIVE_LABEL+" · "+pkt(live.at)+" PKT");});
   document.querySelectorAll("[data-jr-live]").forEach(el=>{
     const live=mzLivePrices[el.dataset.jrLive];if(!live)return;
-    el.textContent="⚡ Live $"+fmt(live.price)+" · "+MZ_LIVE_LABEL;});
+    el.textContent=" Live $"+fmt(live.price)+" · "+MZ_LIVE_LABEL;});
   mzLivePaintStatus();
   /* lastPrice persist halka sa: har 30s, har tick par storage nahi */
   if(Date.now()-mzLiveSaveAt>30000){
@@ -3500,8 +3531,8 @@ function mzRenderClassMode(){
   const b=$("classModeBtn"),g=$("gearBtn"),note=$("classModeNote"),grp=$("alertGroup");
   const on=!!MZ_ALERT.classMode;
   if(b){b.classList.toggle("on",on);
-    b.innerHTML=on?"🤫 Class Mode / Sab khamosh — ON<small>Voice, vibration aur sound band hain. Notification khamosh ayegi. Band karne ke liye dobara tap karein.</small>"
-      :"🤫 Class Mode / Sab khamosh — OFF<small>Ek tap: voice + vibration + sound band, notification khamosh. Class mein alert nahi bajega 😂</small>";}
+    b.innerHTML=on?" Class Mode / Sab khamosh — ON<small>Voice, vibration aur sound band hain. Notification khamosh ayegi. Band karne ke liye dobara tap karein.</small>"
+      :" Class Mode / Sab khamosh — OFF<small>Ek tap: voice + vibration + sound band, notification khamosh. Class mein alert nahi bajega </small>";}
   if(g)g.classList.toggle("classon",on);
   if(grp)grp.classList.toggle("dim",on);
   if(note)note.textContent=on?"Class Mode ON hai boss — scan aur locked signals chalte rahenge, lekin koi awaz nahi hogi.":"";
@@ -3530,7 +3561,7 @@ function mzBgStatusLine(st){const el=$("bgStatus");if(!el)return;
   if(!(window.MZNative&&MZNative.bgStatus)){el.textContent="Web version — background scan sirf APK mein hai.";return;}
   try{st=st||JSON.parse(MZNative.bgStatus()||"{}");}catch(e){st={};}
   el.innerHTML=st.running
-    ?`✅ Background scan <b>CHAL RAHA HAI</b> · har ${st.interval||3} min`+(st.lockedActive?" · 🔒 locked/taken active hai, uska live TP1/SL check har <b>1 min</b>":" · locked/taken active ho to uska check har <b>1 min</b> ho jayega")+(st.lastScanAt?` · akhri scan ${pkt(st.lastScanAt)} PKT (${st.lastScanCoins||0} coins)`:" · pehla scan jald")
+    ?` Background scan <b>CHAL RAHA HAI</b> · har ${st.interval||3} min`+(st.lockedActive?" ·  locked/taken active hai, uska live TP1/SL check har <b>1 min</b>":" · locked/taken active ho to uska check har <b>1 min</b> ho jayega")+(st.lastScanAt?` · akhri scan ${pkt(st.lastScanAt)} PKT (${st.lastScanCoins||0} coins)`:" · pehla scan jald")
     :(MZ_ALERT.bg?"⏳ Background scan on hai, service start ho rahi hai — notification permission Allow rakhein."
       :"⏸ Background scan band hai — app band ho to alert nahi ayega.");}
 function mzToggleRow(key,label,sub){
@@ -3540,16 +3571,16 @@ function renderAlertSettings(){
   const el=$("alertSettings");if(!el)return;
   el.innerHTML=
     mzToggleRow("on","Signal alerts","Setup trigger ho to alert bhejo")+
-    mzToggleRow("bg","🌙 Background scan (app band ho tab bhi)","Phone lock / app band — halka scan chalta rahe, signal par voice alert. Locked/taken active ho to live TP1/SL check har 1 min (battery mamuli zyada, sirf trade open honay tak). GPS nahi, token 0 — app local check")+
+    mzToggleRow("bg"," Background scan (app band ho tab bhi)","Phone lock / app band — halka scan chalta rahe, signal par voice alert. Locked/taken active ho to live TP1/SL check har 1 min (battery mamuli zyada, sirf trade open honay tak). GPS nahi, token 0 — app local check")+
     `<div class="setrow"><div><div class="lab">Background scan har kitni der?</div>
      <div class="sub2" id="bgStatus">Status check ho raha hai…</div></div>
      <div class="refreshrow" style="margin:0">${[1,3,5].map(m=>`<button class="chipbtn" data-bgint="${m}" style="${(MZ_ALERT.bgInterval||3)===m?"background:var(--org);color:#000;font-weight:900":""}">${m} min</button>`).join("")}</div></div>`+
-    mzToggleRow("voice","🔊 Voice alert","App bol kar batayegi: coin, setup, score")+
-    `<div class="setrow"><div><div class="lab">🎙 Voice kis ki ho?</div>
+    mzToggleRow("voice"," Voice alert","App bol kar batayegi: coin, setup, score")+
+    `<div class="setrow"><div><div class="lab"> Voice kis ki ho?</div>
      <div class="sub2">${MZ_ALERT.voiceMode==="phone"?"Phone ki default voice (robot wali)":"MZ ki asli gehri voice — feeling ke saath, default TTS nahi"}</div></div>
      <div class="refreshrow" style="margin:0"><button class="chipbtn" data-vmode="mz" style="${MZ_ALERT.voiceMode!=="phone"?"background:var(--org);color:#000;font-weight:900":""}">MZ voice</button>
      <button class="chipbtn" data-vmode="phone" style="${MZ_ALERT.voiceMode==="phone"?"background:var(--org);color:#000;font-weight:900":""}">Phone voice</button></div></div>`+
-    mzToggleRow("vibrate","📳 Vibration","Alert par phone vibrate kare")+
+    mzToggleRow("vibrate"," Vibration","Alert par phone vibrate kare")+
     mzToggleRow("newSetup","Naya setup alert","Score threshold se upar + volume spike confirm")+
     mzToggleRow("nearPoc","⏰ POC ke qareeb (early warning)","Price POC ke 0.3% andar aye to pehle hi khabar — entry miss na ho")+
     mzToggleRow("reclaim","POC reclaim / reject","Price POC ke upar reclaim ya neeche reject kare")+
@@ -3652,7 +3683,7 @@ function mzAlertEngine(list){
     /* 1) naya setup */
     if(MZ_ALERT.newSetup&&s.side!=="WAIT"&&s.score>=MZ_ALERT.minScore&&!(mzJustLocked[s.coin]&&Date.now()-mzJustLocked[s.coin]<120000)&&(!prev||prev.side!==s.side||prev.score<MZ_ALERT.minScore)){
       if(mzAlertAllowed(s.coin,"setup"+s.side,s.score))
-        fire(0,()=>mzFireAlert(s.coin,"setup",`🚨 ${s.coin} ${s.side} SETUP · score ${s.score}/100`,
+        fire(0,()=>mzFireAlert(s.coin,"setup",` ${s.coin} ${s.side} SETUP · score ${s.score}/100`,
           `Price $${fmt(s.price)} · POC $${fmt(s.poc)} · volume ${s.spike.toFixed(2)}× · Entry $${fmt(s.entry)} SL $${fmt(s.sl)} TP1 $${fmt(s.tp1)} · ${pkt(Date.now())} PKT`,
           `${s.coin} ${s.side.toLowerCase()} setup. Score ${s.score}. P O C ${fmt(s.poc)}. Volume spike ${s.spike.toFixed(1)} times.`,
           ["boss_setup","coin_"+s.coin,s.side.toLowerCase(),mzScoreClip(s.score)]));
@@ -3669,7 +3700,7 @@ function mzAlertEngine(list){
     if(MZ_ALERT.reclaim&&prev&&prev.dist!==undefined){
       const reclaim=prev.dist<0&&s.dist>=0&&s.spike>=1.5,reject=prev.dist>=0&&s.dist<0&&s.spike>=1.5;
       if((reclaim||reject)&&mzAlertAllowed(s.coin,reclaim?"reclaim":"reject",s.score))
-        fire(1,()=>mzFireAlert(s.coin,"poc",`${reclaim?"🟢":"🔴"} ${s.coin} POC ${reclaim?"reclaim":"reject"}`,
+        fire(1,()=>mzFireAlert(s.coin,"poc",`${reclaim?"":""} ${s.coin} POC ${reclaim?"reclaim":"reject"}`,
           `Price $${fmt(s.price)} · POC $${fmt(s.poc)} · volume ${s.spike.toFixed(2)}× · score ${s.score} · ${pkt(Date.now())} PKT`,
           `${s.coin} P O C ${reclaim?"reclaim":"reject"}. Score ${s.score}.`,
           ["coin_"+s.coin,reclaim?"reclaim":"reject",mzScoreClip(s.score)]));
@@ -3681,7 +3712,7 @@ function mzAlertEngine(list){
 }
 document.addEventListener("click",e=>{
   if(e.target&&e.target.id==="alertTest")
-    mzFireAlert("BTC","test","🔔 Test alert — MZ Terminal","Ye test hai boss. Asal setup trigger hoga to aise hi alert ayega, "+pkt(Date.now())+" PKT",
+    mzFireAlert("BTC","test"," Test alert — MZ Terminal","Ye test hai boss. Asal setup trigger hoga to aise hi alert ayega, "+pkt(Date.now())+" PKT",
       "Boss, it is M Z. This is my real voice. From now on, every signal, I will tell you myself. Stay ready.",["test"]);
   if(e.target&&e.target.id==="alertPerm"){
     try{if(window.MZNative&&MZNative.requestNotify)MZNative.requestNotify();}catch(err){}
@@ -3711,10 +3742,10 @@ function mzApplySections(){
 function renderSectionSwitches(){
   const el=$("sectionSwitches");if(!el)return;
   el.innerHTML=
-    mzSectionRow("showInsider","📈 Markets","Markets tab dikhao — Distill data, yield curve, 12 baje update")+
-    mzSectionRow("showNews","📰 Taza News","Briefing tab mein news section dikhao")+
+    mzSectionRow("showInsider"," Markets","Markets tab dikhao — Distill data, yield curve, 12 baje update")+
+    mzSectionRow("showNews"," Taza News","Briefing tab mein news section dikhao")+
     mzSectionRow("showBriefing","▤ Briefing","Briefing tab mein briefing text dikhao")+
-    mzSectionRow("showAudio","🎧 Audio Briefing","Briefing tab mein audio player dikhao");
+    mzSectionRow("showAudio"," Audio Briefing","Briefing tab mein audio player dikhao");
   el.querySelectorAll(".tgl").forEach(b=>b.onclick=()=>{
     MZ_SECTIONS[b.dataset.sec]=!MZ_SECTIONS[b.dataset.sec];
     mzSaveSections();renderSectionSwitches();mzApplySections();});
