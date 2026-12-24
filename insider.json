@@ -1,0 +1,17 @@
+{
+ "updatedPKT": "2026-12-24 11:45",
+ "days": 30,
+ "tickers": [
+  "NVDA",
+  "AAPL",
+  "MSFT",
+  "AMZN",
+  "META",
+  "TSLA",
+  "MSTR",
+  "COIN"
+ ],
+ "minValue": 100000,
+ "source": "SEC EDGAR Form 4 code P",
+ "buys": []
+}
