@@ -215,15 +215,16 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
     <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote">🌙 <b>Background scan (APK v2.5):</b> app band ho, phone lock ho — halka scan har <b>3 minute</b> chalta rahega aur signal par MZ voice alert bolegi. Upar notification mein "MZ Terminal scan chal raha hai" dikhega, yehi saboot hai ke service zinda hai. Battery sach: bilkul zero nahi, lekin bohat halki — sirf chand second network har scan mein, GPS bilkul nahi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote">🌙 <b>Background scan (APK v2.6):</b> app band ho, phone lock ho — halka scan har <b>3 minute</b> chalta rahega aur signal par MZ voice alert bolegi. Upar notification mein "MZ Terminal scan chal raha hai" dikhega, yehi saboot hai ke service zinda hai. Battery sach: bilkul zero nahi, lekin bohat halki — sirf chand second network har scan mein, GPS bilkul nahi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
   <div class="bsec"><h2>📱 App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi. Settings phone par save rehti hain.</div>
     <div id="sectionSwitches"></div>
     <div class="note">Ye switches sirf display control karte hain. Server par ek hi merged 12:00 run hai — briefing, audio, news aur insider sab usi mein app mein ate hain. Chat automation band hai.</div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v2.4</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v2.6</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
+    <div class="rule"><span>🧭</span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
     <div class="rule"><span>4</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
@@ -429,6 +430,7 @@ async function scanInner(){
     srcs.add(a.src);out.push(analyse(coin,a.candles,b.candles,a.src));}catch(e){fails++;}}));
   if(!out.length&&!scan._r){scan._r=true;$("status").textContent="Feed slow — retrying once…";return setTimeout(scan,3000);}
   scan._r=false;signals=out.sort((x,y)=>y.score-x.score);
+  try{mzStabilizeDirections(signals);}catch(e){} /* v2.6 direction hysteresis */
   const btc=signals.find(s=>s.coin==="BTC");if(btc)$("btcPrice").textContent="$"+fmt(btc.price,0);
   $("liveCount").textContent=signals.filter(s=>s.side!=="WAIT").length+" / "+signals.length;
   lastAt.signals=Date.now();cacheSet("signals",{at:lastAt.signals,list:signals});
@@ -436,13 +438,17 @@ async function scanInner(){
     (fails?` · <span class="err">${fails} coin(s) data unavailable</span>`:"");
   let lockEvents=[];
   try{lockEvents=mzUpdateLocks(signals);}catch(e){}
+  /* v2.6: locked coin analysing/setup count mein NAHI — sirf locked card */
+  try{const lk=new Set(mzLocked.map(L=>L.coin));
+    $("liveCount").textContent=signals.filter(s=>s.side!=="WAIT"&&!lk.has(s.coin)).length+" / "+signals.length;}catch(e){}
   render();
   try{mzAlertEngine(signals);}catch(e){}
   try{mzFireLockEvents(lockEvents);}catch(e){}
   loadFunding();
 }
 function cardHTML(s,i){
-  const note=s.side==="WAIT"?(Math.abs(s.dist)>0.8?`Price ${Math.abs(s.dist).toFixed(2)}% away from POC — wait, do not chase.`
+  const note=s.pendingFlip?`Direction flip confirm ho raha hai (${s.flipCount||1}/2 closed candles) — ${s.pendingFlip} abhi setup nahi, WAIT. POC ke qareeb price flip-flop rokne ke liye.`
+    :s.side==="WAIT"?(Math.abs(s.dist)>0.8?`Price ${Math.abs(s.dist).toFixed(2)}% away from POC — wait, do not chase.`
     :`At POC but confirmation missing: volume ${s.spike.toFixed(2)}× (need ≥1.8×), OBV ${s.obvAbove?"above":"below"} EMA20.`)
     :`${s.side} at POC, volume spike ${s.spike.toFixed(2)}×, OBV confirmed.${s.counter?" Counter-trend vs 1H — extra care.":""}`;
   return`<div class="card" data-coin="${s.coin}" style="animation-delay:${Math.min(i*45,450)}ms">
@@ -466,7 +472,8 @@ function cardHTML(s,i){
 function render(){
   try{renderLocked();}catch(e){}
   try{mzPullNative();mzSyncNative();}catch(e){}
-  const list=signals.filter(s=>filter==="ALL"||s.side===filter||(filter==="S70"&&s.score>=70));
+  const lockedCoins=new Set(mzLocked.map(L=>L.coin)); /* v2.6: locked coin analysing mein kabhi nahi, kisi direction mein nahi */
+  const list=signals.filter(s=>!lockedCoins.has(s.coin)&&(filter==="ALL"||s.side===filter||(filter==="S70"&&s.score>=70)));
   $("cards").innerHTML=list.length?list.map(cardHTML).join(""):`<div class="note">No coins match this filter right now. That is the strategy working — wait.</div>`;
   document.querySelectorAll("#cards .card").forEach(el=>el.onclick=()=>openDetail(el.dataset.coin));
 }
@@ -985,15 +992,40 @@ function mzApplyLocks(state,list,now){
   for(const s of cands){
     const existing=active.find(L=>L.coin===s.coin);
     if(existing&&existing.direction===s.side)continue;
-    if(existing){ /* v2.5: opposite direction lock NAHI hoga jab tak pehla TP/SL na ho */
-      queue.push(s.coin+" "+s.side+" ("+s.score+") — opposite setup, pehla "+existing.direction+" lock active hai");
-      continue;}
+    if(existing)continue; /* v2.6: locked coin analysing/queue mein nahi dikhega, opposite lock kabhi nahi */
     if(active.length>=MZ_LOCK_MAX){queue.push(s.coin+" "+s.side+" ("+s.score+")");continue;}
     const L=mzMakeLock(s,now);active.push(L);
     events.push({type:"LOCK",lock:L});
   }
   return{active,history,events,queue};}
 /* MZ_LOCK_CORE_END */
+/* ===== DIRECTION HYSTERESIS (v2.6) =====
+   Wajah (ATOM 24 Dec): price POC ke bilkul qareeb ho to ek closed candle
+   mein price<POC+OBV below = SHORT, agli mein price>=POC+OBV above = LONG.
+   Strategy rules same hain, sirf direction BADALNA mushkil kiya hai:
+   - direction flip ke liye 2 consecutive CLOSED-candle scans mein wahi
+     nayi direction confirm honi chahiye, tab tak WAIT (lock/alert nahi)
+   - kisi lock ke 30 min ke andar opposite direction bilkul blocked
+   - locked coin analysing list se hi bahar hai (render filter) */
+let mzDirState=cacheGet("dirState")||{};
+function mzStabilizeDirections(list,now){
+  now=now||Date.now();
+  for(const s of list){
+    if(s.side==="WAIT")continue;
+    const recentOpp=[...mzLocked,...mzLockHist].some(L=>L.coin===s.coin&&L.direction!==s.side&&(now-(L.lockedAt||0))<30*60000);
+    if(recentOpp){s.pendingFlip=s.side;s.flipCount=0;s.side="WAIT";continue;}
+    const st=mzDirState[s.coin];
+    if(!st||!st.side){mzDirState[s.coin]={side:s.side,candleT:s.signalCandleT,at:now};continue;}
+    if(st.side===s.side){st.candleT=s.signalCandleT;st.at=now;delete st.pendSide;delete st.pendCandleT;delete st.pendCount;continue;}
+    /* flip attempt */
+    if(st.pendSide===s.side){
+      if(st.pendCandleT!==s.signalCandleT){st.pendCount=(st.pendCount||1)+1;st.pendCandleT=s.signalCandleT;}
+    }else{st.pendSide=s.side;st.pendCandleT=s.signalCandleT;st.pendCount=1;}
+    if(st.pendCount>=2){mzDirState[s.coin]={side:s.side,candleT:s.signalCandleT,at:now};continue;}
+    s.pendingFlip=s.side;s.flipCount=st.pendCount;s.side="WAIT";
+  }
+  cacheSet("dirState",mzDirState);
+  return list;}
 let mzLocked=cacheGet("lockedSignals");if(!Array.isArray(mzLocked))mzLocked=[];
 let mzLockHist=cacheGet("lockedHistory");if(!Array.isArray(mzLockHist))mzLockHist=[];
 let mzLockQueue=[];const mzJustLocked={};
@@ -1287,8 +1319,10 @@ function mzAlertEngine(list){
   if(!MZ_ALERT.on)return;
   const batch=[]; /* v2.5: ek scan mein max 1 notification */
   const fire=(prio,fn)=>batch.push({prio,fn});
+  const lockedCoins=new Set(mzLocked.map(L=>L.coin));
   for(const s of list){
     const prev=mzPrev[s.coin];
+    if(lockedCoins.has(s.coin)){mzPrev[s.coin]={side:s.side,dist:s.dist,score:s.score};continue;} /* v2.6 */
     /* 1) naya setup */
     if(MZ_ALERT.newSetup&&s.side!=="WAIT"&&s.score>=MZ_ALERT.minScore&&!(mzJustLocked[s.coin]&&Date.now()-mzJustLocked[s.coin]<120000)&&(!prev||prev.side!==s.side||prev.score<MZ_ALERT.minScore)){
       if(mzAlertAllowed(s.coin,"setup"+s.side,s.score))
