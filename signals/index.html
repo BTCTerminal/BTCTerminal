@@ -207,6 +207,106 @@ input[type=range].tintrange::-moz-range-thumb{width:52px;height:28px;border-radi
 .tintprev small{color:var(--mut);font-weight:700}
 @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}#tabbar,#tabLens,#morePop.open,.page.on,.card,.bsec{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media (prefers-reduced-transparency:reduce){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,24,.96)}}
+
+/* ===== v3.4 Dark Liquid Glass tabs + smoothness (Prompt 1-11, visual/perf only) ===== */
+:root{--spring2:cubic-bezier(.32,1.25,.36,1);--ease:cubic-bezier(.25,.8,.25,1)}
+html{scroll-behavior:smooth}
+body{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+.page.on{animation:pageIn .34s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+button,.card,.chipbtn,.filters button,.tgl{transition:transform .18s var(--spring2),background .2s,border-color .2s,color .2s}
+button:active,.chipbtn:active{transform:scale(.96)}
+.card:active{transform:scale(.992)}
+/* stat capsule: signals only */
+.strip{display:flex;gap:0;padding:4px;border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(8,8,12,.55);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 34px rgba(0,0,0,.45);margin:10px 0 6px}
+.strip .cell{flex:1;min-width:0;background:none;border:0;box-shadow:none;border-radius:999px;padding:8px 6px;text-align:center}
+.strip .cell+.cell{border-left:1px solid rgba(255,255,255,.12)}
+.strip .k{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .v{font-size:clamp(13px,4vw,17px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not([data-mztab="signals"]) .strip,body:not([data-mztab="signals"]) #autoStatus{display:none}
+/* sticky glass segmented */
+.filters{position:sticky;top:calc(76px + env(safe-area-inset-top));z-index:20;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(10,10,15,.62);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 30px rgba(0,0,0,.45);overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:1;white-space:nowrap;border:0;background:transparent;border-radius:999px;padding:9px 10px;font-weight:800;color:var(--mut);box-shadow:none}
+.filters button.on{background:linear-gradient(150deg,rgba(247,147,26,.42),rgba(247,147,26,.20));color:#fff;border:1px solid rgba(247,147,26,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+/* cards all tabs */
+.card,.bsec,.verdict{padding:16px;margin:12px 0;overflow:hidden}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-width:0}
+.coin{font-size:21px;font-weight:950;letter-spacing:.2px}
+.price{font-size:clamp(19px,5.6vw,25px);font-weight:950;text-align:right;white-space:nowrap}
+.badge{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:950;letter-spacing:.5px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07)}
+.badge.LONG{color:#4ade80;border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.12)}
+.badge.SHORT{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12)}
+.badge.WAIT{color:#facc15;border-color:rgba(250,204,21,.4);background:rgba(250,204,21,.10)}
+.score{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:950;font-size:15px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.03) 60%),rgba(8,8,12,.6);border:2px solid rgba(247,147,26,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.4)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g{min-width:0;padding:10px 12px;border:1px solid rgba(255,255,255,.07)}
+.g .k,.cell .k{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;white-space:normal;overflow-wrap:anywhere}
+.g .v,.cell .v{font-size:clamp(14px,4.2vw,17px);font-weight:900;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+.lockcard{border-color:rgba(247,147,26,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(247,147,26,.18),0 16px 40px rgba(0,0,0,.5),0 0 34px rgba(247,147,26,.13)}
+.lockbar{height:10px;background:rgba(255,255,255,.08);overflow:visible}
+.lockbar .fill{transition:width .5s var(--ease)}
+.slidetrade{height:56px;background:rgba(255,255,255,.05);border-color:rgba(247,147,26,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.slidetrade .stthumb{background:linear-gradient(160deg,#ffb04a,#f7931a);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(247,147,26,.35)}
+.skel{border-radius:26px;background:linear-gradient(100deg,rgba(255,255,255,.045) 40%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.045) 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;min-height:96px;margin:12px 0}
+@keyframes shimmer{to{background-position:-200% 0}}
+body.mz-hidden .skel{animation-play-state:paused}
+.status{line-height:1.5}
+.err{color:#fca5a5}
+.sec{font-size:19px;margin:20px 2px 8px}
+/* briefing editorial */
+#page-briefing .bsec,#page-briefing .verdict{font-size:16px;line-height:1.65}
+#page-briefing p{line-height:1.65}
+.aud{position:sticky;bottom:calc(104px + env(safe-area-inset-bottom));z-index:18;padding:12px 14px;border-radius:999px;background:rgba(10,10,15,.66);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 16px 38px rgba(0,0,0,.5)}
+.aud button{background:linear-gradient(160deg,#ffb04a,#f7931a);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px rgba(247,147,26,.3)}
+.newsitem{padding:13px 14px;margin:8px 0;border:1px solid rgba(255,255,255,.08);border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));line-height:1.55}
+.age{border:1px solid rgba(255,255,255,.12)}
+.tweet{border-radius:20px}
+/* flow */
+#page-orderflow canvas{width:100%;border-radius:22px;border:1px solid rgba(255,255,255,.10);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+#page-orderflow .grid .g .v{font-size:15px}
+/* insider + journal rows */
+#page-insider .rule,#page-journal .rule{align-items:flex-start}
+#page-journal .verdict .v,#page-journal .bsec:first-child .v{font-size:clamp(20px,6vw,28px)}
+/* settings grouped */
+#page-settings .bsec{padding:18px 16px}
+#classModeBtn{border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+#classModeBtn.on{border-color:rgba(248,113,113,.7);box-shadow:0 0 30px rgba(239,68,68,.18)}
+.setrow{padding:13px 2px}
+/* strategies gauge */
+.zbar{height:14px;border-radius:999px;background:linear-gradient(90deg,rgba(248,113,113,.55),rgba(250,204,21,.35) 30%,rgba(74,222,128,.4) 50%,rgba(250,204,21,.35) 70%,rgba(248,113,113,.55));border:1px solid rgba(255,255,255,.14);overflow:hidden}
+.zlab{font-size:11px;color:var(--mut)}
+/* backtest: no clipped values */
+.btbig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.btbig .cell{padding:12px 8px;text-align:center}
+@media(max-width:380px){.btbig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#page-backtest .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#page-backtest .cell{min-width:0;padding:13px}
+#page-backtest .cell .v{font-size:clamp(16px,5vw,22px)}
+table.bt{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+table.bt::-webkit-scrollbar{display:none}
+table.bt th,table.bt td{padding:9px 8px;font-size:13px}
+#page-backtest canvas{width:100%;border-radius:20px}
+/* cr7 hero */
+#page-cr7 .verdict{background:linear-gradient(155deg,rgba(247,147,26,.16),rgba(255,255,255,.03) 55%),rgba(8,8,12,.5);border-color:rgba(247,147,26,.35);font-size:16px;line-height:1.65}
+/* guide collapsible */
+#page-more .bsec>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#page-more .bsec>h2::after{content:"⌄";color:var(--org);font-size:20px;transition:transform .3s var(--spring2)}
+#page-more .bsec.mz-collapsed>h2::after{transform:rotate(-90deg)}
+#page-more .bsec.mz-collapsed>*:not(h2){display:none}
+/* coin detail sheet */
+#detail{background:rgba(3,3,6,.72);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);padding:10px 10px calc(30px + env(safe-area-inset-bottom))}
+#detail .wrap{background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),rgba(9,9,14,.92);border:1px solid rgba(255,255,255,.14);border-radius:30px;padding:16px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 60px rgba(0,0,0,.6);animation:sheetUp .42s var(--spring2)}
+@keyframes sheetUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+#detail canvas{width:100%;border-radius:18px}
+.tf{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.tf button{flex:1;border:0;background:transparent;border-radius:999px;padding:8px;font-weight:800;color:var(--mut)}
+.tf button.on{background:rgba(247,147,26,.32);color:#fff}
+.chipbtn{border-radius:999px;padding:9px 14px;font-weight:800}
+.refreshrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+footer{color:var(--mut);line-height:1.6;font-size:12.5px;padding:14px 4px}
+@media (max-width:380px){.card,.bsec,.verdict{padding:14px}.filters{top:calc(72px + env(safe-area-inset-top))}.filters button{padding:8px 6px;font-size:13px}header h1{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.page.on,#detail .wrap,.skel{animation:none!important}*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -306,7 +406,7 @@ input[type=range].tintrange::-moz-range-thumb{width:52px;height:28px;border-radi
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
     <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote">🌙 <b>Background scan (APK v3.3):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote">🌙 <b>Background scan (APK v3.4):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
   <div class="bsec"><h2>📱 App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi.</div>
     <div id="sectionSwitches"></div>
@@ -323,14 +423,14 @@ input[type=range].tintrange::-moz-range-thumb{width:52px;height:28px;border-radi
   <div class="bsec"><h2>⚙ Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn">⚙ Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v3.3</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v3.4</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>🧭</span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
     <div class="rule"><span>🎯</span><div><b>Accuracy v3.0</b> — setup sirf jab <b>1H + 4H trend dono aligned</b> hon; counter-trend ab WAIT hai, lock nahi. SL <b>1.5× wider</b> (noise se bachne ke liye — position size $ risk ke hisaab se chhota rakho). Backtest 2021–2026 (fees shamil): purana BTC win 40.7% / −533R → naya <b>48.3% / +73.6R</b>; ETH 41.2% / −394R → <b>47.4% / +78.8R</b>. Edge patla hai, guarantee nahi — paper-forward test chal raha hai. 24 Dec live journal (purane rules): locked 2W/3L, taken 0W/2L.</div></div>
     <div class="rule"><span>📓</span><div><b>Journal (v3.1)</b> — More ⋯ mein sab se upar. Slider marte hi trade Journal mein <b>PENDING</b> ajata hai, MZ confirm kare to <b>MONITORING</b>, TP1 hit = <b>WIN</b>, SL hit = <b>LOSS</b> — sab yahi, Google Sheet kholne ki zaroorat nahi. Summary: W/L, total R, win rate, balance base $237.</div></div>
     <div class="rule"><span>⚡</span><div><b>Live price (v3.2)</b> — locked aur taken trade ki price ab <b>1 second ke andar</b> live update hoti hai, TP1/SL cross hote hi foran WIN/LOSS + MZ voice alert. Pehle price last closed 5m candle ki thi, is liye Bybit par TP1 hit ho jata tha aur app purani price dikhata tha — wo masla khatam. Signal <b>banana</b> ab bhi closed 5m candle par hai (repaint nahi, strategy same), sirf locked/taken ki price live hai. <b>Live price: Binance spot · Bybit se mamuli farq ho sakta hai.</b> App band ho to locked check background mein har <b>1 minute</b>. Token <b>0</b> — ye check app khud karti hai, Muse sirf event par.</div></div>
-    <div class="rule"><span>◐</span><div><b>Liquid Glass look (v3.3)</b> — iOS 27 style glass shell: floating capsule tab bar sliding lens ke saath, glass header aur More menu, peeche halke orange/cyan rang. Settings mein <b>Clear ↔ Tinted</b> slider hai — glass kitna saaf ya frosted ho, tum choose karo. Ye sirf look hai: signals, journal, alerts aur data bilkul waisay hi hain. Tabs ke andar ka naya design approval ke baad ek ek karke ayega.</div></div>
+    <div class="rule"><span>◐</span><div><b>Dark Liquid Glass (v3.4)</b> — poori app dark glass mein hai: har tab, floating capsule tab bar sliding lens ke saath, glass header/More menu, Settings mein <b>Clear ↔ Tinted</b> slider. Smoothness ke liye blur sirf floating controls par hai, cards halke translucent hain taake scroll 60fps ke qareeb rahe. Ye sirf look + smoothness hai: signals, journal, alerts aur data bilkul waisay hi hain.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
     <div class="rule"><span>4</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
@@ -580,7 +680,7 @@ function cardHTML(s,i){
      <div class="g"><div class="k">Dist to POC</div><div class="v ${s.dist>=0?"pos":"neg"}">${s.dist>=0?"+":""}${s.dist.toFixed(2)}%</div></div>
      <div class="g"><div class="k">Volume spike</div><div class="v">${s.spike.toFixed(2)}×</div></div>
      <div class="g"><div class="k">OBV vs EMA20</div><div class="v ${s.obvAbove?"pos":"neg"}">${s.obvAbove?"Above ▲":"Below ▼"}</div></div>
-     <div class="g"><div class="k">Trend 1H · 4H</div><div class="v">${s.trend1h} · ${s.trend4h||"?"}${s.aligned?" ✓":s.counter?" ⚠":""}</div></div>
+     <div class="g"><div class="k">Trend 1H · 4H</div><div class="v">${s.trend1h} · ${s.trend4h||"?"}${s.aligned?" ✓":s.counter?" ⚠" :" Sach ye bhi hai: edge patla hai, best combo results dekh kar chuna gaya tha — guarantee nahi, asal imtihan paper journal hai."}</div></div>
      <div class="g"><div class="k">Value area</div><div class="v">${fmt(s.val)}–${fmt(s.vah)}</div></div>
    </div>
    <div class="lv">
@@ -872,7 +972,1524 @@ async function loadStrategiesInner(){
 $("stratRefresh").onclick=loadStrategies;
 
 /* ---------- BACKTEST 2021-2026 (precomputed, real Binance data) ---------- */
-const BT={"generatedAt":"2026-12-23T17:49:34.577Z","period":"2021-01-01 to 2026-12-23","source":"Binance spot public data (data-api.binance.vision), 5m candles","method":"Shared mzStrategySignal() \u2014 same function as live: 288 closed 5m POC (24h), dist<=0.8%, spike>=1.8x, OBV/EMA20, 1H trend shown (counter-trend signals included, same as live), limit entry at POC fill within 12 candles else NO_FILL, SL beyond POC, TP1 1.5R book 75%, TP2 2.5R, SL-first same candle, max hold 288 candles (24h), taker fees 0.05%/side, one position at a time, closed candles only","assets":{"BTCUSDT":{"trades":3121,"signals":7246,"noFill":4125,"wins":1268,"losses":1853,"winRate":40.6,"netR":-536.57,"profitFactor":0.75,"maxDrawdownR":558.78,"avgWinR":1.26,"avgLossR":-1.152,"expectancyR":-0.172,"years":{"2021":{"trades":544,"wins":207,"losses":337,"winRate":38.1,"netR":-103.11},"2022":{"trades":518,"wins":215,"losses":303,"winRate":41.5,"netR":-70.85},"2023":{"trades":496,"wins":203,"losses":293,"winRate":40.9,"netR":-97.68},"2024":{"trades":542,"wins":216,"losses":326,"winRate":39.9,"netR":-100.54},"2025":{"trades":507,"wins":211,"losses":296,"winRate":41.6,"netR":-80.96},"2026":{"trades":514,"wins":216,"losses":298,"winRate":42,"netR":-83.43}},"long":{"trades":1521,"wins":618,"losses":903,"winRate":40.6,"netR":-266.75},"short":{"trades":1600,"wins":650,"losses":950,"winRate":40.6,"netR":-269.82},"outcomes":{"SL":1810,"TP1+SL":288,"TP2":762,"TP1+TIME":144,"TIME":117},"equityCurve":[[1609682700000,-1.04],[1610928000000,-6.76],[1612145700000,-6.32],[1613817300000,3.47],[1615293000000,3.27],[1616540100000,3.03],[1617536400000,-1.53],[1618967400000,-6.23],[1619950200000,-15.59],[1621442400000,-19.47],[1622810400000,-22.16],[1623787500000,-20.14],[1624873500000,-20.39],[1625930700000,-26.05],[1626645900000,-36.1],[1627512300000,-44.19],[1628297400000,-50.47],[1629247200000,-57.92],[1630249200000,-64.67],[1631139300000,-61.62],[1631805900000,-66.25],[1633019400000,-68.27],[1634137500000,-66.84],[1635167100000,-78.31],[1636186500000,-88.34],[1637236800000,-78.34],[1638385800000,-82.49],[1639251600000,-89.72],[1640205900000,-97.26],[1641251400000,-102.59],[1642298700000,-109.03],[1643311800000,-109.57],[1644157800000,-115.1],[1644994500000,-119.02],[1646028300000,-121.8],[1647032400000,-120.59],[1647888600000,-128.6],[1648726500000,-134.94],[1649802600000,-146.57],[1650957000000,-153.58],[1652149800000,-149.07],[1653205500000,-150.32],[1654308900000,-152.4],[1655496300000,-143.36],[1656683100000,-138.82],[1658188800000,-144.39],[1659450600000,-142.12],[1660695000000,-138.11],[1661724300000,-136.95],[1662940800000,-138.35],[1664469600000,-150.09],[1665883800000,-146.25],[1667408100000,-153.47],[1668870000000,-154.92],[1669676400000,-162.44],[1671177300000,-172.48],[1672725600000,-177.7],[1674225000000,-181.93],[1675278300000,-198.24],[1676554200000,-200.09],[1677562500000,-201.1],[1679391600000,-194.79],[1680525300000,-202.46],[1681716900000,-202.08],[1683135600000,-207.77],[1684300500000,-211.08],[1685495700000,-214.78],[1686536400000,-214.97],[1687638000000,-223.72],[1688597100000,-223.69],[1689690000000,-229.09],[1690977600000,-228.06],[1692631500000,-226.9],[1693839000000,-233.05],[1694838900000,-240.62],[1696074000000,-243.41],[1697562900000,-242.58],[1698368700000,-251.81],[1699330500000,-263.4],[1700659800000,-267.77],[1701840900000,-269.99],[1703185500000,-272.14],[1704092700000,-270.14],[1704968700000,-270.6],[1705937100000,-279.07],[1707079800000,-287.93],[1708147800000,-288.28],[1709303400000,-288.09],[1710588300000,-281.47],[1711775100000,-291],[1712864400000,-291.67],[1713941400000,-291.69],[1715255100000,-288.64],[1716199500000,-293.21],[1717355700000,-305.2],[1718569500000,-306.02],[1720052100000,-302.57],[1721374500000,-303.95],[1722112200000,-313.26],[1723488300000,-321.09],[1724611200000,-327.25],[1725517200000,-332.89],[1726619700000,-341.26],[1727622000000,-343.92],[1728853800000,-350.51],[1729942200000,-354.38],[1731002700000,-355.67],[1731995700000,-359.79],[1733110500000,-354.23],[1733939700000,-372.01],[1735088100000,-375.02],[1736175600000,-376.39],[1737639300000,-373.71],[1738767600000,-369.66],[1739829000000,-370.14],[1741011900000,-363.24],[1742218500000,-369.11],[1743361200000,-382.31],[1744445400000,-387.84],[1745263800000,-394.44],[1746292500000,-394.98],[1747487400000,-400.12],[1748493600000,-408.48],[1749948600000,-412.58],[1751007000000,-417.32],[1752103500000,-425.18],[1753365900000,-435.95],[1754553600000,-433.07],[1755495600000,-444.36],[1756777800000,-440.39],[1758248400000,-436.56],[1760178300000,-438.19],[1761514200000,-445.44],[1762759800000,-437.24],[1763942700000,-440.04],[1764826800000,-443.68],[1766141100000,-441.78],[1767104400000,-449.49],[1767972600000,-461.84],[1769048400000,-458.21],[1770043500000,-470.28],[1771422300000,-476.41],[1772850000000,-470.84],[1773781800000,-468.59],[1774920000000,-465.54],[1775981400000,-469.72],[1777120500000,-479.49],[1778204100000,-473.69],[1779150300000,-474.89],[1780428900000,-473.08],[1781719500000,-469.75],[1782734700000,-471.24],[1783707000000,-477.51],[1784919300000,-482.09],[1786347000000,-492.83],[1787555700000,-501.28],[1788827100000,-505.87],[1789980000000,-509.77],[1790749500000,-517.11],[1791898200000,-527.12],[1793095800000,-541.51],[1794055200000,-548.28],[1795041900000,-549.03],[1796238000000,-540.4],[1797604800000,-536.26],[1798028700000,-536.57]],"candles":628417},"ETHUSDT":{"trades":3325,"signals":6717,"noFill":3392,"wins":1369,"losses":1956,"winRate":41.2,"netR":-394.57,"profitFactor":0.82,"maxDrawdownR":401.29,"avgWinR":1.327,"avgLossR":-1.13,"expectancyR":-0.119,"years":{"2021":{"trades":494,"wins":198,"losses":296,"winRate":40.1,"netR":-46.34},"2022":{"trades":566,"wins":221,"losses":345,"winRate":39,"netR":-89.23},"2023":{"trades":552,"wins":223,"losses":329,"winRate":40.4,"netR":-98.98},"2024":{"trades":580,"wins":257,"losses":323,"winRate":44.3,"netR":-30.22},"2025":{"trades":571,"wins":231,"losses":340,"winRate":40.5,"netR":-65.37},"2026":{"trades":562,"wins":239,"losses":323,"winRate":42.5,"netR":-64.43}},"long":{"trades":1544,"wins":631,"losses":913,"winRate":40.9,"netR":-206.4},"short":{"trades":1781,"wins":738,"losses":1043,"winRate":41.4,"netR":-188.17},"outcomes":{"SL":1915,"TP1+SL":308,"TP2":892,"TP1+TIME":118,"TIME":92},"equityCurve":[[1609581000000,-1.16],[1610927400000,-4.57],[1612339800000,-8.95],[1613547900000,-2.74],[1615227600000,-2.35],[1616271000000,-3.42],[1617440700000,-1.68],[1619058000000,-5.69],[1620426900000,-9.76],[1622375400000,-2.34],[1623747600000,-7.19],[1625334000000,-5.9],[1626912600000,-6.85],[1627886700000,-6.6],[1629210300000,-11.05],[1630291800000,-17.08],[1631017800000,-24.58],[1632119700000,-28.66],[1633525800000,-15.71],[1634543400000,-17.53],[1635785700000,-19.22],[1636776900000,-28.91],[1638308400000,-27.36],[1639316400000,-39.9],[1640225100000,-45.97],[1641393000000,-43.68],[1642337100000,-58.13],[1643000700000,-66.42],[1644080100000,-75.23],[1645445100000,-78.74],[1646541900000,-77.6],[1647561900000,-81.81],[1648811700000,-86.41],[1649980800000,-79.57],[1651066500000,-88.89],[1652246100000,-90.09],[1653663000000,-91.2],[1654830000000,-90.98],[1656055800000,-93.3],[1657281600000,-95.44],[1658304000000,-89.35],[1659447000000,-87.23],[1660673100000,-97.04],[1661702700000,-103.7],[1662939900000,-109.03],[1664015100000,-117.6],[1664835300000,-123.78],[1665986400000,-125.61],[1667167500000,-126.45],[1668130200000,-133.64],[1669372500000,-128.47],[1670425800000,-132.08],[1671610800000,-131.96],[1672621500000,-136.81],[1673856900000,-140.47],[1674592800000,-147],[1675696800000,-154.72],[1676792700000,-157.01],[1677999600000,-152.87],[1679140200000,-151.25],[1680144300000,-158.39],[1681020000000,-160.4],[1682346000000,-164.42],[1683533100000,-163.53],[1684681200000,-165.41],[1685666100000,-171.27],[1686659100000,-177.75],[1687568700000,-185.14],[1688970000000,-187.1],[1690063200000,-203.31],[1691586000000,-214.58],[1693201200000,-208.18],[1694134500000,-217.71],[1695244500000,-216.7],[1696426800000,-224.92],[1697475900000,-220.92],[1698674700000,-224.67],[1699514400000,-216.37],[1700995500000,-225.83],[1702083900000,-230.46],[1703357700000,-231.83],[1704532800000,-234.37],[1706051400000,-232.49],[1707148500000,-228.69],[1708255200000,-233.81],[1709141700000,-242.53],[1710165000000,-236.48],[1711547700000,-233.48],[1712648400000,-232.07],[1714161300000,-231.71],[1715440800000,-229.89],[1716216600000,-235.44],[1717171200000,-235.92],[1718034900000,-240.07],[1719366900000,-232.35],[1720571700000,-237.53],[1721584200000,-236.95],[1722687600000,-236.68],[1724068800000,-236.33],[1725025800000,-246.22],[1725977400000,-245.45],[1727046000000,-254.42],[1728227100000,-250.58],[1729107600000,-257.02],[1729797900000,-260.53],[1730873400000,-255.56],[1731957000000,-264.67],[1732860900000,-260.22],[1733754600000,-260.34],[1735107300000,-261.98],[1736108400000,-270.69],[1737491700000,-260.23],[1738646400000,-270.59],[1739986500000,-270.08],[1741377000000,-268.57],[1742260500000,-261.06],[1743170700000,-267.7],[1744430100000,-281.74],[1745696700000,-282.82],[1746579600000,-278.72],[1748110800000,-282.67],[1749131100000,-282.35],[1750200900000,-279.55],[1751097300000,-285.62],[1752472800000,-284.89],[1753427400000,-289.45],[1755156000000,-287.34],[1756296900000,-287.01],[1757241300000,-287.67],[1758133200000,-287.46],[1759011600000,-295.85],[1759815300000,-303.34],[1760967900000,-297.56],[1761917700000,-299.92],[1763040900000,-305.08],[1763994600000,-315.31],[1765099200000,-325.64],[1766166900000,-329.4],[1767189000000,-327.63],[1768083600000,-327.96],[1769516400000,-324.81],[1770601500000,-327.29],[1771594800000,-336.05],[1772759400000,-335.35],[1774247700000,-336.92],[1775633100000,-336.16],[1776800400000,-328.01],[1777858200000,-332.32],[1779036900000,-340.92],[1779881100000,-338.88],[1781181300000,-338.38],[1782100500000,-350.75],[1782978600000,-357.67],[1783901400000,-365.28],[1784877000000,-371.83],[1785852300000,-373.99],[1786624500000,-390.96],[1787664900000,-388.9],[1788791700000,-389.11],[1790002200000,-392.07],[1790795700000,-392.59],[1792073700000,-394.65],[1793055900000,-396.56],[1794157800000,-394.9],[1795310100000,-391.53],[1796223300000,-395.68],[1797798900000,-394.73],[1798010700000,-394.57]],"candles":628417}},"makerComparison":{"BTCUSDT":{"feePerSide":"0.02% maker","netR":-217.47},"ETHUSDT":{"feePerSide":"0.02% maker","netR":-103.75}}};
+const BT={
+ "generatedAt": "2026-12-24T20:16:44.298285Z",
+ "period": "2021-01-01 to 2026-12-23",
+ "source": "Binance spot public data (data-api.binance.vision), 5m candles (data-cache)",
+ "method": "MZ Terminal v3.0 rules: 288 closed 5m POC (24h, 48-row volume profile), dist<=0.8%, spike>=1.8x, OBV/EMA20, setup ONLY when 1H and 4H trend both aligned with side (counter-trend and FLAT excluded; trend = completed HTF close vs MA20 and MA10 vs MA20), limit entry at POC fill within 12 candles else NO_FILL, SL distance max(0.525*value-area width, 0.6% of POC) (1.5x wider than pre-v3.0), TP1 1.5R book 75%, TP2 2.5R, SL-first same candle, max hold 288 candles (24h), taker fees 0.05%/side, one position at a time, closed candles only. Rerun of accuracy-backtest.py variant combo_1h4h+sl1.5x on cached BTC/ETH 5m data.",
+ "assets": {
+  "BTCUSDT": {
+   "trades": 975,
+   "signals": 2503,
+   "noFill": 1528,
+   "wins": 471,
+   "losses": 504,
+   "winRate": 48.3,
+   "netR": 73.57,
+   "profitFactor": 1.148,
+   "maxDrawdownR": 19.16,
+   "avgWinR": 1.215,
+   "avgLossR": -0.989,
+   "expectancyR": 0.075,
+   "years": {
+    "2021": {
+     "trades": 147,
+     "wins": 65,
+     "losses": 82,
+     "winRate": 44.2,
+     "netR": -1.42
+    },
+    "2022": {
+     "trades": 152,
+     "wins": 83,
+     "losses": 69,
+     "winRate": 54.6,
+     "netR": 23.47
+    },
+    "2023": {
+     "trades": 152,
+     "wins": 69,
+     "losses": 83,
+     "winRate": 45.4,
+     "netR": 9.66
+    },
+    "2024": {
+     "trades": 173,
+     "wins": 84,
+     "losses": 89,
+     "winRate": 48.6,
+     "netR": 14.22
+    },
+    "2025": {
+     "trades": 181,
+     "wins": 89,
+     "losses": 92,
+     "winRate": 49.2,
+     "netR": 16.2
+    },
+    "2026": {
+     "trades": 170,
+     "wins": 81,
+     "losses": 89,
+     "winRate": 47.6,
+     "netR": 11.43
+    }
+   },
+   "long": {
+    "trades": 459,
+    "wins": 233,
+    "losses": 226,
+    "winRate": 50.8,
+    "netR": 52.43
+   },
+   "short": {
+    "trades": 516,
+    "wins": 238,
+    "losses": 278,
+    "winRate": 46.1,
+    "netR": 21.14
+   },
+   "outcomes": {
+    "SL": 424,
+    "TP1+SL": 68,
+    "TP2": 225,
+    "TP1+TIME": 97,
+    "TIME": 161
+   },
+   "equityCurve": [
+    [
+     1610150400000,
+     -1.03
+    ],
+    [
+     1611792000000,
+     -0.12
+    ],
+    [
+     1613742300000,
+     2.67
+    ],
+    [
+     1615126200000,
+     2.96
+    ],
+    [
+     1616185200000,
+     1.16
+    ],
+    [
+     1617249000000,
+     0.48
+    ],
+    [
+     1618185900000,
+     -3.55
+    ],
+    [
+     1620129900000,
+     -2.56
+    ],
+    [
+     1621653300000,
+     -4.05
+    ],
+    [
+     1623148200000,
+     -4.59
+    ],
+    [
+     1624892700000,
+     -1.89
+    ],
+    [
+     1625783100000,
+     -4.67
+    ],
+    [
+     1626731400000,
+     -0.63
+    ],
+    [
+     1627927800000,
+     0.86
+    ],
+    [
+     1629247200000,
+     1.21
+    ],
+    [
+     1630131900000,
+     -4.71
+    ],
+    [
+     1631182500000,
+     -7.3
+    ],
+    [
+     1632579600000,
+     -6.58
+    ],
+    [
+     1634371800000,
+     -1.92
+    ],
+    [
+     1635712500000,
+     0.61
+    ],
+    [
+     1636385700000,
+     3.3
+    ],
+    [
+     1637236800000,
+     2.45
+    ],
+    [
+     1638170700000,
+     1.74
+    ],
+    [
+     1639003200000,
+     0.62
+    ],
+    [
+     1640344500000,
+     -1.71
+    ],
+    [
+     1641969000000,
+     2.22
+    ],
+    [
+     1643096400000,
+     -0.01
+    ],
+    [
+     1644049800000,
+     3.2
+    ],
+    [
+     1644964200000,
+     7.32
+    ],
+    [
+     1645466400000,
+     7.52
+    ],
+    [
+     1646649300000,
+     8.25
+    ],
+    [
+     1647382200000,
+     6.82
+    ],
+    [
+     1648726500000,
+     5.75
+    ],
+    [
+     1650109500000,
+     9.78
+    ],
+    [
+     1650961200000,
+     6.93
+    ],
+    [
+     1652085300000,
+     10.26
+    ],
+    [
+     1653418500000,
+     8.64
+    ],
+    [
+     1654308900000,
+     9.92
+    ],
+    [
+     1655122500000,
+     14.18
+    ],
+    [
+     1656225000000,
+     13.24
+    ],
+    [
+     1656946800000,
+     14.27
+    ],
+    [
+     1658755800000,
+     17.26
+    ],
+    [
+     1660782300000,
+     21.45
+    ],
+    [
+     1661771100000,
+     20.85
+    ],
+    [
+     1663156200000,
+     22.35
+    ],
+    [
+     1665197100000,
+     21.5
+    ],
+    [
+     1667340000000,
+     22.94
+    ],
+    [
+     1668975000000,
+     25.77
+    ],
+    [
+     1670087400000,
+     26.05
+    ],
+    [
+     1671373200000,
+     20.8
+    ],
+    [
+     1672959600000,
+     20.84
+    ],
+    [
+     1673914200000,
+     26.45
+    ],
+    [
+     1675953600000,
+     22.46
+    ],
+    [
+     1677071400000,
+     26.01
+    ],
+    [
+     1678285800000,
+     25.78
+    ],
+    [
+     1680127800000,
+     28.04
+    ],
+    [
+     1681215000000,
+     28.06
+    ],
+    [
+     1682092200000,
+     29.48
+    ],
+    [
+     1683326700000,
+     26.45
+    ],
+    [
+     1684068900000,
+     29.35
+    ],
+    [
+     1686358200000,
+     32.61
+    ],
+    [
+     1687116600000,
+     25.89
+    ],
+    [
+     1688311200000,
+     24.6
+    ],
+    [
+     1689455400000,
+     27.0
+    ],
+    [
+     1690862400000,
+     29.99
+    ],
+    [
+     1692164100000,
+     32.25
+    ],
+    [
+     1693480800000,
+     32.14
+    ],
+    [
+     1694459700000,
+     31.26
+    ],
+    [
+     1695424500000,
+     32.36
+    ],
+    [
+     1696599000000,
+     28.38
+    ],
+    [
+     1697702700000,
+     31.78
+    ],
+    [
+     1698592200000,
+     34.09
+    ],
+    [
+     1699886700000,
+     34.72
+    ],
+    [
+     1701240000000,
+     31.14
+    ],
+    [
+     1702305600000,
+     33.57
+    ],
+    [
+     1703597400000,
+     31.71
+    ],
+    [
+     1705437300000,
+     35.19
+    ],
+    [
+     1706146200000,
+     33.42
+    ],
+    [
+     1706914800000,
+     29.39
+    ],
+    [
+     1707921000000,
+     30.57
+    ],
+    [
+     1709507100000,
+     29.45
+    ],
+    [
+     1710609900000,
+     33.71
+    ],
+    [
+     1711785900000,
+     33.87
+    ],
+    [
+     1712616900000,
+     33.85
+    ],
+    [
+     1713533400000,
+     29.33
+    ],
+    [
+     1714234200000,
+     26.64
+    ],
+    [
+     1714975800000,
+     25.59
+    ],
+    [
+     1715929800000,
+     26.52
+    ],
+    [
+     1716984000000,
+     22.14
+    ],
+    [
+     1717927200000,
+     22.62
+    ],
+    [
+     1718733600000,
+     18.31
+    ],
+    [
+     1719576900000,
+     24.76
+    ],
+    [
+     1721032200000,
+     31.79
+    ],
+    [
+     1722350700000,
+     28.31
+    ],
+    [
+     1723551300000,
+     26.32
+    ],
+    [
+     1724516700000,
+     25.15
+    ],
+    [
+     1725543000000,
+     29.94
+    ],
+    [
+     1726780200000,
+     28.31
+    ],
+    [
+     1728457800000,
+     31.93
+    ],
+    [
+     1729722000000,
+     35.39
+    ],
+    [
+     1730769900000,
+     39.89
+    ],
+    [
+     1732562400000,
+     45.0
+    ],
+    [
+     1733687700000,
+     42.04
+    ],
+    [
+     1734904800000,
+     47.35
+    ],
+    [
+     1735790400000,
+     47.58
+    ],
+    [
+     1737309300000,
+     47.75
+    ],
+    [
+     1738465800000,
+     49.84
+    ],
+    [
+     1739129400000,
+     51.25
+    ],
+    [
+     1739806200000,
+     51.52
+    ],
+    [
+     1740459600000,
+     54.61
+    ],
+    [
+     1741595100000,
+     57.36
+    ],
+    [
+     1743291000000,
+     56.18
+    ],
+    [
+     1744196400000,
+     56.89
+    ],
+    [
+     1744725000000,
+     57.08
+    ],
+    [
+     1745367300000,
+     58.83
+    ],
+    [
+     1746526200000,
+     57.4
+    ],
+    [
+     1747808700000,
+     58.49
+    ],
+    [
+     1748493600000,
+     51.77
+    ],
+    [
+     1749419400000,
+     55.18
+    ],
+    [
+     1750558500000,
+     56.12
+    ],
+    [
+     1751961600000,
+     56.1
+    ],
+    [
+     1752958500000,
+     57.39
+    ],
+    [
+     1753898400000,
+     53.29
+    ],
+    [
+     1755109800000,
+     59.65
+    ],
+    [
+     1756082400000,
+     58.97
+    ],
+    [
+     1757507400000,
+     57.24
+    ],
+    [
+     1758871800000,
+     60.19
+    ],
+    [
+     1760184300000,
+     62.23
+    ],
+    [
+     1761503700000,
+     63.52
+    ],
+    [
+     1762330500000,
+     66.94
+    ],
+    [
+     1763310600000,
+     65.96
+    ],
+    [
+     1764136800000,
+     63.67
+    ],
+    [
+     1765080900000,
+     65.19
+    ],
+    [
+     1766027700000,
+     59.75
+    ],
+    [
+     1767176400000,
+     62.14
+    ],
+    [
+     1767969000000,
+     59.87
+    ],
+    [
+     1768781400000,
+     64.79
+    ],
+    [
+     1769623200000,
+     65.42
+    ],
+    [
+     1770806700000,
+     69.17
+    ],
+    [
+     1772238300000,
+     68.04
+    ],
+    [
+     1773102300000,
+     69.19
+    ],
+    [
+     1773781800000,
+     70.73
+    ],
+    [
+     1775005200000,
+     75.13
+    ],
+    [
+     1775856900000,
+     77.34
+    ],
+    [
+     1777350000000,
+     72.58
+    ],
+    [
+     1778245800000,
+     71.84
+    ],
+    [
+     1779422700000,
+     71.68
+    ],
+    [
+     1780664700000,
+     75.4
+    ],
+    [
+     1781778000000,
+     79.26
+    ],
+    [
+     1782867900000,
+     78.88
+    ],
+    [
+     1784117400000,
+     82.04
+    ],
+    [
+     1785135900000,
+     75.82
+    ],
+    [
+     1786311300000,
+     71.91
+    ],
+    [
+     1786951500000,
+     70.77
+    ],
+    [
+     1788865800000,
+     70.18
+    ],
+    [
+     1789980000000,
+     71.32
+    ],
+    [
+     1790606400000,
+     66.71
+    ],
+    [
+     1792030200000,
+     70.92
+    ],
+    [
+     1793055000000,
+     72.87
+    ],
+    [
+     1794317400000,
+     68.77
+    ],
+    [
+     1795159500000,
+     74.82
+    ],
+    [
+     1796135400000,
+     74.75
+    ],
+    [
+     1797714300000,
+     74.93
+    ],
+    [
+     1798028700000,
+     73.57
+    ]
+   ],
+   "candles": 628417
+  },
+  "ETHUSDT": {
+   "trades": 1012,
+   "signals": 2251,
+   "noFill": 1239,
+   "wins": 480,
+   "losses": 532,
+   "winRate": 47.4,
+   "netR": 78.82,
+   "profitFactor": 1.15,
+   "maxDrawdownR": 17.51,
+   "avgWinR": 1.262,
+   "avgLossR": -0.99,
+   "expectancyR": 0.078,
+   "years": {
+    "2021": {
+     "trades": 140,
+     "wins": 66,
+     "losses": 74,
+     "winRate": 47.1,
+     "netR": 15.29
+    },
+    "2022": {
+     "trades": 164,
+     "wins": 80,
+     "losses": 84,
+     "winRate": 48.8,
+     "netR": 16.02
+    },
+    "2023": {
+     "trades": 184,
+     "wins": 88,
+     "losses": 96,
+     "winRate": 47.8,
+     "netR": 15.26
+    },
+    "2024": {
+     "trades": 176,
+     "wins": 86,
+     "losses": 90,
+     "winRate": 48.9,
+     "netR": 28.75
+    },
+    "2025": {
+     "trades": 172,
+     "wins": 77,
+     "losses": 95,
+     "winRate": 44.8,
+     "netR": -2.84
+    },
+    "2026": {
+     "trades": 176,
+     "wins": 83,
+     "losses": 93,
+     "winRate": 47.2,
+     "netR": 6.35
+    }
+   },
+   "long": {
+    "trades": 523,
+    "wins": 247,
+    "losses": 276,
+    "winRate": 47.2,
+    "netR": 30.18
+   },
+   "short": {
+    "trades": 489,
+    "wins": 233,
+    "losses": 256,
+    "winRate": 47.6,
+    "netR": 48.64
+   },
+   "outcomes": {
+    "SL": 459,
+    "TP1+SL": 81,
+    "TP2": 242,
+    "TP1+TIME": 87,
+    "TIME": 143
+   },
+   "equityCurve": [
+    [
+     1610191500000,
+     1.71
+    ],
+    [
+     1611734400000,
+     2.09
+    ],
+    [
+     1612945200000,
+     6.83
+    ],
+    [
+     1615651200000,
+     8.58
+    ],
+    [
+     1617033600000,
+     8.95
+    ],
+    [
+     1618070400000,
+     7.84
+    ],
+    [
+     1619302500000,
+     8.88
+    ],
+    [
+     1620295500000,
+     12.72
+    ],
+    [
+     1621584000000,
+     14.74
+    ],
+    [
+     1623981900000,
+     13.72
+    ],
+    [
+     1625334000000,
+     12.31
+    ],
+    [
+     1627047900000,
+     14.58
+    ],
+    [
+     1628373600000,
+     15.7
+    ],
+    [
+     1629550500000,
+     15.83
+    ],
+    [
+     1630454700000,
+     13.31
+    ],
+    [
+     1631017800000,
+     16.41
+    ],
+    [
+     1632013500000,
+     16.98
+    ],
+    [
+     1633418400000,
+     21.72
+    ],
+    [
+     1634357400000,
+     22.59
+    ],
+    [
+     1636097700000,
+     23.04
+    ],
+    [
+     1637280900000,
+     20.77
+    ],
+    [
+     1638261900000,
+     19.88
+    ],
+    [
+     1638991800000,
+     17.69
+    ],
+    [
+     1640820000000,
+     16.43
+    ],
+    [
+     1642032000000,
+     14.09
+    ],
+    [
+     1642906800000,
+     16.0
+    ],
+    [
+     1643643000000,
+     14.37
+    ],
+    [
+     1645229400000,
+     14.74
+    ],
+    [
+     1646601000000,
+     16.71
+    ],
+    [
+     1647671700000,
+     12.86
+    ],
+    [
+     1648413600000,
+     16.23
+    ],
+    [
+     1649252100000,
+     16.61
+    ],
+    [
+     1650612000000,
+     18.6
+    ],
+    [
+     1651110600000,
+     18.69
+    ],
+    [
+     1652110500000,
+     28.7
+    ],
+    [
+     1654263300000,
+     33.83
+    ],
+    [
+     1655386200000,
+     34.36
+    ],
+    [
+     1657068300000,
+     35.17
+    ],
+    [
+     1658244000000,
+     39.68
+    ],
+    [
+     1660248000000,
+     41.14
+    ],
+    [
+     1661177400000,
+     38.81
+    ],
+    [
+     1662446700000,
+     38.28
+    ],
+    [
+     1664015100000,
+     38.71
+    ],
+    [
+     1664897400000,
+     37.71
+    ],
+    [
+     1666206300000,
+     36.55
+    ],
+    [
+     1667053200000,
+     38.69
+    ],
+    [
+     1667825400000,
+     34.88
+    ],
+    [
+     1669306200000,
+     33.51
+    ],
+    [
+     1670346900000,
+     33.17
+    ],
+    [
+     1671168000000,
+     30.28
+    ],
+    [
+     1672188900000,
+     32.51
+    ],
+    [
+     1673192700000,
+     31.9
+    ],
+    [
+     1674009600000,
+     36.1
+    ],
+    [
+     1674911700000,
+     34.98
+    ],
+    [
+     1676001900000,
+     32.71
+    ],
+    [
+     1677065400000,
+     35.88
+    ],
+    [
+     1678280400000,
+     34.75
+    ],
+    [
+     1679140200000,
+     39.16
+    ],
+    [
+     1680097800000,
+     41.76
+    ],
+    [
+     1681365000000,
+     43.33
+    ],
+    [
+     1682018700000,
+     43.27
+    ],
+    [
+     1682670600000,
+     44.47
+    ],
+    [
+     1683328800000,
+     46.43
+    ],
+    [
+     1684414800000,
+     51.85
+    ],
+    [
+     1685468700000,
+     48.6
+    ],
+    [
+     1686384000000,
+     44.4
+    ],
+    [
+     1688140800000,
+     47.94
+    ],
+    [
+     1688940000000,
+     47.09
+    ],
+    [
+     1690192200000,
+     45.81
+    ],
+    [
+     1691123700000,
+     45.11
+    ],
+    [
+     1692081900000,
+     43.92
+    ],
+    [
+     1692740100000,
+     47.05
+    ],
+    [
+     1693898100000,
+     45.6
+    ],
+    [
+     1694677200000,
+     48.07
+    ],
+    [
+     1696168500000,
+     44.34
+    ],
+    [
+     1696981800000,
+     44.75
+    ],
+    [
+     1697699400000,
+     45.13
+    ],
+    [
+     1698674400000,
+     48.78
+    ],
+    [
+     1699514400000,
+     48.55
+    ],
+    [
+     1700808000000,
+     48.12
+    ],
+    [
+     1702450200000,
+     47.22
+    ],
+    [
+     1703769900000,
+     47.72
+    ],
+    [
+     1705949100000,
+     51.7
+    ],
+    [
+     1707207000000,
+     55.97
+    ],
+    [
+     1708086900000,
+     52.61
+    ],
+    [
+     1708838400000,
+     55.96
+    ],
+    [
+     1709634600000,
+     54.29
+    ],
+    [
+     1710750300000,
+     50.58
+    ],
+    [
+     1711895100000,
+     46.85
+    ],
+    [
+     1713528900000,
+     50.42
+    ],
+    [
+     1714194300000,
+     52.97
+    ],
+    [
+     1715151300000,
+     56.39
+    ],
+    [
+     1716424500000,
+     55.41
+    ],
+    [
+     1718113200000,
+     53.29
+    ],
+    [
+     1719221700000,
+     54.17
+    ],
+    [
+     1720340100000,
+     57.66
+    ],
+    [
+     1721292600000,
+     53.74
+    ],
+    [
+     1722255600000,
+     55.87
+    ],
+    [
+     1723584600000,
+     56.69
+    ],
+    [
+     1724511600000,
+     55.12
+    ],
+    [
+     1725261600000,
+     51.82
+    ],
+    [
+     1725898200000,
+     53.43
+    ],
+    [
+     1727228400000,
+     57.5
+    ],
+    [
+     1728227100000,
+     56.93
+    ],
+    [
+     1728891000000,
+     63.53
+    ],
+    [
+     1730123100000,
+     68.62
+    ],
+    [
+     1730873400000,
+     71.68
+    ],
+    [
+     1732506300000,
+     76.57
+    ],
+    [
+     1733090400000,
+     75.2
+    ],
+    [
+     1734001500000,
+     77.28
+    ],
+    [
+     1734935700000,
+     78.68
+    ],
+    [
+     1736118000000,
+     71.96
+    ],
+    [
+     1737141300000,
+     74.42
+    ],
+    [
+     1738276800000,
+     70.7
+    ],
+    [
+     1740043800000,
+     71.78
+    ],
+    [
+     1741421400000,
+     67.57
+    ],
+    [
+     1742407800000,
+     70.35
+    ],
+    [
+     1743371100000,
+     69.93
+    ],
+    [
+     1744917300000,
+     68.8
+    ],
+    [
+     1745561400000,
+     71.22
+    ],
+    [
+     1746318000000,
+     67.19
+    ],
+    [
+     1747056600000,
+     64.84
+    ],
+    [
+     1748156700000,
+     63.62
+    ],
+    [
+     1749532500000,
+     65.62
+    ],
+    [
+     1750348500000,
+     63.7
+    ],
+    [
+     1752015900000,
+     65.22
+    ],
+    [
+     1752859800000,
+     64.3
+    ],
+    [
+     1753633500000,
+     67.88
+    ],
+    [
+     1755525600000,
+     68.98
+    ],
+    [
+     1757681400000,
+     71.59
+    ],
+    [
+     1758458400000,
+     70.7
+    ],
+    [
+     1759815300000,
+     69.77
+    ],
+    [
+     1760708400000,
+     73.04
+    ],
+    [
+     1761780900000,
+     78.94
+    ],
+    [
+     1762529700000,
+     79.77
+    ],
+    [
+     1763334300000,
+     74.16
+    ],
+    [
+     1764025800000,
+     72.71
+    ],
+    [
+     1765099200000,
+     74.48
+    ],
+    [
+     1766039400000,
+     73.14
+    ],
+    [
+     1766961900000,
+     71.77
+    ],
+    [
+     1767947700000,
+     75.16
+    ],
+    [
+     1768743600000,
+     75.56
+    ],
+    [
+     1769594100000,
+     73.39
+    ],
+    [
+     1770361500000,
+     80.67
+    ],
+    [
+     1771517100000,
+     77.95
+    ],
+    [
+     1772496300000,
+     78.53
+    ],
+    [
+     1773083700000,
+     75.41
+    ],
+    [
+     1774652700000,
+     81.82
+    ],
+    [
+     1775633100000,
+     80.4
+    ],
+    [
+     1776783900000,
+     79.36
+    ],
+    [
+     1777516500000,
+     76.3
+    ],
+    [
+     1778183400000,
+     74.99
+    ],
+    [
+     1779111600000,
+     73.81
+    ],
+    [
+     1779938100000,
+     74.29
+    ],
+    [
+     1780767300000,
+     79.92
+    ],
+    [
+     1782135000000,
+     79.71
+    ],
+    [
+     1783162200000,
+     82.52
+    ],
+    [
+     1784475300000,
+     81.46
+    ],
+    [
+     1785386400000,
+     80.29
+    ],
+    [
+     1786138800000,
+     81.57
+    ],
+    [
+     1787207100000,
+     83.14
+    ],
+    [
+     1788356700000,
+     76.77
+    ],
+    [
+     1790097300000,
+     79.54
+    ],
+    [
+     1791360900000,
+     77.28
+    ],
+    [
+     1792854900000,
+     77.44
+    ],
+    [
+     1794206400000,
+     74.92
+    ],
+    [
+     1794906000000,
+     80.75
+    ],
+    [
+     1796112000000,
+     81.57
+    ],
+    [
+     1797315900000,
+     80.14
+    ],
+    [
+     1797948900000,
+     78.82
+    ]
+   ],
+   "candles": 628417
+  }
+ },
+ "makerComparison": {
+  "BTCUSDT": {
+   "feePerSide": "0.02% maker",
+   "netR": 134.64
+  },
+  "ETHUSDT": {
+   "feePerSide": "0.02% maker",
+   "netR": 131.73
+  }
+ }
+};
 function loadBacktest(){btLoaded=true;renderBacktest();}
 $("btAssets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;btAsset=b.dataset.a;
   document.querySelectorAll("#btAssets button").forEach(x=>x.classList.toggle("on",x===b));renderBacktest();});
@@ -908,9 +2525,9 @@ function renderBacktest(){
   </table></div>
   <div class="note">Outcomes: ${Object.entries(a.outcomes).map(([k,v])=>k+" "+v).join(" · ")}</div></div>
   <div class="bsec"><h2>🔬 Tareeqa (methodology)</h2>
-    <div class="rule"><span>•</span><div>Data: <b>Binance spot 5m candles</b>, 1 Jan 2021 – 23 Dec 2026, ${a.candles.toLocaleString()} candles. Live aur backtest <b>ek hi function</b> (mzStrategySignal) use karte hain — same 5m, same entry/SL/TP/fees.</div></div>
-    <div class="rule"><span>•</span><div>Signal sirf <b>closed candle</b> par (repainting nahi): price POC ke 0.8% andar + volume spike ≥1.8× + OBV vs EMA20. Entry POC par limit — 12 candles (1 ghanta) mein fill na ho to trade nahi (NO_FILL alag gina). Counter-trend signals bhi shamil hain, bilkul live jaisay.</div></div>
-    <div class="rule"><span>•</span><div>SL POC ke doosri taraf, TP1 1.5R par 75% book, TP2 2.5R. Ek candle mein SL+TP dono hon to SL pehle mana (sakht hisaab). Max hold 288 candles (24 ghante), ek waqt mein ek position.</div></div>
+    <div class="rule"><span>•</span><div>Data: <b>Binance spot 5m candles</b>, 1 Jan 2021 – 23 Dec 2026, ${a.candles.toLocaleString()} candles. Ye <b>v3.0 current rules</b> ka rerun hai (24 Dec 2026): setup sirf <b>1H + 4H trend aligned</b>, SL 1.5× wider — bilkul live rules, Python replication se (baseline par JS se ~3R ka halka farq dekha gaya, ye uncertainty note kar lo).</div></div>
+    <div class="rule"><span>•</span><div>Signal sirf <b>closed candle</b> par (repainting nahi): price POC ke 0.8% andar + volume spike ≥1.8× + OBV vs EMA20. Entry POC par limit — 12 candles (1 ghanta) mein fill na ho to trade nahi (NO_FILL alag gina). Counter-trend / FLAT chop signals <b>shamil nahi</b> — v3.0 mein wo WAIT hain, lock nahi.</div></div>
+    <div class="rule"><span>•</span><div>SL POC ke doosri taraf 1.5× wider (min 0.6%), TP1 1.5R par 75% book, TP2 2.5R. Ek candle mein SL+TP dono hon to SL pehle mana (sakht hisaab). Max hold 288 candles (24 ghante), ek waqt mein ek position.</div></div>
     <div class="rule"><span>•</span><div>Fees taker 0.05% har side shamil. Maker (0.02%) par net result alag se neeche diya hai. Slippage alag se nahi — asal result thoda bura ho sakta hai.</div></div>
     <div class="rule"><span>•</span><div>Signals ${a.signals.toLocaleString()}, filled trades ${a.trades.toLocaleString()}, NO_FILL ${a.noFill.toLocaleString()} (POC limit 1 ghante mein fill nahi hua). Maker fee 0.02%/side par net <b>${BT.makerComparison[btAsset].netR}R</b> hota.</div></div>
     <div class="rule"><span>⚠</span><div>Ye <b>mechanical</b> test hai: har signal liya. Mustafa asal mein wait karta hai, retest dekhta hai, news dekhta hai — wo discretion number mein nahi. Past performance future ki guarantee nahi.</div></div>
@@ -1967,6 +3584,22 @@ setInterval(()=>{if(!document.hidden&&activeTab==="briefing"){loadNews();loadAud
       lastY=y; ticking=false; }); },{passive:true});
   document.addEventListener("visibilitychange",function(){
     document.body.classList.toggle("mz-hidden",document.hidden); });
+})();
+</script>
+
+<script>
+/* v3.4 smoothness helpers — visual only, no strategy/data logic */
+(function(){
+  function setTab(){var b=document.querySelector('#tabbar button.on');document.body.dataset.mztab=b?b.dataset.tab:'signals';}
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#tabbar button,#morePop button'))requestAnimationFrame(setTab);},true);
+  setTab();setTimeout(setTab,600);
+  /* guide collapsible sections */
+  document.querySelectorAll('#page-more .bsec > h2').forEach(function(h){h.addEventListener('click',function(){h.parentElement.classList.toggle('mz-collapsed');});});
+  /* pause shimmer/drift when hidden (class already used by shell) */
+  document.addEventListener('visibilitychange',function(){document.body.classList.toggle('mz-hidden',document.hidden);});
+  /* price tick flash: observe strip BTC price only, cheap */
+  var bp=document.getElementById('btcPrice'),last='';
+  if(bp&&window.MutationObserver){new MutationObserver(function(){var v=bp.textContent;if(v&&v!==last){last=v;bp.animate&&bp.animate([{opacity:.45},{opacity:1}],{duration:280,easing:'ease-out'});}}).observe(bp,{childList:true,characterData:true,subtree:true});}
 })();
 </script>
 </body>
