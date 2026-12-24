@@ -1117,9 +1117,9 @@ function mzFireLockEvents(events){
 }
 const pktDate=ts=>new Date(ts).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
 let mzTaken=cacheGet("takenSignals")||{};
-/* v2.8 PERMANENT FIX: taken payload queue persist hoti hai jab tak Muse ack na kare.
-   Notification dismiss ho jaye to bhi trade gum nahi hoga — har app open / scan par
-   non-dismissible notification dobara post hogi, ack file se confirm hone tak. */
+/* v2.9: taken payload persist, notification SIRF EK DAFA (dismissible).
+   Muse device notifications se check karta hai. Ack na mile to ghante baad
+   ek khamosh re-send, bar bar tang nahi karegi. */
 let mzTakenQueue=cacheGet("takenQueue");if(!Array.isArray(mzTakenQueue))mzTakenQueue=[];
 let mzTakenAcked=cacheGet("takenAcked")||{};
 function mzSaveTakenQueue(){cacheSet("takenQueue",mzTakenQueue);cacheSet("takenAcked",mzTakenAcked);cacheSet("takenSignals",mzTaken);}
@@ -1150,7 +1150,7 @@ function mzTakenHTML(L){
   const t=mzTaken[L.id];
   if(t){const acked=!!mzTakenAcked[L.id];
     return `<div class="takenbadge">${acked?"✅ TRADE LIYA GAYA — Muse ne confirm kar diya, monitor kar raha hai":"⏳ TRADE LIYA GAYA — Muse confirm pending hai"}<br>
-    <span style="font-weight:600;color:var(--mut)">Sirf TP1 target $${fmt(L.tp1)} · SL $${fmt(L.sl)} · liya ${pktDate(t.takenAt)} PKT · ${acked?"win/loss Sheet journal mein auto record hoga.":"payload phone par save hai, notification dismiss ho jaye to bhi dobara ayegi jab tak Muse confirm na kare — trade gum nahi hoga."}</span></div>`;}
+    <span style="font-weight:600;color:var(--mut)">Sirf TP1 target $${fmt(L.tp1)} · SL $${fmt(L.sl)} · liya ${pktDate(t.takenAt)} PKT · ${acked?"win/loss Sheet journal mein auto record hoga.":"payload phone par save hai, notification sirf ek dafa ayi hai, Muse khud check karke confirm karega."}</span></div>`;}
   return `<div class="slidetrade" data-slide="${esc(L.id)}"><div class="stfill"></div>
     <div class="stlab">SLIDE TO TRADE — maine ye trade liya ➜</div><div class="stthumb">➜➜</div></div>
     <div class="note">Slide karne ka matlab: ye trade aap ne liya, Muse TP1/SL monitor karke journal + balance update karega. Slide na karein to ye sirf locked signal rahega, aapka trade nahi gina jayega.</div>`;
@@ -1160,7 +1160,7 @@ function mzConfirmTaken(L){
   const takenAt=Date.now();
   mzTaken[L.id]={takenAt,coin:L.coin,direction:L.direction};
   const payload={type:"TAKEN",id:L.id,coin:L.coin,direction:L.direction,entry:L.entry,sl:L.sl,tp1:L.tp1,score:L.score,lockedAt:L.lockedAt,takenAt};
-  mzQueueTaken(payload); /* persist + non-dismissible notification, ack tak dobara */
+  mzQueueTaken(payload); /* persist + ek dafa notification */
   mzCheckTakenAck();
   try{if(MZ_ALERT.vibrate&&window.MZNative&&MZNative.vibrate)MZNative.vibrate();}catch(e){}
   renderLocked();
