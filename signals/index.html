@@ -208,7 +208,7 @@ input[type=range].tintrange::-moz-range-thumb{width:52px;height:28px;border-radi
 @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}#tabbar,#tabLens,#morePop.open,.page.on,.card,.bsec{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media (prefers-reduced-transparency:reduce){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,24,.96)}}
 
-/* ===== v3.4 Dark Liquid Glass tabs + smoothness (Prompt 1-11, visual/perf only) ===== */
+/* ===== v3.5 Dark Liquid Glass tabs + smoothness (Prompt 1-11, visual/perf only) ===== */
 :root{--spring2:cubic-bezier(.32,1.25,.36,1);--ease:cubic-bezier(.25,.8,.25,1)}
 html{scroll-behavior:smooth}
 body{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
@@ -308,13 +308,37 @@ footer{color:var(--mut);line-height:1.6;font-size:12.5px;padding:14px 4px}
 @media (max-width:380px){.card,.bsec,.verdict{padding:14px}.filters{top:calc(72px + env(safe-area-inset-top))}.filters button{padding:8px 6px;font-size:13px}header h1{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.page.on,#detail .wrap,.skel{animation:none!important}*{transition:none!important}html{scroll-behavior:auto}}
 
-/* v3.4 90fps pass: compositor-only motion, kam blur, offscreen cards skip render */
+/* v3.5 90fps pass: compositor-only motion, kam blur, offscreen cards skip render */
 .glass{-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
 .strip,.filters,.aud{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
 #detail{-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%)}
 .card,.bsec,.newsitem{content-visibility:auto;contain-intrinsic-size:auto 170px}
 #tabbar,header{transform:translateZ(0)}
 @media (prefers-reduced-motion:reduce){.card,.bsec,.newsitem{content-visibility:visible}}
+
+/* ===== v3.5 premium smoothness pass — performance pehle, dark glass look barkarar =====
+   Lag wajah thi: 7 backdrop-blur surfaces (SVG lens filter samet), animated blur70 colour fields,
+   har render par card animation replay, scroll par layout reads. Ab blur sirf header+tabbar. */
+*{-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:auto}
+button,.card,.chipbtn,.filters button{touch-action:manipulation}
+body::before,body::after{animation:none!important;filter:none!important;will-change:auto;opacity:.55}
+.glass{-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
+#tabbar.glass{-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
+#morePop.glass,.strip,.filters,.aud,#detail{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(11,11,16,.94)}
+.card,.bsec{animation:none!important;box-shadow:0 4px 14px rgba(0,0,0,.32);content-visibility:auto;contain-intrinsic-size:auto 150px}
+.page.on{animation:pageIn .18s ease both}
+#tabLens{left:6px;transition:transform .38s cubic-bezier(.22,1.25,.36,1);will-change:transform}
+#tabbar{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#tabbar.shrink{transform:scale(.94) translateY(4px);opacity:1}
+header.compact{padding-top:10px;padding-bottom:10px}
+header.compact .sub{display:block}
+button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
+.card:active{transform:scale(.99)}
+#morePop button:active{transform:scale(.97)}
+.lockbar .fill,.zbar i{transition:none}
+.skel{animation:none;background:rgba(255,255,255,.05)}
+@media (prefers-reduced-motion:reduce){.page.on{animation:none!important}button:active,.card:active{transform:none}}
 </style>
 </head>
 <body>
@@ -414,7 +438,7 @@ footer{color:var(--mut);line-height:1.6;font-size:12.5px;padding:14px 4px}
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
     <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote">🌙 <b>Background scan (APK v3.4):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote">🌙 <b>Background scan (APK v3.5):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
   <div class="bsec"><h2>📱 App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi.</div>
     <div id="sectionSwitches"></div>
@@ -431,14 +455,14 @@ footer{color:var(--mut);line-height:1.6;font-size:12.5px;padding:14px 4px}
   <div class="bsec"><h2>⚙ Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn">⚙ Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v3.4</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v3.5</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>🧭</span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
     <div class="rule"><span>🎯</span><div><b>Accuracy v3.0</b> — setup sirf jab <b>1H + 4H trend dono aligned</b> hon; counter-trend ab WAIT hai, lock nahi. SL <b>1.5× wider</b> (noise se bachne ke liye — position size $ risk ke hisaab se chhota rakho). Backtest 2021–2026 (fees shamil): purana BTC win 40.7% / −533R → naya <b>48.3% / +73.6R</b>; ETH 41.2% / −394R → <b>47.4% / +78.8R</b>. Edge patla hai, guarantee nahi — paper-forward test chal raha hai. 24 Dec live journal (purane rules): locked 2W/3L, taken 0W/2L.</div></div>
     <div class="rule"><span>📓</span><div><b>Journal (v3.1)</b> — More ⋯ mein sab se upar. Slider marte hi trade Journal mein <b>PENDING</b> ajata hai, MZ confirm kare to <b>MONITORING</b>, TP1 hit = <b>WIN</b>, SL hit = <b>LOSS</b> — sab yahi, Google Sheet kholne ki zaroorat nahi. Summary: W/L, total R, win rate, balance base $237.</div></div>
     <div class="rule"><span>⚡</span><div><b>Live price (v3.2)</b> — locked aur taken trade ki price ab <b>1 second ke andar</b> live update hoti hai, TP1/SL cross hote hi foran WIN/LOSS + MZ voice alert. Pehle price last closed 5m candle ki thi, is liye Bybit par TP1 hit ho jata tha aur app purani price dikhata tha — wo masla khatam. Signal <b>banana</b> ab bhi closed 5m candle par hai (repaint nahi, strategy same), sirf locked/taken ki price live hai. <b>Live price: Binance spot · Bybit se mamuli farq ho sakta hai.</b> App band ho to locked check background mein har <b>1 minute</b>. Token <b>0</b> — ye check app khud karti hai, Muse sirf event par.</div></div>
-    <div class="rule"><span>◐</span><div><b>Dark Liquid Glass (v3.4)</b> — poori app dark glass mein hai: har tab, floating capsule tab bar sliding lens ke saath, glass header/More menu, Settings mein <b>Clear ↔ Tinted</b> slider. Smoothness ke liye blur sirf floating controls par hai, cards halke translucent hain taake scroll 60fps ke qareeb rahe. Ye sirf look + smoothness hai: signals, journal, alerts aur data bilkul waisay hi hain.</div></div>
+    <div class="rule"><span>◐</span><div><b>Dark Liquid Glass (v3.5)</b> — poori app dark glass mein hai: har tab, floating capsule tab bar sliding lens ke saath, glass header/More menu, Settings mein <b>Clear ↔ Tinted</b> slider. Smoothness ke liye blur sirf floating controls par hai, cards halke translucent hain taake scroll makhan jaisa rahe. Ye sirf look + smoothness hai: signals, journal, alerts aur data bilkul waisay hi hain.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
     <div class="rule"><span>4</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
@@ -491,7 +515,7 @@ const fmt=(n,d)=>{if(!isFinite(n))return"—";const a=Math.abs(n);const dec=d!==
 const pkt=ts=>new Date(ts).toLocaleTimeString("en-GB",{timeZone:"Asia/Karachi",hour12:false});
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
-setInterval(()=>{$("clock").textContent=pkt(Date.now());},1000);$("clock").textContent=pkt(Date.now());
+setInterval(()=>{if(document.hidden)return;const _t=pkt(Date.now());if($("clock").textContent!==_t)$("clock").textContent=_t;},1000);$("clock").textContent=pkt(Date.now());
 setTimeout(()=>$("splash").classList.add("gone"),950);
 $("splash").addEventListener("click",()=>$("splash").classList.add("gone"));
 const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book heatmap · walls · delta · free data",insider:"SEC Form 4 buys · code P sirf",cr7:"Cristiano Ronaldo · next match + birthday",journal:"📓 Journal · meri trades + locked signals",more:"MZ Terminal · ek app, sab kuch",settings:"⚙ Settings · sab on/off yahan"};
@@ -501,7 +525,7 @@ function goTab(tab){
   $("moreBtn").classList.toggle("on",inPop);
   $("morePop").classList.remove("open");
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+tab));
-  $("pageSub").textContent=SUBS[tab];activeTab=tab;window.scrollTo({top:0,behavior:"smooth"});
+  $("pageSub").textContent=SUBS[tab];activeTab=tab;window.scrollTo(0,0);
   refreshTab(activeTab,false);
 }
 document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
@@ -704,8 +728,9 @@ function render(){
   try{mzPullNative();mzSyncNative();}catch(e){}
   const lockedCoins=new Set(mzLocked.map(L=>L.coin)); /* v2.6: locked coin analysing mein kabhi nahi, kisi direction mein nahi */
   const list=signals.filter(s=>!lockedCoins.has(s.coin)&&(filter==="ALL"||s.side===filter||(filter==="S70"&&s.score>=70)));
-  $("cards").innerHTML=list.length?list.map(cardHTML).join(""):`<div class="note">No coins match this filter right now. That is the strategy working — wait.</div>`;
-  document.querySelectorAll("#cards .card").forEach(el=>el.onclick=()=>openDetail(el.dataset.coin));
+  const _ch=list.length?list.map(cardHTML).join(""):`<div class="note">No coins match this filter right now. That is the strategy working — wait.</div>`;
+  if(render._last!==_ch){render._last=_ch;$("cards").innerHTML=_ch;
+  document.querySelectorAll("#cards .card").forEach(el=>el.onclick=()=>openDetail(el.dataset.coin));}
 }
 $("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;
   document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));render();});
@@ -2988,10 +3013,10 @@ function mzWireSliders(box){
     let drag=false,startX=0,max=0;
     const pos=e=>(e.touches?e.touches[0].clientX:e.clientX);
     el.addEventListener("click",e=>e.stopPropagation());
-    thumb.addEventListener("pointerdown",e=>{drag=true;startX=pos(e);max=el.clientWidth-thumb.clientWidth-6;thumb.setPointerCapture(e.pointerId);e.stopPropagation();e.preventDefault();});
+    thumb.addEventListener("pointerdown",e=>{drag=true;window.__mzDragging=true;startX=pos(e);max=el.clientWidth-thumb.clientWidth-6;thumb.setPointerCapture(e.pointerId);e.stopPropagation();e.preventDefault();});
     thumb.addEventListener("pointermove",e=>{if(!drag)return;const dx=Math.max(0,Math.min(max,pos(e)-startX));
       thumb.style.transform=`translateX(${dx}px)`;fill.style.width=(dx+thumb.clientWidth)+"px";});
-    const end=e=>{if(!drag)return;drag=false;const dx=Math.max(0,Math.min(max,pos(e)-startX));
+    const end=e=>{if(!drag)return;drag=false;window.__mzDragging=false;const dx=Math.max(0,Math.min(max,pos(e)-startX));
       if(dx>=max*0.8){const L=mzLocked.find(x=>x.id===el.dataset.slide);if(L)mzConfirmTaken(L);}
       else{thumb.style.transition="transform .25s";fill.style.transition="width .25s";
         thumb.style.transform="translateX(0)";fill.style.width="0";
@@ -3035,9 +3060,10 @@ function renderLocked(){
     :`<div class="bsec"><div class="note" style="margin:0">Abhi koi locked signal nahi. Score 75+ setup bante hi yahan lock ho jayega aur TP/SL tak rahega.</div></div>`;
   if(mzLockQueue.length)
     html+=`<div class="note" style="margin:0 0 12px">⏳ Analysing queue (lock nahi hua — wajah saath likhi hai): <b>${esc(mzLockQueue.join(" · "))}</b></div>`;
-  box.innerHTML=html;
+  if(window.__mzDragging)return; /* slider drag ke beech re-render thumb reset kar deta tha */
+  if(renderLocked._last!==html){renderLocked._last=html;box.innerHTML=html;
   box.querySelectorAll(".lockcard").forEach(el=>el.onclick=()=>openDetail(el.dataset.coin));
-  mzWireSliders(box);
+  mzWireSliders(box);}
   const hb=$("lockHistory");if(!hb)return;
   if(!mzLockHist.length){hb.innerHTML="";return;}
   hb.innerHTML=`<h2 class="sec">🗂 Locked Signal History</h2>`+mzLockHist.map(L=>{
@@ -3577,18 +3603,17 @@ setInterval(()=>{if(!document.hidden&&activeTab==="briefing"){loadNews();loadAud
   var lens=document.getElementById("tabLens"), bar=document.getElementById("tabbar");
   function moveLens(){ if(!lens||!bar)return;
     var on=bar.querySelector("button.on")||document.getElementById("moreBtn");
-    if(!on)return; lens.style.left=on.offsetLeft+"px"; lens.style.width=on.offsetWidth+"px"; }
-  if(bar){ bar.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){requestAnimationFrame(moveLens);});});
-    new MutationObserver(moveLens).observe(bar,{attributes:true,subtree:true,attributeFilter:["class"]}); }
+    if(!on)return; lens.style.width=on.offsetWidth+"px";
+    lens.style.transform="translateX("+(on.offsetLeft-6)+"px)"; }
+  if(bar){ bar.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){requestAnimationFrame(moveLens);});}); }
   window.addEventListener("resize",moveLens);
   requestAnimationFrame(moveLens); setTimeout(moveLens,400);
   /* shrink tab bar on scroll down, expand on up; compact header */
   var lastY=window.scrollY, ticking=false, header=document.querySelector("header");
   window.addEventListener("scroll",function(){ if(ticking)return; ticking=true;
     requestAnimationFrame(function(){ var y=window.scrollY;
-      if(bar)bar.classList.toggle("shrink", y>140 && y>lastY+4);
-      if(y<lastY-4&&bar)bar.classList.remove("shrink");
-      if(header)header.classList.toggle("compact", y>90);
+      if(bar)bar.classList.toggle("shrink", y>220 && y>lastY+14);
+      if(y<lastY-14&&bar)bar.classList.remove("shrink");
       lastY=y; ticking=false; }); },{passive:true});
   document.addEventListener("visibilitychange",function(){
     document.body.classList.toggle("mz-hidden",document.hidden); });
@@ -3596,7 +3621,7 @@ setInterval(()=>{if(!document.hidden&&activeTab==="briefing"){loadNews();loadAud
 </script>
 
 <script>
-/* v3.4 smoothness helpers — visual only, no strategy/data logic */
+/* v3.5 smoothness helpers — visual only, no strategy/data logic */
 (function(){
   function setTab(){var b=document.querySelector('#tabbar button.on');document.body.dataset.mztab=b?b.dataset.tab:'signals';}
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#tabbar button,#morePop button'))requestAnimationFrame(setTab);},true);
