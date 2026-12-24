@@ -307,6 +307,14 @@ table.bt th,table.bt td{padding:9px 8px;font-size:13px}
 footer{color:var(--mut);line-height:1.6;font-size:12.5px;padding:14px 4px}
 @media (max-width:380px){.card,.bsec,.verdict{padding:14px}.filters{top:calc(72px + env(safe-area-inset-top))}.filters button{padding:8px 6px;font-size:13px}header h1{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.page.on,#detail .wrap,.skel{animation:none!important}*{transition:none!important}html{scroll-behavior:auto}}
+
+/* v3.4 90fps pass: compositor-only motion, kam blur, offscreen cards skip render */
+.glass{-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+.strip,.filters,.aud{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+#detail{-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%)}
+.card,.bsec,.newsitem{content-visibility:auto;contain-intrinsic-size:auto 170px}
+#tabbar,header{transform:translateZ(0)}
+@media (prefers-reduced-motion:reduce){.card,.bsec,.newsitem{content-visibility:visible}}
 </style>
 </head>
 <body>
