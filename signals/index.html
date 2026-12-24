@@ -426,11 +426,19 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
   <footer>Order Flow: Bookmap + CoinGlass style, lekin bilkul free public data se. Paper/signals only — koi order nahi, koi key nahi. Source + PKT har jagah.</footer>
 </section>
 
+<section class="page" id="page-markets">
+  <div class="status" id="mktStatus">Markets data load ho raha hai…</div>
+  <div class="refreshrow"><button class="chipbtn" id="mktRefresh">↻ Refresh markets</button></div>
+  <div id="mktBody"><div class="skel"></div></div>
+  <div id="distillBody"></div>
+  <footer>Distill Markets tab: bond yield curve + economic charts (FRED, US government series) + macro panel + SEC filings (Distill Markets). Research only, mashwara nahi. Roz 12:00 fresh.</footer>
+</section>
+
 <section class="page" id="page-insider">
   <div class="status" id="insStatus">Insider data load ho raha hai…</div>
   <div class="refreshrow"><button class="chipbtn" id="insRefresh">↻ Refresh insider</button></div>
   <div id="insBody"><div class="skel"></div></div>
-  <footer>Insider Tracker: SEC EDGAR Form 4, sirf open-market buys (code P). Grants/gifts/options nahi. Har line ke saath filing link — no link, no line. Research only.</footer>
+  <footer>Insider Tracker: SEC EDGAR Form 4 buys (code P) + Distill Markets SEC Desk (financials, earnings, 8-K, insider summary). Research only, mashwara nahi.</footer>
 </section>
 
 <section class="page" id="page-cr7">
@@ -519,6 +527,7 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
 
 <div id="morePop" class="glass">
   <button data-tab="journal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h13.5v17H5z"/><path d="M5 3.5A1.5 1.5 0 0 0 3.5 5v14A1.5 1.5 0 0 0 5 20.5"/><path d="M8.5 8h6M8.5 12h6"/></svg></span>Journal</button>
+  <button data-tab="insider"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>Insider</button>
   <button data-tab="settings"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>Settings</button>
   <button data-tab="strategies"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14"/><path d="M12 6 5.5 6M12 6l6.5 0"/><path d="M5.5 6 3 11a2.8 2.8 0 0 0 5 0L5.5 6ZM18.5 6 16 11a2.8 2.8 0 0 0 5 0L18.5 6Z"/></svg></span>Strategies</button>
   <button data-tab="backtest"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5A8.5 8.5 0 1 1 3.6 13"/><path d="M3.5 3.8v4.7h4.7"/><path d="M12 8v4.5l3 2"/></svg></span>Backtest</button>
@@ -529,14 +538,14 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
   <button data-tab="signals" class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>Signals</button>
   <button data-tab="briefing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="14" height="16" rx="2.5"/><path d="M18 9h1.5A1.5 1.5 0 0 1 21 10.5V18a2 2 0 0 1-2 2"/><path d="M7.5 8.5h7M7.5 12h7M7.5 15.5h4.5"/></svg></span>Briefing</button>
   <button data-tab="orderflow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M9.3 20V4M14.7 20v-8M20 20V7"/></svg></span>Flow</button>
-  <button data-tab="insider"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>Insider</button>
+  <button data-tab="markets"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-6 6-9 9-9s5 3 9 3"/><path d="M3 21h18"/></svg></span>Markets</button>
   <button id="moreBtn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>More</button>
 </div></nav>
 <script>
 "use strict";
 const COINS=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","NEAR","SUI","LTC","BCH","DOT","UNI","ATOM","FIL","ARB","OP","INJ","TAO"];
 let filter="ALL",signals=[],detailCoin=null,detailTF="5m",briefLoaded=false,stratLoaded=false,btLoaded=false,ofLoaded=false,insLoaded=false,btAsset="BTCUSDT",activeTab="signals";
-const lastAt={signals:0,briefing:0,strategies:0,price:0,orderflow:0,insider:0,audio:0,news:0,cr7:0,journal:0};let briefEdition="";const busy={};
+const lastAt={signals:0,briefing:0,strategies:0,price:0,orderflow:0,insider:0,audio:0,news:0,cr7:0,journal:0,markets:0};let briefEdition="";const busy={};
 const cacheGet=k=>{try{const v=localStorage.getItem("mz14_"+k);return v?JSON.parse(v):null;}catch(e){return null;}};
 const cacheSet=(k,v)=>{try{localStorage.setItem("mz14_"+k,JSON.stringify(v));}catch(e){}};
 function autoNote(msg){const el=$("autoStatus");if(el)el.textContent=msg;}
@@ -548,7 +557,7 @@ const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 setInterval(()=>{if(document.hidden)return;const _t=pkt(Date.now());if($("clock").textContent!==_t)$("clock").textContent=_t;},1000);$("clock").textContent=pkt(Date.now());
 setTimeout(()=>$("splash").classList.add("gone"),950);
 $("splash").addEventListener("click",()=>$("splash").classList.add("gone"));
-const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book heatmap · walls · delta · free data",insider:"SEC Form 4 buys · code P sirf",cr7:"Cristiano Ronaldo · next match + birthday",journal:"📓 Journal · meri trades + locked signals",more:"MZ Terminal · ek app, sab kuch",settings:"⚙ Settings · sab on/off yahan"};
+const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book heatmap · walls · delta · free data",insider:"SEC Form 4 buys (code P)",markets:"Distill Markets · yield curve · economy · SEC",cr7:"Cristiano Ronaldo · next match + birthday",journal:"📓 Journal · meri trades + locked signals",more:"MZ Terminal · ek app, sab kuch",settings:"⚙ Settings · sab on/off yahan"};
 function goTab(tab){
   document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab));
   const inPop=[...document.querySelectorAll("#morePop button")].some(x=>x.dataset.tab===tab);
@@ -2674,6 +2683,7 @@ function drawHeat(bids,asks,mid){
 }
 /* ===== INSIDER TRACKER (v1.7, SEC EDGAR via insider.json) ===== */
 async function loadInsider(){
+  loadDistill();
   if(busy.insider)return;busy.insider=true;
   try{
     const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/insider.json?t="+Date.now(),12000);
@@ -2693,8 +2703,99 @@ async function loadInsider(){
 }
 document.addEventListener("click",e=>{
   if(e.target&&e.target.id==="ofRefresh")loadOrderFlow();
-  if(e.target&&e.target.id==="insRefresh")loadInsider();});
+  if(e.target&&e.target.id==="insRefresh")loadInsider();
+  if(e.target&&e.target.id==="mktRefresh")loadMarkets();});
 
+
+
+/* ===== US STOCKS SEC DESK (v3.8, Distill Markets via signals/distill.json) ===== */
+function moneyB(v){if(v==null||!isFinite(v))return "unavailable";const a=Math.abs(v);const sign=v<0?"-":"";
+  if(a>=1e12)return sign+"$"+(a/1e12).toFixed(2)+"T";if(a>=1e9)return sign+"$"+(a/1e9).toFixed(1)+"B";
+  if(a>=1e6)return sign+"$"+(a/1e6).toFixed(0)+"M";return sign+"$"+Math.round(a).toLocaleString();}
+function renderDistill(d,staleNote){
+  const cs=Array.isArray(d.companies)?d.companies:[];
+  if(!cs.length){$("distillBody").innerHTML="";return;}
+  const cards=cs.map(c=>{
+    const ins=c.insider||{};const ev=c.latestEvent;
+    const insLine=ins.buys!=null?`Insider 180 din: <b class="${ins.buys>0?"pos":""}">${ins.buys} buy</b> / ${ins.sells} sell · sell value ${moneyB(ins.sellValue)}${ins.latest?` · aakhri ${esc(ins.latest.date||"")} ${ins.latest.code==="P"?"BUY":"SELL"} ${esc(ins.latest.owner||"")}`:""}`:"Insider data unavailable";
+    const evLine=ev?`Aakhri 8-K ${esc(ev.date)}: ${esc((ev.labels||[]).join(", ")||"event")} · <a href="${esc(ev.url||"#")}" target="_blank" rel="noopener">SEC filing</a>`:"Aakhri 8-K unavailable";
+    return `<div class="bsec"><h2>${esc(c.ticker)} <span style="font-size:13px;color:var(--mut)">${esc(c.name||"")}</span></h2>
+    <div class="rule"><span>Rev</span><div>Trailing revenue <b>${moneyB(c.trailingRevenue)}</b> · net income <b class="${c.trailingNetIncome<0?"neg":"pos"}">${moneyB(c.trailingNetIncome)}</b> · EPS $${c.epsDiluted!=null?c.epsDiluted:"unavailable"}</div></div>
+    <div class="rule"><span>Cash</span><div>Cash ${moneyB(c.cash)} · total debt ${moneyB(c.totalDebt)} · latest filing ${esc(c.latestForm||"")} period ${esc(c.latestPeriodEnd||"")}</div></div>
+    <div class="rule"><span>Earn</span><div>Agli earnings <b>${esc(c.nextEarnings||"unavailable")}</b> (${esc(c.nextEarningsStatus||"projected")}, ${esc(c.nextEarningsConfidence||"")} confidence — company announcement nahi)</div></div>
+    <div class="rule"><span>Ins</span><div>${insLine}</div></div>
+    <div class="rule"><span>8-K</span><div>${evLine}</div></div></div>`;}).join("");
+  $("distillBody").innerHTML=`<div class="bsec"><h2>🇺🇸 US Stocks — SEC Desk</h2>
+    <div class="src">Source: ${esc(d.source||"Distill Markets")} · updated ${esc(d.updatedPKT||"")} PKT${staleNote?" · "+staleNote:""} · roz 12:00 briefing run mein fresh</div>
+    <div class="note">Watchlist: ${esc((d.watchlist||[]).join(", "))}. ${esc(d.note||"")} Research only, buy/sell mashwara nahi.</div></div>`+cards;
+}
+async function loadDistill(){
+  try{
+    const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/signals/distill.json?t="+Date.now(),12000);
+    try{localStorage.setItem("mz38_distill",JSON.stringify(d));}catch(e){}
+    renderDistill(d,"");
+  }catch(e){
+    try{const c=JSON.parse(localStorage.getItem("mz38_distill")||"null");
+      if(c){renderDistill(c,"purana data — fresh load nahi hua");return;}}catch(_){}
+    $("distillBody").innerHTML=`<div class="bsec"><h2>🇺🇸 US Stocks — SEC Desk</h2><div class="note">Distill data unavailable right now — fake numbers nahi. Refresh se dobara try karo.</div></div>`;
+  }
+}
+
+
+/* ===== DISTILL MARKETS TAB (v3.9, signals/markets.json: FRED + Distill) ===== */
+function svgLine(pts,w,h,color){
+  if(!pts||pts.length<2)return "";
+  const vs=pts.map(p=>p[1]),mn=Math.min(...vs),mx=Math.max(...vs),rg=(mx-mn)||1;
+  const X=i=>8+i*(w-16)/(pts.length-1),Y=v=>h-14-((v-mn)/rg)*(h-30);
+  const d=pts.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ");
+  const last=pts[pts.length-1];
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block" role="img"><path d="${d}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${X(pts.length-1)}" cy="${Y(last[1])}" r="3.2" fill="${color}"/><text x="8" y="12" fill="#9aa3b2" font-size="10">${mx.toFixed(2)}</text><text x="8" y="${h-3}" fill="#9aa3b2" font-size="10">${mn.toFixed(2)}</text></svg>`;
+}
+function renderMarkets(d,staleNote){
+  let html="";
+  const yc=d.yieldCurve;
+  if(yc&&yc.points&&yc.points.length){
+    const pts=yc.points.map(p=>[p.tenor,p.yield]);
+    const inv=yc.shape==="INVERTED";
+    html+=`<div class="bsec"><h2>📉 Bond Yield Curve — US Treasury</h2>
+    <div class="src">Source: FRED (US government series) · ${esc(yc.date)}${staleNote?" · "+staleNote:""}</div>
+    <div class="note">Curve <b class="${inv?"neg":"pos"}">${inv?"INVERTED hai":"NORMAL hai"}</b> · 10Y-2Y spread <b>${yc.spread10y2y!=null?yc.spread10y2y+"%":"unavailable"}</b>${inv?" — lambi muddat ka yield chhoti se kam, recession warning samjha jata hai":" — lambi muddat ka yield zyada, normal halat"}</div>
+    ${svgLine(pts,340,150,inv?"#ff5c5c":"#f7931a")}
+    <div style="display:flex;justify-content:space-between;font-variant-numeric:tabular-nums">${yc.points.map(p=>`<div style="text-align:center"><div style="color:var(--mut);font-size:11px">${esc(p.tenor)}</div><b>${p.yield.toFixed(2)}%</b></div>`).join("")}</div></div>`;
+  }
+  (d.econCharts||[]).forEach(c=>{
+    html+=`<div class="bsec"><h2>${esc(c.name)}</h2>
+    <div class="src">Source: FRED · ${esc(c.freq)} · latest ${esc(c.latestDate)}</div>
+    <div class="note">Abhi <b>${c.latest}</b></div>${svgLine(c.points,340,110,"#22d3ee")}</div>`;});
+  const macro=d.macro||[];
+  if(macro.length){
+    const groups={};macro.forEach(m=>{(groups[m.group||"Macro"]=groups[m.group||"Macro"]||[]).push(m);});
+    html+=`<div class="bsec"><h2>🌐 Macro Panel — Distill Markets</h2><div class="src">Government-sourced indicators · updated ${esc(d.updatedPKT||"")} PKT</div>`+
+      Object.keys(groups).map(g=>`<div class="note" style="margin-top:10px"><b>${esc(g)}</b></div>`+
+        groups[g].map(m=>`<div class="rule"><span>${esc(m.trend==="Rising"?"▲":m.trend==="Falling"?"▼":"●")}</span><div>${esc(m.name)}: <b>${m.value}</b> <span style="color:var(--mut)">${esc(m.date||"")}${m.yoy!=null?" · YoY "+(+m.yoy).toFixed(1)+"%":""}</span></div></div>`).join("")).join("")+`</div>`;
+  }
+  const rf=d.recentFilings||[];
+  if(rf.length){
+    html+=`<div class="bsec"><h2>🗂 Taza SEC Filings — market-wide</h2><div class="src">Source: Distill Markets / SEC EDGAR · window ${esc((d.filingsWindow||[]).join(" → "))}</div>`+
+      rf.map(r=>`<div class="rule"><span>${esc(r.kind||"")}</span><div><b>${esc(r.ticker||"")}</b> ${esc(r.company||"")} — ${esc(r.category||(r.items||[]).join(", "))} <span style="color:var(--mut)">${esc(r.filedAt||"")}</span>${r.url?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">SEC</a>`:""}</div></div>`).join("")+`</div>`;
+  }
+  $("mktBody").innerHTML=html||`<div class="bsec"><h2>Markets data unavailable</h2><div class="note">Fake numbers nahi — Refresh se dobara try karo.</div></div>`;
+  $("mktStatus").innerHTML=`Source: <b>FRED + Distill Markets</b> · updated ${esc(d.updatedPKT||"")} PKT · roz 12:00 fresh`;
+}
+async function loadMarkets(){
+  if(busy.markets)return;busy.markets=true;lastAt.markets=Date.now();
+  try{
+    const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/signals/markets.json?t="+Date.now(),12000);
+    try{localStorage.setItem("mz39_markets",JSON.stringify(d));}catch(e){}
+    renderMarkets(d,"");
+  }catch(e){
+    try{const c=JSON.parse(localStorage.getItem("mz39_markets")||"null");
+      if(c){renderMarkets(c,"purana data — fresh load nahi hua");busy.markets=false;loadDistill();return;}}catch(_){}
+    $("mktBody").innerHTML=`<div class="bsec"><h2>📈 Distill Markets</h2><div class="note">Markets data unavailable right now — fake numbers nahi. Refresh se dobara try karo.</div></div>`;
+    $("mktStatus").textContent="Markets data load nahi hua";
+  }
+  busy.markets=false;loadDistill();
+}
 
 /* ===== CR7 TRACKER (v1.8) ===== */
 let cr7Loaded=false;
@@ -3604,13 +3705,13 @@ function mzApplySections(){
   if(nb)nb.style.display=MZ_SECTIONS.showNews?"":"none";
   if(bb)bb.style.display=MZ_SECTIONS.showBriefing?"":"none";
   if(!MZ_SECTIONS.showAudio){try{const a=document.querySelector("#audioBox audio");if(a)a.pause();}catch(e){}}
-  document.querySelectorAll('#tabbar button[data-tab="insider"]').forEach(b=>{b.style.display=MZ_SECTIONS.showInsider?"":"none";});
-  if(!MZ_SECTIONS.showInsider&&activeTab==="insider")goTab("signals");
+  document.querySelectorAll('#tabbar button[data-tab="markets"]').forEach(b=>{b.style.display=MZ_SECTIONS.showInsider?"":"none";});
+  if(!MZ_SECTIONS.showInsider&&activeTab==="markets")goTab("signals");
 }
 function renderSectionSwitches(){
   const el=$("sectionSwitches");if(!el)return;
   el.innerHTML=
-    mzSectionRow("showInsider","👁 Insider","Insider tab dikhao — SEC Form 4 buys, 12 baje update")+
+    mzSectionRow("showInsider","📈 Markets","Markets tab dikhao — Distill data, yield curve, 12 baje update")+
     mzSectionRow("showNews","📰 Taza News","Briefing tab mein news section dikhao")+
     mzSectionRow("showBriefing","▤ Briefing","Briefing tab mein briefing text dikhao")+
     mzSectionRow("showAudio","🎧 Audio Briefing","Briefing tab mein audio player dikhao");
@@ -3629,6 +3730,7 @@ function refreshTab(tab,force){
   if(tab==="backtest"&&!btLoaded)loadBacktest();
   if(tab==="orderflow"&&(!ofLoaded||stale("orderflow")))loadOrderFlow();
   if(tab==="insider"&&(!insLoaded||stale("insider")))loadInsider();
+  if(tab==="markets"&&stale("markets"))loadMarkets();
   if(tab==="cr7"&&(!cr7Loaded||stale("cr7")))loadCR7();
   if(tab==="journal")loadJournal();
 }
