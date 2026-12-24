@@ -62,7 +62,7 @@ h2.sec{font-size:19px;margin:22px 0 4px}
 .skel{height:120px;border-radius:18px;margin-bottom:12px;background:linear-gradient(100deg,#111 40%,#1d1e22 50%,#111 60%);background-size:200% 100%;animation:shim 1.2s infinite}
 @keyframes shim{to{background-position:-200% 0}}
 #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(8,8,10,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center}
-#tabbar .in{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:760px;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+#tabbar .in{display:grid;grid-template-columns:repeat(5,1fr);flex-wrap:nowrap;width:100%;max-width:760px;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
 #tabbar button{font-size:9.5px;background:none;border:0;color:var(--mut);font-size:11.5px;font-weight:700;padding:7px 2px 4px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .2s,transform .15s}
 #tabbar button .ic{font-size:20px;line-height:1}
 #tabbar button.on{color:var(--org)}
@@ -97,6 +97,14 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
 .newsitem:last-child{border-bottom:0}
 .age{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px;background:#26282f;color:var(--mut)}
 .age.today{background:rgba(247,147,26,.18);color:var(--org)}
+
+#tabbar button{white-space:nowrap;min-width:0}
+#morePop{position:fixed;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:41;display:none;flex-direction:column;gap:2px;background:rgba(16,16,20,.97);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.65);min-width:172px}
+#morePop.open{display:flex;animation:popUp .18s ease}
+@keyframes popUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#morePop button{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--txt,#eee);font-size:14px;font-weight:700;padding:11px 12px;border-radius:11px;cursor:pointer;text-align:left;white-space:nowrap}
+#morePop button.on{color:var(--org);background:rgba(247,147,26,.12)}
+#morePop button .ic{font-size:17px}
 </style>
 </head>
 <body>
@@ -166,6 +174,13 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
   <footer>Insider Tracker: SEC EDGAR Form 4, sirf open-market buys (code P). Grants/gifts/options nahi. Har line ke saath filing link — no link, no line. Research only.</footer>
 </section>
 
+<section class="page" id="page-cr7">
+  <div class="status" id="cr7Status">CR7 data load ho raha hai…</div>
+  <div class="refreshrow"><button class="chipbtn" id="cr7Refresh">↻ Refresh CR7</button></div>
+  <div id="cr7Body"><div class="skel"></div></div>
+  <footer>CR7 Tracker: asal fixtures, source + date ke saath. Kickoff PKT mein. Siuuu 🐐</footer>
+</section>
+
 <section class="page" id="page-more">
   <div class="bsec"><h2>₿ MZ Terminal v1.8</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
@@ -193,20 +208,24 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
   <div id="dLevels"></div>
 </div></div>
 
+<div id="morePop">
+  <button data-tab="strategies"><span class="ic">⚖</span>Strategies</button>
+  <button data-tab="backtest"><span class="ic">↺</span>Backtest</button>
+  <button data-tab="cr7"><span class="ic">🐐</span>CR7</button>
+  <button data-tab="more"><span class="ic">₿</span>Guide</button>
+</div>
 <nav id="tabbar"><div class="in">
   <button data-tab="signals" class="on"><span class="ic">◉</span>Signals</button>
   <button data-tab="briefing"><span class="ic">▤</span>Briefing</button>
-  <button data-tab="strategies"><span class="ic">⚖</span>Strategies</button>
-  <button data-tab="backtest"><span class="ic">↺</span>Backtest</button>
   <button data-tab="orderflow"><span class="ic">▦</span>Flow</button>
   <button data-tab="insider"><span class="ic">👁</span>Insider</button>
-  <button data-tab="more"><span class="ic">₿</span>More</button>
+  <button id="moreBtn"><span class="ic">⋯</span>More</button>
 </div></nav>
 <script>
 "use strict";
 const COINS=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","NEAR","SUI","LTC","BCH","DOT","UNI","ATOM","FIL","ARB","OP","INJ","TAO"];
 let filter="ALL",signals=[],detailCoin=null,detailTF="5m",briefLoaded=false,stratLoaded=false,btLoaded=false,ofLoaded=false,insLoaded=false,btAsset="BTCUSDT",activeTab="signals";
-const lastAt={signals:0,briefing:0,strategies:0,price:0,orderflow:0,insider:0,audio:0,news:0};let briefEdition="";const busy={};
+const lastAt={signals:0,briefing:0,strategies:0,price:0,orderflow:0,insider:0,audio:0,news:0,cr7:0};let briefEdition="";const busy={};
 const cacheGet=k=>{try{const v=localStorage.getItem("mz14_"+k);return v?JSON.parse(v):null;}catch(e){return null;}};
 const cacheSet=(k,v)=>{try{localStorage.setItem("mz14_"+k,JSON.stringify(v));}catch(e){}};
 function autoNote(msg){const el=$("autoStatus");if(el)el.textContent=msg;}
@@ -218,13 +237,19 @@ const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 setInterval(()=>{$("clock").textContent=pkt(Date.now());},1000);$("clock").textContent=pkt(Date.now());
 setTimeout(()=>$("splash").classList.add("gone"),950);
 $("splash").addEventListener("click",()=>$("splash").classList.add("gone"));
-const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book heatmap · walls · delta · free data",insider:"SEC Form 4 buys · code P sirf",more:"MZ Terminal · ek app, sab kuch"};
-document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("#tabbar button").forEach(x=>x.classList.toggle("on",x===b));
-  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+b.dataset.tab));
-  $("pageSub").textContent=SUBS[b.dataset.tab];activeTab=b.dataset.tab;window.scrollTo({top:0,behavior:"smooth"});
+const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book heatmap · walls · delta · free data",insider:"SEC Form 4 buys · code P sirf",cr7:"Cristiano Ronaldo · next match + birthday",more:"MZ Terminal · ek app, sab kuch"};
+function goTab(tab){
+  document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab));
+  const inPop=[...document.querySelectorAll("#morePop button")].some(x=>x.dataset.tab===tab);
+  $("moreBtn").classList.toggle("on",inPop);
+  $("morePop").classList.remove("open");
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+tab));
+  $("pageSub").textContent=SUBS[tab];activeTab=tab;window.scrollTo({top:0,behavior:"smooth"});
   refreshTab(activeTab,false);
-});
+}
+document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+$("moreBtn").onclick=e=>{e.stopPropagation();$("morePop").classList.toggle("open");};
+document.addEventListener("click",e=>{if(!$("morePop").contains(e.target))$("morePop").classList.remove("open");});
 async function fetchJSON(url,ms=9000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json();}finally{clearTimeout(t);}}
 const candleCache={};
@@ -815,6 +840,34 @@ document.addEventListener("click",e=>{
   if(e.target&&e.target.id==="ofRefresh")loadOrderFlow();
   if(e.target&&e.target.id==="insRefresh")loadInsider();});
 
+
+/* ===== CR7 TRACKER (v1.8) ===== */
+let cr7Loaded=false;
+async function loadCR7(){
+  if(busy.cr7)return;busy.cr7=true;
+  try{
+    const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/cr7.json?t="+Date.now(),12000);
+    const now=new Date();let bd=new Date(now.getFullYear(),1,5);
+    if(bd<=now)bd=new Date(now.getFullYear()+1,1,5);
+    const days=Math.ceil((bd-now)/86400000),age=bd.getFullYear()-1985;
+    const nx=d.nextMatch||{};
+    const ups=(d.upcoming||[]).map(m=>`<div class="rule"><span>⚽</span><div><b>${esc(m.home)} vs ${esc(m.away)}</b> — ${esc(m.competition)}<br>${esc(m.dateLabel)} · kickoff <b>${esc(m.kickoffPKT)} PKT</b>${m.venue?" · "+esc(m.venue):""}</div></div>`).join("");
+    $("cr7Body").innerHTML=`
+    <div class="verdict"><b style="color:var(--org)">🐐 CR7 — Cristiano Ronaldo</b><br>
+      Agla match: <b>${esc(nx.home||"")} vs ${esc(nx.away||"")}</b> · ${esc(nx.competition||"")}<br>
+      <b>${esc(nx.dateLabel||"")}</b> · kickoff <b>${esc(nx.kickoffPKT||"")} PKT</b>${nx.venue?" · "+esc(nx.venue):""}</div>
+    <div class="bsec"><h2>🎂 Birthday countdown</h2>
+      <div class="rule"><span>🎉</span><div>Ronaldo ki birthday <b>5 February</b> hai — abhi <b>${days} din</b> baaki hain. Wo <b>${age} saal</b> ke ho jayenge. Siuuu!</div></div></div>
+    <div class="bsec"><h2>📅 Aane walay matches</h2>${ups||'<div class="note">Fixture confirm nahi — invent nahi kar raha.</div>'}
+      <div class="src">Source: ${esc(d.source||"")} · checked ${esc(d.updatedPKT||"")} PKT${d.note?" · "+esc(d.note):""}</div></div>`;
+    cr7Loaded=true;lastAt.cr7=Date.now();
+    $("cr7Status").innerHTML=`Agla match <b>${esc(nx.dateLabel||"")}</b> · birthday mein <b>${days} din</b> · updated ${esc(d.updatedPKT||"")} PKT`;
+  }catch(e){
+    $("cr7Status").innerHTML=`<span class="err">CR7 data unavailable right now (${pkt(Date.now())} PKT) — fake fixture nahi.</span>`;
+    if(!cr7Loaded)$("cr7Body").innerHTML=`<div class="bsec"><h2>Data unavailable</h2><div class="note">cr7.json load nahi hua, Refresh se dobara try karo.</div></div>`;
+  }finally{busy.cr7=false;}
+}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="cr7Refresh")loadCR7();});
 /* ---------- AUTO-REFRESH + CACHE (v1.4) ---------- */
 function refreshTab(tab,force){
   const stale=t=>force||Date.now()-(lastAt[t]||0)>60000;
@@ -824,6 +877,7 @@ function refreshTab(tab,force){
   if(tab==="backtest"&&!btLoaded)loadBacktest();
   if(tab==="orderflow"&&(!ofLoaded||stale("orderflow")))loadOrderFlow();
   if(tab==="insider"&&(!insLoaded||stale("insider")))loadInsider();
+  if(tab==="cr7"&&(!cr7Loaded||stale("cr7")))loadCR7();
 }
 function onForeground(){
   if(document.hidden)return;

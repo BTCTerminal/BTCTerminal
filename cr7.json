@@ -1,0 +1,47 @@
+{
+ "updatedPKT": "2026-12-24 12:22",
+ "source": "FotMob + Bolavip fixtures check 24 Dec 2026",
+ "note": "Kickoff times source ke mutabiq, change ho sakta hai",
+ "nextMatch": {
+  "home": "Al-Nassr",
+  "away": "Al-Wasl",
+  "competition": "AFC Champions League Elite",
+  "dateLabel": "Sunday 27 Dec 2026",
+  "kickoffPKT": "9:00 PM",
+  "venue": "Al-Awwal Park, Riyadh"
+ },
+ "upcoming": [
+  {
+   "home": "Al-Nassr",
+   "away": "Al-Wasl",
+   "competition": "AFC Champions League Elite",
+   "dateLabel": "Sunday 27 Dec 2026",
+   "kickoffPKT": "9:00 PM",
+   "venue": "Al-Awwal Park, Riyadh"
+  },
+  {
+   "home": "Al-Nassr",
+   "away": "Al-Hilal",
+   "competition": "Saudi Pro League",
+   "dateLabel": "Friday 1 Jan 2027",
+   "kickoffPKT": "9:30 PM",
+   "venue": "Al-Awwal Park, Riyadh"
+  },
+  {
+   "home": "Al-Fateh",
+   "away": "Al-Nassr",
+   "competition": "Saudi Pro League",
+   "dateLabel": "Thursday 7 Jan 2027",
+   "kickoffPKT": "9:30 PM",
+   "venue": "Prince Abdullah bin Jalawi Stadium"
+  },
+  {
+   "home": "Al-Nassr",
+   "away": "Al-Riyadh",
+   "competition": "Saudi Pro League",
+   "dateLabel": "Friday 15 Jan 2027",
+   "kickoffPKT": "8:05 PM",
+   "venue": "Al-Awwal Park, Riyadh"
+  }
+ ]
+}
