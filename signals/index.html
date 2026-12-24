@@ -141,16 +141,82 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
 .setgroup{opacity:1;transition:opacity .2s}
 .setgroup.dim{opacity:.45}
 .dismiss{background:var(--panel2);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+
+/* ===== MZ Liquid Glass shell v3.3 (Prompt 0: design system + shell only) ===== */
+:root{--tint:.35;--glass-r:26px;--spring:cubic-bezier(.34,1.4,.4,1)}
+body{background:#050507;padding-bottom:calc(122px + env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none;will-change:transform}
+body::before{width:72vw;height:72vw;max-width:520px;max-height:520px;top:-18vw;right:-22vw;background:radial-gradient(circle,rgba(247,147,26,.20),rgba(247,147,26,0) 68%);animation:drift1 26s ease-in-out infinite alternate}
+body::after{width:66vw;height:66vw;max-width:460px;max-height:460px;bottom:-14vw;left:-24vw;background:radial-gradient(circle,rgba(34,211,238,.12),rgba(34,211,238,0) 68%);animation:drift2 32s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(-9vw,7vh) scale(1.12)}}
+@keyframes drift2{to{transform:translate(8vw,-6vh) scale(1.08)}}
+body.mz-hidden::before,body.mz-hidden::after{animation-play-state:paused}
+.glass{position:relative;background:linear-gradient(150deg,rgba(255,255,255,calc(.055 + var(--tint)*.07)),rgba(255,255,255,calc(.015 + var(--tint)*.04)) 45%,rgba(255,255,255,calc(.03 + var(--tint)*.05))),rgba(8,8,12,calc(.42 + var(--tint)*.50));-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 18px 44px rgba(0,0,0,.5)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.07) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.30));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:0}
+@supports (backdrop-filter:url(#mzLens)){#tabbar.glass,#morePop.glass{-webkit-backdrop-filter:url(#mzLens) blur(18px) saturate(180%);backdrop-filter:url(#mzLens) blur(18px) saturate(180%)}}
+/* header: one-row floating glass capsule, never wraps */
+header{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:39;flex-wrap:nowrap;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--glass-r)}
+header>div:first-child{min-width:0;flex:1}.headleft{display:flex;align-items:center;gap:11px;min-width:0}.headleft>div{min-width:0}.logotile{width:44px;height:44px;border-radius:13px;flex:none;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 18px rgba(0,0,0,.55),0 0 18px rgba(247,147,26,.14)}#splash .logo{border:1px solid rgba(255,255,255,.20);border-radius:28px;padding:14px 26px;background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(8,8,12,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 22px 54px rgba(0,0,0,.6)}
+header h1{font-size:20px;white-space:nowrap}
+header .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.headright{flex:none;align-items:center;gap:8px}
+.clock{font-size:10.5px;white-space:nowrap}.clock b{font-size:14px}
+#gearBtn{width:40px;height:40px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+#gearBtn svg{width:21px;height:21px}
+header.compact{padding-top:7px;padding-bottom:7px}
+header.compact .sub{display:none}
+/* content cards: translucent fill, NO backdrop blur (scroll perf) */
+.card,.bsec,.verdict,.cell{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.09);border-radius:var(--glass-r);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 28px rgba(0,0,0,.35)}
+.cell{border-radius:20px}
+.g{border-radius:14px;background:rgba(255,255,255,.045)}
+.filters button,.chipbtn,.back,.tf button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.filters button.on,.tf button.on{background:var(--org);color:#000;border-color:var(--org)}
+/* floating capsule tab bar + sliding lens */
+#tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:736px;margin-inline:auto;border-radius:999px;transition:transform .45s var(--spring),opacity .3s}
+#tabbar .in{position:relative;padding:6px}
+#tabLens{position:absolute;top:6px;bottom:6px;left:6px;width:60px;border-radius:999px;background:linear-gradient(150deg,rgba(247,147,26,.30),rgba(247,147,26,.13));border:1px solid rgba(247,147,26,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(247,147,26,.22);transition:left .5s var(--spring),width .5s var(--spring);z-index:0;pointer-events:none}
+#tabbar button{position:relative;z-index:1;font-size:10.5px;padding:6px 2px 5px;border-radius:999px;transition:color .25s,transform .2s var(--spring)}
+#tabbar button .ic{display:flex;line-height:0}
+#tabbar button .ic svg{width:22px;height:22px}
+#tabbar button.on{color:var(--org)}
+#tabbar button.on .ic{transform:none;text-shadow:none}
+#tabbar button.on .ic svg{fill:rgba(247,147,26,.22);stroke-width:2.2}
+#tabbar button:active{transform:scale(.92)}
+#tabbar.shrink{transform:scale(.93) translateY(5px);opacity:.94}
+/* More menu: glass sheet above tab bar */
+#morePop{right:12px;bottom:calc(96px + env(safe-area-inset-bottom));border-radius:var(--glass-r);padding:8px;min-width:196px;transform-origin:bottom right}
+#morePop.open{animation:popGlass .38s var(--spring)}
+@keyframes popGlass{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+#morePop button{border-radius:16px;padding:12px 14px;transition:transform .2s var(--spring),background .2s}
+#morePop button:active{transform:scale(.96)}
+#morePop button .ic{display:flex;line-height:0}
+#morePop button .ic svg{width:20px;height:20px}
+#morePop button.on .ic svg{fill:rgba(247,147,26,.22)}
+#alertBanner{border-radius:var(--glass-r)}
+/* iOS-style toggle thumb */
+.tgl{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16)}
+.tgl i{background:linear-gradient(160deg,#fff,#cfd2d8);box-shadow:0 2px 8px rgba(0,0,0,.45),inset 0 1px 0 #fff;transition:left .35s var(--spring),background .2s}
+.tgl.on{background:var(--org)}.tgl.on i{background:linear-gradient(160deg,#fff,#ffe3c2)}
+/* Clear <-> Tinted slider */
+.tintrow{display:flex;align-items:center;gap:12px;padding:6px 0 2px}
+.tintrow .tl{font-size:12.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+input[type=range].tintrange{flex:1;-webkit-appearance:none;appearance:none;height:34px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.30));border:1px solid rgba(255,255,255,.18);outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+input[type=range].tintrange::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:28px;border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.18));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(0,0,0,.45);cursor:pointer}
+input[type=range].tintrange::-moz-range-thumb{width:52px;height:28px;border-radius:999px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.65);cursor:pointer}
+.tintprev{margin-top:12px;border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.tintprev small{color:var(--mut);font-weight:700}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}#tabbar,#tabLens,#morePop.open,.page.on,.card,.bsec{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-transparency:reduce){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,24,.96)}}
 </style>
 </head>
 <body>
-<div id="alertBanner"><div class="t" id="alertTitle"></div><div class="d" id="alertDesc"></div></div>
+<div id="alertBanner" class="glass"><div class="t" id="alertTitle"></div><div class="d" id="alertDesc"></div></div>
 <div id="splash"><div class="logo">₿</div><div class="t">MZ TERMINAL</div><div class="s">SIGNALS · BRIEFING · STRATEGIES</div><div class="bar"><i></i></div></div>
-<header>
-  <div><h1><span class="b">₿</span> MZ Terminal</h1>
-  <div class="sub" id="pageSub">POC + Classic Volume · paper signals</div></div>
+<header class="glass">
+  <div class="headleft"><img class="logotile" alt="MZ Terminal logo" src="data:image/jpeg;base64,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"><div><h1>MZ Terminal</h1>
+  <div class="sub" id="pageSub">POC + Classic Volume · paper signals</div></div></div>
   <div class="headright"><div class="clock"><b id="clock">--:--:--</b>PKT · Asia/Karachi</div>
-  <button id="gearBtn" aria-label="Settings" title="Settings">⚙<span class="dot"></span></button></div>
+  <button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span class="dot"></span></button></div>
 </header>
 <div class="strip">
   <div class="cell"><div class="k">BTC price</div><div class="v" id="btcPrice">loading…</div></div>
@@ -240,11 +306,16 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
     <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote">🌙 <b>Background scan (APK v3.2):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote">🌙 <b>Background scan (APK v3.3):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
   <div class="bsec"><h2>📱 App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi.</div>
     <div id="sectionSwitches"></div>
     <div class="note">Ye switches sirf display control karte hain. Server par ek hi merged 12:00 run hai — briefing, audio, news aur insider sab usi mein app mein ate hain. Chat automation band hai.</div>
+  </div>
+  <div class="bsec"><h2>◐ Appearance — Liquid Glass</h2><div class="src">Glass kitna saaf ya frosted ho — iOS 27 style. Setting phone par save rehti hai.</div>
+    <div class="tintrow"><span class="tl">Clear</span><input type="range" class="tintrange" id="tintRange" min="0" max="100" step="1" value="35" aria-label="Glass transparency Clear to Tinted"><span class="tl">Tinted</span></div>
+    <div class="tintprev glass"><span>₿ MZ Terminal</span><small id="tintVal">Tinted 35%</small></div>
+    <div class="note">Clear = zyada transparent glass, peeche ke rang zyada dikhenge. Tinted = zyada frosted, text zyada saaf. Dono mein data waisa hi rahega, sirf look badlega.</div>
   </div>
 </section>
 
@@ -252,13 +323,14 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
   <div class="bsec"><h2>⚙ Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn">⚙ Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v3.2</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v3.3</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>🧭</span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
     <div class="rule"><span>🎯</span><div><b>Accuracy v3.0</b> — setup sirf jab <b>1H + 4H trend dono aligned</b> hon; counter-trend ab WAIT hai, lock nahi. SL <b>1.5× wider</b> (noise se bachne ke liye — position size $ risk ke hisaab se chhota rakho). Backtest 2021–2026 (fees shamil): purana BTC win 40.7% / −533R → naya <b>48.3% / +73.6R</b>; ETH 41.2% / −394R → <b>47.4% / +78.8R</b>. Edge patla hai, guarantee nahi — paper-forward test chal raha hai. 24 Dec live journal (purane rules): locked 2W/3L, taken 0W/2L.</div></div>
     <div class="rule"><span>📓</span><div><b>Journal (v3.1)</b> — More ⋯ mein sab se upar. Slider marte hi trade Journal mein <b>PENDING</b> ajata hai, MZ confirm kare to <b>MONITORING</b>, TP1 hit = <b>WIN</b>, SL hit = <b>LOSS</b> — sab yahi, Google Sheet kholne ki zaroorat nahi. Summary: W/L, total R, win rate, balance base $237.</div></div>
     <div class="rule"><span>⚡</span><div><b>Live price (v3.2)</b> — locked aur taken trade ki price ab <b>1 second ke andar</b> live update hoti hai, TP1/SL cross hote hi foran WIN/LOSS + MZ voice alert. Pehle price last closed 5m candle ki thi, is liye Bybit par TP1 hit ho jata tha aur app purani price dikhata tha — wo masla khatam. Signal <b>banana</b> ab bhi closed 5m candle par hai (repaint nahi, strategy same), sirf locked/taken ki price live hai. <b>Live price: Binance spot · Bybit se mamuli farq ho sakta hai.</b> App band ho to locked check background mein har <b>1 minute</b>. Token <b>0</b> — ye check app khud karti hai, Muse sirf event par.</div></div>
+    <div class="rule"><span>◐</span><div><b>Liquid Glass look (v3.3)</b> — iOS 27 style glass shell: floating capsule tab bar sliding lens ke saath, glass header aur More menu, peeche halke orange/cyan rang. Settings mein <b>Clear ↔ Tinted</b> slider hai — glass kitna saaf ya frosted ho, tum choose karo. Ye sirf look hai: signals, journal, alerts aur data bilkul waisay hi hain. Tabs ke andar ka naya design approval ke baad ek ek karke ayega.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
     <div class="rule"><span>4</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
@@ -283,20 +355,20 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
   <div id="dLevels"></div>
 </div></div>
 
-<div id="morePop">
-  <button data-tab="journal"><span class="ic">📓</span>Journal</button>
-  <button data-tab="settings"><span class="ic">⚙</span>Settings</button>
-  <button data-tab="strategies"><span class="ic">⚖</span>Strategies</button>
-  <button data-tab="backtest"><span class="ic">↺</span>Backtest</button>
-  <button data-tab="cr7"><span class="ic">🐐</span>CR7</button>
-  <button data-tab="more"><span class="ic">₿</span>Guide</button>
+<div id="morePop" class="glass">
+  <button data-tab="journal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h13.5v17H5z"/><path d="M5 3.5A1.5 1.5 0 0 0 3.5 5v14A1.5 1.5 0 0 0 5 20.5"/><path d="M8.5 8h6M8.5 12h6"/></svg></span>Journal</button>
+  <button data-tab="settings"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>Settings</button>
+  <button data-tab="strategies"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14"/><path d="M12 6 5.5 6M12 6l6.5 0"/><path d="M5.5 6 3 11a2.8 2.8 0 0 0 5 0L5.5 6ZM18.5 6 16 11a2.8 2.8 0 0 0 5 0L18.5 6Z"/></svg></span>Strategies</button>
+  <button data-tab="backtest"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5A8.5 8.5 0 1 1 3.6 13"/><path d="M3.5 3.8v4.7h4.7"/><path d="M12 8v4.5l3 2"/></svg></span>Backtest</button>
+  <button data-tab="cr7"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span>CR7</button>
+  <button data-tab="more"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>Guide</button>
 </div>
-<nav id="tabbar"><div class="in">
-  <button data-tab="signals" class="on"><span class="ic">◉</span>Signals</button>
-  <button data-tab="briefing"><span class="ic">▤</span>Briefing</button>
-  <button data-tab="orderflow"><span class="ic">▦</span>Flow</button>
-  <button data-tab="insider"><span class="ic">👁</span>Insider</button>
-  <button id="moreBtn"><span class="ic">⋯</span>More</button>
+<nav id="tabbar" class="glass"><div class="in"><span id="tabLens"></span>
+  <button data-tab="signals" class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>Signals</button>
+  <button data-tab="briefing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="14" height="16" rx="2.5"/><path d="M18 9h1.5A1.5 1.5 0 0 1 21 10.5V18a2 2 0 0 1-2 2"/><path d="M7.5 8.5h7M7.5 12h7M7.5 15.5h4.5"/></svg></span>Briefing</button>
+  <button data-tab="orderflow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M9.3 20V4M14.7 20v-8M20 20V7"/></svg></span>Flow</button>
+  <button data-tab="insider"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>Insider</button>
+  <button id="moreBtn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>More</button>
 </div></nav>
 <script>
 "use strict";
@@ -1858,6 +1930,43 @@ setInterval(()=>{if(!document.hidden&&activeTab==="briefing"){loadNews();loadAud
   const idle=window.requestIdleCallback||(fn=>setTimeout(fn,2500));
   idle(()=>{if(!document.hidden&&!briefLoaded)loadBriefing();});
   idle(()=>{if(MZ_ALERT.voice&&MZ_ALERT.voiceMode!=="phone")mzLoadVoiceClips();});
+})();
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="mzLens"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
+</defs></svg>
+<script>
+/* MZ Liquid Glass shell v3.3 — visual only, no strategy/data logic */
+(function(){
+  var KEY="mz33_tint", root=document.documentElement;
+  function applyTint(v){ v=Math.max(0,Math.min(100,+v||0)); root.style.setProperty("--tint",(v/100).toFixed(2));
+    var r=document.getElementById("tintRange"), lab=document.getElementById("tintVal");
+    if(r&&+r.value!==v)r.value=v; if(lab)lab.textContent=(v<50?"Clear ":"Tinted ")+v+"%"; }
+  var saved=35; try{var sv=localStorage.getItem(KEY); if(sv!==null)saved=+sv;}catch(e){}
+  applyTint(saved);
+  var range=document.getElementById("tintRange");
+  if(range)range.addEventListener("input",function(){applyTint(range.value);
+    try{localStorage.setItem(KEY,String(range.value));}catch(e){}});
+  /* sliding lens under active tab */
+  var lens=document.getElementById("tabLens"), bar=document.getElementById("tabbar");
+  function moveLens(){ if(!lens||!bar)return;
+    var on=bar.querySelector("button.on")||document.getElementById("moreBtn");
+    if(!on)return; lens.style.left=on.offsetLeft+"px"; lens.style.width=on.offsetWidth+"px"; }
+  if(bar){ bar.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){requestAnimationFrame(moveLens);});});
+    new MutationObserver(moveLens).observe(bar,{attributes:true,subtree:true,attributeFilter:["class"]}); }
+  window.addEventListener("resize",moveLens);
+  requestAnimationFrame(moveLens); setTimeout(moveLens,400);
+  /* shrink tab bar on scroll down, expand on up; compact header */
+  var lastY=window.scrollY, ticking=false, header=document.querySelector("header");
+  window.addEventListener("scroll",function(){ if(ticking)return; ticking=true;
+    requestAnimationFrame(function(){ var y=window.scrollY;
+      if(bar)bar.classList.toggle("shrink", y>140 && y>lastY+4);
+      if(y<lastY-4&&bar)bar.classList.remove("shrink");
+      if(header)header.classList.toggle("compact", y>90);
+      lastY=y; ticking=false; }); },{passive:true});
+  document.addEventListener("visibilitychange",function(){
+    document.body.classList.toggle("mz-hidden",document.hidden); });
 })();
 </script>
 </body>
