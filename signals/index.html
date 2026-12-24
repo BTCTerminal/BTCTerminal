@@ -977,19 +977,20 @@ function mzFireLockEvents(events){
     if(ev.type==="LOCK")
       mzFireAlert(L.coin,"lock",`🔒 ${L.coin} ${L.direction} LOCKED · score ${L.score}/100`,
         `Entry $${fmt(L.entry)} · SL $${fmt(L.sl)} · TP1 $${fmt(L.tp1)} · TP2 $${fmt(L.tp2)} · TP/SL tak locked rahega · ${pkt(Date.now())} PKT`,
-        `${L.coin} ${L.direction.toLowerCase()} signal locked. Score ${L.score}. Entry ${fmt(L.entry)}.`);
+        `${L.coin} ${L.direction.toLowerCase()} signal locked. Score ${L.score}. Entry ${fmt(L.entry)}.`,
+        ["boss_lock","coin_"+L.coin,L.direction.toLowerCase(),mzScoreClip(L.score)]);
     else if(ev.type==="TP1")
       mzFireAlert(L.coin,"tp1",`🎯 ${L.coin} TP1 HIT · 75% book karo`,
         `Price $${fmt(L.lastPrice)} · TP1 $${fmt(L.tp1)} hit · baaki 25% TP2 $${fmt(L.tp2)} tak locked · ${pkt(Date.now())} PKT`,
-        `${L.coin} T P 1 hit. Book seventy five percent.`);
+        `${L.coin} T P 1 hit. Book seventy five percent.`,["coin_"+L.coin,"tp1"]);
     else if(ev.type==="TP2")
       mzFireAlert(L.coin,"tp2",`🏆 ${L.coin} TP2 HIT · signal closed ${L.resultR>=0?"+":""}${L.resultR}R`,
         `Price $${fmt(L.closePrice)} · TP2 $${fmt(L.tp2)} · result ${L.resultR}R (fees ke baad) · history mein save · ${pkt(Date.now())} PKT`,
-        `${L.coin} T P 2 hit. Signal closed. Result ${L.resultR} R.`);
+        `${L.coin} T P 2 hit. Signal closed. Result ${L.resultR} R.`,["coin_"+L.coin,"tp2"]);
     else if(ev.type==="SL")
       mzFireAlert(L.coin,"sl",`🛑 ${L.coin} SL HIT · signal closed ${L.resultR>=0?"+":""}${L.resultR}R`,
         `Price $${fmt(L.closePrice)} · SL $${fmt(L.sl)}${L.tp1Hit?" · TP1 pehle hit tha, 75% booked":""} · result ${L.resultR}R (fees ke baad) · history mein save · ${pkt(Date.now())} PKT`,
-        `${L.coin} stop loss hit. Signal closed. Result ${L.resultR} R.`);
+        `${L.coin} stop loss hit. Signal closed. Result ${L.resultR} R.`,["coin_"+L.coin,"sl"]);
   }
 }
 const pktDate=ts=>new Date(ts).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
@@ -1047,7 +1048,7 @@ function renderLocked(){
    Setup trigger par foran alert: banner + beep + vibration + voice (toggle).
    Early warning: price POC ke 0.3% andar + volume building = rocket se pehle khabar.
    Dedupe: same coin+type 30 min mein dobara nahi, score 10+ jump ho to dobara. */
-const MZ_ALERT_DEF={on:true,voice:true,vibrate:true,minScore:70,newSetup:true,nearPoc:true,reclaim:true};
+const MZ_ALERT_DEF={on:true,voice:true,voiceMode:"mz",vibrate:true,minScore:70,newSetup:true,nearPoc:true,reclaim:true};
 let MZ_ALERT=Object.assign({},MZ_ALERT_DEF,cacheGet("alertSettings")||{});
 const mzPrev={}; /* coin -> {side,dist,score} */
 let mzAlertLog=cacheGet("alertLog")||{}; /* key coin|type -> {at,score} */
@@ -1059,7 +1060,11 @@ function renderAlertSettings(){
   const el=$("alertSettings");if(!el)return;
   el.innerHTML=
     mzToggleRow("on","Signal alerts","Setup trigger ho to alert bhejo")+
-    mzToggleRow("voice","🔊 Voice alert","App bol kar batayegi: coin, setup, score, POC")+
+    mzToggleRow("voice","🔊 Voice alert","App bol kar batayegi: coin, setup, score")+
+    `<div class="setrow"><div><div class="lab">🎙 Voice kis ki ho?</div>
+     <div class="sub2">${MZ_ALERT.voiceMode==="phone"?"Phone ki default voice (robot wali)":"MZ ki asli gehri voice — feeling ke saath, default TTS nahi"}</div></div>
+     <div class="refreshrow" style="margin:0"><button class="chipbtn" data-vmode="mz" style="${MZ_ALERT.voiceMode!=="phone"?"background:var(--org);color:#000;font-weight:900":""}">MZ voice</button>
+     <button class="chipbtn" data-vmode="phone" style="${MZ_ALERT.voiceMode==="phone"?"background:var(--org);color:#000;font-weight:900":""}">Phone voice</button></div></div>`+
     mzToggleRow("vibrate","📳 Vibration","Alert par phone vibrate kare")+
     mzToggleRow("newSetup","Naya setup alert","Score threshold se upar + volume spike confirm")+
     mzToggleRow("nearPoc","⏰ POC ke qareeb (early warning)","Price POC ke 0.3% andar aye to pehle hi khabar — entry miss na ho")+
@@ -1068,6 +1073,7 @@ function renderAlertSettings(){
      <div class="sub2">Is score se neeche setup alert nahi ayega</div></div>
      <input type="range" class="setrange" id="alertScore" min="50" max="95" step="5" value="${MZ_ALERT.minScore}"></div>`;
   el.querySelectorAll(".tgl").forEach(b=>b.onclick=()=>{MZ_ALERT[b.dataset.set]=!MZ_ALERT[b.dataset.set];mzSaveAlertSettings();});
+  el.querySelectorAll("[data-vmode]").forEach(b=>b.onclick=()=>{MZ_ALERT.voiceMode=b.dataset.vmode;mzSaveAlertSettings();if(b.dataset.vmode==="mz")mzLoadVoiceClips();});
   const r=$("alertScore");if(r)r.oninput=()=>{MZ_ALERT.minScore=+r.value;cacheSet("alertSettings",MZ_ALERT);
     const lab=r.closest(".setrow").querySelector(".lab");if(lab)lab.innerHTML=`Minimum score: <b style="color:var(--org)">${MZ_ALERT.minScore}</b>`;};
   const pn=$("alertPermNote");
@@ -1080,27 +1086,59 @@ function mzBeep(){try{const AC=window.AudioContext||window.webkitAudioContext;if
     o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.12,ctx.currentTime+i*.16);
     g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.16+.15);
     o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.16);});}catch(e){}}
-function mzSpeak(text){
-  if(!MZ_ALERT.voice)return;
+/* MZ asli voice clips (v2.1): pre-recorded gehri British voice, feeling ke saath.
+   Clips alerts-voice.js mein hain (app ke andar + web), lazy load + cache.
+   Sequence stitch hoti hai: boss intro + coin + direction + score.
+   Clip na mile/offline ho to phone TTS fallback (settings mein saaf likha hai). */
+let mzVoiceLoading=null;const mzClipURLs={};let mzVoiceQueue=Promise.resolve();
+function mzLoadVoiceClips(){
+  if(window.MZ_VOICE_CLIPS)return Promise.resolve(true);
+  if(mzVoiceLoading)return mzVoiceLoading;
+  mzVoiceLoading=new Promise(res=>{
+    const sc=document.createElement("script");sc.src="alerts-voice.js";
+    sc.onload=()=>res(!!window.MZ_VOICE_CLIPS);sc.onerror=()=>{mzVoiceLoading=null;res(false);};
+    document.head.appendChild(sc);});
+  return mzVoiceLoading;}
+function mzClipURL(name){
+  if(mzClipURLs[name])return mzClipURLs[name];
+  const b64=window.MZ_VOICE_CLIPS&&MZ_VOICE_CLIPS[name];if(!b64)return null;
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return mzClipURLs[name]=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));}
+function mzPlayClip(name){return new Promise(res=>{
+  const url=mzClipURL(name);if(!url)return res(false);
+  const a=new Audio(url);a.onended=()=>res(true);a.onerror=()=>res(false);
+  a.play().catch(()=>res(false));});}
+async function mzSpeakClips(seq,fallbackText){
+  const ok=await mzLoadVoiceClips();
+  if(!ok||!seq||!seq.length){mzSpeakPhone(fallbackText);return;}
+  for(const name of seq){const played=await mzPlayClip(name);
+    if(!played){mzSpeakPhone(fallbackText);return;}}}
+function mzSpeakPhone(text){
   try{if(window.MZNative&&MZNative.speak){MZNative.speak(text);return;}}catch(e){}
   try{if(!("speechSynthesis" in window))return;
     const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=.95;u.pitch=.7;
     const vs=speechSynthesis.getVoices();
     const v=vs.find(x=>/en[-_]GB/i.test(x.lang)&&/male|daniel|george|arthur/i.test(x.name))||vs.find(x=>/en[-_]GB/i.test(x.lang));
     if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function mzSpeak(text,seq){
+  if(!MZ_ALERT.voice)return;
+  if(MZ_ALERT.voiceMode==="phone"||!seq||!seq.length){mzSpeakPhone(text);return;}
+  mzVoiceQueue=mzVoiceQueue.then(()=>mzSpeakClips(seq,text)).catch(()=>mzSpeakPhone(text));}
+const mzScoreClip=n=>"score_"+Math.max(50,Math.min(100,Math.round(n||0)));
 function mzNotify(title,body,coin){
   try{if(window.MZNative&&MZNative.notify){MZNative.notify(title,body);return;}}catch(e){}
   try{if("Notification" in window&&Notification.permission==="granted"){
     const n=new Notification(title,{body,tag:"mz-"+coin});n.onclick=()=>{window.focus();if(coin)openDetail(coin);};}}catch(e){}}
 let mzBannerTimer=null;
-function mzFireAlert(coin,type,title,desc,voiceText){
+function mzFireAlert(coin,type,title,desc,voiceText,clipSeq){
   const b=$("alertBanner");$("alertTitle").textContent=title;$("alertDesc").textContent=desc;
   b.classList.add("show");b.onclick=()=>{b.classList.remove("show");if(coin){goTab("signals");openDetail(coin);}};
   clearTimeout(mzBannerTimer);mzBannerTimer=setTimeout(()=>b.classList.remove("show"),12000);
   mzBeep();
   if(MZ_ALERT.vibrate){try{if(window.MZNative&&MZNative.vibrate)MZNative.vibrate();else if(navigator.vibrate)navigator.vibrate([220,90,220]);}catch(e){}}
   mzNotify(title,desc,coin);
-  mzSpeak(voiceText);
+  mzSpeak(voiceText,clipSeq);
 }
 function mzAlertAllowed(coin,type,score){
   const k=coin+"|"+type,prev=mzAlertLog[k],now=Date.now();
@@ -1115,14 +1153,16 @@ function mzAlertEngine(list){
       if(mzAlertAllowed(s.coin,"setup"+s.side,s.score))
         mzFireAlert(s.coin,"setup",`🚨 ${s.coin} ${s.side} SETUP · score ${s.score}/100`,
           `Price $${fmt(s.price)} · POC $${fmt(s.poc)} · volume ${s.spike.toFixed(2)}× · Entry $${fmt(s.entry)} SL $${fmt(s.sl)} TP1 $${fmt(s.tp1)} · ${pkt(Date.now())} PKT`,
-          `${s.coin} ${s.side.toLowerCase()} setup. Score ${s.score}. P O C ${fmt(s.poc)}. Volume spike ${s.spike.toFixed(1)} times.`);
+          `${s.coin} ${s.side.toLowerCase()} setup. Score ${s.score}. P O C ${fmt(s.poc)}. Volume spike ${s.spike.toFixed(1)} times.`,
+          ["boss_setup","coin_"+s.coin,s.side.toLowerCase(),mzScoreClip(s.score)]);
     }
     /* 2) early warning: POC ke qareeb, volume building, setup abhi nahi */
     else if(MZ_ALERT.nearPoc&&s.side==="WAIT"&&Math.abs(s.dist)<=0.3&&s.spike>=1.2&&s.score>=55){
       if(mzAlertAllowed(s.coin,"near",s.score))
         mzFireAlert(s.coin,"near",`⏰ ${s.coin} POC ke qareeb hai`,
           `Price $${fmt(s.price)} · POC $${fmt(s.poc)} (${s.dist>=0?"+":""}${s.dist.toFixed(2)}%) · volume ${s.spike.toFixed(2)}× building · score ${s.score} · tayyar raho, ${pkt(Date.now())} PKT`,
-          `${s.coin} is near P O C. Price ${fmt(s.price)}. Volume building. Get ready.`);
+          `${s.coin} is near P O C. Price ${fmt(s.price)}. Volume building. Get ready.`,
+          ["boss_near","coin_"+s.coin,"near_tail"]);
     }
     /* 3) POC reclaim / reject */
     if(MZ_ALERT.reclaim&&prev&&prev.dist!==undefined){
@@ -1130,7 +1170,8 @@ function mzAlertEngine(list){
       if((reclaim||reject)&&mzAlertAllowed(s.coin,reclaim?"reclaim":"reject",s.score))
         mzFireAlert(s.coin,"poc",`${reclaim?"🟢":"🔴"} ${s.coin} POC ${reclaim?"reclaim":"reject"}`,
           `Price $${fmt(s.price)} · POC $${fmt(s.poc)} · volume ${s.spike.toFixed(2)}× · score ${s.score} · ${pkt(Date.now())} PKT`,
-          `${s.coin} P O C ${reclaim?"reclaim":"reject"}. Score ${s.score}.`);
+          `${s.coin} P O C ${reclaim?"reclaim":"reject"}. Score ${s.score}.`,
+          ["coin_"+s.coin,reclaim?"reclaim":"reject",mzScoreClip(s.score)]);
     }
     mzPrev[s.coin]={side:s.side,dist:s.dist,score:s.score};
   }
@@ -1138,7 +1179,7 @@ function mzAlertEngine(list){
 document.addEventListener("click",e=>{
   if(e.target&&e.target.id==="alertTest")
     mzFireAlert("BTC","test","🔔 Test alert — MZ Terminal","Ye test hai boss. Asal setup trigger hoga to aise hi alert ayega, "+pkt(Date.now())+" PKT",
-      "Test alert. M Z Terminal signal alerts are working.");
+      "Boss, it is M Z. This is my real voice. From now on, every signal, I will tell you myself. Stay ready.",["test"]);
   if(e.target&&e.target.id==="alertPerm"){
     try{if(window.MZNative&&MZNative.requestNotify)MZNative.requestNotify();}catch(err){}
     try{if("Notification" in window)Notification.requestPermission().then(()=>renderAlertSettings());}catch(err){}
@@ -1191,6 +1232,7 @@ setInterval(()=>{if(!document.hidden&&activeTab==="briefing"){loadNews();loadAud
   /* briefing/strategies load lazily on first tab open or idle prefetch */
   const idle=window.requestIdleCallback||(fn=>setTimeout(fn,2500));
   idle(()=>{if(!document.hidden&&!briefLoaded)loadBriefing();});
+  idle(()=>{if(MZ_ALERT.voice&&MZ_ALERT.voiceMode!=="phone")mzLoadVoiceClips();});
 })();
 </script>
 </body>
