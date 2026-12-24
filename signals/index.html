@@ -210,9 +210,9 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
     <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note">⚠ Sach baat: app <b>khuli ho ya background mein ho</b> to scan har 60 second chalta hai aur alert aata hai. App <b>bilkul band</b> ho to scan nahi chalta — band app mein alert ke liye server-side watch chahiye hoga, wo alag se kehna parega.</div>
+    <div class="note" id="bgNote">🌙 <b>Background scan (APK v2.2):</b> app band ho, phone lock ho — halka scan har <b>3 minute</b> chalta rahega aur signal par MZ voice alert bolegi. Upar notification mein "MZ Terminal scan chal raha hai" dikhega, yehi saboot hai ke service zinda hai. Battery sach: bilkul zero nahi, lekin bohat halki — sirf chand second network har scan mein, GPS bilkul nahi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v2.0</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v2.2</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
@@ -456,6 +456,7 @@ function cardHTML(s,i){
 }
 function render(){
   try{renderLocked();}catch(e){}
+  try{mzPullNative();mzSyncNative();}catch(e){}
   const list=signals.filter(s=>filter==="ALL"||s.side===filter||(filter==="S70"&&s.score>=70));
   $("cards").innerHTML=list.length?list.map(cardHTML).join(""):`<div class="note">No coins match this filter right now. That is the strategy working — wait.</div>`;
   document.querySelectorAll("#cards .card").forEach(el=>el.onclick=()=>openDetail(el.dataset.coin));
@@ -964,7 +965,7 @@ function mzApplyLocks(state,list,now){
 let mzLocked=cacheGet("lockedSignals");if(!Array.isArray(mzLocked))mzLocked=[];
 let mzLockHist=cacheGet("lockedHistory");if(!Array.isArray(mzLockHist))mzLockHist=[];
 let mzLockQueue=[];const mzJustLocked={};
-function mzSaveLocks(){cacheSet("lockedSignals",mzLocked);cacheSet("lockedHistory",mzLockHist);}
+function mzSaveLocks(){cacheSet("lockedSignals",mzLocked);cacheSet("lockedHistory",mzLockHist);try{mzSyncNative();}catch(e){}}
 function mzUpdateLocks(list){
   const r=mzApplyLocks({active:mzLocked,history:mzLockHist},list,Date.now());
   mzLocked=r.active;mzLockHist=r.history;mzLockQueue=r.queue;mzSaveLocks();
@@ -1048,11 +1049,29 @@ function renderLocked(){
    Setup trigger par foran alert: banner + beep + vibration + voice (toggle).
    Early warning: price POC ke 0.3% andar + volume building = rocket se pehle khabar.
    Dedupe: same coin+type 30 min mein dobara nahi, score 10+ jump ho to dobara. */
-const MZ_ALERT_DEF={on:true,voice:true,voiceMode:"mz",vibrate:true,minScore:70,newSetup:true,nearPoc:true,reclaim:true};
+const MZ_ALERT_DEF={on:true,voice:true,voiceMode:"mz",vibrate:true,minScore:70,newSetup:true,nearPoc:true,reclaim:true,bg:true,bgInterval:3};
 let MZ_ALERT=Object.assign({},MZ_ALERT_DEF,cacheGet("alertSettings")||{});
 const mzPrev={}; /* coin -> {side,dist,score} */
 let mzAlertLog=cacheGet("alertLog")||{}; /* key coin|type -> {at,score} */
-function mzSaveAlertSettings(){cacheSet("alertSettings",MZ_ALERT);renderAlertSettings();}
+function mzSaveAlertSettings(){cacheSet("alertSettings",MZ_ALERT);renderAlertSettings();mzSyncNative();}
+function mzSyncNative(){try{if(window.MZNative&&MZNative.syncState)
+  MZNative.syncState(JSON.stringify(MZ_ALERT),JSON.stringify(mzLocked),JSON.stringify(mzLockHist));}catch(e){}}
+function mzPullNative(){try{if(!(window.MZNative&&MZNative.getNativeState))return;
+  const st=JSON.parse(MZNative.getNativeState()||"{}");
+  const seen=cacheGet("nativeSeenAt")||0;
+  if(st.nativeUpdatedAt&&st.nativeUpdatedAt>seen&&Array.isArray(st.locked)){
+    mzLocked=st.locked;if(Array.isArray(st.history))mzLockHist=st.history;
+    cacheSet("nativeSeenAt",st.nativeUpdatedAt);mzSaveLocks();
+    try{renderLocked();}catch(e){}
+  try{mzPullNative();mzSyncNative();}catch(e){}}
+  mzBgStatusLine(st);}catch(e){}}
+function mzBgStatusLine(st){const el=$("bgStatus");if(!el)return;
+  if(!(window.MZNative&&MZNative.bgStatus)){el.textContent="Web version — background scan sirf APK mein hai.";return;}
+  try{st=st||JSON.parse(MZNative.bgStatus()||"{}");}catch(e){st={};}
+  el.innerHTML=st.running
+    ?`✅ Background scan <b>CHAL RAHA HAI</b> · har ${st.interval||3} min`+(st.lastScanAt?` · akhri scan ${pkt(st.lastScanAt)} PKT (${st.lastScanCoins||0} coins)`:" · pehla scan jald")
+    :(MZ_ALERT.bg?"⏳ Background scan on hai, service start ho rahi hai — notification permission Allow rakhein."
+      :"⏸ Background scan band hai — app band ho to alert nahi ayega.");}
 function mzToggleRow(key,label,sub){
   return `<div class="setrow"><div><div class="lab">${label}</div><div class="sub2">${sub}</div></div>
   <button class="tgl ${MZ_ALERT[key]?"on":""}" data-set="${key}" aria-label="${label}"><i></i></button></div>`;}
@@ -1060,6 +1079,10 @@ function renderAlertSettings(){
   const el=$("alertSettings");if(!el)return;
   el.innerHTML=
     mzToggleRow("on","Signal alerts","Setup trigger ho to alert bhejo")+
+    mzToggleRow("bg","🌙 Background scan (app band ho tab bhi)","Phone lock / app band — halka scan chalta rahe, signal par voice alert. Battery bohat halki, GPS nahi")+
+    `<div class="setrow"><div><div class="lab">Background scan har kitni der?</div>
+     <div class="sub2" id="bgStatus">Status check ho raha hai…</div></div>
+     <div class="refreshrow" style="margin:0">${[1,3,5].map(m=>`<button class="chipbtn" data-bgint="${m}" style="${(MZ_ALERT.bgInterval||3)===m?"background:var(--org);color:#000;font-weight:900":""}">${m} min</button>`).join("")}</div></div>`+
     mzToggleRow("voice","🔊 Voice alert","App bol kar batayegi: coin, setup, score")+
     `<div class="setrow"><div><div class="lab">🎙 Voice kis ki ho?</div>
      <div class="sub2">${MZ_ALERT.voiceMode==="phone"?"Phone ki default voice (robot wali)":"MZ ki asli gehri voice — feeling ke saath, default TTS nahi"}</div></div>
@@ -1074,6 +1097,8 @@ function renderAlertSettings(){
      <input type="range" class="setrange" id="alertScore" min="50" max="95" step="5" value="${MZ_ALERT.minScore}"></div>`;
   el.querySelectorAll(".tgl").forEach(b=>b.onclick=()=>{MZ_ALERT[b.dataset.set]=!MZ_ALERT[b.dataset.set];mzSaveAlertSettings();});
   el.querySelectorAll("[data-vmode]").forEach(b=>b.onclick=()=>{MZ_ALERT.voiceMode=b.dataset.vmode;mzSaveAlertSettings();if(b.dataset.vmode==="mz")mzLoadVoiceClips();});
+  el.querySelectorAll("[data-bgint]").forEach(b=>b.onclick=()=>{MZ_ALERT.bgInterval=+b.dataset.bgint;mzSaveAlertSettings();});
+  mzBgStatusLine();
   const r=$("alertScore");if(r)r.oninput=()=>{MZ_ALERT.minScore=+r.value;cacheSet("alertSettings",MZ_ALERT);
     const lab=r.closest(".setrow").querySelector(".lab");if(lab)lab.innerHTML=`Minimum score: <b style="color:var(--org)">${MZ_ALERT.minScore}</b>`;};
   const pn=$("alertPermNote");
@@ -1200,6 +1225,7 @@ function refreshTab(tab,force){
 }
 function onForeground(){
   if(document.hidden)return;
+  try{mzPullNative();}catch(e){}
   autoNote("↻ Auto-refresh — data fresh ho raha hai "+pkt(Date.now())+" PKT");
   btcPriceFast();loadFunding();
   refreshTab(activeTab,false);
@@ -1225,6 +1251,7 @@ setInterval(()=>{if(!document.hidden&&activeTab==="briefing"){loadNews();loadAud
     $("liveCount").textContent=signals.filter(x=>x.side!=="WAIT").length+" / "+signals.length;
     $("status").innerHTML="Last saved data "+pkt(sg.at)+" PKT — fresh scan chal raha hai…";}
   try{renderLocked();}catch(e){}
+  try{mzPullNative();mzSyncNative();}catch(e){}
   const br=cacheGet("briefing");
   if(br&&br.d){briefEdition=br.d.dateLabel||"";}
   btcPriceFast();loadFunding();
