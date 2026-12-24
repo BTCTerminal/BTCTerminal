@@ -234,11 +234,14 @@ body:not([data-mztab="signals"]) .strip,body:not([data-mztab="signals"]) #autoSt
 .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-width:0}
 .coin{font-size:21px;font-weight:950;letter-spacing:.2px}
 .price{font-size:clamp(19px,5.6vw,25px);font-weight:950;text-align:right;white-space:nowrap}
+.card .top>div:last-child{text-align:right;min-width:0}
 .badge{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:950;letter-spacing:.5px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07)}
 .badge.LONG{color:#4ade80;border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.12)}
 .badge.SHORT{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12)}
 .badge.WAIT{color:#facc15;border-color:rgba(250,204,21,.4);background:rgba(250,204,21,.10)}
-.score{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:950;font-size:15px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.03) 60%),rgba(8,8,12,.6);border:2px solid rgba(247,147,26,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.4)}
+/* v3.7: score ring hata diya (Mustafa: ring bug) — saaf pill badge, overlap/clip nahi */
+.score{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin-top:5px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--mut);background:rgba(247,147,26,.12);border:1px solid rgba(247,147,26,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.score b{font-size:16px;color:var(--org);font-weight:950}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .g{min-width:0;padding:10px 12px;border:1px solid rgba(255,255,255,.07)}
 .g .k,.cell .k{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;white-space:normal;overflow-wrap:anywhere}
@@ -455,7 +458,7 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
     <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote">🌙 <b>Background scan (APK v3.6):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote">🌙 <b>Background scan (APK v3.7):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
   <div class="bsec"><h2>📱 App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi.</div>
     <div id="sectionSwitches"></div>
@@ -481,7 +484,7 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
   <div class="bsec"><h2>⚙ Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn">⚙ Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v3.6</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v3.7</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>🧭</span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
@@ -733,13 +736,13 @@ function cardHTML(s,i){
     :`${s.side} POC par, volume spike ${s.spike.toFixed(2)}×, OBV confirm, 1H+4H trend aligned ✓`;
   return`<div class="card" data-coin="${s.coin}" style="animation-delay:${Math.min(i*45,450)}ms">
    <div class="top"><div><span class="coin">${s.coin}</span> <span class="badge ${s.side}">${s.side==="WAIT"?"WAIT":s.side+" SETUP"}</span></div>
-   <div><div class="price">$${fmt(s.price)}</div><div class="score">score <b>${s.score}</b>/100</div></div></div>
+   <div><div class="price">$${fmt(s.price)}</div><div class="score">Score <b>${s.score}</b></div></div></div>
    <div class="grid">
      <div class="g"><div class="k">POC</div><div class="v">$${fmt(s.poc)}</div></div>
      <div class="g"><div class="k">Dist to POC</div><div class="v ${s.dist>=0?"pos":"neg"}">${s.dist>=0?"+":""}${s.dist.toFixed(2)}%</div></div>
      <div class="g"><div class="k">Volume spike</div><div class="v">${s.spike.toFixed(2)}×</div></div>
      <div class="g"><div class="k">OBV vs EMA20</div><div class="v ${s.obvAbove?"pos":"neg"}">${s.obvAbove?"Above ▲":"Below ▼"}</div></div>
-     <div class="g"><div class="k">Trend 1H · 4H</div><div class="v">${s.trend1h} · ${s.trend4h||"?"}${s.aligned?" ✓":s.counter?" ⚠" :" Sach ye bhi hai: edge patla hai, best combo results dekh kar chuna gaya tha — guarantee nahi, asal imtihan paper journal hai."}</div></div>
+     <div class="g"><div class="k">Trend 1H · 4H</div><div class="v">${s.trend1h} · ${s.trend4h||"?"}${s.aligned?" ✓":s.counter?" ⚠":""}</div></div>
      <div class="g"><div class="k">Value area</div><div class="v">${fmt(s.val)}–${fmt(s.vah)}</div></div>
    </div>
    <div class="lv">
@@ -997,7 +1000,7 @@ async function loadStrategiesInner(){
       <div class="rule"><span>⚠</span><div>Risk: har leg barabar size, total risk chhota rakho. Ye mean-reversion hai, trend ke khilaf jata hai — POC strategy primary rehti hai.</div></div></div>`;
     html+=pairRows.map((r,i)=>`<div class="card" style="cursor:default;animation-delay:${i*40}ms">
       <div class="top"><div><span class="coin">${r.a} / ${r.b}</span> ${badge(r.state)}</div>
-      <div class="score">z-score <b>${r.z>=0?"+":""}${r.z.toFixed(2)}</b></div></div>
+      <div class="score">z <b>${r.z>=0?"+":""}${r.z.toFixed(2)}</b></div></div>
       ${zBarHTML(r.z)}
       <div class="note">${r.state==="SETUP"?`<b style="color:var(--org)">Paper signal:</b> ${r.dir} · exit z ±0.5 · stop |z| 3`
         :r.state==="WATCH"?`Qareeb hai — |z| 2 par paper signal banega (${r.dir}).`:`Spread normal hai — wait, koi signal nahi.`}</div>
@@ -3022,7 +3025,7 @@ function jrCard(t,isTaken){
    <div class="top"><div><span class="coin" style="font-size:17px">${esc(t.coin)}</span>
    <span class="badge ${t.direction}">${t.direction}</span> ${jrStatusBadge(t.status)}</div>
    <div>${closed&&r!=null?`<div class="price ${r>=0?"pos":"neg"}">${r>=0?"+":""}${r}R</div>`:""}
-   <div class="score">${t.score!=null?"score <b>"+t.score+"</b>/100":""}</div></div></div>
+   ${t.score!=null?'<div class="score">Score <b>'+t.score+"</b></div>":""}</div></div>
    <div class="grid">
      <div class="g"><div class="k">Entry</div><div class="v">$${fmt(t.entry)}</div></div>
      <div class="g"><div class="k">SL</div><div class="v neg">$${fmt(t.sl)}</div></div>
@@ -3105,7 +3108,7 @@ function lockCardHTML(L){
   return`<div class="card lockcard" data-coin="${L.coin}" data-live-id="${esc(L.id)}">
    <div class="top"><div><span class="coin">🔒 ${L.coin}</span> <span class="badge ${L.direction}">${L.direction}</span>
    <span class="badge ${L.tp1Hit?"LONG":"WAIT"}">${L.tp1Hit?"TP1 HIT · 75% BOOK":"ACTIVE"}</span></div>
-   <div><div class="price" data-live-price>$${fmt(price)}</div><div class="score">score <b>${L.score}</b>/100</div></div></div>
+   <div><div class="price" data-live-price>$${fmt(price)}</div><div class="score">Score <b>${L.score}</b></div></div></div>
    <div class="grid">
      <div class="g"><div class="k">Entry (POC)</div><div class="v">$${fmt(L.entry)}</div></div>
      <div class="g"><div class="k">Live PnL</div><div class="v ${pnl>=0?"pos":"neg"}" data-live-pnl>${pnl>=0?"+":""}${pnl.toFixed(2)}% · ${curR>=0?"+":""}${curR.toFixed(2)}R</div></div>
@@ -3122,13 +3125,29 @@ function lockCardHTML(L){
    ${mzRiskHTML(L.entry,L.sl,L.tp1,L.direction,L.coin,mzTaken[L.id])}
    ${mzTakenHTML(L)}</div>`;
 }
+
+/* v3.7: locked khaali ho to wajah saaf — app so nahi raha, market mein
+   setup nahi bana. Sab se qareeb coin + kami numbers mein. */
+function mzNoLockReason(){
+  if(!signals||!signals.length)return "Data load ho raha hai — scan mukammal hote hi wajah yahan dikhegi.";
+  const top=[...signals].sort((a,b)=>b.score-a.score)[0];
+  const kami=[];
+  if(top.score<75)kami.push("score "+top.score+" hai, lock ke liye 75+ chahiye");
+  if(top.spike<1.8)kami.push("volume spike sirf "+top.spike.toFixed(2)+"× hai (≥1.8× chahiye)");
+  if(Math.abs(top.dist)>0.8)kami.push("price POC se "+Math.abs(top.dist).toFixed(2)+"% door hai");
+  if(!top.aligned)kami.push("1H "+top.trend1h+" · 4H "+(top.trend4h||"?")+" trend aligned nahi");
+  const n75=signals.filter(x=>x.score>=75).length;
+  return "App so nahi raha — "+signals.length+" coins scan ho rahe hain, abhi "+n75+" coin 75+ par hain. "+
+    "Sab se qareeb <b>"+esc(top.coin)+" Score "+top.score+"</b> hai, kami: "+esc(kami.join(" · ")||"confirmation baqi")+
+    ". Setup bante hi khud lock ho jayega, threshold accuracy ke liye kam nahi kiya.";
+}
 function renderLocked(){
   const box=$("lockedBox");if(!box)return;
   let html=`<h2 class="sec">🔒 Locked Signals (${mzLocked.length}/${MZ_LOCK_MAX})</h2>
   <div class="status" style="margin:2px 0 10px">Score <b>75+</b> setup lock ho jata hai, TP/SL tak gayab nahi hota. Max ${MZ_LOCK_MAX} ek waqt mein.</div>
   <div class="status" id="mzLiveStatus" style="margin:2px 0 10px">⚡ Live price: Binance spot · Bybit se mamuli farq ho sakta hai${mzLocked.length?" · locked/taken price 1 sec ke andar update, TP1/SL foran detect":""}</div>`;
   html+=mzLocked.length?mzLocked.map(lockCardHTML).join("")
-    :`<div class="bsec"><div class="note" style="margin:0">Abhi koi locked signal nahi. Score 75+ setup bante hi yahan lock ho jayega aur TP/SL tak rahega.</div></div>`;
+    :`<div class="bsec"><div class="note" style="margin:0">Abhi koi locked signal nahi. ${mzNoLockReason()}</div></div>`;
   if(mzLockQueue.length)
     html+=`<div class="note" style="margin:0 0 12px">⏳ Analysing queue (lock nahi hua — wajah saath likhi hai): <b>${esc(mzLockQueue.join(" · "))}</b></div>`;
   if(window.__mzDragging)return; /* slider drag ke beech re-render thumb reset kar deta tha */
@@ -3143,7 +3162,7 @@ function renderLocked(){
      <div class="top"><div><span class="coin" style="font-size:17px">${L.coin}</span> <span class="badge ${L.direction}">${L.direction}</span>
      <span class="badge ${L.status==="TP2 HIT"?"LONG":"SHORT"}">${esc(L.status)}</span></div>
      <div><div class="price ${win?"pos":"neg"}">${win?"+":""}${L.resultR}R</div>
-     <div class="score">score <b>${L.score}</b>/100</div></div></div>
+     <div class="score">Score <b>${L.score}</b></div></div></div>
      <div class="note">Entry $${fmt(L.entry)} · SL $${fmt(L.sl)} · TP1 $${fmt(L.tp1)}${L.tp1Hit?" (hit ✓)":""} · TP2 $${fmt(L.tp2)} · close $${fmt(L.closePrice)}<br>
      Locked ${pktDate(L.lockedAt)} PKT → closed ${pktDate(L.closedAt)} PKT · result fees ke baad${L.note?"<br>"+esc(L.note):""}</div>
      ${mzTaken[L.id]?`<div class="takenbadge">${L.tp1Hit?"🏆 AAPKA TRADE: WIN (TP1 hit)":"🛑 AAPKA TRADE: LOSS (SL hit)"} — ${mzTakenAcked[L.id]?"journal mein record ho gaya":"⏳ Muse confirm pending, payload save hai"}</div>`:""}
