@@ -116,6 +116,11 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
 .tgl i{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#9aa0a8;transition:left .2s,background .2s}
 .tgl.on{background:var(--org)}.tgl.on i{left:26px;background:#111}
 input[type=range].setrange{width:150px;accent-color:var(--org)}
+.slidetrade{position:relative;height:52px;border-radius:99px;background:#17181d;border:1.5px solid var(--org);margin-top:14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.slidetrade .stfill{position:absolute;top:0;bottom:0;left:0;width:0;background:linear-gradient(90deg,rgba(247,147,26,.25),rgba(247,147,26,.55))}
+.slidetrade .stlab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:var(--org);pointer-events:none}
+.slidetrade .stthumb{position:absolute;top:3px;left:3px;width:64px;height:42px;border-radius:99px;background:var(--org);color:#000;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;cursor:grab;touch-action:none}
+.takenbadge{margin-top:14px;padding:13px;border-radius:14px;background:rgba(46,204,113,.13);border:1.5px solid var(--grn);font-weight:800;font-size:13.5px;line-height:1.5}
 .lockcard{border:1.5px solid var(--org);background:linear-gradient(165deg,rgba(247,147,26,.13),var(--panel));cursor:pointer}
 .lockbar{position:relative;height:12px;background:#1c1d21;border-radius:99px;margin:14px 0 4px}
 .lockbar .fill{position:absolute;top:0;bottom:0;left:0;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--yel),var(--grn));transition:width .6s ease}
@@ -210,9 +215,9 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
     <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote">🌙 <b>Background scan (APK v2.2):</b> app band ho, phone lock ho — halka scan har <b>3 minute</b> chalta rahega aur signal par MZ voice alert bolegi. Upar notification mein "MZ Terminal scan chal raha hai" dikhega, yehi saboot hai ke service zinda hai. Battery sach: bilkul zero nahi, lekin bohat halki — sirf chand second network har scan mein, GPS bilkul nahi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote">🌙 <b>Background scan (APK v2.3):</b> app band ho, phone lock ho — halka scan har <b>3 minute</b> chalta rahega aur signal par MZ voice alert bolegi. Upar notification mein "MZ Terminal scan chal raha hai" dikhega, yehi saboot hai ke service zinda hai. Battery sach: bilkul zero nahi, lekin bohat halki — sirf chand second network har scan mein, GPS bilkul nahi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v2.2</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v2.3</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
@@ -995,6 +1000,43 @@ function mzFireLockEvents(events){
   }
 }
 const pktDate=ts=>new Date(ts).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+let mzTaken=cacheGet("takenSignals")||{};
+function mzTakenHTML(L){
+  const t=mzTaken[L.id];
+  if(t)return `<div class="takenbadge">✅ TRADE LIYA GAYA — Muse monitor kar raha hai<br>
+    <span style="font-weight:600;color:var(--mut)">Sirf TP1 target $${fmt(L.tp1)} · SL $${fmt(L.sl)} · liya ${pktDate(t.takenAt)} PKT · win/loss Sheet journal mein auto record hoga. Notification dismiss na karein jab tak Muse confirm na kare.</span></div>`;
+  return `<div class="slidetrade" data-slide="${esc(L.id)}"><div class="stfill"></div>
+    <div class="stlab">SLIDE TO TRADE — maine ye trade liya ➜</div><div class="stthumb">➜➜</div></div>
+    <div class="note">Slide karne ka matlab: ye trade aap ne liya, Muse TP1/SL monitor karke journal + balance update karega. Slide na karein to ye sirf locked signal rahega, aapka trade nahi gina jayega.</div>`;
+}
+function mzConfirmTaken(L){
+  if(mzTaken[L.id])return;
+  const takenAt=Date.now();
+  mzTaken[L.id]={takenAt,coin:L.coin,direction:L.direction};
+  cacheSet("takenSignals",mzTaken);
+  const payload={type:"TAKEN",id:L.id,coin:L.coin,direction:L.direction,entry:L.entry,sl:L.sl,tp1:L.tp1,score:L.score,lockedAt:L.lockedAt,takenAt};
+  try{mzNotify("✅ MZ TRADE TAKEN "+L.coin+" "+L.direction,
+    L.coin+" "+L.direction+" entry $"+fmt(L.entry)+" TP1 $"+fmt(L.tp1)+" SL $"+fmt(L.sl)+" score "+L.score+" · Muse monitor kar raha hai, sirf TP1 target.\nMZ_TAKEN_JSON:"+JSON.stringify(payload),L.coin);}catch(e){}
+  try{if(MZ_ALERT.vibrate&&window.MZNative&&MZNative.vibrate)MZNative.vibrate();}catch(e){}
+  renderLocked();
+}
+function mzWireSliders(box){
+  box.querySelectorAll(".slidetrade").forEach(el=>{
+    const thumb=el.querySelector(".stthumb"),fill=el.querySelector(".stfill");
+    let drag=false,startX=0,max=0;
+    const pos=e=>(e.touches?e.touches[0].clientX:e.clientX);
+    el.addEventListener("click",e=>e.stopPropagation());
+    thumb.addEventListener("pointerdown",e=>{drag=true;startX=pos(e);max=el.clientWidth-thumb.clientWidth-6;thumb.setPointerCapture(e.pointerId);e.stopPropagation();e.preventDefault();});
+    thumb.addEventListener("pointermove",e=>{if(!drag)return;const dx=Math.max(0,Math.min(max,pos(e)-startX));
+      thumb.style.transform=`translateX(${dx}px)`;fill.style.width=(dx+thumb.clientWidth)+"px";});
+    const end=e=>{if(!drag)return;drag=false;const dx=Math.max(0,Math.min(max,pos(e)-startX));
+      if(dx>=max*0.8){const L=mzLocked.find(x=>x.id===el.dataset.slide);if(L)mzConfirmTaken(L);}
+      else{thumb.style.transition="transform .25s";fill.style.transition="width .25s";
+        thumb.style.transform="translateX(0)";fill.style.width="0";
+        setTimeout(()=>{thumb.style.transition="";fill.style.transition="";},260);}};
+    thumb.addEventListener("pointerup",end);thumb.addEventListener("pointercancel",end);
+  });
+}
 function lockCardHTML(L){
   const dir=L.direction==="LONG"?1:-1,price=L.lastPrice||L.entry;
   const risk=Math.abs(L.entry-L.sl)||1e-9;
@@ -1017,7 +1059,8 @@ function lockCardHTML(L){
      <div class="mk" style="left:${pct(L.entry)}%" title="Entry"></div>
      <div class="mk tp1" style="left:${pct(L.tp1)}%" title="TP1"></div></div>
    <div class="locklab"><span>SL $${fmt(L.sl)}</span><span>Entry $${fmt(L.entry)}</span><span>TP1</span><span>TP2 $${fmt(L.tp2)}</span></div>
-   <div class="note">Ye signal lock hai — score gir jaye ya app band karke kholo, TP ya SL hit honay tak yahi rahega.</div></div>`;
+   <div class="note">Ye signal lock hai — score gir jaye ya app band karke kholo, TP ya SL hit honay tak yahi rahega.</div>
+   ${mzTakenHTML(L)}</div>`;
 }
 function renderLocked(){
   const box=$("lockedBox");if(!box)return;
@@ -1029,6 +1072,7 @@ function renderLocked(){
     html+=`<div class="note" style="margin:0 0 12px">⏳ Queue (analysing, ${MZ_LOCK_MAX} full hain — slot khali hote hi lock): <b>${esc(mzLockQueue.join(" · "))}</b></div>`;
   box.innerHTML=html;
   box.querySelectorAll(".lockcard").forEach(el=>el.onclick=()=>openDetail(el.dataset.coin));
+  mzWireSliders(box);
   const hb=$("lockHistory");if(!hb)return;
   if(!mzLockHist.length){hb.innerHTML="";return;}
   hb.innerHTML=`<h2 class="sec">🗂 Locked Signal History</h2>`+mzLockHist.map(L=>{
@@ -1040,6 +1084,7 @@ function renderLocked(){
      <div class="score">score <b>${L.score}</b>/100</div></div></div>
      <div class="note">Entry $${fmt(L.entry)} · SL $${fmt(L.sl)} · TP1 $${fmt(L.tp1)}${L.tp1Hit?" (hit ✓)":""} · TP2 $${fmt(L.tp2)} · close $${fmt(L.closePrice)}<br>
      Locked ${pktDate(L.lockedAt)} PKT → closed ${pktDate(L.closedAt)} PKT · result fees ke baad</div>
+     ${mzTaken[L.id]?`<div class="takenbadge">${L.tp1Hit?"🏆 AAPKA TRADE: WIN (TP1 hit)":"🛑 AAPKA TRADE: LOSS (SL hit)"} — journal mein record ho gaya</div>`:""}
      <div class="refreshrow"><button class="dismiss" data-dismiss="${esc(L.id)}">✕ History se hatao</button></div></div>`;}).join("");
   hb.querySelectorAll("[data-dismiss]").forEach(b=>b.onclick=()=>{
     mzLockHist=mzLockHist.filter(x=>x.id!==b.dataset.dismiss);mzSaveLocks();renderLocked();});
