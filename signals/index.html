@@ -105,9 +105,21 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
 #morePop button{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--txt,#eee);font-size:14px;font-weight:700;padding:11px 12px;border-radius:11px;cursor:pointer;text-align:left;white-space:nowrap}
 #morePop button.on{color:var(--org);background:rgba(247,147,26,.12)}
 #morePop button .ic{font-size:17px}
+#alertBanner{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:55;display:none;background:linear-gradient(150deg,#2a1a05,#17181c);border:1.5px solid var(--org);border-radius:16px;padding:13px 14px;box-shadow:0 18px 50px rgba(0,0,0,.7);cursor:pointer}
+#alertBanner.show{display:block;animation:popUp .22s ease}
+#alertBanner .t{font-weight:900;font-size:16px}
+#alertBanner .d{color:var(--mut);font-size:13px;margin-top:3px;line-height:1.45}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:0}
+.setrow .lab{font-size:14.5px;font-weight:700}.setrow .sub2{font-size:12px;color:var(--mut);margin-top:2px;line-height:1.4}
+.tgl{flex:none;width:54px;height:31px;border-radius:99px;border:1px solid var(--line);background:#26282f;position:relative;cursor:pointer;transition:background .2s}
+.tgl i{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#9aa0a8;transition:left .2s,background .2s}
+.tgl.on{background:var(--org)}.tgl.on i{left:26px;background:#111}
+input[type=range].setrange{width:150px;accent-color:var(--org)}
 </style>
 </head>
 <body>
+<div id="alertBanner"><div class="t" id="alertTitle"></div><div class="d" id="alertDesc"></div></div>
 <div id="splash"><div class="logo">₿</div><div class="t">MZ TERMINAL</div><div class="s">SIGNALS · BRIEFING · STRATEGIES</div><div class="bar"><i></i></div></div>
 <header>
   <div><h1><span class="b">₿</span> MZ Terminal</h1>
@@ -182,7 +194,14 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
 </section>
 
 <section class="page" id="page-more">
-  <div class="bsec"><h2>₿ MZ Terminal v1.8</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>🔔 Signal Alert Settings</h2><div class="src">Setup trigger ho to foran alert — entry miss nahi hogi. Settings phone par save rehti hain.</div>
+    <div id="alertSettings"></div>
+    <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
+    <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
+    <div class="note" id="alertPermNote"></div>
+    <div class="note">⚠ Sach baat: app <b>khuli ho ya background mein ho</b> to scan har 60 second chalta hai aur alert aata hai. App <b>bilkul band</b> ho to scan nahi chalta — band app mein alert ke liye server-side watch chahiye hoga, wo alag se kehna parega.</div>
+  </div>
+  <div class="bsec"><h2>₿ MZ Terminal v1.9</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
@@ -395,6 +414,7 @@ async function scanInner(){
   $("status").innerHTML=`Source: <b>${esc([...srcs].join(" + ")||"unavailable")}</b> · updated ${pkt(Date.now())} PKT · auto-refresh on`+
     (fails?` · <span class="err">${fails} coin(s) data unavailable</span>`:"");
   render();
+  try{mzAlertEngine(signals);}catch(e){}
   loadFunding();
 }
 function cardHTML(s,i){
@@ -868,6 +888,110 @@ async function loadCR7(){
   }finally{busy.cr7=false;}
 }
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="cr7Refresh")loadCR7();});
+
+/* ===== SIGNAL ALERTS + VOICE (v1.9) =====
+   Setup trigger par foran alert: banner + beep + vibration + voice (toggle).
+   Early warning: price POC ke 0.3% andar + volume building = rocket se pehle khabar.
+   Dedupe: same coin+type 30 min mein dobara nahi, score 10+ jump ho to dobara. */
+const MZ_ALERT_DEF={on:true,voice:true,vibrate:true,minScore:70,newSetup:true,nearPoc:true,reclaim:true};
+let MZ_ALERT=Object.assign({},MZ_ALERT_DEF,cacheGet("alertSettings")||{});
+const mzPrev={}; /* coin -> {side,dist,score} */
+let mzAlertLog=cacheGet("alertLog")||{}; /* key coin|type -> {at,score} */
+function mzSaveAlertSettings(){cacheSet("alertSettings",MZ_ALERT);renderAlertSettings();}
+function mzToggleRow(key,label,sub){
+  return `<div class="setrow"><div><div class="lab">${label}</div><div class="sub2">${sub}</div></div>
+  <button class="tgl ${MZ_ALERT[key]?"on":""}" data-set="${key}" aria-label="${label}"><i></i></button></div>`;}
+function renderAlertSettings(){
+  const el=$("alertSettings");if(!el)return;
+  el.innerHTML=
+    mzToggleRow("on","Signal alerts","Setup trigger ho to alert bhejo")+
+    mzToggleRow("voice","🔊 Voice alert","App bol kar batayegi: coin, setup, score, POC")+
+    mzToggleRow("vibrate","📳 Vibration","Alert par phone vibrate kare")+
+    mzToggleRow("newSetup","Naya setup alert","Score threshold se upar + volume spike confirm")+
+    mzToggleRow("nearPoc","⏰ POC ke qareeb (early warning)","Price POC ke 0.3% andar aye to pehle hi khabar — entry miss na ho")+
+    mzToggleRow("reclaim","POC reclaim / reject","Price POC ke upar reclaim ya neeche reject kare")+
+    `<div class="setrow"><div><div class="lab">Minimum score: <b style="color:var(--org)">${MZ_ALERT.minScore}</b></div>
+     <div class="sub2">Is score se neeche setup alert nahi ayega</div></div>
+     <input type="range" class="setrange" id="alertScore" min="50" max="95" step="5" value="${MZ_ALERT.minScore}"></div>`;
+  el.querySelectorAll(".tgl").forEach(b=>b.onclick=()=>{MZ_ALERT[b.dataset.set]=!MZ_ALERT[b.dataset.set];mzSaveAlertSettings();});
+  const r=$("alertScore");if(r)r.oninput=()=>{MZ_ALERT.minScore=+r.value;cacheSet("alertSettings",MZ_ALERT);
+    const lab=r.closest(".setrow").querySelector(".lab");if(lab)lab.innerHTML=`Minimum score: <b style="color:var(--org)">${MZ_ALERT.minScore}</b>`;};
+  const pn=$("alertPermNote");
+  if(pn)pn.textContent=(window.MZNative&&MZNative.notify)?"Android notification bridge tayyar hai — app background mein ho to notification ayegi."
+    :("Notification" in window?("Browser notification permission: "+Notification.permission):"Is browser mein notification nahi — app ke andar banner + voice chalega.");
+}
+function mzBeep(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  const ctx=mzBeep._c||(mzBeep._c=new AC());if(ctx.state==="suspended")ctx.resume();
+  [880,1174].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.12,ctx.currentTime+i*.16);
+    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.16+.15);
+    o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.16);});}catch(e){}}
+function mzSpeak(text){
+  if(!MZ_ALERT.voice)return;
+  try{if(window.MZNative&&MZNative.speak){MZNative.speak(text);return;}}catch(e){}
+  try{if(!("speechSynthesis" in window))return;
+    const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=.95;u.pitch=.7;
+    const vs=speechSynthesis.getVoices();
+    const v=vs.find(x=>/en[-_]GB/i.test(x.lang)&&/male|daniel|george|arthur/i.test(x.name))||vs.find(x=>/en[-_]GB/i.test(x.lang));
+    if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function mzNotify(title,body,coin){
+  try{if(window.MZNative&&MZNative.notify){MZNative.notify(title,body);return;}}catch(e){}
+  try{if("Notification" in window&&Notification.permission==="granted"){
+    const n=new Notification(title,{body,tag:"mz-"+coin});n.onclick=()=>{window.focus();if(coin)openDetail(coin);};}}catch(e){}}
+let mzBannerTimer=null;
+function mzFireAlert(coin,type,title,desc,voiceText){
+  const b=$("alertBanner");$("alertTitle").textContent=title;$("alertDesc").textContent=desc;
+  b.classList.add("show");b.onclick=()=>{b.classList.remove("show");if(coin){goTab("signals");openDetail(coin);}};
+  clearTimeout(mzBannerTimer);mzBannerTimer=setTimeout(()=>b.classList.remove("show"),12000);
+  mzBeep();
+  if(MZ_ALERT.vibrate){try{if(window.MZNative&&MZNative.vibrate)MZNative.vibrate();else if(navigator.vibrate)navigator.vibrate([220,90,220]);}catch(e){}}
+  mzNotify(title,desc,coin);
+  mzSpeak(voiceText);
+}
+function mzAlertAllowed(coin,type,score){
+  const k=coin+"|"+type,prev=mzAlertLog[k],now=Date.now();
+  if(prev&&now-prev.at<30*60000&&score<(prev.score||0)+10)return false;
+  mzAlertLog[k]={at:now,score};cacheSet("alertLog",mzAlertLog);return true;}
+function mzAlertEngine(list){
+  if(!MZ_ALERT.on)return;
+  for(const s of list){
+    const prev=mzPrev[s.coin];
+    /* 1) naya setup */
+    if(MZ_ALERT.newSetup&&s.side!=="WAIT"&&s.score>=MZ_ALERT.minScore&&(!prev||prev.side!==s.side||prev.score<MZ_ALERT.minScore)){
+      if(mzAlertAllowed(s.coin,"setup"+s.side,s.score))
+        mzFireAlert(s.coin,"setup",`🚨 ${s.coin} ${s.side} SETUP · score ${s.score}/100`,
+          `Price $${fmt(s.price)} · POC $${fmt(s.poc)} · volume ${s.spike.toFixed(2)}× · Entry $${fmt(s.entry)} SL $${fmt(s.sl)} TP1 $${fmt(s.tp1)} · ${pkt(Date.now())} PKT`,
+          `${s.coin} ${s.side.toLowerCase()} setup. Score ${s.score}. P O C ${fmt(s.poc)}. Volume spike ${s.spike.toFixed(1)} times.`);
+    }
+    /* 2) early warning: POC ke qareeb, volume building, setup abhi nahi */
+    else if(MZ_ALERT.nearPoc&&s.side==="WAIT"&&Math.abs(s.dist)<=0.3&&s.spike>=1.2&&s.score>=55){
+      if(mzAlertAllowed(s.coin,"near",s.score))
+        mzFireAlert(s.coin,"near",`⏰ ${s.coin} POC ke qareeb hai`,
+          `Price $${fmt(s.price)} · POC $${fmt(s.poc)} (${s.dist>=0?"+":""}${s.dist.toFixed(2)}%) · volume ${s.spike.toFixed(2)}× building · score ${s.score} · tayyar raho, ${pkt(Date.now())} PKT`,
+          `${s.coin} is near P O C. Price ${fmt(s.price)}. Volume building. Get ready.`);
+    }
+    /* 3) POC reclaim / reject */
+    if(MZ_ALERT.reclaim&&prev&&prev.dist!==undefined){
+      const reclaim=prev.dist<0&&s.dist>=0&&s.spike>=1.5,reject=prev.dist>=0&&s.dist<0&&s.spike>=1.5;
+      if((reclaim||reject)&&mzAlertAllowed(s.coin,reclaim?"reclaim":"reject",s.score))
+        mzFireAlert(s.coin,"poc",`${reclaim?"🟢":"🔴"} ${s.coin} POC ${reclaim?"reclaim":"reject"}`,
+          `Price $${fmt(s.price)} · POC $${fmt(s.poc)} · volume ${s.spike.toFixed(2)}× · score ${s.score} · ${pkt(Date.now())} PKT`,
+          `${s.coin} P O C ${reclaim?"reclaim":"reject"}. Score ${s.score}.`);
+    }
+    mzPrev[s.coin]={side:s.side,dist:s.dist,score:s.score};
+  }
+}
+document.addEventListener("click",e=>{
+  if(e.target&&e.target.id==="alertTest")
+    mzFireAlert("BTC","test","🔔 Test alert — MZ Terminal","Ye test hai boss. Asal setup trigger hoga to aise hi alert ayega, "+pkt(Date.now())+" PKT",
+      "Test alert. M Z Terminal signal alerts are working.");
+  if(e.target&&e.target.id==="alertPerm"){
+    try{if(window.MZNative&&MZNative.requestNotify)MZNative.requestNotify();}catch(err){}
+    try{if("Notification" in window)Notification.requestPermission().then(()=>renderAlertSettings());}catch(err){}
+    setTimeout(renderAlertSettings,800);}
+});
+renderAlertSettings();
+
 /* ---------- AUTO-REFRESH + CACHE (v1.4) ---------- */
 function refreshTab(tab,force){
   const stale=t=>force||Date.now()-(lastAt[t]||0)>60000;
@@ -892,7 +1016,7 @@ window.addEventListener("pageshow",onForeground);
 window.addEventListener("online",()=>refreshTab(activeTab,true));
 /* intervals pause automatically when hidden (battery/data saving) */
 setInterval(()=>{if(!document.hidden)btcPriceFast();},15000);
-setInterval(()=>{if(!document.hidden&&activeTab==="signals")scan().catch(()=>{});},60000);
+setInterval(()=>{if(!document.hidden&&(activeTab==="signals"||MZ_ALERT.on))scan().catch(()=>{});},60000);
 setInterval(()=>{if(!document.hidden&&activeTab==="strategies"&&stratLoaded)loadStrategies();},120000);
 setInterval(()=>{if(!document.hidden&&activeTab==="orderflow"&&ofLoaded)loadOrderFlow();},30000);
 setInterval(()=>{if(!document.hidden&&briefLoaded)loadBriefing();},30*60000);
