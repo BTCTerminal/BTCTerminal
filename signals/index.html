@@ -128,6 +128,18 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
 .lockbar .mk.tp1{background:var(--cyn)}
 .locklab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut)}
 .histcard{opacity:.92}
+.headright{display:flex;align-items:flex-start;gap:10px}
+#gearBtn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative}
+#gearBtn:active{transform:scale(.94)}
+#gearBtn.classon{border-color:var(--red);color:var(--red);box-shadow:0 0 0 2px rgba(239,68,68,.25)}
+#gearBtn .dot{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:var(--red);display:none}
+#gearBtn.classon .dot{display:block}
+#classModeBtn{width:100%;border-radius:16px;padding:16px;border:1.5px solid var(--line);background:var(--panel2);color:var(--txt);font-size:16px;font-weight:900;cursor:pointer;text-align:left;line-height:1.45}
+#classModeBtn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:3px}
+#classModeBtn.on{background:linear-gradient(150deg,rgba(239,68,68,.28),rgba(239,68,68,.08));border-color:var(--red);color:#fff}
+#classModeBtn.on small{color:#fca5a5}
+.setgroup{opacity:1;transition:opacity .2s}
+.setgroup.dim{opacity:.45}
 .dismiss{background:var(--panel2);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
 </style>
 </head>
@@ -137,7 +149,8 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
 <header>
   <div><h1><span class="b">₿</span> MZ Terminal</h1>
   <div class="sub" id="pageSub">POC + Classic Volume · paper signals</div></div>
-  <div class="clock"><b id="clock">--:--:--</b>PKT · Asia/Karachi</div>
+  <div class="headright"><div class="clock"><b id="clock">--:--:--</b>PKT · Asia/Karachi</div>
+  <button id="gearBtn" aria-label="Settings" title="Settings">⚙<span class="dot"></span></button></div>
 </header>
 <div class="strip">
   <div class="cell"><div class="k">BTC price</div><div class="v" id="btcPrice">loading…</div></div>
@@ -209,19 +222,30 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
   <footer>CR7 Tracker: asal fixtures, source + date ke saath. Kickoff PKT mein. Siuuu 🐐</footer>
 </section>
 
-<section class="page" id="page-more">
-  <div class="bsec"><h2>🔔 Signal Alert Settings</h2><div class="src">Setup trigger ho to foran alert — entry miss nahi hogi. Settings phone par save rehti hain.</div>
+
+<section class="page" id="page-settings">
+  <div class="bsec"><h2>⚙ Settings</h2><div class="src">Sab on/off yahan hai boss — voice, alerts, sections. Settings phone par save rehti hain.</div>
+    <button id="classModeBtn">🤫 Class Mode / Sab khamosh — OFF<small>Ek tap: voice + vibration + sound band, notification khamosh. Class mein alert nahi bajega 😂</small></button>
+    <div class="note" id="classModeNote"></div>
+  </div>
+  <div class="bsec setgroup" id="alertGroup"><h2>🔔 Signal Alert Settings</h2><div class="src">Setup trigger ho to foran alert — entry miss nahi hogi.</div>
     <div id="alertSettings"></div>
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
     <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote">🌙 <b>Background scan (APK v2.6):</b> app band ho, phone lock ho — halka scan har <b>3 minute</b> chalta rahega aur signal par MZ voice alert bolegi. Upar notification mein "MZ Terminal scan chal raha hai" dikhega, yehi saboot hai ke service zinda hai. Battery sach: bilkul zero nahi, lekin bohat halki — sirf chand second network har scan mein, GPS bilkul nahi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote">🌙 <b>Background scan (APK v2.7):</b> app band ho, phone lock ho — halka scan har <b>3 minute</b> chalta rahega aur signal par MZ voice alert bolegi. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
-  <div class="bsec"><h2>📱 App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi. Settings phone par save rehti hain.</div>
+  <div class="bsec"><h2>📱 App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi.</div>
     <div id="sectionSwitches"></div>
     <div class="note">Ye switches sirf display control karte hain. Server par ek hi merged 12:00 run hai — briefing, audio, news aur insider sab usi mein app mein ate hain. Chat automation band hai.</div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v2.6</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+</section>
+
+<section class="page" id="page-more">
+  <div class="bsec"><h2>⚙ Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
+    <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn">⚙ Settings kholo</button></div>
+  </div>
+  <div class="bsec"><h2>₿ MZ Terminal v2.7</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>🧭</span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
@@ -250,6 +274,7 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
 </div></div>
 
 <div id="morePop">
+  <button data-tab="settings"><span class="ic">⚙</span>Settings</button>
   <button data-tab="strategies"><span class="ic">⚖</span>Strategies</button>
   <button data-tab="backtest"><span class="ic">↺</span>Backtest</button>
   <button data-tab="cr7"><span class="ic">🐐</span>CR7</button>
@@ -278,7 +303,7 @@ const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 setInterval(()=>{$("clock").textContent=pkt(Date.now());},1000);$("clock").textContent=pkt(Date.now());
 setTimeout(()=>$("splash").classList.add("gone"),950);
 $("splash").addEventListener("click",()=>$("splash").classList.add("gone"));
-const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book heatmap · walls · delta · free data",insider:"SEC Form 4 buys · code P sirf",cr7:"Cristiano Ronaldo · next match + birthday",more:"MZ Terminal · ek app, sab kuch"};
+const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book heatmap · walls · delta · free data",insider:"SEC Form 4 buys · code P sirf",cr7:"Cristiano Ronaldo · next match + birthday",more:"MZ Terminal · ek app, sab kuch",settings:"⚙ Settings · sab on/off yahan"};
 function goTab(tab){
   document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab));
   const inPop=[...document.querySelectorAll("#morePop button")].some(x=>x.dataset.tab===tab);
@@ -290,6 +315,8 @@ function goTab(tab){
 }
 document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
 $("moreBtn").onclick=e=>{e.stopPropagation();$("morePop").classList.toggle("open");};
+$("gearBtn").onclick=()=>goTab("settings");
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="guideSettingsBtn")goTab("settings");});
 document.addEventListener("click",e=>{if(!$("morePop").contains(e.target))$("morePop").classList.remove("open");});
 async function fetchJSON(url,ms=9000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json();}finally{clearTimeout(t);}}
@@ -1182,12 +1209,28 @@ function renderLocked(){
    Setup trigger par foran alert: banner + beep + vibration + voice (toggle).
    Early warning: price POC ke 0.3% andar + volume building = rocket se pehle khabar.
    Dedupe: same coin+type 30 min mein dobara nahi, score 10+ jump ho to dobara. */
-const MZ_ALERT_DEF={on:true,voice:true,voiceMode:"mz",vibrate:true,minScore:70,newSetup:true,nearPoc:true,reclaim:true,bg:true,bgInterval:3};
+const MZ_ALERT_DEF={on:true,voice:true,voiceMode:"mz",vibrate:true,minScore:70,newSetup:true,nearPoc:true,reclaim:true,bg:true,bgInterval:3,classMode:false};
 let MZ_ALERT=Object.assign({},MZ_ALERT_DEF,cacheGet("alertSettings")||{});
 const mzPrev=cacheGet("alertPrev")||{}; /* coin -> {side,dist,score}, persisted v2.5 */
 let mzEngineFirstRun=true; /* app open par pehla scan silent baseline — baarish band */
 let mzAlertLog=cacheGet("alertLog")||{}; /* key coin|type -> {at,score} */
 function mzSaveAlertSettings(){cacheSet("alertSettings",MZ_ALERT);renderAlertSettings();mzSyncNative();}
+function mzRenderClassMode(){
+  const b=$("classModeBtn"),g=$("gearBtn"),note=$("classModeNote"),grp=$("alertGroup");
+  const on=!!MZ_ALERT.classMode;
+  if(b){b.classList.toggle("on",on);
+    b.innerHTML=on?"🤫 Class Mode / Sab khamosh — ON<small>Voice, vibration aur sound band hain. Notification khamosh ayegi. Band karne ke liye dobara tap karein.</small>"
+      :"🤫 Class Mode / Sab khamosh — OFF<small>Ek tap: voice + vibration + sound band, notification khamosh. Class mein alert nahi bajega 😂</small>";}
+  if(g)g.classList.toggle("classon",on);
+  if(grp)grp.classList.toggle("dim",on);
+  if(note)note.textContent=on?"Class Mode ON hai boss — scan aur locked signals chalte rahenge, lekin koi awaz nahi hogi.":"";
+}
+document.addEventListener("click",e=>{
+  if(e.target&&e.target.closest&&e.target.closest("#classModeBtn")){
+    MZ_ALERT.classMode=!MZ_ALERT.classMode;
+    if(MZ_ALERT.classMode){try{speechSynthesis.cancel();}catch(err){}}
+    mzSaveAlertSettings();
+  }});
 function mzSyncNative(){try{if(window.MZNative&&MZNative.syncState)
   MZNative.syncState(JSON.stringify(MZ_ALERT),JSON.stringify(mzLocked),JSON.stringify(mzLockHist),JSON.stringify(mzAlerted));}catch(e){}}
 function mzPullNative(){try{if(!(window.MZNative&&MZNative.getNativeState))return;
@@ -1238,11 +1281,12 @@ function renderAlertSettings(){
   mzBgStatusLine();
   const r=$("alertScore");if(r)r.oninput=()=>{MZ_ALERT.minScore=+r.value;cacheSet("alertSettings",MZ_ALERT);
     const lab=r.closest(".setrow").querySelector(".lab");if(lab)lab.innerHTML=`Minimum score: <b style="color:var(--org)">${MZ_ALERT.minScore}</b>`;};
+  mzRenderClassMode();
   const pn=$("alertPermNote");
   if(pn)pn.textContent=(window.MZNative&&MZNative.notify)?"Android notification bridge tayyar hai — app background mein ho to notification ayegi."
     :("Notification" in window?("Browser notification permission: "+Notification.permission):"Is browser mein notification nahi — app ke andar banner + voice chalega.");
 }
-function mzBeep(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+function mzBeep(){if(MZ_ALERT.classMode)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   const ctx=mzBeep._c||(mzBeep._c=new AC());if(ctx.state==="suspended")ctx.resume();
   [880,1174].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();
     o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.12,ctx.currentTime+i*.16);
@@ -1284,6 +1328,7 @@ function mzSpeakPhone(text){
     const v=vs.find(x=>/en[-_]GB/i.test(x.lang)&&/male|daniel|george|arthur/i.test(x.name))||vs.find(x=>/en[-_]GB/i.test(x.lang));
     if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 function mzSpeak(text,seq){
+  if(MZ_ALERT.classMode)return;
   if(!MZ_ALERT.voice)return;
   if(MZ_ALERT.voiceMode==="phone"||!seq||!seq.length){mzSpeakPhone(text);return;}
   mzVoiceQueue=mzVoiceQueue.then(()=>mzSpeakClips(seq,text)).catch(()=>mzSpeakPhone(text));}
@@ -1291,14 +1336,14 @@ const mzScoreClip=n=>"score_"+Math.max(50,Math.min(100,Math.round(n||0)));
 function mzNotify(title,body,coin){
   try{if(window.MZNative&&MZNative.notify){MZNative.notify(title,body);return;}}catch(e){}
   try{if("Notification" in window&&Notification.permission==="granted"){
-    const n=new Notification(title,{body,tag:"mz-"+coin});n.onclick=()=>{window.focus();if(coin)openDetail(coin);};}}catch(e){}}
+    const n=new Notification(title,{body,tag:"mz-"+coin,silent:!!MZ_ALERT.classMode});n.onclick=()=>{window.focus();if(coin)openDetail(coin);};}}catch(e){}}
 let mzBannerTimer=null;
 function mzFireAlert(coin,type,title,desc,voiceText,clipSeq){
   const b=$("alertBanner");$("alertTitle").textContent=title;$("alertDesc").textContent=desc;
   b.classList.add("show");b.onclick=()=>{b.classList.remove("show");if(coin){goTab("signals");openDetail(coin);}};
   clearTimeout(mzBannerTimer);mzBannerTimer=setTimeout(()=>b.classList.remove("show"),12000);
   mzBeep();
-  if(MZ_ALERT.vibrate){try{if(window.MZNative&&MZNative.vibrate)MZNative.vibrate();else if(navigator.vibrate)navigator.vibrate([220,90,220]);}catch(e){}}
+  if(MZ_ALERT.vibrate&&!MZ_ALERT.classMode){try{if(window.MZNative&&MZNative.vibrate)MZNative.vibrate();else if(navigator.vibrate)navigator.vibrate([220,90,220]);}catch(e){}}
   mzNotify(title,desc,coin);
   mzSpeak(voiceText,clipSeq);
 }
