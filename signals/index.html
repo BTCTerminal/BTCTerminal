@@ -339,6 +339,23 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
 .lockbar .fill,.zbar i{transition:none}
 .skel{animation:none;background:rgba(255,255,255,.05)}
 @media (prefers-reduced-motion:reduce){.page.on{animation:none!important}button:active,.card:active{transform:none}}
+
+/* ===== v3.6 audio overlap fix + Risk Calculator =====
+   Bug: .aud sticky bottom capsule bsec ke andar title par chadh jata tha,
+   content-visibility intrinsic height se khaali jagah banti thi.
+   Fix: player static, card content-visibility visible. */
+.bsec.audcard{content-visibility:visible;contain-intrinsic-size:none}
+.aud{position:static!important;bottom:auto!important;z-index:auto;margin:4px 0 2px}
+#audSeek{min-width:0}
+#audTime{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.riskcalc{margin-top:12px;padding:13px 14px;border-radius:20px;background:linear-gradient(160deg,rgba(247,147,26,.10),rgba(255,255,255,.02));border:1px solid rgba(247,147,26,.35)}
+.riskcalc h3{margin:0 0 8px;font-size:15px}
+.riskcalc .grid{margin:0}
+.riskrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.riskrow label{display:block;font-size:11px;color:var(--mut);font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.riskrow input{width:100%;box-sizing:border-box;margin-top:5px;padding:11px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-size:16px;font-weight:800;outline:none;font-variant-numeric:tabular-nums}
+.riskrow input:focus{border-color:var(--org)}
+@media(max-width:380px){.riskrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.riskrow input{padding:10px 7px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -438,11 +455,20 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
     <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote">🌙 <b>Background scan (APK v3.5):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote">🌙 <b>Background scan (APK v3.6):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
   <div class="bsec"><h2>📱 App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi.</div>
     <div id="sectionSwitches"></div>
     <div class="note">Ye switches sirf display control karte hain. Server par ek hi merged 12:00 run hai — briefing, audio, news aur insider sab usi mein app mein ate hain. Chat automation band hai.</div>
+  </div>
+  <div class="bsec" id="riskGroup"><h2>🧮 Risk / Position Size Calculator</h2><div class="src">Har locked signal aur Journal card par foran hisaab: kitna risk $, kitni position, kitna margin. Setting phone par save rehti hai.</div>
+    <div class="riskrow">
+      <div><label for="riskBalance">Balance $</label><input id="riskBalance" type="number" inputmode="decimal" min="1" step="1" value="237"></div>
+      <div><label for="riskPct">Risk % / trade</label><input id="riskPct" type="number" inputmode="decimal" min="0.1" max="10" step="0.25" value="1"></div>
+      <div><label for="riskLev">Leverage x</label><input id="riskLev" type="number" inputmode="numeric" min="1" max="125" step="1" value="75"></div>
+    </div>
+    <div class="note" id="riskNote"></div>
+    <div class="note"><b>Formula:</b> Risk $ = Balance × Risk% · Position $ = Risk $ ÷ SL distance% · Margin $ = Position $ ÷ Leverage. <b>Leverage se risk nahi badhta agar position size sahi ho</b> — risk sirf SL distance aur position size se banta hai. Slider marne par ye risk $ journal entry ke saath record hoga, taake WIN/LOSS par $ PnL bhi likha jaye. <b>Paper only — ye sirf hisaab hai, order place nahi hota.</b></div>
   </div>
   <div class="bsec"><h2>◐ Appearance — Liquid Glass</h2><div class="src">Glass kitna saaf ya frosted ho — iOS 27 style. Setting phone par save rehti hai.</div>
     <div class="tintrow"><span class="tl">Clear</span><input type="range" class="tintrange" id="tintRange" min="0" max="100" step="1" value="35" aria-label="Glass transparency Clear to Tinted"><span class="tl">Tinted</span></div>
@@ -455,13 +481,14 @@ button:active,.chipbtn:active,.filters button:active{transform:scale(.96)}
   <div class="bsec"><h2>⚙ Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn">⚙ Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v3.5</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v3.6</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>🧭</span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
     <div class="rule"><span>🎯</span><div><b>Accuracy v3.0</b> — setup sirf jab <b>1H + 4H trend dono aligned</b> hon; counter-trend ab WAIT hai, lock nahi. SL <b>1.5× wider</b> (noise se bachne ke liye — position size $ risk ke hisaab se chhota rakho). Backtest 2021–2026 (fees shamil): purana BTC win 40.7% / −533R → naya <b>48.3% / +73.6R</b>; ETH 41.2% / −394R → <b>47.4% / +78.8R</b>. Edge patla hai, guarantee nahi — paper-forward test chal raha hai. 24 Dec live journal (purane rules): locked 2W/3L, taken 0W/2L.</div></div>
     <div class="rule"><span>📓</span><div><b>Journal (v3.1)</b> — More ⋯ mein sab se upar. Slider marte hi trade Journal mein <b>PENDING</b> ajata hai, MZ confirm kare to <b>MONITORING</b>, TP1 hit = <b>WIN</b>, SL hit = <b>LOSS</b> — sab yahi, Google Sheet kholne ki zaroorat nahi. Summary: W/L, total R, win rate, balance base $237.</div></div>
     <div class="rule"><span>⚡</span><div><b>Live price (v3.2)</b> — locked aur taken trade ki price ab <b>1 second ke andar</b> live update hoti hai, TP1/SL cross hote hi foran WIN/LOSS + MZ voice alert. Pehle price last closed 5m candle ki thi, is liye Bybit par TP1 hit ho jata tha aur app purani price dikhata tha — wo masla khatam. Signal <b>banana</b> ab bhi closed 5m candle par hai (repaint nahi, strategy same), sirf locked/taken ki price live hai. <b>Live price: Binance spot · Bybit se mamuli farq ho sakta hai.</b> App band ho to locked check background mein har <b>1 minute</b>. Token <b>0</b> — ye check app khud karti hai, Muse sirf event par.</div></div>
+    <div class="rule"><span>🧮</span><div><b>Risk Calculator (v3.6)</b> — Settings mein balance / risk% / leverage set karo, har locked signal aur Journal card par risk $, position $, quantity, margin $, TP1 profit $ aur SL loss $ foran dikhega. Slider par risk $ journal mein record hota hai, WIN/LOSS par $ PnL bhi ayega. Paper only, order place nahi hota.</div></div>
     <div class="rule"><span>◐</span><div><b>Dark Liquid Glass (v3.5)</b> — poori app dark glass mein hai: har tab, floating capsule tab bar sliding lens ke saath, glass header/More menu, Settings mein <b>Clear ↔ Tinted</b> slider. Smoothness ke liye blur sirf floating controls par hai, cards halke translucent hain taake scroll makhan jaisa rahe. Ye sirf look + smoothness hai: signals, journal, alerts aur data bilkul waisay hi hain.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
@@ -799,7 +826,7 @@ async function loadAudio(){
     const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/audio.json?t="+Date.now(),12000);
     if(audMeta&&audMeta.dateLabel===d.dateLabel&&audEl)return;
     audMeta=d;
-    $("audioBox").innerHTML=`<div class="bsec"><h2>🎧 Audio Briefing — roz 12:00 PKT</h2>
+    $("audioBox").innerHTML=`<div class="bsec audcard"><h2>🎧 Audio Briefing — roz 12:00 PKT</h2>
       <div class="src">${esc(d.title||"")} · ${esc(d.dateLabel||"")} PKT</div>
       <div class="aud"><button id="audBtn" aria-label="Play">▶</button>
       <input type="range" id="audSeek" min="0" max="1000" value="0">
@@ -825,7 +852,7 @@ async function loadAudio(){
     seek.oninput=()=>{if(audEl.duration)audEl.currentTime=seek.value/1000*audEl.duration;};
     lastAt.audio=Date.now();
   }catch(e){
-    if(!audEl)$("audioBox").innerHTML=`<div class="bsec"><h2>🎧 Audio Briefing</h2><div class="note">Audio abhi load nahi hua (${pkt(Date.now())} PKT) — roz 12:00 PKT nayi edition app mein aati hai, auto-refresh dobara try karega.</div></div>`;
+    if(!audEl)$("audioBox").innerHTML=`<div class="bsec audcard"><h2>🎧 Audio Briefing</h2><div class="note">Audio abhi load nahi hua (${pkt(Date.now())} PKT) — roz 12:00 PKT nayi edition app mein aati hai, auto-refresh dobara try karega.</div></div>`;
   }finally{busy.audio=false;}
 }
 async function loadNews(){
@@ -2890,6 +2917,45 @@ function mzMigrateTaken(){
     const L=mzLocked.find(x=>x.id===id)||mzLockHist.find(x=>x.id===id);
     if(L)mzTakenQueue.push({type:"TAKEN",id:L.id,coin:L.coin,direction:L.direction,entry:L.entry,sl:L.sl,tp1:L.tp1,score:L.score,lockedAt:L.lockedAt,takenAt:mzTaken[id].takenAt||Date.now()});});
   mzSaveTakenQueue();}
+
+/* ===== v3.6 RISK / POSITION SIZE CALCULATOR =====
+   Balance/risk%/leverage Settings mein save (mz14_riskSettings).
+   Hisaab sirf display + slider par journal record; order kabhi nahi. */
+function mzRiskGet(){
+  const d={balance:237,riskPct:1,lev:75};
+  const v=Object.assign({},d,cacheGet("riskSettings")||{});
+  v.balance=Math.max(1,+v.balance||237);
+  v.riskPct=Math.min(10,Math.max(0.1,+v.riskPct||1));
+  v.lev=Math.min(125,Math.max(1,Math.round(+v.lev||75)));
+  return v;}
+function mzRiskCalc(entry,sl,tp1,direction){
+  const r=mzRiskGet();
+  const slDist=Math.abs(entry-sl)/entry; /* fraction */
+  if(!isFinite(slDist)||slDist<=0)return null;
+  const riskUsd=r.balance*r.riskPct/100;
+  const posUsd=riskUsd/slDist;
+  const qty=posUsd/entry;
+  const margin=posUsd/r.lev;
+  const dir=direction==="SHORT"?-1:1;
+  const tpProfit=qty*dir*(tp1-entry);
+  const liqDist=1/r.lev; /* takreeban, maintenance margin ke baghair */
+  return {balance:r.balance,riskPct:r.riskPct,lev:r.lev,riskUsd,posUsd,qty,margin,
+    tpProfit,slLoss:-riskUsd,slDistPct:slDist*100,
+    liqWarn:liqDist<=slDist*1.2};}
+const mzUsd=n=>(n<0?"-$":"$")+fmt(Math.abs(n),2);
+function mzRiskHTML(entry,sl,tp1,direction,coin,recorded){
+  const c=mzRiskCalc(entry,sl,tp1,direction);if(!c)return "";
+  const rec=recorded&&recorded.riskUsd!=null;
+  return `<div class="riskcalc"><h3>🧮 Risk hisaab — balance $${fmt(c.balance,0)} · risk ${c.riskPct}% · ${c.lev}x</h3>
+   <div class="grid">
+     <div class="g"><div class="k">Risk $ (SL hit)</div><div class="v neg">${mzUsd(c.slLoss)}</div></div>
+     <div class="g"><div class="k">TP1 profit $</div><div class="v pos">+${mzUsd(c.tpProfit)}</div></div>
+     <div class="g"><div class="k">Position size $</div><div class="v">${mzUsd(c.posUsd)}</div></div>
+     <div class="g"><div class="k">Quantity ${esc(coin||"")}</div><div class="v">${fmt(c.qty,c.qty>=100?1:c.qty>=1?3:5)}</div></div>
+     <div class="g"><div class="k">Margin $ (${c.lev}x)</div><div class="v">${mzUsd(c.margin)}</div></div>
+     <div class="g"><div class="k">SL distance</div><div class="v">${c.slDistPct.toFixed(2)}%</div></div>
+   </div>
+   <div class="note" style="margin:8px 0 0">Formula: Risk $ = Balance × Risk% · Position $ = Risk $ ÷ SL distance% · Margin $ = Position $ ÷ Leverage. Leverage se risk nahi badhta agar position size sahi ho.${c.liqWarn?` <b>⚠ Liquidation takreeban ${(100/c.lev).toFixed(2)}% door hai, SL ${c.slDistPct.toFixed(2)}% — liquidation SL se pehle aa sakti hai, leverage kam karo ya margin mode check karo.</b>`:` Liquidation takreeban ${(100/c.lev).toFixed(2)}% door, SL ${c.slDistPct.toFixed(2)}% pehle ayega (maintenance margin ke baghair andaza).`}${rec?` <b>Recorded risk: ${mzUsd(recorded.riskUsd)}${recorded.pnlUsd!=null?" · $ PnL "+(recorded.pnlUsd>=0?"+":"")+mzUsd(recorded.pnlUsd):""}</b>`:""} Paper only — sirf hisaab hai, order place nahi hota. Settings mein balance/risk/leverage badal sakte ho.</div></div>`;}
 function mzTakenHTML(L){
   const t=mzTaken[L.id];
   if(t){const acked=!!mzTakenAcked[L.id];
@@ -2902,8 +2968,11 @@ function mzTakenHTML(L){
 function mzConfirmTaken(L){
   if(mzTaken[L.id])return;
   const takenAt=Date.now();
-  mzTaken[L.id]={takenAt,coin:L.coin,direction:L.direction};
-  const payload={type:"TAKEN",id:L.id,coin:L.coin,direction:L.direction,entry:L.entry,sl:L.sl,tp1:L.tp1,tp2:L.tp2,score:L.score,lockedAt:L.lockedAt,takenAt};
+  mzTaken[L.id]={takenAt,coin:L.coin,direction:L.direction,riskUsd:(mzRiskCalc(L.entry,L.sl,L.tp1,L.direction)||{}).riskUsd};
+  const _rc=mzRiskCalc(L.entry,L.sl,L.tp1,L.direction);
+  const payload={type:"TAKEN",id:L.id,coin:L.coin,direction:L.direction,entry:L.entry,sl:L.sl,tp1:L.tp1,tp2:L.tp2,score:L.score,lockedAt:L.lockedAt,takenAt,
+    riskUsd:_rc?+_rc.riskUsd.toFixed(2):null,balance:_rc?_rc.balance:null,riskPct:_rc?_rc.riskPct:null,leverage:_rc?_rc.lev:null,
+    positionUsd:_rc?+_rc.posUsd.toFixed(2):null,marginUsd:_rc?+_rc.margin.toFixed(2):null,qty:_rc?_rc.qty:null};
   mzQueueTaken(payload); /* persist + ek dafa notification */
   /* v3.1: slider marte hi trade Journal mein PENDING ajata hai (local save) */
   if(!mzJournalLocal.find(x=>x.id===L.id))
@@ -2961,6 +3030,7 @@ function jrCard(t,isTaken){
      <div class="g"><div class="k">TP2 (display)</div><div class="v pos">$${fmt(t.tp2)}</div></div>
    </div>
    <div class="note">Locked ${t.lockedAt?pktDate(t.lockedAt)+" PKT":"—"}${isTaken&&t.takenAt?" · liya "+pktDate(t.takenAt)+" PKT":""}${closed&&t.closedAt?" · close $"+fmt(t.closePrice)+" · "+pktDate(t.closedAt)+" PKT":""}${open?` · <span data-jr-live="${esc(t.coin)}">${lp?"⚡ Live $"+fmt(lp)+" · Live price: Binance spot · Bybit se mamuli farq ho sakta hai":(t.lastPrice?"abhi price $"+fmt(t.lastPrice)+" · live connect ho raha hai…":"live price connect ho raha hai…")}</span>`:""}${t.note?"<br>"+esc(t.note):""}</div>
+   ${mzRiskHTML(t.entry,t.sl,t.tp1,t.direction,t.coin,t)}
   </div>`;}
 function renderJournal(){
   const body=$("jrBody"),status=$("jrStatus");if(!body)return;
@@ -2998,7 +3068,7 @@ function renderJournal(){
       <div class="g"><div class="k">Balance base</div><div class="v">$${d.balanceBase||237}</div></div>
       <div class="g"><div class="k">Locked signals</div><div class="v">${lw}W / ${ll}L · ${lr>=0?"+":""}${lr.toFixed(2)}R${lact?" · "+lact+" active":""}</div></div>
     </div>
-    <div class="note">Slider marte hi trade yahan PENDING ajata hai. MZ confirm kare to MONITORING, TP1 hit = WIN, SL hit = LOSS. Open trade ki price <b>live (1 sec ke andar)</b> hai — Live price: Binance spot · Bybit se mamuli farq ho sakta hai. TP1/SL app foran detect karke yahi likh deti hai, MZ server baad mein confirm karta hai. $ PnL margin confirm honay par ayega, abhi sirf R hai.</div></div>
+    <div class="note">Slider marte hi trade yahan PENDING ajata hai. MZ confirm kare to MONITORING, TP1 hit = WIN, SL hit = LOSS. Open trade ki price <b>live (1 sec ke andar)</b> hai — Live price: Binance spot · Bybit se mamuli farq ho sakta hai. TP1/SL app foran detect karke yahi likh deti hai, MZ server baad mein confirm karta hai. Nayi trades par slider ke waqt risk $ record hota hai, WIN/LOSS par $ PnL bhi ayega; purani trades ka $ khaali rahega jab tak confirm na ho.</div></div>
     <h2 class="sec">🎚 Meri Trades (${taken.length})</h2>`+
    (taken.length?taken.map(t=>jrCard(t,true)).join("")
      :`<div class="bsec"><div class="note" style="margin:0">Abhi koi taken trade nahi. Locked signal par slider maro, trade foran yahan ajayega.</div></div>`)+
@@ -3049,6 +3119,7 @@ function lockCardHTML(L){
      <div class="mk tp1" style="left:${pct(L.tp1)}%" title="TP1"></div></div>
    <div class="locklab"><span>SL $${fmt(L.sl)}</span><span>Entry $${fmt(L.entry)}</span><span>TP1</span><span>TP2 $${fmt(L.tp2)}</span></div>
    <div class="note">Ye signal lock hai — score gir jaye ya app band karke kholo, TP ya SL hit honay tak yahi rahega.<br><span data-live-src>${live?"⚡ Live price: Binance spot · Bybit se mamuli farq ho sakta hai · "+pkt(live.at)+" PKT":"⚡ Live price connect ho raha hai… Live price: Binance spot · Bybit se mamuli farq ho sakta hai"}</span></div>
+   ${mzRiskHTML(L.entry,L.sl,L.tp1,L.direction,L.coin,mzTaken[L.id])}
    ${mzTakenHTML(L)}</div>`;
 }
 function renderLocked(){
@@ -3617,6 +3688,21 @@ setInterval(()=>{if(!document.hidden&&activeTab==="briefing"){loadNews();loadAud
       lastY=y; ticking=false; }); },{passive:true});
   document.addEventListener("visibilitychange",function(){
     document.body.classList.toggle("mz-hidden",document.hidden); });
+})();
+
+/* v3.6 risk settings wiring */
+(function(){
+  const b=$("riskBalance"),rp=$("riskPct"),lv=$("riskLev"),note=$("riskNote");
+  if(!b||!rp||!lv)return;
+  const cur=mzRiskGet();b.value=cur.balance;rp.value=cur.riskPct;lv.value=cur.lev;
+  function show(){const r=mzRiskGet();
+    if(note)note.innerHTML=`Har trade risk: <b>${mzUsd(r.balance*r.riskPct/100)}</b> (balance $${fmt(r.balance,0)} ka ${r.riskPct}%) · leverage ${r.lev}x. Locked signal card par poora hisaab dikhega.`;}
+  function save(){cacheSet("riskSettings",{balance:+b.value,riskPct:+rp.value,lev:+lv.value});
+    const r=mzRiskGet();b.value=r.balance;rp.value=r.riskPct;lv.value=r.lev;show();
+    try{renderLocked._last=null;renderLocked();}catch(e){}
+    try{renderJournal();}catch(e){}}
+  [b,rp,lv].forEach(el=>el.addEventListener("change",save));
+  show();
 })();
 </script>
 
