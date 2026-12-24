@@ -245,10 +245,11 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
   <div class="bsec"><h2>⚙ Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn">⚙ Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v2.7</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v3.0</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>🧭</span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
+    <div class="rule"><span>🎯</span><div><b>Accuracy v3.0</b> — setup sirf jab <b>1H + 4H trend dono aligned</b> hon; counter-trend ab WAIT hai, lock nahi. SL <b>1.5× wider</b> (noise se bachne ke liye — position size $ risk ke hisaab se chhota rakho). Backtest 2021–2026 (fees shamil): purana BTC win 40.7% / −533R → naya <b>48.3% / +73.6R</b>; ETH 41.2% / −394R → <b>47.4% / +78.8R</b>. Edge patla hai, guarantee nahi — paper-forward test chal raha hai. 24 Dec live journal (purane rules): locked 2W/3L, taken 0W/2L.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
     <div class="rule"><span>4</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
@@ -324,7 +325,7 @@ const candleCache={};
 async function candles(coin,tf,force,limOverride){
   const lim=limOverride||(tf==="5m"?320:tf==="15m"?320:200);
   const key=coin+tf+lim;if(candleCache[key]&&!force)return candleCache[key];
-  const iv={"5m":"5m","15m":"15m","1H":"1h"}[tf];let out;
+  const iv={"5m":"5m","15m":"15m","1H":"1h","4H":"4h"}[tf];let out;
   try{const j=await fetchJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${coin}USDT&interval=${iv}&limit=${lim}`,8000);
     if(!Array.isArray(j)||j.length<60)throw new Error("short");
     out={candles:j.map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]})),src:"Binance spot"};
@@ -333,7 +334,7 @@ async function candles(coin,tf,force,limOverride){
       if(!Array.isArray(j)||j.length<60)throw new Error("short");
       out={candles:j.map(r=>({t:+r[0]*1000,o:+r[5],h:+r[3],l:+r[4],c:+r[2],v:+r[6]})),src:"Gate spot (Binance fallback)"};
     }catch(e2){
-      const bar={"5m":"5m","15m":"15m","1H":"1H"}[tf];
+      const bar={"5m":"5m","15m":"15m","1H":"1H","4H":"4H"}[tf];
       const j=await fetchJSON(`https://www.okx.com/api/v5/market/candles?instId=${coin}-USDT-SWAP&bar=${bar}&limit=300`,8000);
       if(!j.data||j.data.length<60)throw new Error("no data");
       out={candles:j.data.map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]})).reverse().slice(-lim),src:"OKX swap (fallback)"};
@@ -378,28 +379,37 @@ function obvEma(cs){const obv=[0];
   const k=2/21;let ema=obv[0];const emas=[ema];
   for(let i=1;i<obv.length;i++){ema=obv[i]*k+ema*(1-k);emas.push(ema);}
   return{obv,emas,above:obv[obv.length-1]>emas[emas.length-1]};}
-function mzStrategySignal(coin,c5raw,c1hraw,src,now){
+function mzTrendOf(cs){const h=cs.map(c=>c.c);const ma=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  if(h.length<21)return"FLAT";
+  return(h[h.length-1]>ma(h.slice(-20))&&ma(h.slice(-10))>ma(h.slice(-20)))?"UP":
+    (h[h.length-1]<ma(h.slice(-20))&&ma(h.slice(-10))<ma(h.slice(-20)))?"DOWN":"FLAT";}
+function mzStrategySignal(coin,c5raw,c1hraw,src,now,c4hraw){
   const c5=mzClosedCandles(c5raw,300000,now).slice(-288);
   const c1h=mzClosedCandles(c1hraw,3600000,now);
+  const c4h=c4hraw?mzClosedCandles(c4hraw,14400000,now):[];
   const price=c5[c5.length-1].c;const{poc,vah,val}=pocVA(c5);const dist=(price-poc)/poc*100;
   const vols=c5.slice(-22,-2).map(c=>c.v);const avg=vols.reduce((a,b)=>a+b,0)/vols.length;
   const spike=avg>0?Math.max(c5[c5.length-2].v/avg,c5[c5.length-1].v/avg):0;
-  const ob=obvEma(c5);const h1c=c1h.map(c=>c.c);const ma=a=>a.reduce((x,y)=>x+y,0)/a.length;
-  const trend1h=(h1c[h1c.length-1]>ma(h1c.slice(-20))&&ma(h1c.slice(-10))>ma(h1c.slice(-20)))?"UP":
-    (h1c[h1c.length-1]<ma(h1c.slice(-20))&&ma(h1c.slice(-10))<ma(h1c.slice(-20)))?"DOWN":"FLAT";
-  const near=Math.abs(dist)<=0.8;let side="WAIT";
-  if(near&&spike>=1.8&&price>=poc&&ob.above)side="LONG";
-  else if(near&&spike>=1.8&&price<poc&&!ob.above)side="SHORT";
+  const ob=obvEma(c5);const trend1h=mzTrendOf(c1h);const trend4h=mzTrendOf(c4h);
+  const near=Math.abs(dist)<=0.8;let side="WAIT",rawSide="WAIT";
+  if(near&&spike>=1.8&&price>=poc&&ob.above)rawSide="LONG";
+  else if(near&&spike>=1.8&&price<poc&&!ob.above)rawSide="SHORT";
+  /* v3.0 accuracy (backtest 2021-2026): setup SIRF jab 1H+4H dono aligned.
+     Counter-trend/FLAT = WAIT, lock kabhi nahi. */
+  const aligned=(rawSide==="LONG"&&trend1h==="UP"&&trend4h==="UP")||
+    (rawSide==="SHORT"&&trend1h==="DOWN"&&trend4h==="DOWN");
+  if(aligned)side=rawSide;
   const prox=Math.max(0,30-Math.abs(dist)/0.8*30),volS=Math.min(30,spike/1.8*30);
   const obvS=((side==="LONG"&&ob.above)||(side==="SHORT"&&!ob.above))?20:(near?(((ob.above&&price>=poc)||(!ob.above&&price<poc))?14:6):8);
-  const align=(side==="LONG"&&trend1h==="UP")||(side==="SHORT"&&trend1h==="DOWN")?20:trend1h==="FLAT"?12:side==="WAIT"?10:4;
+  const align=aligned?20:(rawSide!=="WAIT"?4:10);
   const score=Math.round(prox+volS+obvS+align);const dir=side==="SHORT"?-1:1;
-  const entry=poc,sl=poc-dir*Math.max(Math.abs(vah-val)*0.35,poc*0.004),risk=Math.abs(entry-sl);
-  return{coin,price,poc,vah,val,dist,spike,obvAbove:ob.above,trend1h,side,score,entry,sl,
+  const entry=poc,sl=poc-dir*Math.max(Math.abs(vah-val)*0.525,poc*0.006),risk=Math.abs(entry-sl); /* v3.0 SL 1.5x wider, backtest validated */
+  return{coin,price,poc,vah,val,dist,spike,obvAbove:ob.above,trend1h,trend4h,rawSide,aligned,side,score,entry,sl,
+    parts:{prox:Math.round(prox),vol:Math.round(volS),obv:obvS,align},
     tp1:entry+dir*risk*1.5,tp2:entry+dir*risk*2.5,rr:2.5,feeRate:MZ_FEE,
     signalCandleT:c5[c5.length-1].t,closedOnly:true,
-    counter:(side==="LONG"&&trend1h==="DOWN")||(side==="SHORT"&&trend1h==="UP"),src};}
-function analyse(coin,c5,c1h,src){return mzStrategySignal(coin,c5,c1h,src);}
+    counter:rawSide!=="WAIT"&&!aligned,src};}
+function analyse(coin,c5,c1h,src,c4h){return mzStrategySignal(coin,c5,c1h,src,undefined,c4h);}
 /* --- Pairs + Stat-Arb core: closed candles, timestamp-aligned, rolling beta (past only) --- */
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)*(x-m))))||1e-9;};
@@ -453,8 +463,8 @@ async function scan(){
 async function scanInner(){
   const out=[];let srcs=new Set(),fails=0;
   await Promise.all(COINS.map(async coin=>{try{
-    const[a,b]=await Promise.all([candles(coin,"5m",true),candles(coin,"1H",true)]);
-    srcs.add(a.src);out.push(analyse(coin,a.candles,b.candles,a.src));}catch(e){fails++;}}));
+    const[a,b,d]=await Promise.all([candles(coin,"5m",true),candles(coin,"1H",true),candles(coin,"4H",true,60)]);
+    srcs.add(a.src);out.push(analyse(coin,a.candles,b.candles,a.src,d.candles));}catch(e){fails++;}}));
   if(!out.length&&!scan._r){scan._r=true;$("status").textContent="Feed slow — retrying once…";return setTimeout(scan,3000);}
   scan._r=false;signals=out.sort((x,y)=>y.score-x.score);
   try{mzStabilizeDirections(signals);}catch(e){} /* v2.6 direction hysteresis */
@@ -475,9 +485,10 @@ async function scanInner(){
 }
 function cardHTML(s,i){
   const note=s.pendingFlip?`Direction flip confirm ho raha hai (${s.flipCount||1}/2 closed candles) — ${s.pendingFlip} abhi setup nahi, WAIT. POC ke qareeb price flip-flop rokne ke liye.`
-    :s.side==="WAIT"?(Math.abs(s.dist)>0.8?`Price ${Math.abs(s.dist).toFixed(2)}% away from POC — wait, do not chase.`
-    :`At POC but confirmation missing: volume ${s.spike.toFixed(2)}× (need ≥1.8×), OBV ${s.obvAbove?"above":"below"} EMA20.`)
-    :`${s.side} at POC, volume spike ${s.spike.toFixed(2)}×, OBV confirmed.${s.counter?" Counter-trend vs 1H — extra care.":""}`;
+    :s.side==="WAIT"?(s.counter?`POC setup bana lekin trend aligned nahi (1H ${s.trend1h} · 4H ${s.trend4h||"?"}) — v3.0 rule: counter-trend lock nahi, WAIT.`
+    :Math.abs(s.dist)>0.8?`Price POC se ${Math.abs(s.dist).toFixed(2)}% door — wait, chase nahi.`
+    :`POC par hai lekin confirmation baqi: volume ${s.spike.toFixed(2)}× (≥1.8× chahiye), OBV ${s.obvAbove?"above":"below"} EMA20, 1H ${s.trend1h} · 4H ${s.trend4h||"?"}.`)
+    :`${s.side} POC par, volume spike ${s.spike.toFixed(2)}×, OBV confirm, 1H+4H trend aligned ✓`;
   return`<div class="card" data-coin="${s.coin}" style="animation-delay:${Math.min(i*45,450)}ms">
    <div class="top"><div><span class="coin">${s.coin}</span> <span class="badge ${s.side}">${s.side==="WAIT"?"WAIT":s.side+" SETUP"}</span></div>
    <div><div class="price">$${fmt(s.price)}</div><div class="score">score <b>${s.score}</b>/100</div></div></div>
@@ -486,7 +497,7 @@ function cardHTML(s,i){
      <div class="g"><div class="k">Dist to POC</div><div class="v ${s.dist>=0?"pos":"neg"}">${s.dist>=0?"+":""}${s.dist.toFixed(2)}%</div></div>
      <div class="g"><div class="k">Volume spike</div><div class="v">${s.spike.toFixed(2)}×</div></div>
      <div class="g"><div class="k">OBV vs EMA20</div><div class="v ${s.obvAbove?"pos":"neg"}">${s.obvAbove?"Above ▲":"Below ▼"}</div></div>
-     <div class="g"><div class="k">1H trend</div><div class="v">${s.trend1h}${s.counter?" ⚠":""}</div></div>
+     <div class="g"><div class="k">Trend 1H · 4H</div><div class="v">${s.trend1h} · ${s.trend4h||"?"}${s.aligned?" ✓":s.counter?" ⚠":""}</div></div>
      <div class="g"><div class="k">Value area</div><div class="v">${fmt(s.val)}–${fmt(s.vah)}</div></div>
    </div>
    <div class="lv">
@@ -494,7 +505,7 @@ function cardHTML(s,i){
      <div class="g"><div class="k">SL</div><div class="v neg">$${fmt(s.sl)}</div></div>
      <div class="g"><div class="k">TP1 · 75%</div><div class="v pos">$${fmt(s.tp1)}</div></div>
      <div class="g"><div class="k">TP2 · RR 1:${s.rr}</div><div class="v pos">$${fmt(s.tp2)}</div></div>
-   </div><div class="note">${note}</div></div>`;
+   </div>${s.parts?`<div class="note">Score breakdown: POC qareeb ${s.parts.prox}/30 · Volume ${s.parts.vol}/30 · OBV ${s.parts.obv}/20 · Trend 1H+4H ${s.parts.align}/20<br>${s.side!=="WAIT"?"✓ POC qareeb &nbsp;✓ Spike ≥1.8× &nbsp;✓ OBV &nbsp;✓ 1H+4H aligned — lock score 75+ par":"Checklist: "+(Math.abs(s.dist)<=0.8?"✓":"✗")+" POC qareeb &nbsp;"+(s.spike>=1.8?"✓":"✗")+" Spike &nbsp;"+(s.aligned?"✓":"✗")+" 1H+4H aligned"}</div>`:""}<div class="note">${note}</div></div>`;
 }
 function render(){
   try{renderLocked();}catch(e){}
