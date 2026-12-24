@@ -1,0 +1,113 @@
+{
+ "updatedPKT": "2026-12-24 12:00",
+ "items": [
+  {
+   "title": "Asia today: Nikkei **+0.6% ~60,571**, Hang Seng **+0.46% 22,697** (half-day close), KOSPI +0.5–0.9%, Taiwan ~+1.4–2% — tech rebound.",
+   "source": "BEA/DOL 23 Dec + Reuters/Bloomberg/AP via web check",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "US-China trade truce **6 months extend to 10 Jul 2027** (Bessent, 23 Dec) — January tariff cliff hata, yuan +0.3%.",
+   "source": "BEA/DOL 23 Dec + Reuters/Bloomberg/AP via web check",
+   "datePKT": "23 Dec 2026",
+   "ageLabel": "Purani · 23 Dec"
+  },
+  {
+   "title": "23 Dec data (older, kal): Core PCE **+0.2% m/m, 3.4% y/y** 3-yr high; headline 3.8% y/y; GDP Q3 **4.3%**; claims **181k** 57-yr low.",
+   "source": "BEA/DOL 23 Dec + Reuters/Bloomberg/AP via web check",
+   "datePKT": "23 Dec 2026",
+   "ageLabel": "Purani · 23 Dec"
+  },
+  {
+   "title": "US10Y **~5.01–5.02%**, DXY **~106.2–106.35**, USD/JPY ~161.7–161.9, EUR/USD ~1.068 — tight, rally ka ceiling wahi.",
+   "source": "BEA/DOL 23 Dec + Reuters/Bloomberg/AP via web check",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "Fed 4.00–4.25%; Jan +25bp hike **~85%** priced (CME FedWatch reports) — hawkish backdrop change nahi hua.",
+   "source": "BEA/DOL 23 Dec + Reuters/Bloomberg/AP via web check",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "Aaj Christmas Eve: Europe zyada tar band/short (London 17:30 PKT close, Frankfurt band); US open **19:30 PKT**, early close **23:00 PKT**.",
+   "source": "BEA/DOL 23 Dec + Reuters/Bloomberg/AP via web check",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "Aaj koi verified major US data/Fed speaker nahi — liquidity hi driver hai; 25 Dec US/Europe/PSX band.",
+   "source": "BEA/DOL 23 Dec + Reuters/Bloomberg/AP via web check",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "BTC | $47,627 | OI **115,580 BTC (~$5.50B)**, 24h -0.22% | funding **+0.0083%** | liq BUY-side ~$11.4M vs SELL-side ~$8.1M (24h).",
+   "source": "OpenMarket connector USED (BTC/ETH OI, funding, liquidations) + Binance klines EMA/POC + SoSoValue ETF",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "ETH | $1,541 | OI **2.765M ETH (~$4.26B)**, 24h +1.67% | funding **+0.0100%** | liq BUY-side ~$6.7M vs SELL-side ~$6.4M.",
+   "source": "OpenMarket connector USED (BTC/ETH OI, funding, liquidations) + Binance klines EMA/POC + SoSoValue ETF",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "Plain read: BTC price up, OI down, funding cooling — short-cover/spot repair, fresh leverage chase nahi. Healthy.",
+   "source": "OpenMarket connector USED (BTC/ETH OI, funding, liquidations) + Binance klines EMA/POC + SoSoValue ETF",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "ETH ulta: OI up + funding max — longs crowded, $1,552 break bina squeeze-down risk.",
+   "source": "OpenMarket connector USED (BTC/ETH OI, funding, liquidations) + Binance klines EMA/POC + SoSoValue ETF",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "Trend: BTC 4H above EMA20 $46,606/EMA50 $46,348, RSI 65.9; daily below EMA20 **$48,387**, RSI 52.6 — repair, reversal confirm nahi.",
+   "source": "OpenMarket connector USED (BTC/ETH OI, funding, liquidations) + Binance klines EMA/POC + SoSoValue ETF",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "ETH daily above EMA20 $1,518, RSI 59.1 — structure best. SOL daily below EMA20 $60.25, RSI 54.7.",
+   "source": "OpenMarket connector USED (BTC/ETH OI, funding, liquidations) + Binance klines EMA/POC + SoSoValue ETF",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "POC: BTC 1H/100-candle POC bin **$45,200**, next $46,500/$47,100 — pullback zones wahi, mid-range chase nahi.",
+   "source": "OpenMarket connector USED (BTC/ETH OI, funding, liquidations) + Binance klines EMA/POC + SoSoValue ETF",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "ETF 23 Dec session: BTC ETFs **+$19.8M** — IBIT **+$58.7M**, BTC mini +$5.2M, FBTC +$5.1M, BITB +$3.3M; GBTC **-$39.2M**, TBIT -$8.6M, BTCO -$4.7M (SoSoValue).",
+   "source": "OpenMarket connector USED (BTC/ETH OI, funding, liquidations) + Binance klines EMA/POC + SoSoValue ETF",
+   "datePKT": "23 Dec 2026",
+   "ageLabel": "Purani · 23 Dec"
+  },
+  {
+   "title": "ETH ETFs 23 Dec: **-$13.7M**, sirf ETHA outflow. Buyer identity beyond ETF tickers: not publicly verified — guess nahi.",
+   "source": "OpenMarket connector USED (BTC/ETH OI, funding, liquidations) + Binance klines EMA/POC + SoSoValue ETF",
+   "datePKT": "23 Dec 2026",
+   "ageLabel": "Purani · 23 Dec"
+  },
+  {
+   "title": "@xwinfinance 24 Dec 02:11 PKT (today): capital index **26/100**, kal 27 — moderately bearish, impact low-medium.",
+   "source": "Monid free X search",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  },
+  {
+   "title": "@xrpmickle 24 Dec 02:20 PKT (today), 3.1k views: stocks hot PCE look-past, crypto gave back — divergence, impact low.",
+   "source": "Monid free X search",
+   "datePKT": "24 Dec 2026 ~12:00",
+   "ageLabel": "Aaj · 24 Dec"
+  }
+ ]
+}

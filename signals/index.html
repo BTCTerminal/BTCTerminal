@@ -89,6 +89,14 @@ table.bt th:first-child,table.bt td:first-child{text-align:left}
 table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
 .btasset{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .spin{animation:rot .8s linear infinite;display:inline-block}@keyframes rot{to{transform:rotate(360deg)}}
+
+.aud{display:flex;align-items:center;gap:12px}
+.aud button{width:52px;height:52px;border-radius:50%;border:0;background:var(--org);color:#111;font-size:20px;font-weight:900;cursor:pointer;flex:none}
+.aud input[type=range]{flex:1;accent-color:var(--org)}
+.newsitem{padding:9px 0;border-bottom:1px solid var(--line)}
+.newsitem:last-child{border-bottom:0}
+.age{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px;background:#26282f;color:var(--mut)}
+.age.today{background:rgba(247,147,26,.18);color:var(--org)}
 </style>
 </head>
 <body>
@@ -120,6 +128,8 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
 <section class="page" id="page-briefing">
   <div class="refreshrow"><button class="chipbtn" id="briefRefresh">↻ Refresh briefing</button>
   <span class="status" id="briefStatus" style="margin:0">Daily edition loads fresh…</span></div>
+  <div id="audioBox"></div>
+  <div id="newsBox"></div>
   <div id="briefBody"><div class="skel"></div><div class="skel"></div></div>
   <footer>Briefing updates daily 12:00 PKT (Mon–Fri) from MZ Terminal. Research only, not financial advice.</footer>
 </section>
@@ -157,7 +167,7 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
 </section>
 
 <section class="page" id="page-more">
-  <div class="bsec"><h2>₿ MZ Terminal v1.7</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v1.8</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
@@ -196,7 +206,7 @@ table.bt th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spac
 "use strict";
 const COINS=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","NEAR","SUI","LTC","BCH","DOT","UNI","ATOM","FIL","ARB","OP","INJ","TAO"];
 let filter="ALL",signals=[],detailCoin=null,detailTF="5m",briefLoaded=false,stratLoaded=false,btLoaded=false,ofLoaded=false,insLoaded=false,btAsset="BTCUSDT",activeTab="signals";
-const lastAt={signals:0,briefing:0,strategies:0,price:0,orderflow:0,insider:0};let briefEdition="";const busy={};
+const lastAt={signals:0,briefing:0,strategies:0,price:0,orderflow:0,insider:0,audio:0,news:0};let briefEdition="";const busy={};
 const cacheGet=k=>{try{const v=localStorage.getItem("mz14_"+k);return v?JSON.parse(v):null;}catch(e){return null;}};
 const cacheSet=(k,v)=>{try{localStorage.setItem("mz14_"+k,JSON.stringify(v));}catch(e){}};
 function autoNote(msg){const el=$("autoStatus");if(el)el.textContent=msg;}
@@ -446,8 +456,64 @@ async function loadDetail(){
 $("backBtn").onclick=()=>{closeDetail();try{history.back();}catch(e){}};
 $("tfBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;detailTF=b.dataset.tf;
   document.querySelectorAll("#tfBtns button").forEach(x=>x.classList.toggle("on",x===b));loadDetail();});
+
+/* ===== AUDIO BRIEFING + NEWS (v1.8, sab kuch app mein) ===== */
+let audEl=null,audMeta=null;
+const mmss=t=>{if(!isFinite(t))return"0:00";t=Math.max(0,Math.floor(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");};
+async function loadAudio(){
+  if(busy.audio)return;busy.audio=true;
+  try{
+    const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/audio.json?t="+Date.now(),12000);
+    if(audMeta&&audMeta.dateLabel===d.dateLabel&&audEl)return;
+    audMeta=d;
+    $("audioBox").innerHTML=`<div class="bsec"><h2>🎧 Audio Briefing — roz 12:00 PKT</h2>
+      <div class="src">${esc(d.title||"")} · ${esc(d.dateLabel||"")} PKT</div>
+      <div class="aud"><button id="audBtn" aria-label="Play">▶</button>
+      <input type="range" id="audSeek" min="0" max="1000" value="0">
+      <span class="status" id="audTime" style="margin:0">0:00 / ${mmss(d.durationSec)}</span></div>
+      <div class="note" id="audNote">App ke andar hi suno — bahar jaane ki zaroorat nahi.</div></div>`;
+    let src=d.url;
+    if(d.format==="b64"){
+      $("audNote").textContent="Audio load ho raha hai…";
+      const r=await fetch(d.url+"?t="+Date.now());if(!r.ok)throw new Error(r.status);
+      const b64=(await r.text()).replace(/\s/g,"");
+      const bin=atob(b64),bytes=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      src=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+      $("audNote").textContent="App ke andar hi suno — bahar jaane ki zaroorat nahi.";
+    }
+    audEl=new Audio(src);audEl.preload="metadata";
+    const btn=$("audBtn"),seek=$("audSeek"),tm=$("audTime");
+    btn.onclick=()=>{if(audEl.paused)audEl.play();else audEl.pause();};
+    audEl.onplay=()=>btn.textContent="❚❚";audEl.onpause=()=>btn.textContent="▶";
+    audEl.ontimeupdate=()=>{if(audEl.duration){seek.value=Math.floor(audEl.currentTime/audEl.duration*1000);
+      tm.textContent=mmss(audEl.currentTime)+" / "+mmss(audEl.duration);}};
+    audEl.onloadedmetadata=()=>{tm.textContent="0:00 / "+mmss(audEl.duration);};
+    seek.oninput=()=>{if(audEl.duration)audEl.currentTime=seek.value/1000*audEl.duration;};
+    lastAt.audio=Date.now();
+  }catch(e){
+    if(!audEl)$("audioBox").innerHTML=`<div class="bsec"><h2>🎧 Audio Briefing</h2><div class="note">Audio abhi load nahi hua (${pkt(Date.now())} PKT) — roz 12:00 PKT nayi edition app mein aati hai, auto-refresh dobara try karega.</div></div>`;
+  }finally{busy.audio=false;}
+}
+async function loadNews(){
+  if(busy.news)return;busy.news=true;
+  try{
+    const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/news.json?t="+Date.now(),12000);
+    const items=Array.isArray(d.items)?d.items:[];
+    $("newsBox").innerHTML=`<div class="bsec"><h2>📰 Taza News — updated rakhi hui</h2>
+      <div class="src">Updated ${esc(d.updatedPKT||"")} PKT · 12:00 briefing + 9:00 PM report se fresh hoti hai</div>
+      ${items.length?items.map(n=>`<div class="newsitem"><span class="age ${/aaj|today/i.test(n.ageLabel||"")?"today":""}">${esc(n.ageLabel||"")}</span>
+        <div style="margin-top:5px">${bold(n.title||"")}</div>
+        <div class="src" style="margin:3px 0 0">${esc(n.source||"")} · ${esc(n.datePKT||"")} PKT${n.url?` · <a href="${esc(n.url)}" target="_blank" rel="noopener">source</a>`:""}</div></div>`).join("")
+      :`<div class="note">Abhi koi news item nahi — 12:00 / 21:00 update par ayegi. Fake news nahi.</div>`}</div>`;
+    lastAt.news=Date.now();
+  }catch(e){
+    if(!lastAt.news)$("newsBox").innerHTML=`<div class="bsec"><h2>📰 Taza News</h2><div class="note">News load nahi hui (${pkt(Date.now())} PKT) — auto-refresh dobara try karega.</div></div>`;
+  }finally{busy.news=false;}
+}
 /* ---------- BRIEFING ---------- */
 async function loadBriefing(){
+  loadAudio();loadNews();
   if(busy.briefing)return;busy.briefing=true;
   try{await loadBriefingInner();}finally{busy.briefing=false;}}
 async function loadBriefingInner(){
@@ -776,6 +842,7 @@ setInterval(()=>{if(!document.hidden&&activeTab==="signals")scan().catch(()=>{})
 setInterval(()=>{if(!document.hidden&&activeTab==="strategies"&&stratLoaded)loadStrategies();},120000);
 setInterval(()=>{if(!document.hidden&&activeTab==="orderflow"&&ofLoaded)loadOrderFlow();},30000);
 setInterval(()=>{if(!document.hidden&&briefLoaded)loadBriefing();},30*60000);
+setInterval(()=>{if(!document.hidden&&activeTab==="briefing"){loadNews();loadAudio();}},15*60000);
 /* instant paint from last-good cache, then fresh data in background */
 (function boot(){
   const b=cacheGet("btc");if(b)$("btcPrice").textContent="$"+fmt(b.v,0);
