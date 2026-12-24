@@ -215,9 +215,13 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
     <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote">🌙 <b>Background scan (APK v2.3):</b> app band ho, phone lock ho — halka scan har <b>3 minute</b> chalta rahega aur signal par MZ voice alert bolegi. Upar notification mein "MZ Terminal scan chal raha hai" dikhega, yehi saboot hai ke service zinda hai. Battery sach: bilkul zero nahi, lekin bohat halki — sirf chand second network har scan mein, GPS bilkul nahi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote">🌙 <b>Background scan (APK v2.4):</b> app band ho, phone lock ho — halka scan har <b>3 minute</b> chalta rahega aur signal par MZ voice alert bolegi. Upar notification mein "MZ Terminal scan chal raha hai" dikhega, yehi saboot hai ke service zinda hai. Battery sach: bilkul zero nahi, lekin bohat halki — sirf chand second network har scan mein, GPS bilkul nahi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v2.3</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>📱 App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi. Settings phone par save rehti hain.</div>
+    <div id="sectionSwitches"></div>
+    <div class="note">Ye switches sirf display control karte hain. Server par ek hi merged 12:00 run hai — briefing, audio, news aur insider sab usi mein app mein ate hain. Chat automation band hai.</div>
+  </div>
+  <div class="bsec"><h2>₿ MZ Terminal v2.4</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
@@ -1256,6 +1260,37 @@ document.addEventListener("click",e=>{
     setTimeout(renderAlertSettings,800);}
 });
 renderAlertSettings();
+
+/* ===== APP SECTION SWITCHES (v2.4) =====
+   Insider/News/Briefing/Audio on-off, default ON, persisted.
+   Display only: server par ek hi merged 12:00 run hai. */
+const MZ_SECTION_DEF={showInsider:true,showNews:true,showBriefing:true,showAudio:true};
+let MZ_SECTIONS=Object.assign({},MZ_SECTION_DEF,(()=>{try{return JSON.parse(localStorage.getItem("mzSectionSwitches")||"{}");}catch(e){return{};}})());
+function mzSaveSections(){try{localStorage.setItem("mzSectionSwitches",JSON.stringify(MZ_SECTIONS));}catch(e){}}
+function mzSectionRow(key,label,sub){
+  return `<div class="setrow"><div><div class="lab">${label}</div><div class="sub2">${sub}</div></div>
+  <button class="tgl ${MZ_SECTIONS[key]?"on":""}" data-sec="${key}" aria-label="${label}"><i></i></button></div>`;}
+function mzApplySections(){
+  const ab=$("audioBox"),nb=$("newsBox"),bb=$("briefBody");
+  if(ab)ab.style.display=MZ_SECTIONS.showAudio?"":"none";
+  if(nb)nb.style.display=MZ_SECTIONS.showNews?"":"none";
+  if(bb)bb.style.display=MZ_SECTIONS.showBriefing?"":"none";
+  if(!MZ_SECTIONS.showAudio){try{const a=document.querySelector("#audioBox audio");if(a)a.pause();}catch(e){}}
+  document.querySelectorAll('#tabbar button[data-tab="insider"]').forEach(b=>{b.style.display=MZ_SECTIONS.showInsider?"":"none";});
+  if(!MZ_SECTIONS.showInsider&&activeTab==="insider")goTab("signals");
+}
+function renderSectionSwitches(){
+  const el=$("sectionSwitches");if(!el)return;
+  el.innerHTML=
+    mzSectionRow("showInsider","👁 Insider","Insider tab dikhao — SEC Form 4 buys, 12 baje update")+
+    mzSectionRow("showNews","📰 Taza News","Briefing tab mein news section dikhao")+
+    mzSectionRow("showBriefing","▤ Briefing","Briefing tab mein briefing text dikhao")+
+    mzSectionRow("showAudio","🎧 Audio Briefing","Briefing tab mein audio player dikhao");
+  el.querySelectorAll(".tgl").forEach(b=>b.onclick=()=>{
+    MZ_SECTIONS[b.dataset.sec]=!MZ_SECTIONS[b.dataset.sec];
+    mzSaveSections();renderSectionSwitches();mzApplySections();});
+}
+renderSectionSwitches();mzApplySections();
 
 /* ---------- AUTO-REFRESH + CACHE (v1.4) ---------- */
 function refreshTab(tab,force){
