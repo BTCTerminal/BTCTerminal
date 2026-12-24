@@ -223,6 +223,13 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
 </section>
 
 
+<section class="page" id="page-journal">
+  <div class="status" id="jrStatus">Journal load ho raha hai…</div>
+  <div class="refreshrow"><button class="chipbtn" id="jrRefresh">↻ Refresh journal</button></div>
+  <div id="jrBody"><div class="skel"></div><div class="skel"></div></div>
+  <footer>Journal = asal record boss, Google Sheet ki tension khatam. Slider marte hi trade yahan ajata hai, MZ TP1/SL monitor karke WIN/LOSS yahi likhta hai. TP2 sirf display hai, monitor sirf TP1 hota hai. Paper trading.</footer>
+</section>
+
 <section class="page" id="page-settings">
   <div class="bsec"><h2>⚙ Settings</h2><div class="src">Sab on/off yahan hai boss — voice, alerts, sections. Settings phone par save rehti hain.</div>
     <button id="classModeBtn">🤫 Class Mode / Sab khamosh — OFF<small>Ek tap: voice + vibration + sound band, notification khamosh. Class mein alert nahi bajega 😂</small></button>
@@ -245,11 +252,12 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
   <div class="bsec"><h2>⚙ Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn">⚙ Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v3.0</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v3.1</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>🔒</span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>🧭</span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
     <div class="rule"><span>🎯</span><div><b>Accuracy v3.0</b> — setup sirf jab <b>1H + 4H trend dono aligned</b> hon; counter-trend ab WAIT hai, lock nahi. SL <b>1.5× wider</b> (noise se bachne ke liye — position size $ risk ke hisaab se chhota rakho). Backtest 2021–2026 (fees shamil): purana BTC win 40.7% / −533R → naya <b>48.3% / +73.6R</b>; ETH 41.2% / −394R → <b>47.4% / +78.8R</b>. Edge patla hai, guarantee nahi — paper-forward test chal raha hai. 24 Dec live journal (purane rules): locked 2W/3L, taken 0W/2L.</div></div>
+    <div class="rule"><span>📓</span><div><b>Journal (v3.1)</b> — More ⋯ mein sab se upar. Slider marte hi trade Journal mein <b>PENDING</b> ajata hai, MZ confirm kare to <b>MONITORING</b>, TP1 hit = <b>WIN</b>, SL hit = <b>LOSS</b> — sab yahi, Google Sheet kholne ki zaroorat nahi. Summary: W/L, total R, win rate, balance base $237.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
     <div class="rule"><span>4</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
@@ -275,6 +283,7 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
 </div></div>
 
 <div id="morePop">
+  <button data-tab="journal"><span class="ic">📓</span>Journal</button>
   <button data-tab="settings"><span class="ic">⚙</span>Settings</button>
   <button data-tab="strategies"><span class="ic">⚖</span>Strategies</button>
   <button data-tab="backtest"><span class="ic">↺</span>Backtest</button>
@@ -292,7 +301,7 @@ input[type=range].setrange{width:150px;accent-color:var(--org)}
 "use strict";
 const COINS=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","NEAR","SUI","LTC","BCH","DOT","UNI","ATOM","FIL","ARB","OP","INJ","TAO"];
 let filter="ALL",signals=[],detailCoin=null,detailTF="5m",briefLoaded=false,stratLoaded=false,btLoaded=false,ofLoaded=false,insLoaded=false,btAsset="BTCUSDT",activeTab="signals";
-const lastAt={signals:0,briefing:0,strategies:0,price:0,orderflow:0,insider:0,audio:0,news:0,cr7:0};let briefEdition="";const busy={};
+const lastAt={signals:0,briefing:0,strategies:0,price:0,orderflow:0,insider:0,audio:0,news:0,cr7:0,journal:0};let briefEdition="";const busy={};
 const cacheGet=k=>{try{const v=localStorage.getItem("mz14_"+k);return v?JSON.parse(v):null;}catch(e){return null;}};
 const cacheSet=(k,v)=>{try{localStorage.setItem("mz14_"+k,JSON.stringify(v));}catch(e){}};
 function autoNote(msg){const el=$("autoStatus");if(el)el.textContent=msg;}
@@ -304,7 +313,7 @@ const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 setInterval(()=>{$("clock").textContent=pkt(Date.now());},1000);$("clock").textContent=pkt(Date.now());
 setTimeout(()=>$("splash").classList.add("gone"),950);
 $("splash").addEventListener("click",()=>$("splash").classList.add("gone"));
-const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book heatmap · walls · delta · free data",insider:"SEC Form 4 buys · code P sirf",cr7:"Cristiano Ronaldo · next match + birthday",more:"MZ Terminal · ek app, sab kuch",settings:"⚙ Settings · sab on/off yahan"};
+const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book heatmap · walls · delta · free data",insider:"SEC Form 4 buys · code P sirf",cr7:"Cristiano Ronaldo · next match + birthday",journal:"📓 Journal · meri trades + locked signals",more:"MZ Terminal · ek app, sab kuch",settings:"⚙ Settings · sab on/off yahan"};
 function goTab(tab){
   document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab));
   const inPop=[...document.querySelectorAll("#morePop button")].some(x=>x.dataset.tab===tab);
@@ -1148,7 +1157,7 @@ async function mzCheckTakenAck(){
   try{const r=await fetch("https://btcterminal.github.io/BTCTerminal/signals/taken-ack.json?t="+Date.now(),{cache:"no-store"});
     if(!r.ok)return;const d=await r.json();const ids=Array.isArray(d)?d:(d.acked||[]);
     let changed=false;ids.forEach(id=>{if(!mzTakenAcked[id]){mzTakenAcked[id]=Date.now();changed=true;}});
-    if(changed){mzTakenQueue=mzTakenQueue.filter(x=>!mzTakenAcked[x.id]);mzSaveTakenQueue();mzRepostTaken();try{renderLocked();}catch(e){}}
+    if(changed){mzTakenQueue=mzTakenQueue.filter(x=>!mzTakenAcked[x.id]);mzSaveTakenQueue();mzRepostTaken();try{renderLocked();}catch(e){}try{renderJournal();}catch(e){}}
   }catch(e){}}
 function mzMigrateTaken(){
   /* purane taken (LTC jaisay gum-shuda) locked/history se payload bana kar dobara queue */
@@ -1161,21 +1170,113 @@ function mzTakenHTML(L){
   const t=mzTaken[L.id];
   if(t){const acked=!!mzTakenAcked[L.id];
     return `<div class="takenbadge">${acked?"✅ TRADE LIYA GAYA — Muse ne confirm kar diya, monitor kar raha hai":"⏳ TRADE LIYA GAYA — Muse confirm pending hai"}<br>
-    <span style="font-weight:600;color:var(--mut)">Sirf TP1 target $${fmt(L.tp1)} · SL $${fmt(L.sl)} · liya ${pktDate(t.takenAt)} PKT · ${acked?"win/loss Sheet journal mein auto record hoga.":"payload phone par save hai, notification sirf ek dafa ayi hai, Muse khud check karke confirm karega."}</span></div>`;}
+    <span style="font-weight:600;color:var(--mut)">Sirf TP1 target $${fmt(L.tp1)} · SL $${fmt(L.sl)} · liya ${pktDate(t.takenAt)} PKT · ${acked?"win/loss Journal tab mein auto record hoga.":"payload phone par save hai, notification sirf ek dafa ayi hai, Muse khud check karke confirm karega."}</span></div>`;}
   return `<div class="slidetrade" data-slide="${esc(L.id)}"><div class="stfill"></div>
     <div class="stlab">SLIDE TO TRADE — maine ye trade liya ➜</div><div class="stthumb">➜➜</div></div>
-    <div class="note">Slide karne ka matlab: ye trade aap ne liya, Muse TP1/SL monitor karke journal + balance update karega. Slide na karein to ye sirf locked signal rahega, aapka trade nahi gina jayega.</div>`;
+    <div class="note">Slide karne ka matlab: ye trade aap ne liya, foran Journal tab mein ajayega, Muse TP1/SL monitor karke WIN/LOSS wahi likhega. Slide na karein to ye sirf locked signal rahega, aapka trade nahi gina jayega.</div>`;
 }
 function mzConfirmTaken(L){
   if(mzTaken[L.id])return;
   const takenAt=Date.now();
   mzTaken[L.id]={takenAt,coin:L.coin,direction:L.direction};
-  const payload={type:"TAKEN",id:L.id,coin:L.coin,direction:L.direction,entry:L.entry,sl:L.sl,tp1:L.tp1,score:L.score,lockedAt:L.lockedAt,takenAt};
+  const payload={type:"TAKEN",id:L.id,coin:L.coin,direction:L.direction,entry:L.entry,sl:L.sl,tp1:L.tp1,tp2:L.tp2,score:L.score,lockedAt:L.lockedAt,takenAt};
   mzQueueTaken(payload); /* persist + ek dafa notification */
+  /* v3.1: slider marte hi trade Journal mein PENDING ajata hai (local save) */
+  if(!mzJournalLocal.find(x=>x.id===L.id))
+    mzJournalLocal.unshift(Object.assign({},payload,{status:"PENDING"}));
+  mzSaveJournalLocal();try{renderJournal();}catch(e){}
   mzCheckTakenAck();
   try{if(MZ_ALERT.vibrate&&window.MZNative&&MZNative.vibrate)MZNative.vibrate();}catch(e){}
   renderLocked();
 }
+
+/* ===== JOURNAL TAB (v3.1) — app hi asal record, Sheet tension khatam =====
+   Server journal.json (MZ handle karta hai: register/monitor/WIN-LOSS)
+   + local slider trades jo abhi server par nahi gaye (PENDING).
+   Ack mil jaye to MONITORING. Offline par last-good cache, label ke saath. */
+let mzJournalLocal=cacheGet("journalLocal");if(!Array.isArray(mzJournalLocal))mzJournalLocal=[];
+let mzJournalData=(cacheGet("journalCache")||{}).data||null;
+let mzJournalStale=false;
+function mzSaveJournalLocal(){cacheSet("journalLocal",mzJournalLocal.slice(0,100));}
+async function loadJournal(){
+  renderJournal(); /* pehle cache/local foran dikhao */
+  try{
+    const r=await fetch("https://btcterminal.github.io/BTCTerminal/signals/journal.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw new Error(r.status);
+    mzJournalData=await r.json();mzJournalStale=false;lastAt.journal=Date.now();
+    cacheSet("journalCache",{at:Date.now(),data:mzJournalData});
+    /* server par agaye local trades saaf karo (duplicate nahi) */
+    const ids=new Set((mzJournalData.taken||[]).map(t=>t.id));
+    mzJournalLocal=mzJournalLocal.filter(x=>!ids.has(x.id));mzSaveJournalLocal();
+  }catch(e){mzJournalStale=true;}
+  renderJournal();
+}
+function jrStatusBadge(st){
+  const cls=st==="WIN"?"LONG":st==="LOSS"?"SHORT":"WAIT";
+  const lab={WIN:"🏆 WIN",LOSS:"🛑 LOSS",MONITORING:"👀 MONITORING — MZ dekh raha hai",
+    PENDING:"⏳ PENDING — MZ confirm kar raha hai",ACTIVE:"🔒 ACTIVE",
+    INVALIDATED:"✕ INVALIDATED"}[st]||st;
+  return `<span class="badge ${cls}">${lab}</span>`;}
+function jrCard(t,isTaken){
+  const closed=t.status==="WIN"||t.status==="LOSS";
+  const r=t.resultR;
+  return `<div class="card histcard">
+   <div class="top"><div><span class="coin" style="font-size:17px">${esc(t.coin)}</span>
+   <span class="badge ${t.direction}">${t.direction}</span> ${jrStatusBadge(t.status)}</div>
+   <div>${closed&&r!=null?`<div class="price ${r>=0?"pos":"neg"}">${r>=0?"+":""}${r}R</div>`:""}
+   <div class="score">${t.score!=null?"score <b>"+t.score+"</b>/100":""}</div></div></div>
+   <div class="grid">
+     <div class="g"><div class="k">Entry</div><div class="v">$${fmt(t.entry)}</div></div>
+     <div class="g"><div class="k">SL</div><div class="v neg">$${fmt(t.sl)}</div></div>
+     <div class="g"><div class="k">TP1 ${isTaken?"(target)":""}</div><div class="v pos">$${fmt(t.tp1)}</div></div>
+     <div class="g"><div class="k">TP2 (display)</div><div class="v pos">$${fmt(t.tp2)}</div></div>
+   </div>
+   <div class="note">Locked ${t.lockedAt?pktDate(t.lockedAt)+" PKT":"—"}${isTaken&&t.takenAt?" · liya "+pktDate(t.takenAt)+" PKT":""}${closed&&t.closedAt?" · close $"+fmt(t.closePrice)+" · "+pktDate(t.closedAt)+" PKT":""}${t.status==="MONITORING"&&t.lastPrice?" · abhi price $"+fmt(t.lastPrice):""}${t.note?"<br>"+esc(t.note):""}</div>
+  </div>`;}
+function renderJournal(){
+  const body=$("jrBody"),status=$("jrStatus");if(!body)return;
+  const d=mzJournalData||{taken:[],locked:[],summary:{},balanceBase:237,updatedAt:null};
+  const serverIds=new Set((d.taken||[]).map(t=>t.id));
+  const localOnly=mzJournalLocal.filter(x=>!serverIds.has(x.id))
+    .map(x=>Object.assign({},x,{status:mzTakenAcked[x.id]?"MONITORING":"PENDING"}));
+  const taken=[...localOnly,...(d.taken||[])];
+  let locked=d.locked||[];
+  if(!locked.length&&(mzLocked.length||mzLockHist.length))
+    locked=[...mzLocked.map(L=>Object.assign({},L,{status:"ACTIVE"})),
+      ...mzLockHist.map(L=>Object.assign({},L,{status:L.status==="TP1 HIT"||L.status==="TP2 HIT"?"WIN":L.status==="SL HIT"?"LOSS":L.status}))];
+  const tw=taken.filter(t=>t.status==="WIN").length,
+        tl=taken.filter(t=>t.status==="LOSS").length,
+        topen=taken.filter(t=>t.status==="MONITORING"||t.status==="PENDING").length,
+        tr=taken.filter(t=>t.status==="WIN"||t.status==="LOSS")
+                .reduce((a,t)=>a+(t.resultR||0),0);
+  const lw=locked.filter(l=>l.status==="WIN").length,
+        ll=locked.filter(l=>l.status==="LOSS").length,
+        lact=locked.filter(l=>l.status==="ACTIVE").length,
+        lr=locked.filter(l=>l.status==="WIN"||l.status==="LOSS")
+                 .reduce((a,l)=>a+(l.resultR||0),0);
+  const wr=(tw+tl)?Math.round(tw/(tw+tl)*100)+"%":"—";
+  status.innerHTML=mzJournalStale
+    ?"⚠️ Server se fresh journal nahi aya — <b>purana data</b> dikha raha hoon"+(d.updatedAt?" ("+esc(String(d.updatedAt).replace("T"," ").slice(0,16))+" PKT ka)":"")+". Internet ate hi refresh ho jayega."
+    :"📓 Journal fresh hai"+(d.updatedAt?" · MZ update "+esc(String(d.updatedAt).replace("T"," ").slice(0,16))+" PKT":"")+" · paper trading";
+  body.innerHTML=
+   `<div class="bsec"><h2>📓 Meri Trades — Summary</h2>
+    <div class="grid">
+      <div class="g"><div class="k">Win / Loss</div><div class="v">${tw}W / ${tl}L</div></div>
+      <div class="g"><div class="k">Win rate</div><div class="v">${wr}</div></div>
+      <div class="g"><div class="k">Total result</div><div class="v ${tr>=0?"pos":"neg"}">${tr>=0?"+":""}${tr.toFixed(2)}R</div></div>
+      <div class="g"><div class="k">Open trades</div><div class="v">${topen}</div></div>
+      <div class="g"><div class="k">Balance base</div><div class="v">$${d.balanceBase||237}</div></div>
+      <div class="g"><div class="k">Locked signals</div><div class="v">${lw}W / ${ll}L · ${lr>=0?"+":""}${lr.toFixed(2)}R${lact?" · "+lact+" active":""}</div></div>
+    </div>
+    <div class="note">Slider marte hi trade yahan PENDING ajata hai. MZ confirm kare to MONITORING, TP1 hit = WIN, SL hit = LOSS. $ PnL margin confirm honay par ayega, abhi sirf R hai.</div></div>
+    <h2 class="sec">🎚 Meri Trades (${taken.length})</h2>`+
+   (taken.length?taken.map(t=>jrCard(t,true)).join("")
+     :`<div class="bsec"><div class="note" style="margin:0">Abhi koi taken trade nahi. Locked signal par slider maro, trade foran yahan ajayega.</div></div>`)+
+   `<h2 class="sec">🔒 Locked Signals (${locked.length})</h2>`+
+   (locked.length?locked.map(l=>jrCard(l,false)).join("")
+     :`<div class="bsec"><div class="note" style="margin:0">Abhi koi locked signal record nahi.</div></div>`);
+}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="jrRefresh")loadJournal();});
 function mzWireSliders(box){
   box.querySelectorAll(".slidetrade").forEach(el=>{
     const thumb=el.querySelector(".stthumb"),fill=el.querySelector(".stfill");
@@ -1491,10 +1592,11 @@ function refreshTab(tab,force){
   if(tab==="orderflow"&&(!ofLoaded||stale("orderflow")))loadOrderFlow();
   if(tab==="insider"&&(!insLoaded||stale("insider")))loadInsider();
   if(tab==="cr7"&&(!cr7Loaded||stale("cr7")))loadCR7();
+  if(tab==="journal")loadJournal();
 }
 function onForeground(){
   if(document.hidden)return;
-  try{mzPullNative();mzMigrateTaken();mzRepostTaken();mzCheckTakenAck();}catch(e){}
+  try{mzPullNative();mzMigrateTaken();mzRepostTaken();mzCheckTakenAck();if(activeTab==="journal")loadJournal();}catch(e){}
   autoNote("↻ Auto-refresh — data fresh ho raha hai "+pkt(Date.now())+" PKT");
   btcPriceFast();loadFunding();
   refreshTab(activeTab,false);
