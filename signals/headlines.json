@@ -1,6 +1,6 @@
 {
- "updatedPKT": "2026-12-26 03:26",
- "updatedAt": 1798237571933,
+ "updatedPKT": "2026-12-26 03:34",
+ "updatedAt": 1798238051892,
  "source": "RSS: Al Jazeera, BBC Business, BBC World, Bloomberg Markets, CNBC, Cointelegraph, Dawn, Decrypt, Geo, MarketWatch, The Block + X authentic accounts (Monid free)",
  "delayed": false,
  "xNote": "X via Google index · ~2h lag · may not be latest",
@@ -78,14 +78,6 @@
    "datePKT": "25 Dec 2026, 09:41 PM PKT"
   },
   {
-   "title": "Giovanni Pernice gets engaged to Bianca Guaccero",
-   "source": "Geo",
-   "url": "https://www.geo.tv/latest/696541-giovanni-pernice",
-   "kind": "rss",
-   "publishedAt": "2026-12-25T18:54:00Z",
-   "datePKT": "25 Dec 2026, 11:54 PM PKT"
-  },
-  {
    "title": "138 officials served notices over social media activity",
    "source": "Dawn",
    "url": "https://www.dawn.com/news/2053741/138-officials-served-notices-over-social-media-activity",
@@ -102,6 +94,14 @@
    "datePKT": "25 Dec 2026, 11:01 PM PKT"
   },
   {
+   "title": "Bitcoin went mainstream, but can it stay revolutionary?",
+   "source": "Cointelegraph",
+   "url": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "kind": "rss",
+   "publishedAt": "2026-12-25T18:00:00Z",
+   "datePKT": "25 Dec 2026, 11:00 PM PKT"
+  },
+  {
    "title": "🔊 US President Donald Trump says he will sign legislation tightening restrictions on China's access to ​advanced American AI chips. More on the Reuters World News podcast",
    "source": "X @Reuters",
    "url": "https://x.com/Reuters/status/2136446909619327246",
@@ -109,14 +109,6 @@
    "category": "Stocks",
    "publishedAt": "2026-12-25T13:00:11Z",
    "datePKT": "25 Dec 2026, 06:00 PM PKT"
-  },
-  {
-   "title": "Bitcoin went mainstream, but can it stay revolutionary?",
-   "source": "Cointelegraph",
-   "url": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "kind": "rss",
-   "publishedAt": "2026-12-25T18:00:00Z",
-   "datePKT": "25 Dec 2026, 11:00 PM PKT"
   },
   {
    "title": "The Year in AI Security 2026: The Machines Start Hacking on Their Own",
@@ -133,6 +125,14 @@
    "kind": "rss",
    "publishedAt": "2026-12-25T15:01:03Z",
    "datePKT": "25 Dec 2026, 08:01 PM PKT"
+  },
+  {
+   "title": "Why are tensions high between the US and Cuba right now?",
+   "source": "BBC World",
+   "url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+   "kind": "rss",
+   "publishedAt": "2026-12-25T14:55:53Z",
+   "datePKT": "25 Dec 2026, 07:55 PM PKT"
   }
  ]
 }
