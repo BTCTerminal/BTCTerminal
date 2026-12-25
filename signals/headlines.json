@@ -1,8 +1,22 @@
 {
- "updatedPKT": "2026-12-26 02:11",
- "source": "RSS: Decrypt, The Block, Cointelegraph, CNBC, Al Jazeera, Geo, BBC Business, Dawn, Bloomberg Markets, MarketWatch, BBC World",
+ "updatedPKT": "2026-12-26 03:11",
+ "source": "RSS: The Block, Geo, Decrypt, Cointelegraph, BBC World, Al Jazeera, BBC Business, MarketWatch, Dawn, CNBC, Bloomberg Markets",
  "delayed": false,
  "items": [
+  {
+   "title": "Analyst criticises closure of Al Jazeera in Pakistan",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/analyst-criticises-closure-of-al-jazeera-in-pakistan?traffic_source=rss",
+   "publishedAt": "2026-12-25T21:58:09Z",
+   "datePKT": "26 Dec 2026, 02:58 AM PKT"
+  },
+  {
+   "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
+   "source": "Cointelegraph",
+   "url": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "publishedAt": "2026-12-25T21:50:46Z",
+   "datePKT": "26 Dec 2026, 02:50 AM PKT"
+  },
   {
    "title": "Pakistan shuts Al Jazeera bureau in Islamabad",
    "source": "Al Jazeera",
@@ -93,20 +107,6 @@
    "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
    "publishedAt": "2026-12-25T14:01:20Z",
    "datePKT": "25 Dec 2026, 07:01 PM PKT"
-  },
-  {
-   "title": "The Year in Dogecoin 2026: DOGE Gets Wall Street's Stamp—And a Cold Shoulder",
-   "source": "Decrypt",
-   "url": "https://decrypt.co/385522/year-in-dogecoin-2026-doge-gets-wall-street-stamp",
-   "publishedAt": "2026-12-25T14:01:03Z",
-   "datePKT": "25 Dec 2026, 07:01 PM PKT"
-  },
-  {
-   "title": "Here’s what happened in crypto today",
-   "source": "Cointelegraph",
-   "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "publishedAt": "2026-12-25T13:33:38Z",
-   "datePKT": "25 Dec 2026, 06:33 PM PKT"
   }
  ]
 }
