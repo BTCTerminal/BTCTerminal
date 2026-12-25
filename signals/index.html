@@ -472,8 +472,9 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   </div>
   <div id="cards"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   <div id="lockHistory"></div>
-  <footer>Paper signals only — not financial advice. Mustafa's strategy: wait at POC, classic volume spike ≥1.8×,
-  OBV vs EMA20 confirmation, 1H trend filter. TP1 books 75%, TP2 the rest. No auto-trading, no keys, no login.
+  <footer>Paper signals only — not financial advice. Mustafa's strategy v4.6 patience gates: POC retest/reclaim trigger confirm,
+  trigger candle par volume spike ≥1.8×, OBV EMA + slope, 1H+4H aligned, chase ≤0.35%, health ≥60 — warna WAIT.
+  Wait karna strategy ka hissa hai. No auto-trading, no keys, no login.
   Data source labelled with PKT time; unavailable feeds say so — numbers are never simulated.</footer>
 </section>
 
@@ -586,9 +587,10 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   <div class="bsec"><h2> Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn"> Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v4.5</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v4.6</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
-    <div class="rule"><span></span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
+    <div class="rule"><span></span><div><b>Patience Gates (v4.6)</b> — galti qabool: pehle score 94 sirf POC doori thi, 10 min purana volume spike bhi lock de deta tha, entry trigger confirm hi nahi tha — ATOM isi liye phansa. Ab lock <b>sirf</b> jab saaray gates pass hon: <b>1H+4H aligned</b>, <b>POC retest hold/reclaim</b> wali closed trigger candle (body close sahi taraf, range ke sahi 40% mein, wick ignore), <b>spike usi trigger candle par ≥1.8×</b> avg20 (purana spike khatam), <b>OBV EMA + slope</b> direction mein, <b>chase ≤0.35%</b>, <b>health ≥60</b>, score ≥75. Ek bhi fail = <b>WAIT</b> wajah + entry trigger checklist pass/fail card par. <b>Wait karna strategy ka hissa hai.</b> Backtest sach (fees 0.05%/side, closed candles, TP1 full close): BTC 2021–2026 purana 1,020 trades, win 48.0%, +65.71R, PF 1.124, 0.92R/month → naya patience 584 trades, win 47.8%, +42.83R, PF 1.141, 0.60R/month. ETH purana 1,065, 46.9%, +70.65R, PF 1.126, 0.99R/month → naya 578, 49.1%, +65.60R, PF 1.222, 0.92R/month. 8-coin basket 2024–2026 (BTC/ETH/ATOM/SOL/LTC/BCH/ADA/XRP): purana 4,312 trades, 46.7%, +283.01R → naya 2,347, 44.7%, +44.17R — <b>sach ye hai ke naye gates basket mein total R behtar nahi karte</b>, trades aadhe reh jate hain, LTC/ADA dono rules par negative hain. Gates quality/impatience ke liye hain, munafe ki guarantee nahi. $237 se $1,000: 1% risk par takreeban <b>145R</b> chahiye; nayi raftaar (basket 1.26R/month saaray filled trades par) se ye saalon ka kaam hai, guarantee bilkul nahi — risk barhana drawdown bhi dugna karega. Detail chart ka POC bhi ab wahi <b>POC 24h</b> hai jo signal use karta hai (288 closed 5m) — pehle chart alag POC dikhata tha, wo bug fix. Locked entry alag cyan line hai.</div></div>
+    <div class="rule"><span></span><div><b>Locked Signals</b> — saaray patience gates pass setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span></span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
     <div class="rule"><span></span><div><b>Accuracy v3.0</b> — setup sirf jab <b>1H + 4H trend dono aligned</b> hon; counter-trend ab WAIT hai, lock nahi. SL <b>1.5× wider</b> (noise se bachne ke liye — position size $ risk ke hisaab se chhota rakho). Backtest 2021–2026 (fees shamil): purana BTC win 40.7% / −533R → naya <b>48.3% / +73.6R</b>; ETH 41.2% / −394R → <b>47.4% / +78.8R</b>. Edge patla hai, guarantee nahi — paper-forward test chal raha hai. 24 Dec live journal (purane rules): locked 2W/3L, taken 0W/2L.</div></div>
     <div class="rule"><span></span><div><b>Journal (v3.1)</b> — More ⋯ mein sab se upar. Slider marte hi trade Journal mein foran <b>MONITORING</b> ajata hai — koi permission/confirm nahi, app hi asal record hai. TP1 hit = <b>WIN</b>, SL hit = <b>LOSS</b> — sab yahi, Google Sheet kholne ki zaroorat nahi. Summary: W/L, total R, win rate, balance base $237.</div></div>
@@ -616,7 +618,7 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   <h1 id="dTitle" style="margin-top:14px"></h1>
   <div class="sub" id="dSub"></div>
   <div class="tf" id="tfBtns"><button data-tf="5m" class="on">5m</button><button data-tf="15m">15m</button><button data-tf="1H">1H</button></div>
-  <h3>Price + Volume Profile (POC orange)</h3><canvas id="chart" height="300"></canvas>
+  <h3>Price + Volume Profile (POC 24h orange · locked entry cyan)</h3><canvas id="chart" height="300"></canvas>
   <h3>Classic volume</h3><canvas id="volChart" height="110"></canvas>
   <h3>OBV + EMA20</h3><canvas id="obvChart" height="110"></canvas>
   <div id="dLevels"></div>
@@ -711,11 +713,15 @@ async function btcPriceFast(){
   try{const j=await fetchJSON("https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT",6000);show(+j.price);return;}catch(e){}
   try{const j=await fetchJSON("https://api.gateio.ws/api/v4/spot/tickers?currency_pair=BTC_USDT",6000);show(+j[0].last);}catch(e){}
 }
-/* ===== MZ STRATEGY CORE v1.5 (Phase 1 correctness) =====
+/* ===== MZ STRATEGY CORE v4.6 PATIENCE GATES =====
    ONE shared function for live signals AND backtest: same 5m timeframe,
-   POC window 288 closed 5m candles (24h), spike>=1.8x, OBV/EMA20, 1H trend,
-   entry=POC limit, SL beyond POC, TP1 1.5R book 75%, TP2 2.5R, fees 0.05%/side.
-   Closed candles only — in-progress candle dropped, no repainting. */
+   POC window 288 closed 5m candles (24h), entry=POC limit, SL beyond POC,
+   TP1 1.5R, TP2 2.5R display, fees 0.05%/side. Closed candles only.
+   v4.6 (Mustafa order, ATOM sabak): lock SIRF jab saaray gates pass —
+   1H+4H aligned, POC retest hold/reclaim trigger candle (body close,
+   range ke sahi 40%), spike USI trigger candle par >=1.8x avg20,
+   OBV EMA + slope, chase <=0.35%, health >=60, score >=75.
+   Ek bhi fail = WAIT wajah ke saath. Wait karna strategy ka hissa hai. */
 const MZ_FEE=0.0005; /* taker 0.05%/side, labelled */
 function mzClosedCandles(cs,tfMs,now){now=now||Date.now();return cs.filter(c=>c.t+tfMs<=now);}
 function pocVA(cs){let lo=Infinity,hi=-Infinity;for(const c of cs){if(c.l<lo)lo=c.l;if(c.h>hi)hi=c.h;}
@@ -735,32 +741,89 @@ function mzTrendOf(cs){const h=cs.map(c=>c.c);const ma=a=>a.reduce((x,y)=>x+y,0)
   if(h.length<21)return"FLAT";
   return(h[h.length-1]>ma(h.slice(-20))&&ma(h.slice(-10))>ma(h.slice(-20)))?"UP":
     (h[h.length-1]<ma(h.slice(-20))&&ma(h.slice(-10))<ma(h.slice(-20)))?"DOWN":"FLAT";}
+const MZ_CHASE_PCT=0.35; /* v4.6 chase sakht: backtest mein 0.25/0.35/0.5/0.8 test, 0.35 chuna */
+function mzHealthScoreAt(c5,dir,poc,ob){
+  /* v4.5 health formula ka wahi hisaab, lock se PEHLE gate ke tor par.
+     Health jo napta hai wahi ab lock check bhi karta hai. */
+  const last=c5[c5.length-1],price=last.c;
+  const pocDist=dir*(price-poc)/poc*100;
+  const pocS=pocDist>=0.3?30:pocDist>=0?24:pocDist>=-0.15?14:pocDist>=-0.4?6:0;
+  const obvGood=dir>0?ob.above:!ob.above;
+  const obvSlope=dir*(ob.obv[ob.obv.length-1]-ob.obv[Math.max(0,ob.obv.length-4)]);
+  const obvS=(obvGood?18:4)+(obvSlope>0?12:obvSlope===0?5:0);
+  const vols=c5.map(c=>c.v);
+  const avg20=vols.slice(-23,-3).reduce((a,b)=>a+b,0)/Math.max(1,vols.slice(-23,-3).length);
+  const recent3=vols.slice(-3).reduce((a,b)=>a+b,0)/3;
+  const prior3=vols.slice(-6,-3).reduce((a,b)=>a+b,0)/3;
+  const volRatio=avg20>0?recent3/avg20:0,volTrend=prior3>0?recent3/prior3:1;
+  let volS=volRatio>=1.2?18:volRatio>=0.8?14:volRatio>=0.6?9:volRatio>=0.4?4:0;
+  volS+=volTrend>=1?7:volTrend>=0.7?4:0;
+  const mom=dir*(last.c-c5[c5.length-4].c)/c5[c5.length-4].c*100;
+  const momS=mom>=0.15?15:mom>=0?10:mom>=-0.15?5:0;
+  let score=Math.round(pocS+obvS+volS+momS);
+  if(pocDist<=-0.15&&!obvGood)score=Math.min(score,35);
+  return score;}
 function mzStrategySignal(coin,c5raw,c1hraw,src,now,c4hraw){
   const c5=mzClosedCandles(c5raw,300000,now).slice(-288);
   const c1h=mzClosedCandles(c1hraw,3600000,now);
   const c4h=c4hraw?mzClosedCandles(c4hraw,14400000,now):[];
   const price=c5[c5.length-1].c;const{poc,vah,val}=pocVA(c5);const dist=(price-poc)/poc*100;
-  const vols=c5.slice(-22,-2).map(c=>c.v);const avg=vols.reduce((a,b)=>a+b,0)/vols.length;
-  const spike=avg>0?Math.max(c5[c5.length-2].v/avg,c5[c5.length-1].v/avg):0;
+  /* v4.6 PATIENCE: volume spike SIRF trigger (aakhri closed) candle par.
+     Purana spike (max last2) khatam — 10 min purana spike ab lock nahi dega. */
+  const vols=c5.slice(-21,-1).map(c=>c.v);const avg=vols.reduce((a,b)=>a+b,0)/vols.length;
+  const spike=avg>0?c5[c5.length-1].v/avg:0;
   const ob=obvEma(c5);const trend1h=mzTrendOf(c1h);const trend4h=mzTrendOf(c4h);
-  const near=Math.abs(dist)<=0.8;let side="WAIT",rawSide="WAIT";
-  if(near&&spike>=1.8&&price>=poc&&ob.above)rawSide="LONG";
-  else if(near&&spike>=1.8&&price<poc&&!ob.above)rawSide="SHORT";
-  /* v3.0 accuracy (backtest 2021-2026): setup SIRF jab 1H+4H dono aligned.
-     Counter-trend/FLAT = WAIT, lock kabhi nahi. */
-  const aligned=(rawSide==="LONG"&&trend1h==="UP"&&trend4h==="UP")||
-    (rawSide==="SHORT"&&trend1h==="DOWN"&&trend4h==="DOWN");
-  if(aligned)side=rawSide;
+  const obvSlope=ob.obv[ob.obv.length-1]-ob.obv[Math.max(0,ob.obv.length-4)];
+  /* candidate direction: trend aligned ho to wahi, warna price ki taraf */
+  const candidate=(trend1h==="UP"&&trend4h==="UP")?"LONG":
+    (trend1h==="DOWN"&&trend4h==="DOWN")?"SHORT":(price>=poc?"LONG":"SHORT");
+  const dir=candidate==="SHORT"?-1:1;
+  /* trigger candle: POC retest hold / reclaim, body close sahi taraf,
+     close range ke sahi 40% mein (wick ignore, body lazmi) */
+  const tc=c5[c5.length-1],pc=c5[c5.length-2],rng=tc.h-tc.l;
+  const closePos=rng>0?(tc.c-tc.l)/rng:0.5;
+  let triggerKind="";
+  if(dir>0&&(tc.l<=poc*1.0015||pc.c<=poc)&&tc.c>poc)triggerKind=pc.c<=poc?"reclaim":"retest hold";
+  if(dir<0&&(tc.h>=poc*0.9985||pc.c>=poc)&&tc.c<poc)triggerKind=pc.c>=poc?"reclaim":"retest hold";
+  const triggerOk=!!triggerKind&&(dir>0?(tc.c>tc.o&&closePos>=0.6):(tc.c<tc.o&&closePos<=0.4));
+  const trendOk=(candidate==="LONG"&&trend1h==="UP"&&trend4h==="UP")||
+    (candidate==="SHORT"&&trend1h==="DOWN"&&trend4h==="DOWN");
+  const obvOk=(dir>0?ob.above:!ob.above)&&dir*obvSlope>0;
+  const chaseOk=Math.abs(dist)<=MZ_CHASE_PCT;
+  const health=mzHealthScoreAt(c5,dir,poc,ob);
   const prox=Math.max(0,30-Math.abs(dist)/0.8*30),volS=Math.min(30,spike/1.8*30);
-  const obvS=((side==="LONG"&&ob.above)||(side==="SHORT"&&!ob.above))?20:(near?(((ob.above&&price>=poc)||(!ob.above&&price<poc))?14:6):8);
-  const align=aligned?20:(rawSide!=="WAIT"?4:10);
-  const score=Math.round(prox+volS+obvS+align);const dir=side==="SHORT"?-1:1;
+  const obvS=obvOk?20:(((ob.above&&price>=poc)||(!ob.above&&price<poc))?14:6);
+  const align=trendOk?20:4;
+  const score=Math.round(prox+volS+obvS+align);
+  /* Entry trigger checklist — saaray gates pass tab lock, warna WAIT.
+     Score akela lock NAHI deta (v4.5 tak score 94 sirf POC doori thi). */
+  const gates=[
+    {k:"trend",label:"1H + 4H trend aligned ("+trend1h+" · "+trend4h+")",ok:trendOk,
+     fail:"Trend aligned nahi (1H "+trend1h+" · 4H "+trend4h+") — counter-trend lock band"},
+    {k:"trigger",label:"POC "+(triggerKind||"retest/reclaim")+" trigger candle confirm (body close, range ke sahi 40% mein)",ok:triggerOk,
+     fail:"Entry trigger confirm nahi — POC retest hold/reclaim wali closed candle baqi hai"},
+    {k:"volume",label:"Trigger candle par volume spike "+spike.toFixed(2)+"× (≥1.8× chahiye, purana spike nahi chalega)",ok:spike>=1.8,
+     fail:"Trigger candle par volume spike sirf "+spike.toFixed(2)+"× hai (≥1.8× chahiye) — purana spike khatam"},
+    {k:"obv",label:"OBV EMA ke sahi taraf + slope direction mein",ok:obvOk,
+     fail:"OBV confirm nahi — EMA/slope trade ke saath nahi (divergence reject)"},
+    {k:"chase",label:"Chase nahi — POC se doori "+Math.abs(dist).toFixed(2)+"% (≤"+MZ_CHASE_PCT+"% chahiye)",ok:chaseOk,
+     fail:"Price POC se "+Math.abs(dist).toFixed(2)+"% door hai — chase nahi, POC par wait karo"},
+    {k:"health",label:"Health gate "+health+"/100 (≥60 chahiye)",ok:health>=60,
+     fail:"Health sirf "+health+"/100 hai (≥60 chahiye) — trade ki sehat lock ke qabil nahi"},
+    {k:"score",label:"Score "+score+"/100 (≥75, lekin score akela lock nahi deta)",ok:score>=75,
+     fail:"Score "+score+" hai (≥75 chahiye)"}];
+  const gatesOk=gates.every(g=>g.ok);
+  const side=gatesOk?candidate:"WAIT";
   const entry=poc,sl=poc-dir*Math.max(Math.abs(vah-val)*0.525,poc*0.006),risk=Math.abs(entry-sl); /* v3.0 SL 1.5x wider, backtest validated */
-  return{coin,price,poc,vah,val,dist,spike,obvAbove:ob.above,trend1h,trend4h,rawSide,aligned,side,score,entry,sl,
+  return{coin,price,poc,vah,val,dist,spike,obvAbove:ob.above,trend1h,trend4h,
+    rawSide:candidate,candidate,aligned:trendOk,side,score,entry,sl,health,
+    gates,gatesOk,gatesPassed:gates.filter(g=>g.ok).length,
+    waitReasons:gates.filter(g=>!g.ok).map(g=>g.fail),
+    triggerKind:triggerOk?triggerKind:"",closePos:+closePos.toFixed(2),
     parts:{prox:Math.round(prox),vol:Math.round(volS),obv:obvS,align},
     tp1:entry+dir*risk*1.5,tp2:entry+dir*risk*2.5,rr:2.5,feeRate:MZ_FEE,
     signalCandleT:c5[c5.length-1].t,closedOnly:true,
-    counter:rawSide!=="WAIT"&&!aligned,src};}
+    counter:!trendOk,src};}
 function analyse(coin,c5,c1h,src,c4h){return mzStrategySignal(coin,c5,c1h,src,undefined,c4h);}
 /* --- Pairs + Stat-Arb core: closed candles, timestamp-aligned, rolling beta (past only) --- */
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
@@ -838,29 +901,30 @@ async function scanInner(){
 }
 function cardHTML(s,i){
   const _cdMin=Math.ceil(mzCooldownLeft(s.coin)/60000);
+  const gates=s.gates||[];
+  const checklist=gates.length?`<div class="note"><b>Entry trigger checklist (${s.candidate||s.side} ke liye):</b><br>`+
+    gates.map(g=>(g.ok?"✓ ":"✗ ")+esc(g.label)).join("<br>")+"</div>":"";
   const note=(_cdMin>0&&s.side!=="WAIT")?`Ye coin tum ne dismiss kiya tha — cooldown ${_cdMin} min baqi, tab tak lock nahi hoga (score wazeh barhe ya direction badle to naya setup banega).`
-    :s.pendingFlip?`Direction flip confirm ho raha hai (${s.flipCount||1}/2 closed candles) — ${s.pendingFlip} abhi setup nahi, WAIT. POC ke qareeb price flip-flop rokne ke liye.`
-    :s.side==="WAIT"?(s.counter?`POC setup bana lekin trend aligned nahi (1H ${s.trend1h} · 4H ${s.trend4h||"?"}) — v3.0 rule: counter-trend lock nahi, WAIT.`
-    :Math.abs(s.dist)>0.8?`Price POC se ${Math.abs(s.dist).toFixed(2)}% door — wait, chase nahi.`
-    :`POC par hai lekin confirmation baqi: volume ${s.spike.toFixed(2)}× (≥1.8× chahiye), OBV ${s.obvAbove?"above":"below"} EMA20, 1H ${s.trend1h} · 4H ${s.trend4h||"?"}.`)
-    :`${s.side} POC par, volume spike ${s.spike.toFixed(2)}×, OBV confirm, 1H+4H trend aligned ✓`;
+    :s.pendingFlip?`Direction flip confirm ho raha hai (${s.flipCount||1}/2 closed candles) — ${s.pendingFlip} abhi setup nahi, WAIT. POC ke qareeb price flip-flop rokne ke liye. Wait karna strategy ka hissa hai.`
+    :s.side==="WAIT"?`WAIT — ${(s.waitReasons&&s.waitReasons.length?s.waitReasons.join(" · "):"confirmation baqi hai")}. Wait karna strategy ka hissa hai — trigger pakka confirm hoga tab hi lock hoga, score akela lock nahi deta.`
+    :`${s.side} lock ke qabil — saaray patience gates pass: trend aligned, POC ${s.triggerKind||"trigger"} confirm, trigger candle spike ${s.spike.toFixed(2)}×, OBV+slope, chase nahi, health ${s.health}/100 ✓`;
   return`<div class="card" data-coin="${s.coin}" style="animation-delay:${Math.min(i*45,450)}ms">
    <div class="top"><div><span class="coin">${s.coin}</span> <span class="badge ${s.side}">${s.side==="WAIT"?"WAIT":s.side+" SETUP"}</span></div>
    <div><div class="price">$${fmt(s.price)}</div><div class="score">Score <b>${s.score}</b></div></div></div>
    <div class="grid">
-     <div class="g"><div class="k">POC</div><div class="v">$${fmt(s.poc)}</div></div>
+     <div class="g"><div class="k">POC 24h</div><div class="v">$${fmt(s.poc)}</div></div>
      <div class="g"><div class="k">Dist to POC</div><div class="v ${s.dist>=0?"pos":"neg"}">${s.dist>=0?"+":""}${s.dist.toFixed(2)}%</div></div>
-     <div class="g"><div class="k">Volume spike</div><div class="v">${s.spike.toFixed(2)}×</div></div>
+     <div class="g"><div class="k">Trigger volume</div><div class="v">${s.spike.toFixed(2)}×</div></div>
      <div class="g"><div class="k">OBV vs EMA20</div><div class="v ${s.obvAbove?"pos":"neg"}">${s.obvAbove?"Above ▲":"Below ▼"}</div></div>
-     <div class="g"><div class="k">Trend 1H · 4H</div><div class="v">${s.trend1h} · ${s.trend4h||"?"}${s.aligned?" ✓":s.counter?" ⚠":""}</div></div>
-     <div class="g"><div class="k">Value area</div><div class="v">${fmt(s.val)}–${fmt(s.vah)}</div></div>
+     <div class="g"><div class="k">Trend 1H · 4H</div><div class="v">${s.trend1h} · ${s.trend4h||"?"}${s.aligned?" ✓":" ⚠"}</div></div>
+     <div class="g"><div class="k">Health gate</div><div class="v ${s.health>=60?"pos":"neg"}">${s.health}/100</div></div>
    </div>
    <div class="lv">
-     <div class="g"><div class="k">Entry zone</div><div class="v">$${fmt(s.entry)}</div></div>
+     <div class="g"><div class="k">Entry zone (POC)</div><div class="v">$${fmt(s.entry)}</div></div>
      <div class="g"><div class="k">SL</div><div class="v neg">$${fmt(s.sl)}</div></div>
-     <div class="g"><div class="k">TP1 · 75%</div><div class="v pos">$${fmt(s.tp1)}</div></div>
+     <div class="g"><div class="k">TP1</div><div class="v pos">$${fmt(s.tp1)}</div></div>
      <div class="g"><div class="k">TP2 · RR 1:${s.rr}</div><div class="v pos">$${fmt(s.tp2)}</div></div>
-   </div>${s.parts?`<div class="note">Score breakdown: POC qareeb ${s.parts.prox}/30 · Volume ${s.parts.vol}/30 · OBV ${s.parts.obv}/20 · Trend 1H+4H ${s.parts.align}/20<br>${s.side!=="WAIT"?"✓ POC qareeb &nbsp;✓ Spike ≥1.8× &nbsp;✓ OBV &nbsp;✓ 1H+4H aligned — lock score 75+ par":"Checklist: "+(Math.abs(s.dist)<=0.8?"✓":"✗")+" POC qareeb &nbsp;"+(s.spike>=1.8?"✓":"✗")+" Spike &nbsp;"+(s.aligned?"✓":"✗")+" 1H+4H aligned"}</div>`:""}<div class="note">${note}</div></div>`;
+   </div>${checklist}<div class="note">${note}</div></div>`;
 }
 function render(){
   try{renderLocked();}catch(e){}
@@ -876,28 +940,40 @@ $("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(
   document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));render();});
 function setupCanvas(cv,h){const dpr=window.devicePixelRatio||1,w=cv.clientWidth||340;
   cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+"px";const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);return{ctx,w,h};}
-function drawDetail(cs){
-  const show=cs.slice(-90);const{poc,buckets,lo,step,pi}=pocVA(cs);
-  const hi=Math.max(...show.map(c=>c.h),poc),low=Math.min(...show.map(c=>c.l),poc);
+function drawDetail(cs,sig,lockedEntry){
+  /* v4.6 POC fix: detail chart wahi POC 24h dikhata hai jo signal use
+     karta hai (288 closed 5m candles) — pehle saari 320 candles ka alag
+     POC banta tha, chart aur signal ka POC farq tha. Ek hi POC har jagah. */
+  const show=cs.slice(-90);
+  const is5m=detailTF==="5m";
+  const profile=is5m?pocVA(cs.slice(-288)):null;
+  const poc=(sig&&sig.poc)||(profile?profile.poc:pocVA(cs.slice(-288)).poc);
+  const buckets=profile?profile.buckets:null,lo=profile?profile.lo:0,
+        step=profile?profile.step:1,pi=profile?profile.pi:-1;
+  const hi=Math.max(...show.map(c=>c.h),poc,lockedEntry||0),low=Math.min(...show.map(c=>c.l),poc,lockedEntry||Infinity);
   const{ctx,w,h}=setupCanvas($("chart"),300);const chartW=w-92,pad=8,y=p=>pad+(hi-p)/(hi-low||1)*(h-2*pad),bw=chartW/show.length;
   ctx.strokeStyle="#26282f";ctx.fillStyle="#9aa0a8";ctx.font="11px system-ui";
   for(let i=0;i<=4;i++){const p=low+(hi-low)*i/4;ctx.beginPath();ctx.moveTo(0,y(p));ctx.lineTo(chartW,y(p));ctx.stroke();ctx.fillText(fmt(p),chartW+36,y(p)+4);}
   show.forEach((c,i)=>{const x=i*bw+bw/2,col=c.c>=c.o?"#22c55e":"#ef4444";ctx.strokeStyle=col;ctx.fillStyle=col;
     ctx.beginPath();ctx.moveTo(x,y(c.h));ctx.lineTo(x,y(c.l));ctx.stroke();
     const t=y(Math.max(c.o,c.c)),bt=y(Math.min(c.o,c.c));ctx.fillRect(x-bw*0.32,t,Math.max(1,bw*0.64),Math.max(1,bt-t));});
-  const maxB=Math.max(...buckets);
+  if(buckets){const maxB=Math.max(...buckets);
   buckets.forEach((v,i)=>{const price=lo+(i+.5)*step;if(price<low||price>hi)return;
-    ctx.fillStyle=i===pi?"#f7931a":"rgba(247,147,26,.35)";ctx.fillRect(chartW+2,y(price)-2,(v/maxB)*30,4);});
+    ctx.fillStyle=i===pi?"#f7931a":"rgba(247,147,26,.35)";ctx.fillRect(chartW+2,y(price)-2,(v/maxB)*30,4);});}
   ctx.strokeStyle="#f7931a";ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(0,y(poc));ctx.lineTo(chartW,y(poc));ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle="#f7931a";ctx.font="bold 12px system-ui";ctx.fillText("POC "+fmt(poc),8,y(poc)-6);
+  ctx.fillStyle="#f7931a";ctx.font="bold 12px system-ui";ctx.fillText("POC 24h "+fmt(poc),8,y(poc)-6);
+  if(lockedEntry){ /* locked entry alag line (entry POC par hi hota hai, label neeche) */
+    ctx.strokeStyle="#22d3ee";ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(0,y(lockedEntry));ctx.lineTo(chartW,y(lockedEntry));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle="#22d3ee";ctx.font="bold 11px system-ui";ctx.fillText("Locked entry "+fmt(lockedEntry),8,y(lockedEntry)+15);}
   const v=setupCanvas($("volChart"),110),maxV=Math.max(...show.map(c=>c.v));
   const avg20=cs.slice(-21,-1).reduce((a,c)=>a+c.v,0)/20;
   show.forEach((c,i)=>{const bh=c.v/maxV*(v.h-16);v.ctx.fillStyle=c.c>=c.o?"rgba(34,197,94,.75)":"rgba(239,68,68,.75)";
     v.ctx.fillRect(i*(v.w/show.length),v.h-bh,Math.max(1,v.w/show.length-1),bh);});
   const ay=v.h-(avg20*1.8/maxV)*(v.h-16);
   v.ctx.strokeStyle="#eab308";v.ctx.setLineDash([5,4]);v.ctx.beginPath();v.ctx.moveTo(0,ay);v.ctx.lineTo(v.w,ay);v.ctx.stroke();v.ctx.setLineDash([]);
-  v.ctx.fillStyle="#eab308";v.ctx.font="11px system-ui";v.ctx.fillText("spike line 1.8× avg",8,Math.max(12,ay-5));
-  const{obv,emas}=obvEma(cs),oShow=obv.slice(-90),eShow=emas.slice(-90);
+  v.ctx.fillStyle="#eab308";v.ctx.font="11px system-ui";v.ctx.fillText("spike line 1.8× avg20 (trigger candle)",8,Math.max(12,ay-5));
+  const obvSrc=is5m?cs.slice(-288):cs;
+  const{obv,emas}=obvEma(obvSrc),oShow=obv.slice(-90),eShow=emas.slice(-90);
   const o=setupCanvas($("obvChart"),110),mn=Math.min(...oShow,...eShow),mx=Math.max(...oShow,...eShow);
   const oy=x=>8+(mx-x)/((mx-mn)||1)*(o.h-16);
   const line=(arr,col)=>{o.ctx.strokeStyle=col;o.ctx.lineWidth=1.8;o.ctx.beginPath();
@@ -917,7 +993,9 @@ async function loadDetail(){
   const s=signals.find(x=>x.coin===detailCoin);
   $("dTitle").textContent=detailCoin+" / USDT";$("dSub").textContent="Loading real candles…";
   try{const rawD=await candles(detailCoin,detailTF,true);const cs=mzClosedCandles(rawD.candles,detailTF==="5m"?300000:detailTF==="15m"?900000:3600000);const src=rawD.src;
-    $("dSub").textContent=`${detailTF} · source ${src} · ${pkt(Date.now())} PKT`;drawDetail(cs);
+    $("dSub").textContent=`${detailTF} · source ${src} · ${pkt(Date.now())} PKT · POC 24h = signal wala hi POC (288 closed 5m)`;
+    const _lk=(typeof mzLocked!=="undefined"?mzLocked:[]).find(L=>L.coin===detailCoin);
+    drawDetail(cs,s,_lk?_lk.entry:null);
     if(s)$("dLevels").innerHTML=`<h3>Signal levels</h3><div class="lv">
       <div class="g"><div class="k">Entry zone</div><div class="v">$${fmt(s.entry)}</div></div>
       <div class="g"><div class="k">SL</div><div class="v neg">$${fmt(s.sl)}</div></div>
@@ -2663,6 +2741,19 @@ const BT={
   }
  }
 };
+/* v4.6 patience backtest (patience-backtest.py, asal Binance 5m, fees 0.05%/side,
+   entry POC limit fill 12 candles, TP1 full close 1.5R = app live rule) */
+const MZ_BT46={btc:{old:[1020,48.0,65.71,1.124,0.916],neu:[584,47.8,42.83,1.141,0.597]},
+ eth:{old:[1065,46.9,70.65,1.126,0.985],neu:[578,49.1,65.60,1.222,0.915]},
+ basketOld:[4312,46.7,283.01,8.086],basketNew:[2347,44.7,44.17,1.262]};
+function mzBt46HTML(){
+ const r=(label,a)=>`<tr><td><b>${label}</b></td><td>${a[0].toLocaleString()}</td><td>${a[1]}%</td><td class="${a[2]>=0?"pos":"neg"}"><b>${a[2]>=0?"+":""}${a[2]}R</b></td><td>${a[3]}</td><td>${a[4]}R</td></tr>`;
+ return `<div class="bsec"><h2>Patience Gates v4.6 — purana vs naya (sach numbers)</h2>
+ <div class="src">BTC/ETH 2021–2026 · 8-coin basket 2024–2026 · fees 0.05%/side · closed candles · TP1 full close (app live rule)</div>
+ <div style="overflow-x:auto"><table class="bt"><tr><th>Rules</th><th>Trades</th><th>Win%</th><th>Net</th><th>PF</th><th>R/month</th></tr>
+ ${r("BTC purana v3.0",MZ_BT46.btc.old)}${r("BTC naya patience",MZ_BT46.btc.neu)}
+ ${r("ETH purana v3.0",MZ_BT46.eth.old)}${r("ETH naya patience",MZ_BT46.eth.neu)}</table></div>
+ <div class="note">8-coin basket (BTC/ETH/ATOM/SOL/LTC/BCH/ADA/XRP, 2024–2026, saaray coins parallel): purana ${MZ_BT46.basketOld[0].toLocaleString()} trades, win ${MZ_BT46.basketOld[1]}%, +${MZ_BT46.basketOld[2]}R (${MZ_BT46.basketOld[3]}R/month) → naya ${MZ_BT46.basketNew[0].toLocaleString()} trades, win ${MZ_BT46.basketNew[1]}%, +${MZ_BT46.basketNew[2]}R (${MZ_BT46.basketNew[3]}R/month). <b>Sach: naye gates basket mein total R behtar nahi karte</b> — trades aadhe, LTC/ADA dono rules par negative. BTC/ETH par PF behtar hai lekin R/month kam. Gates impatience/greedy lock band karne ke liye hain, guarantee nahi. $237 → $1,000 ke liye 1% risk par ~145R chahiye; is raftaar se saalon lagenge, koi guarantee nahi.</div></div>`;}
 function loadBacktest(){btLoaded=true;renderBacktest();}
 $("btAssets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;btAsset=b.dataset.a;
   document.querySelectorAll("#btAssets button").forEach(x=>x.classList.toggle("on",x===b));renderBacktest();});
@@ -2671,7 +2762,7 @@ function renderBacktest(){
   const sign=v=>(v>0?"+":"")+v;
   const years=Object.keys(a.years).map(y=>{const r=a.years[y];
     return`<tr><td><b>${y}</b></td><td>${r.trades}</td><td class="pos">${r.wins}</td><td class="neg">${r.losses}</td><td>${r.winRate}%</td><td class="${r.netR>=0?"pos":"neg"}"><b>${sign(r.netR)}R</b></td></tr>`;}).join("");
-  $("btBody").innerHTML=`
+  $("btBody").innerHTML=mzBt46HTML()+`
   <div class="verdict"><b style="color:var(--org)"> ${btAsset.replace("USDT","")} · 2021–2026 RESULT</b><br>
   ${a.trades.toLocaleString()} trades mein <b class="pos">${a.wins.toLocaleString()} kamyab</b>, <b class="neg">${a.losses.toLocaleString()} fail</b> — win rate <b>${a.winRate}%</b>, net <b class="${a.netR>=0?"pos":"neg"}">${sign(a.netR)}R</b>.
   ${a.netR<0?"Sach ye hai: har signal mechanical tareeqe se lene par ye strategy is period mein paisa nahi banati. Mustafa ki manual wait/retest discretion is test mein nahi hai — wahi asal edge ho sakta hai, lekin number yahi hai, chhupaya nahi.":""}</div>
@@ -2982,10 +3073,12 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="gnRefresh")loa
    baaki analysing queue mein. Closed history mein jata hai, khud dismiss karo. */
 /* MZ_LOCK_CORE_START */
 const MZ_LOCK_MAX=5,MZ_LOCK_MIN=75;
-function mzLockEligible(s){return !!(s&&(s.side==="LONG"||s.side==="SHORT")&&s.score>=MZ_LOCK_MIN&&s.spike>=1.8);}
+function mzLockEligible(s){/* v4.6: score akela lock nahi — saaray patience gates + health lazmi */
+  return !!(s&&(s.side==="LONG"||s.side==="SHORT")&&s.score>=MZ_LOCK_MIN&&s.spike>=1.8&&s.gatesOk===true&&s.health>=60);}
 function mzMakeLock(s,now){
   return{id:s.coin+"-"+s.side+"-"+now,coin:s.coin,direction:s.side,entry:s.entry,sl:s.sl,
-    tp1:s.tp1,tp2:s.tp2,score:s.score,spike:s.spike,poc:s.poc,lockedAt:now,
+    tp1:s.tp1,tp2:s.tp2,score:s.score,spike:s.spike,poc:s.poc,health:s.health,
+    triggerKind:s.triggerKind||"",lockedAt:now,
     lastPrice:s.price,status:"ACTIVE",tp1Hit:false,tp1HitAt:null,closedAt:null,resultR:null};}
 function mzLockResultR(lock,outcome){
   const risk=Math.abs(lock.entry-lock.sl)||1e-9;
@@ -3458,21 +3551,18 @@ function lockCardHTML(L){
    setup nahi bana. Sab se qareeb coin + kami numbers mein. */
 function mzNoLockReason(){
   if(!signals||!signals.length)return "Data load ho raha hai — scan mukammal hote hi wajah yahan dikhegi.";
-  const top=[...signals].sort((a,b)=>b.score-a.score)[0];
-  const kami=[];
-  if(top.score<75)kami.push("score "+top.score+" hai, lock ke liye 75+ chahiye");
-  if(top.spike<1.8)kami.push("volume spike sirf "+top.spike.toFixed(2)+"× hai (≥1.8× chahiye)");
-  if(Math.abs(top.dist)>0.8)kami.push("price POC se "+Math.abs(top.dist).toFixed(2)+"% door hai");
-  if(!top.aligned)kami.push("1H "+top.trend1h+" · 4H "+(top.trend4h||"?")+" trend aligned nahi");
-  const n75=signals.filter(x=>x.score>=75).length;
-  return "App so nahi raha — "+signals.length+" coins scan ho rahe hain, abhi "+n75+" coin 75+ par hain. "+
-    "Sab se qareeb <b>"+esc(top.coin)+" Score "+top.score+"</b> hai, kami: "+esc(kami.join(" · ")||"confirmation baqi")+
-    ". Setup bante hi khud lock ho jayega, threshold accuracy ke liye kam nahi kiya.";
+  const top=[...signals].sort((a,b)=>((b.gatesPassed||0)-(a.gatesPassed||0))||(b.score-a.score))[0];
+  const kami=(top.waitReasons&&top.waitReasons.length)?top.waitReasons:["confirmation baqi hai"];
+  const nGates=signals.filter(x=>x.gatesOk).length;
+  return "App so nahi raha — "+signals.length+" coins scan ho rahe hain, abhi "+nGates+
+    " coin saaray patience gates pass kar rahe hain. Sab se qareeb <b>"+esc(top.coin)+
+    " Score "+top.score+"</b> hai ("+(top.gatesPassed||0)+"/7 gates pass), kami: "+
+    esc(kami.join(" · "))+". Wait karna strategy ka hissa hai — trigger pakka confirm hoga tab hi lock hoga, threshold kam nahi kiya.";
 }
 function renderLocked(){
   const box=$("lockedBox");if(!box)return;
   let html=`<h2 class="sec"> Locked Signals (${mzLocked.length}/${MZ_LOCK_MAX})</h2>
-  <div class="status" style="margin:2px 0 10px">Score <b>75+</b> setup lock ho jata hai, TP/SL tak gayab nahi hota. Max ${MZ_LOCK_MAX} ek waqt mein.</div>
+  <div class="status" style="margin:2px 0 10px">Lock sirf jab <b>saaray patience gates</b> pass hon (trend + POC trigger + trigger-candle spike + OBV slope + chase ≤0.35% + health ≥60 + score 75+). Score akela lock nahi deta. Max ${MZ_LOCK_MAX} ek waqt mein.</div>
   <div class="status" id="mzLiveStatus" style="margin:2px 0 10px"> Live price: Binance spot · Bybit se mamuli farq ho sakta hai${mzLocked.length?" · locked/taken price 1 sec ke andar update, TP1/SL foran detect":""}</div>`;
   html+=mzLocked.length?mzLocked.map(lockCardHTML).join("")
     :`<div class="bsec"><div class="note" style="margin:0">Abhi koi locked signal nahi. ${mzNoLockReason()}</div></div>`;
