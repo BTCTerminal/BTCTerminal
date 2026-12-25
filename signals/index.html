@@ -5073,7 +5073,7 @@ function mzLoadVoiceClips(){
   if(window.MZ_VOICE_CLIPS)return Promise.resolve(true);
   if(mzVoiceLoading)return mzVoiceLoading;
   mzVoiceLoading=new Promise(res=>{
-    const sc=document.createElement("script");sc.src="alerts-voice.js";
+    const sc=document.createElement("script");sc.src="alerts-voice.js?v=62";
     sc.onload=()=>res(!!window.MZ_VOICE_CLIPS);sc.onerror=()=>{mzVoiceLoading=null;res(false);};
     document.head.appendChild(sc);});
   return mzVoiceLoading;}
@@ -5833,6 +5833,7 @@ window.loadLab=function(){
  +'<div id="labStats" class="biggrid"></div><canvas id="eqChart" class="bigchart"></canvas>'
  +'<div class="mut" style="margin-top:6px">2021–2026 POC trade archive (old rules) · research only, not a promise</div>'
  +'<h3 style="margin-top:14px">101 Formulaic Alphas · WorldQuant</h3><div id="alphaBox"><div class="skel"></div></div>';
+ window.loadAlphas&&loadAlphas();
  box.querySelectorAll("[data-lab]").forEach(function(b){b.onclick=function(){labCoin=b.dataset.lab;loadLab();};});
  getPack().then(function(pk){
   var cs=COINS.slice(0,10),rets={};
@@ -5862,7 +5863,7 @@ window.loadLab=function(){
  }).catch(function(){var el=document.getElementById("labStats");if(el)el.innerHTML='<div class="mut">Archive unavailable</div>';});
 };
 
- fetch("alphas.json").then(function(r){return r.json();}).then(function(j){
+ window.loadAlphas=function(){fetch("alphas.json").then(function(r){return r.json();}).then(function(j){
   var el=document.getElementById("alphaBox");if(!el)return;
   el.innerHTML='<div class="mut">'+esc(j.method)+'</div>'+j.alphas.map(function(a){
    return '<div class="bigstat" style="margin:6px 0"><div style="display:flex;justify-content:space-between"><b>'+a.name+'</b>'
@@ -5871,7 +5872,7 @@ window.loadLab=function(){
    +'<div>Long: <b style="color:#00ff88">'+a.top.map(function(x){return x.coin;}).join(" ")+'</b> · Short: <b style="color:#ff5566">'+a.bottom.map(function(x){return x.coin;}).join(" ")+'</b></div>'
    +'<div class="mut">'+a.days+' days · win days '+a.winDaysPct+'% · fees included</div></div>';}).join("")
    +'<div class="mut">'+esc(j.notComputed)+'</div><div class="mut">'+esc(j.source)+' · research only, no guarantee</div>';
- }).catch(function(){var el=document.getElementById("alphaBox");if(el)el.innerHTML='<div class="mut">Alphas unavailable</div>';});
+ }).catch(function(){var el=document.getElementById("alphaBox");if(el)el.innerHTML='<div class="mut">Alphas unavailable</div>';});};
 })();
 </script>
 </body>
