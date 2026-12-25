@@ -391,13 +391,46 @@ footer{margin-top:18px;padding:14px 2px 4px}
 .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
 #tabbar.glass{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
 @media(max-width:380px){#pageTitle{font-size:23px}.card,.bsec,.verdict{padding:14px}#pageSub{max-width:56vw}}
+
+/* ===== v4.1 bidirectional slider — beech se, right green trade / left red lock hatao =====
+   Slider ke ANDAR koi text nahi (Mustafa order). Sirf thumb, rang, glow, tick.
+   Animation transform/opacity only, spring wapas center, 90fps target. */
+.slidetrade.bidir{height:58px;border-color:rgba(255,255,255,.16);
+ background:linear-gradient(90deg,rgba(239,68,68,.16),rgba(255,255,255,.04) 42%,rgba(255,255,255,.04) 58%,rgba(46,204,113,.16));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -8px 18px rgba(0,0,0,.35)}
+.slidetrade.bidir .stcenter{position:absolute;left:50%;top:9px;bottom:9px;width:2px;margin-left:-1px;border-radius:2px;background:rgba(255,255,255,.28)}
+.slidetrade.bidir .sttick{position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;opacity:.75}
+.slidetrade.bidir .sttick.l{left:7%;background:#f87171;box-shadow:0 0 10px rgba(239,68,68,.8)}
+.slidetrade.bidir .sttick.r{right:7%;background:#4ade80;box-shadow:0 0 10px rgba(46,204,113,.8)}
+.slidetrade.bidir .stfillR,.slidetrade.bidir .stfillL{position:absolute;top:0;bottom:0;width:0;opacity:0;will-change:width,opacity}
+.slidetrade.bidir .stfillR{left:50%;background:linear-gradient(90deg,rgba(46,204,113,.18),rgba(46,204,113,.62))}
+.slidetrade.bidir .stfillL{right:50%;background:linear-gradient(270deg,rgba(239,68,68,.18),rgba(239,68,68,.62))}
+.slidetrade.bidir .stthumb{left:50%;top:5px;width:72px;height:46px;margin-left:-36px;font-size:19px;letter-spacing:1px;
+ background:linear-gradient(160deg,#ffb04a,#f7931a);color:#140c02;will-change:transform;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px rgba(0,0,0,.5),0 0 22px rgba(247,147,26,.35);
+ transition:background .18s ease,box-shadow .18s ease}
+.slidetrade.bidir.go-right .stthumb{background:linear-gradient(160deg,#6ee7a0,#22c55e);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 24px rgba(0,0,0,.5),0 0 34px rgba(46,204,113,.75)}
+.slidetrade.bidir.go-left .stthumb{background:linear-gradient(160deg,#fca5a5,#ef4444);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 24px rgba(0,0,0,.5),0 0 34px rgba(239,68,68,.75)}
+.slidetrade.bidir .stthumb.spring{transition:transform .48s cubic-bezier(.34,1.56,.64,1),background .25s ease,box-shadow .25s ease}
+.slidetrade.bidir .stfillR.spring,.slidetrade.bidir .stfillL.spring{transition:width .48s cubic-bezier(.34,1.56,.64,1),opacity .3s ease}
+.slidehint{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:12px;font-weight:800}
+.slidehint .hl{color:#f87171}.slidehint .hr{color:#4ade80;text-align:right}
+details.riskcalc{padding:0}
+details.riskcalc summary{list-style:none;cursor:pointer;padding:13px 14px;font-size:13.5px;font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.riskcalc summary::-webkit-details-marker{display:none}
+details.riskcalc summary .chev{color:var(--mut);transition:transform .3s cubic-bezier(.34,1.4,.64,1);flex:none}
+details.riskcalc[open] summary .chev{transform:rotate(180deg)}
+details.riskcalc .riskbody{padding:0 14px 13px}
+@media (prefers-reduced-motion:reduce){.slidetrade.bidir .stthumb.spring,.slidetrade.bidir .stfillR.spring,.slidetrade.bidir .stfillL.spring{transition:none}}
 </style>
 </head>
 <body>
 <div id="alertBanner" class="glass"><div class="t" id="alertTitle"></div><div class="d" id="alertDesc"></div></div>
 <div id="splash"><div class="logo">₿</div><div class="t">MZ TERMINAL</div><div class="s">SIGNALS · BRIEFING · STRATEGIES</div><div class="bar"><i></i></div></div>
 <div id="topbar">
-  <div class="tbtext"><div id="pageTitle">Signals</div><div id="pageSub">POC + Classic Volume · paper signals</div></div>
+  <div class="tbtext"><div id="pageTitle">Signals</div><div id="pageSub">POC + Classic Volume</div></div>
   <div class="tbright"><span id="clockWrap"><span id="clock">--:--:--</span> PKT</span><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span class="dot"></span></button></div>
 </div>
 <div class="strip">
@@ -522,7 +555,7 @@ footer{margin-top:18px;padding:14px 2px 4px}
   <div class="bsec"><h2> Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn"> Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v4.0</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v4.1</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span></span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span></span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
@@ -530,6 +563,7 @@ footer{margin-top:18px;padding:14px 2px 4px}
     <div class="rule"><span></span><div><b>Journal (v3.1)</b> — More ⋯ mein sab se upar. Slider marte hi trade Journal mein <b>PENDING</b> ajata hai, MZ confirm kare to <b>MONITORING</b>, TP1 hit = <b>WIN</b>, SL hit = <b>LOSS</b> — sab yahi, Google Sheet kholne ki zaroorat nahi. Summary: W/L, total R, win rate, balance base $237.</div></div>
     <div class="rule"><span></span><div><b>Live price (v3.2)</b> — locked aur taken trade ki price ab <b>1 second ke andar</b> live update hoti hai, TP1/SL cross hote hi foran WIN/LOSS + MZ voice alert. Pehle price last closed 5m candle ki thi, is liye Bybit par TP1 hit ho jata tha aur app purani price dikhata tha — wo masla khatam. Signal <b>banana</b> ab bhi closed 5m candle par hai (repaint nahi, strategy same), sirf locked/taken ki price live hai. <b>Live price: Binance spot · Bybit se mamuli farq ho sakta hai.</b> App band ho to locked check background mein har <b>1 minute</b>. Token <b>0</b> — ye check app khud karti hai, Muse sirf event par.</div></div>
     <div class="rule"><span></span><div><b>Risk Calculator (v3.6)</b> — Settings mein balance / risk% / leverage set karo, har locked signal aur Journal card par risk $, position $, quantity, margin $, TP1 profit $ aur SL loss $ foran dikhega. Slider par risk $ journal mein record hota hai, WIN/LOSS par $ PnL bhi ayega. Paper only, order place nahi hota.</div></div>
+    <div class="rule"><span></span><div><b>Slider v4.1</b> — locked card ka slider <b>beech se</b> shuru hota hai: <b>right green = trade liya</b>, <b>left red = lock hatao</b> (jagah khaali, journal mein DISMISSED, W/L mein count nahi). Hataya coin 2 ghante dobara lock nahi hoga jab tak score/direction na badle. Jo trade le liya wo TP1/SL tak rahega, dismiss nahi hoga.</div></div>
     <div class="rule"><span>◐</span><div><b>Dark Liquid Glass (v4.0)</b> — poori app dark glass mein hai: har tab, floating capsule tab bar sliding lens ke saath, saaf chhota title har tab par, Settings mein <b>Clear ↔ Tinted</b> slider. Smoothness ke liye blur sirf floating controls par hai, cards halke translucent hain taake scroll makhan jaisa rahe. Ye sirf look + smoothness hai: signals, journal, alerts aur data bilkul waisay hi hain.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
@@ -588,7 +622,7 @@ setInterval(()=>{if(document.hidden)return;const _t=pkt(Date.now());if($("clock"
 setTimeout(()=>$("splash").classList.add("gone"),950);
 $("splash").addEventListener("click",()=>$("splash").classList.add("gone"));
 const TITLES={signals:"Signals",briefing:"Briefing",strategies:"Strategies",backtest:"Backtest",orderflow:"Flow",insider:"Insider",markets:"Markets",cr7:"CR7",journal:"Journal",more:"Guide",settings:"Settings"};
-const SUBS={signals:"POC + Classic Volume · paper signals",briefing:"Daily briefing · roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book heatmap · walls · delta · free data",insider:"SEC Form 4 buys (code P)",markets:"Distill Markets · yield curve · economy · SEC",cr7:"Cristiano Ronaldo · next match + birthday",journal:"Meri trades + locked signals",more:"MZ Terminal · ek app, sab kuch",settings:"Sab on/off yahan"};
+const SUBS={signals:"POC + Classic Volume",briefing:"Roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book · walls · delta",insider:"SEC Form 4 buys (code P)",markets:"Distill · yield curve · SEC",cr7:"Next match + birthday",journal:"Meri trades + locked signals",more:"MZ Terminal · ek app, sab kuch",settings:"Sab on/off yahan"};
 function goTab(tab){
   document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab));
   const inPop=[...document.querySelectorAll("#morePop button")].some(x=>x.dataset.tab===tab);
@@ -769,7 +803,9 @@ async function scanInner(){
   loadFunding();
 }
 function cardHTML(s,i){
-  const note=s.pendingFlip?`Direction flip confirm ho raha hai (${s.flipCount||1}/2 closed candles) — ${s.pendingFlip} abhi setup nahi, WAIT. POC ke qareeb price flip-flop rokne ke liye.`
+  const _cdMin=Math.ceil(mzCooldownLeft(s.coin)/60000);
+  const note=(_cdMin>0&&s.side!=="WAIT")?`Ye coin tum ne dismiss kiya tha — cooldown ${_cdMin} min baqi, tab tak lock nahi hoga (score wazeh barhe ya direction badle to naya setup banega).`
+    :s.pendingFlip?`Direction flip confirm ho raha hai (${s.flipCount||1}/2 closed candles) — ${s.pendingFlip} abhi setup nahi, WAIT. POC ke qareeb price flip-flop rokne ke liye.`
     :s.side==="WAIT"?(s.counter?`POC setup bana lekin trend aligned nahi (1H ${s.trend1h} · 4H ${s.trend4h||"?"}) — v3.0 rule: counter-trend lock nahi, WAIT.`
     :Math.abs(s.dist)>0.8?`Price POC se ${Math.abs(s.dist).toFixed(2)}% door — wait, chase nahi.`
     :`POC par hai lekin confirmation baqi: volume ${s.spike.toFixed(2)}× (≥1.8× chahiye), OBV ${s.obvAbove?"above":"below"} EMA20, 1H ${s.trend1h} · 4H ${s.trend4h||"?"}.`)
@@ -2877,6 +2913,12 @@ function mzLockResultR(lock,outcome){
   else if(lock.tp1Hit)gross=0.75*1.5+0.25*(-1);
   else gross=-1;
   return Math.round((gross-feeR)*100)/100;}
+function mzDismissBlocked(s,dismissed,now){
+  const d=dismissed&&dismissed[s.coin];if(!d)return null;
+  if(now>=d.until)return null;
+  if(d.direction!==s.side)return null; /* direction badla = naya setup */
+  if(s.score>=(d.score||0)+8)return null; /* score wazeh barha = naya setup */
+  return d;}
 function mzApplyLocks(state,list,now){
   let active=JSON.parse(JSON.stringify(state.active||[]));
   const history=JSON.parse(JSON.stringify(state.history||[]));
@@ -2927,6 +2969,8 @@ function mzApplyLocks(state,list,now){
     const existing=active.find(L=>L.coin===s.coin);
     if(existing&&existing.direction===s.side)continue;
     if(existing)continue; /* v2.6: locked coin analysing/queue mein nahi dikhega, opposite lock kabhi nahi */
+    const _cd=mzDismissBlocked(s,state.dismissed,now);
+    if(_cd){queue.push(s.coin+" "+s.side+" ("+s.score+") — dismiss cooldown, "+Math.max(1,Math.round((_cd.until-now)/60000))+" min baqi");continue;}
     if(active.length>=MZ_LOCK_MAX){queue.push(s.coin+" "+s.side+" ("+s.score+")");continue;}
     const L=mzMakeLock(s,now);active.push(L);
     events.push({type:"LOCK",lock:L});
@@ -2969,7 +3013,7 @@ let mzLockQueue=[];const mzJustLocked={};
 setTimeout(()=>{try{mzSilentMarkExisting();}catch(e){}},0);
 function mzSaveLocks(){cacheSet("lockedSignals",mzLocked);cacheSet("lockedHistory",mzLockHist);try{mzSyncNative();}catch(e){}}
 function mzUpdateLocks(list){
-  const r=mzApplyLocks({active:mzLocked,history:mzLockHist},list,Date.now());
+  const r=mzApplyLocks({active:mzLocked,history:mzLockHist,dismissed:mzDismissed},list,Date.now());
   mzLocked=r.active;mzLockHist=r.history;mzLockQueue=r.queue;mzSaveLocks();
   for(const ev of r.events)if(ev.type==="LOCK")mzJustLocked[ev.lock.coin]=Date.now();
   return r.events;}
@@ -3028,6 +3072,13 @@ let mzTaken=cacheGet("takenSignals")||{};
    ek khamosh re-send, bar bar tang nahi karegi. */
 let mzTakenQueue=cacheGet("takenQueue");if(!Array.isArray(mzTakenQueue))mzTakenQueue=[];
 let mzTakenAcked=cacheGet("takenAcked")||{};
+/* v4.1 dismiss: left slide = lock hatao. Cooldown 2 ghante (score +8 ya
+   direction badle to naya setup). Payload MZ_DISMISS_JSON notification se
+   intake tak, ack taken-ack.json se hi (payload id alag hai). */
+let mzDismissed=cacheGet("dismissedLocks")||{};
+let mzDismissQueue=cacheGet("dismissQueue");if(!Array.isArray(mzDismissQueue))mzDismissQueue=[];
+function mzSaveDismiss(){cacheSet("dismissedLocks",mzDismissed);cacheSet("dismissQueue",mzDismissQueue);}
+function mzCooldownLeft(coin){const d=mzDismissed[coin];if(!d)return 0;return Math.max(0,d.until-Date.now());}
 function mzSaveTakenQueue(){cacheSet("takenQueue",mzTakenQueue);cacheSet("takenAcked",mzTakenAcked);cacheSet("takenSignals",mzTaken);}
 function mzQueueTaken(payload){
   if(mzTakenAcked[payload.id])return;
@@ -3035,15 +3086,19 @@ function mzQueueTaken(payload){
   mzSaveTakenQueue();mzRepostTaken();}
 function mzRepostTaken(){
   mzTakenQueue=mzTakenQueue.filter(x=>!mzTakenAcked[x.id]);mzSaveTakenQueue();
-  try{if(window.MZNative&&MZNative.repostTakenQueue){MZNative.repostTakenQueue(JSON.stringify(mzTakenQueue));return;}}catch(e){}
+  mzDismissQueue=mzDismissQueue.filter(x=>!mzTakenAcked[x.id]);mzSaveDismiss();
+  try{if(window.MZNative&&MZNative.repostTakenQueue){MZNative.repostTakenQueue(JSON.stringify([...mzTakenQueue,...mzDismissQueue]));return;}}catch(e){}
   /* web fallback: har pending par ek notification (browser) */
-  mzTakenQueue.forEach(pl=>{if(window.__mzTakenNotified&&window.__mzTakenNotified[pl.id])return;(window.__mzTakenNotified=window.__mzTakenNotified||{})[pl.id]=1;try{mzNotify("⏳ MZ TRADE PENDING CONFIRM "+pl.coin+" "+pl.direction,
-    pl.coin+" "+pl.direction+" entry $"+fmt(pl.entry)+" TP1 $"+fmt(pl.tp1)+" SL $"+fmt(pl.sl)+" score "+pl.score+"\nMZ_TAKEN_JSON:"+JSON.stringify(pl),pl.coin);}catch(e){}});}
+  [...mzTakenQueue,...mzDismissQueue].forEach(pl=>{if(window.__mzTakenNotified&&window.__mzTakenNotified[pl.id])return;(window.__mzTakenNotified=window.__mzTakenNotified||{})[pl.id]=1;try{
+    if(pl.type==="DISMISS")mzNotify("✕ MZ LOCK HATAYA "+pl.coin+" "+pl.direction,
+      pl.coin+" "+pl.direction+" lock Mustafa ne hataya, jagah khaali\nMZ_DISMISS_JSON:"+JSON.stringify(pl),pl.coin);
+    else mzNotify("⏳ MZ TRADE PENDING CONFIRM "+pl.coin+" "+pl.direction,
+      pl.coin+" "+pl.direction+" entry $"+fmt(pl.entry)+" TP1 $"+fmt(pl.tp1)+" SL $"+fmt(pl.sl)+" score "+pl.score+"\nMZ_TAKEN_JSON:"+JSON.stringify(pl),pl.coin);}catch(e){}});}
 async function mzCheckTakenAck(){
   try{const r=await fetch("https://btcterminal.github.io/BTCTerminal/signals/taken-ack.json?t="+Date.now(),{cache:"no-store"});
     if(!r.ok)return;const d=await r.json();const ids=Array.isArray(d)?d:(d.acked||[]);
     let changed=false;ids.forEach(id=>{if(!mzTakenAcked[id]){mzTakenAcked[id]=Date.now();changed=true;}});
-    if(changed){mzTakenQueue=mzTakenQueue.filter(x=>!mzTakenAcked[x.id]);mzSaveTakenQueue();mzRepostTaken();try{renderLocked();}catch(e){}try{renderJournal();}catch(e){}}
+    if(changed){mzTakenQueue=mzTakenQueue.filter(x=>!mzTakenAcked[x.id]);mzDismissQueue=mzDismissQueue.filter(x=>!mzTakenAcked[x.id]);mzSaveTakenQueue();mzSaveDismiss();mzRepostTaken();try{renderLocked();}catch(e){}try{renderJournal();}catch(e){}}
   }catch(e){}}
 function mzMigrateTaken(){
   /* purane taken (LTC jaisay gum-shuda) locked/history se payload bana kar dobara queue */
@@ -3081,7 +3136,8 @@ const mzUsd=n=>(n<0?"-$":"$")+fmt(Math.abs(n),2);
 function mzRiskHTML(entry,sl,tp1,direction,coin,recorded){
   const c=mzRiskCalc(entry,sl,tp1,direction);if(!c)return "";
   const rec=recorded&&recorded.riskUsd!=null;
-  return `<div class="riskcalc"><h3> Risk hisaab — balance $${fmt(c.balance,0)} · risk ${c.riskPct}% · ${c.lev}x</h3>
+  return `<details class="riskcalc"><summary><span>Risk hisaab · <span class="neg">${mzUsd(c.slLoss)}</span> risk · <span class="pos">TP1 +${mzUsd(c.tpProfit)}</span></span><span class="chev">▾</span></summary><div class="riskbody">
+   <div class="note" style="margin:0 0 8px">Balance $${fmt(c.balance,0)} · risk ${c.riskPct}% · ${c.lev}x</div>
    <div class="grid">
      <div class="g"><div class="k">Risk $ (SL hit)</div><div class="v neg">${mzUsd(c.slLoss)}</div></div>
      <div class="g"><div class="k">TP1 profit $</div><div class="v pos">+${mzUsd(c.tpProfit)}</div></div>
@@ -3090,15 +3146,17 @@ function mzRiskHTML(entry,sl,tp1,direction,coin,recorded){
      <div class="g"><div class="k">Margin $ (${c.lev}x)</div><div class="v">${mzUsd(c.margin)}</div></div>
      <div class="g"><div class="k">SL distance</div><div class="v">${c.slDistPct.toFixed(2)}%</div></div>
    </div>
-   <div class="note" style="margin:8px 0 0">Formula: Risk $ = Balance × Risk% · Position $ = Risk $ ÷ SL distance% · Margin $ = Position $ ÷ Leverage. Leverage se risk nahi badhta agar position size sahi ho.${c.liqWarn?` <b>⚠ Liquidation takreeban ${(100/c.lev).toFixed(2)}% door hai, SL ${c.slDistPct.toFixed(2)}% — liquidation SL se pehle aa sakti hai, leverage kam karo ya margin mode check karo.</b>`:` Liquidation takreeban ${(100/c.lev).toFixed(2)}% door, SL ${c.slDistPct.toFixed(2)}% pehle ayega (maintenance margin ke baghair andaza).`}${rec?` <b>Recorded risk: ${mzUsd(recorded.riskUsd)}${recorded.pnlUsd!=null?" · $ PnL "+(recorded.pnlUsd>=0?"+":"")+mzUsd(recorded.pnlUsd):""}</b>`:""} Paper only — sirf hisaab hai, order place nahi hota. Settings mein balance/risk/leverage badal sakte ho.</div></div>`;}
+   <div class="note" style="margin:8px 0 0">Formula: Risk $ = Balance × Risk% · Position $ = Risk $ ÷ SL distance% · Margin $ = Position $ ÷ Leverage. Leverage se risk nahi badhta agar position size sahi ho.${c.liqWarn?` <b>⚠ Liquidation takreeban ${(100/c.lev).toFixed(2)}% door hai, SL ${c.slDistPct.toFixed(2)}% — liquidation SL se pehle aa sakti hai, leverage kam karo ya margin mode check karo.</b>`:` Liquidation takreeban ${(100/c.lev).toFixed(2)}% door, SL ${c.slDistPct.toFixed(2)}% pehle ayega (maintenance margin ke baghair andaza).`}${rec?` <b>Recorded risk: ${mzUsd(recorded.riskUsd)}${recorded.pnlUsd!=null?" · $ PnL "+(recorded.pnlUsd>=0?"+":"")+mzUsd(recorded.pnlUsd):""}</b>`:""} Paper only — sirf hisaab hai, order place nahi hota. Settings mein balance/risk/leverage badal sakte ho.</div></div></details>`;}
 function mzTakenHTML(L){
   const t=mzTaken[L.id];
   if(t){const acked=!!mzTakenAcked[L.id];
     return `<div class="takenbadge">${acked?" TRADE LIYA GAYA — Muse ne confirm kar diya, monitor kar raha hai":"⏳ TRADE LIYA GAYA — Muse confirm pending hai"}<br>
     <span style="font-weight:600;color:var(--mut)">Sirf TP1 target $${fmt(L.tp1)} · SL $${fmt(L.sl)} · liya ${pktDate(t.takenAt)} PKT · ${acked?"win/loss Journal tab mein auto record hoga.":"payload phone par save hai, notification sirf ek dafa ayi hai, Muse khud check karke confirm karega."}</span></div>`;}
-  return `<div class="slidetrade" data-slide="${esc(L.id)}"><div class="stfill"></div>
-    <div class="stlab">SLIDE TO TRADE — maine ye trade liya ➜</div><div class="stthumb">➜➜</div></div>
-    <div class="note">Slide karne ka matlab: ye trade aap ne liya, foran Journal tab mein ajayega, Muse TP1/SL monitor karke WIN/LOSS wahi likhega. Slide na karein to ye sirf locked signal rahega, aapka trade nahi gina jayega.</div>`;
+  return `<div class="slidetrade bidir" data-slide="${esc(L.id)}" role="slider" aria-label="Right slide trade liya, left slide lock hatao">
+    <div class="stfillL"></div><div class="stfillR"></div><div class="stcenter"></div>
+    <div class="sttick l"></div><div class="sttick r"></div><div class="stthumb">⇆</div></div>
+    <div class="slidehint"><span class="hl">✕ Lock hatao</span><span class="hr">Trade liya ✓</span></div>
+    <div class="note">Right slide = trade liya, Journal mein ajayega, TP1/SL monitor hoga. Left slide = lock hatao, jagah khaali, journal mein DISMISSED (W/L mein count nahi), coin 2 ghante dobara lock nahi hoga. Kuch na karo to sirf locked signal rahega.</div>`;
 }
 function mzConfirmTaken(L){
   if(mzTaken[L.id])return;
@@ -3117,6 +3175,24 @@ function mzConfirmTaken(L){
   try{if(MZ_ALERT.vibrate&&window.MZNative&&MZNative.vibrate)MZNative.vibrate();}catch(e){}
   renderLocked();
   try{mzLiveSync();}catch(e){} /* v3.2: taken coin ki price foran live */
+}
+
+function mzConfirmDismiss(L){
+  if(mzTaken[L.id])return; /* liya hua trade dismiss kabhi nahi */
+  const at=Date.now();
+  mzLocked=mzLocked.filter(x=>x.id!==L.id);
+  const hist=Object.assign({},L,{status:"DISMISSED",closedAt:at,closePrice:L.lastPrice||L.entry,
+    resultR:0,note:"Mustafa ne lock hataya (left slide) — W/L mein count nahi"});
+  mzLockHist.unshift(hist);
+  mzDismissed[L.coin]={lockId:L.id,direction:L.direction,score:L.score,dismissedAt:at,until:at+2*3600000};
+  const payload={type:"DISMISS",id:L.id+"-DISMISS-"+at,lockId:L.id,coin:L.coin,
+    direction:L.direction,entry:L.entry,sl:L.sl,tp1:L.tp1,tp2:L.tp2,score:L.score,
+    lockedAt:L.lockedAt,dismissedAt:at,cooldownUntil:at+2*3600000};
+  if(!mzDismissQueue.find(x=>x.lockId===L.id))mzDismissQueue.push(payload);
+  mzSaveDismiss();mzSaveLocks();mzRepostTaken();mzCheckTakenAck();
+  try{if(MZ_ALERT.vibrate&&window.MZNative&&MZNative.vibrate)MZNative.vibrate();}catch(e){}
+  renderLocked();try{render();}catch(e){}try{renderJournal();}catch(e){}
+  try{mzLiveSync();}catch(e){}
 }
 
 /* ===== JOURNAL TAB (v3.1) — app hi asal record, Sheet tension khatam =====
@@ -3146,11 +3222,11 @@ function jrStatusBadge(st){
   const cls=st==="WIN"?"LONG":st==="LOSS"?"SHORT":"WAIT";
   const lab={WIN:" WIN",LOSS:" LOSS",MONITORING:" MONITORING — MZ dekh raha hai",
     PENDING:"⏳ PENDING — MZ confirm kar raha hai",ACTIVE:" ACTIVE",
-    INVALIDATED:"✕ INVALIDATED"}[st]||st;
+    INVALIDATED:"✕ INVALIDATED",DISMISSED:"✕ DISMISSED — Mustafa ne hataya"}[st]||st;
   return `<span class="badge ${cls}">${lab}</span>`;}
 function jrCard(t,isTaken){
   const closed=t.status==="WIN"||t.status==="LOSS";
-  const open=!closed&&(t.status==="MONITORING"||t.status==="PENDING"||t.status==="ACTIVE");
+  const open=!closed&&t.status!=="DISMISSED"&&t.status!=="INVALIDATED"&&(t.status==="MONITORING"||t.status==="PENDING"||t.status==="ACTIVE");
   const lp=open&&mzLivePrices[t.coin]?mzLivePrices[t.coin].price:null;
   const r=t.resultR;
   return `<div class="card histcard" data-jr-id="${esc(t.id||"")}">
@@ -3175,7 +3251,15 @@ function renderJournal(){
   const localOnly=mzJournalLocal.filter(x=>!serverIds.has(x.id))
     .map(x=>Object.assign({},x,{status:mzTakenAcked[x.id]?"MONITORING":"PENDING"}));
   const taken=[...localOnly,...(d.taken||[])];
-  let locked=d.locked||[];
+  let locked=(d.locked||[]).map(l=>{
+    const dm=mzDismissed[l.coin];
+    if(l.status==="ACTIVE"&&dm&&dm.lockId===l.id)
+      return Object.assign({},l,{status:"DISMISSED",resultR:0,closedAt:dm.dismissedAt,
+        note:"Mustafa ne lock hataya — server confirm pending"});
+    return l;});
+  /* local dismissed jo server par abhi ACTIVE/nahi aya, journal mein dikhao */
+  mzLockHist.filter(L=>L.status==="DISMISSED"&&!locked.find(x=>x.id===L.id))
+    .forEach(L=>locked.unshift(Object.assign({},L,{status:"DISMISSED"})));
   if(!locked.length&&(mzLocked.length||mzLockHist.length))
     locked=[...mzLocked.map(L=>Object.assign({},L,{status:"ACTIVE"})),
       ...mzLockHist.map(L=>Object.assign({},L,{status:L.status==="TP1 HIT"||L.status==="TP2 HIT"?"WIN":L.status==="SL HIT"?"LOSS":L.status}))];
@@ -3213,19 +3297,41 @@ function renderJournal(){
 }
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="jrRefresh")loadJournal();});
 function mzWireSliders(box){
-  box.querySelectorAll(".slidetrade").forEach(el=>{
-    const thumb=el.querySelector(".stthumb"),fill=el.querySelector(".stfill");
-    let drag=false,startX=0,max=0;
+  box.querySelectorAll(".slidetrade.bidir").forEach(el=>{
+    const thumb=el.querySelector(".stthumb"),fillR=el.querySelector(".stfillR"),fillL=el.querySelector(".stfillL");
+    let drag=false,startX=0,half=0,dx=0,raf=0,buzzed=0;
     const pos=e=>(e.touches?e.touches[0].clientX:e.clientX);
+    const paint=()=>{raf=0;const p=half?Math.min(1,Math.abs(dx)/half):0;
+      const sc=1+p*0.10;
+      thumb.style.transform=`translateX(${dx}px) scale(${sc})`;
+      if(dx>0){fillR.style.width=dx+"px";fillR.style.opacity=p;fillL.style.width="0";fillL.style.opacity=0;}
+      else{fillL.style.width=(-dx)+"px";fillL.style.opacity=p;fillR.style.width="0";fillR.style.opacity=0;}
+      el.classList.toggle("go-right",dx>half*0.35);
+      el.classList.toggle("go-left",dx<-half*0.35);
+      const zone=dx>=half*0.8?1:dx<=-half*0.8?-1:0;
+      if(zone&&zone!==buzzed){buzzed=zone;
+        try{if(MZ_ALERT.vibrate&&window.MZNative&&MZNative.vibrate)MZNative.vibrate();}catch(e){}}
+      if(!zone)buzzed=0;};
+    const springBack=()=>{thumb.classList.add("spring");fillR.classList.add("spring");fillL.classList.add("spring");
+      dx=0;thumb.style.transform="translateX(0) scale(1)";
+      fillR.style.width="0";fillL.style.width="0";fillR.style.opacity=0;fillL.style.opacity=0;
+      el.classList.remove("go-right","go-left");
+      setTimeout(()=>{thumb.classList.remove("spring");fillR.classList.remove("spring");fillL.classList.remove("spring");},520);};
     el.addEventListener("click",e=>e.stopPropagation());
-    thumb.addEventListener("pointerdown",e=>{drag=true;window.__mzDragging=true;startX=pos(e);max=el.clientWidth-thumb.clientWidth-6;thumb.setPointerCapture(e.pointerId);e.stopPropagation();e.preventDefault();});
-    thumb.addEventListener("pointermove",e=>{if(!drag)return;const dx=Math.max(0,Math.min(max,pos(e)-startX));
-      thumb.style.transform=`translateX(${dx}px)`;fill.style.width=(dx+thumb.clientWidth)+"px";});
-    const end=e=>{if(!drag)return;drag=false;window.__mzDragging=false;const dx=Math.max(0,Math.min(max,pos(e)-startX));
-      if(dx>=max*0.8){const L=mzLocked.find(x=>x.id===el.dataset.slide);if(L)mzConfirmTaken(L);}
-      else{thumb.style.transition="transform .25s";fill.style.transition="width .25s";
-        thumb.style.transform="translateX(0)";fill.style.width="0";
-        setTimeout(()=>{thumb.style.transition="";fill.style.transition="";},260);}};
+    thumb.addEventListener("pointerdown",e=>{drag=true;window.__mzDragging=true;startX=pos(e)-dx;
+      half=Math.max(40,el.clientWidth/2-thumb.clientWidth/2-5);
+      thumb.classList.remove("spring");fillR.classList.remove("spring");fillL.classList.remove("spring");
+      try{thumb.setPointerCapture(e.pointerId);}catch(err){}
+      e.stopPropagation();e.preventDefault();});
+    thumb.addEventListener("pointermove",e=>{if(!drag)return;
+      dx=Math.max(-half,Math.min(half,pos(e)-startX));
+      if(!raf)raf=requestAnimationFrame(paint);});
+    const end=e=>{if(!drag)return;drag=false;window.__mzDragging=false;
+      if(raf){cancelAnimationFrame(raf);raf=0;}
+      const L=mzLocked.find(x=>x.id===el.dataset.slide);
+      if(L&&dx>=half*0.8){springBack();mzConfirmTaken(L);}
+      else if(L&&dx<=-half*0.8){springBack();mzConfirmDismiss(L);}
+      else springBack();};
     thumb.addEventListener("pointerup",end);thumb.addEventListener("pointercancel",end);
   });
 }
@@ -3292,7 +3398,7 @@ function renderLocked(){
     const win=L.resultR>=0;
     return`<div class="card histcard">
      <div class="top"><div><span class="coin" style="font-size:17px">${L.coin}</span> <span class="badge ${L.direction}">${L.direction}</span>
-     <span class="badge ${L.status==="TP2 HIT"?"LONG":"SHORT"}">${esc(L.status)}</span></div>
+     <span class="badge ${L.status==="TP2 HIT"||L.status==="TP1 HIT"?"LONG":L.status==="DISMISSED"||L.status==="INVALIDATED"?"WAIT":"SHORT"}">${esc(L.status)}</span></div>
      <div><div class="price ${win?"pos":"neg"}">${win?"+":""}${L.resultR}R</div>
      <div class="score">Score <b>${L.score}</b></div></div></div>
      <div class="note">Entry $${fmt(L.entry)} · SL $${fmt(L.sl)} · TP1 $${fmt(L.tp1)}${L.tp1Hit?" (hit ✓)":""} · TP2 $${fmt(L.tp2)} · close $${fmt(L.closePrice)}<br>
