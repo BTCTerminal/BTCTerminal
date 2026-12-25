@@ -432,6 +432,20 @@ details.riskcalc .riskbody{padding:0 14px 13px}
 .gndesc{color:var(--mut);font-size:13px;line-height:1.55;margin-top:8px}
 .gnsrc{color:var(--mut);font-size:11px;margin-top:6px;opacity:.8}
 .gnchart{width:100%;height:90px;display:block;margin-top:6px}
+
+/* v4.5 trade health */
+.healthbox{margin-top:12px;padding:13px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;line-height:1.55}
+.healthbox.ok{border-color:rgba(46,204,113,.55);background:rgba(46,204,113,.08)}
+.healthbox.warn{border-color:rgba(245,197,66,.6);background:rgba(245,197,66,.08)}
+.healthbox.danger{border-color:var(--red);background:rgba(239,68,68,.14)}
+.healthbox .hhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;font-size:14px}
+.healthbox .hscore{font-size:12px;color:var(--mut);font-weight:700}
+.healthbox .hchecks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.healthbox .hchk{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
+.healthbox .hchk.good{color:#2ecc71;border-color:rgba(46,204,113,.5)}
+.healthbox .hchk.bad{color:#ff6b6b;border-color:rgba(239,68,68,.55)}
+.healthbox .hwarn{margin-top:9px;font-weight:900;color:#ffb3b3}
+.healthbox .hsmall{margin-top:7px;font-size:11.5px;color:var(--mut);font-weight:600}
 </style>
 </head>
 <body>
@@ -572,7 +586,7 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   <div class="bsec"><h2> Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn"> Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v4.4</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v4.5</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span></span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span></span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
@@ -582,6 +596,7 @@ details.riskcalc .riskbody{padding:0 14px 13px}
     <div class="rule"><span></span><div><b>Risk Calculator (v3.6)</b> — Settings mein balance / risk% / leverage set karo, har locked signal aur Journal card par risk $, position $, quantity, margin $, TP1 profit $ aur SL loss $ foran dikhega. Slider par risk $ journal mein record hota hai, WIN/LOSS par $ PnL bhi ayega. Paper only, order place nahi hota.</div></div>
     <div class="rule"><span></span><div><b>Slider v4.1</b> — locked card ka slider <b>beech se</b> shuru hota hai: <b>right green = trade liya</b>, <b>left red = lock hatao</b> (jagah khaali, journal mein DISMISSED, W/L mein count nahi). Hataya coin 2 ghante dobara lock nahi hoga jab tak score/direction na badle. Jo trade le liya wo TP1/SL tak rahega, dismiss nahi hoga.</div></div>
     <div class="rule"><span>◐</span><div><b>Dark Liquid Glass (v4.0)</b> — poori app dark glass mein hai: har tab, floating capsule tab bar sliding lens ke saath, saaf chhota title har tab par, Settings mein <b>Clear ↔ Tinted</b> slider. Smoothness ke liye blur sirf floating controls par hai, cards halke translucent hain taake scroll makhan jaisa rahe. Ye sirf look + smoothness hai: signals, journal, alerts aur data bilkul waisay hi hain.</div></div>
+    <div class="rule"><span></span><div><b>Trade Health Monitor (v4.5)</b> — chalti locked/taken trade ki sehat app khud har ~45 second check karti hai, chat permission bilkul nahi, token 0. Chaar checks: <b>OBV vs EMA</b> (taqat trade ke saath hai ya mud gayi), <b>classic volume</b> (spike ke baad volume zinda hai ya mar gaya), <b>price vs POC</b> (thesis wala level qaim hai ya toot gaya), <b>momentum</b>. Score 0–100: <b>SEHATMAND</b> sab theek, <b>KAMZOR</b> kuch bigra, <b>KHATRA</b> trade against ja rahi hai — card laal hoga, notification + MZ voice warning ayegi (Class Mode mein khamosh). <b>X min ka hisaab:</b> health score girne ki raftaar aur price ke SL tak jane ki raftaar, dono se andaza — jo pehle aye wahi X, bucket mein (2/5/10/15/20/30 min), fake exact number nahi. Ek halat badle to ek warning, phir 15 min cooldown, spam nahi. Ye sirf mashwara hai — app trade khud band nahi karegi, TP1/SL rules waisay hi hain, aakhri faisla tumhara. Settings mein on/off + sensitivity (Halki/Darmiyani/Sakht). App band ho to background service bhi health check karti hai.</div></div>
     <div class="rule"><span></span><div><b>Glassnode (v4.4)</b> — More ⋯ mein Journal ke baad. BTC on-chain premium charts: MVRV, NUPL, SOPR, exchange flow/reserve, realized price, LTH supply, active addresses, hash rate, funding, open interest — har chart ke neeche Roman Urdu mein matlab ke chart kya batata hai. Data Glassnode se, roz 12:00 fresh, source + date har card par.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
@@ -3314,6 +3329,7 @@ function jrCard(t,isTaken){
      <div class="g"><div class="k">TP2 (display)</div><div class="v pos">$${fmt(t.tp2)}</div></div>
    </div>
    <div class="note">Locked ${t.lockedAt?pktDate(t.lockedAt)+" PKT":"—"}${isTaken&&t.takenAt?" · liya "+pktDate(t.takenAt)+" PKT":""}${closed&&t.closedAt?" · close $"+fmt(t.closePrice)+" · "+pktDate(t.closedAt)+" PKT":""}${open?` · <span data-jr-live="${esc(t.coin)}">${lp?" Live $"+fmt(lp)+" · Live price: Binance spot · Bybit se mamuli farq ho sakta hai":(t.lastPrice?"abhi price $"+fmt(t.lastPrice)+" · live connect ho raha hai…":"live price connect ho raha hai…")}</span>`:""}${t.note?"<br>"+esc(t.note):""}</div>
+   ${open?mzHealthHTML(t):""}
    ${mzRiskHTML(t.entry,t.sl,t.tp1,t.direction,t.coin,t)}
   </div>`;}
 function renderJournal(){
@@ -3433,6 +3449,7 @@ function lockCardHTML(L){
      <div class="mk tp1" style="left:${pct(L.tp1)}%" title="TP1"></div></div>
    <div class="locklab"><span>SL $${fmt(L.sl)}</span><span>Entry $${fmt(L.entry)}</span><span>TP1</span><span>TP2 $${fmt(L.tp2)}</span></div>
    <div class="note">Ye signal lock hai — score gir jaye ya app band karke kholo, TP ya SL hit honay tak yahi rahega.<br><span data-live-src>${live?" Live price: Binance spot · Bybit se mamuli farq ho sakta hai · "+pkt(live.at)+" PKT":" Live price connect ho raha hai… Live price: Binance spot · Bybit se mamuli farq ho sakta hai"}</span></div>
+   ${mzHealthHTML(L)}
    ${mzRiskHTML(L.entry,L.sl,L.tp1,L.direction,L.coin,mzTaken[L.id])}
    ${mzTakenHTML(L)}</div>`;
 }
@@ -3699,11 +3716,152 @@ function mzLiveCheckHits(coin,price){
   try{mzLiveSync();}catch(e){} /* band coin stream se bahar */}
 
 
+
+/* ===== TRADE HEALTH MONITOR v4.5 =====
+   Mustafa order 25 Dec: chalti trade ke duran OBV + classic volume
+   consistency app khud monitor kare, chat permission NAHI, token 0.
+   Chaar checks har ~45 sec (closed 5m candles, repaint nahi):
+   POC 30 + OBV 30 + Volume 25 + Momentum 15 = health score 0-100.
+   SEHATMAND / KAMZOR / KHATRA. KHATRA par ek warning (notification +
+   MZ voice, Class Mode khamosh), 15 min cooldown, halat behtar ho to
+   reset. X min = health girne ki raftaar + price ke SL tak raftaar,
+   jo pehle, bucket 2/5/10/15/20/30 — fake exact number nahi.
+   Sirf mashwara: app trade band NAHI karegi, TP1/SL rules same. */
+let mzHealth={}; /* lockId -> {score,state,reasons,checks,xMin,at,coin} */
+let mzHealthHist=cacheGet("healthHist")||{}; /* id -> [{t,score}] */
+let mzHealthWarned=cacheGet("healthWarned")||{}; /* id -> {state,at} */
+function mzHealthThresholds(){
+  const sens=(typeof MZ_ALERT!=="undefined"&&MZ_ALERT.healthSens)||"mid";
+  return sens==="low"?{danger:30,weak:55}:sens==="high"?{danger:50,weak:75}:{danger:40,weak:65};}
+function mzHealthCompute(L,c5raw,now){
+  const dir=L.direction==="SHORT"?-1:1;
+  const c5=mzClosedCandles(c5raw||[],300000,now).slice(-288);
+  if(c5.length<30)return null;
+  const last=c5[c5.length-1];
+  const live=(typeof mzLivePrices!=="undefined"&&mzLivePrices[L.coin])?mzLivePrices[L.coin].price:null;
+  const price=live||last.c;
+  const poc=L.poc||L.entry;
+  /* 1) Price vs POC (30) — thesis level */
+  const pocDist=dir*(price-poc)/poc*100; /* + = sahi taraf */
+  let pocS=pocDist>=0.3?30:pocDist>=0?24:pocDist>=-0.15?14:pocDist>=-0.4?6:0;
+  /* 2) OBV vs EMA + slope (30) */
+  const ob=obvEma(c5),n=ob.obv.length;
+  const obvGood=dir>0?ob.above:!ob.above;
+  const obvSlope=dir*(ob.obv[n-1]-ob.obv[Math.max(0,n-4)]);
+  let obvS=(obvGood?18:4)+(obvSlope>0?12:obvSlope===0?5:0);
+  /* 3) Classic volume consistency (25): recent 3 closed vs avg20 pehle */
+  const vols=c5.map(c=>c.v);
+  const avg20=vols.slice(-23,-3).reduce((a,b)=>a+b,0)/Math.max(1,vols.slice(-23,-3).length);
+  const recent3=vols.slice(-3).reduce((a,b)=>a+b,0)/3;
+  const prior3=vols.slice(-6,-3).reduce((a,b)=>a+b,0)/3;
+  const volRatio=avg20>0?recent3/avg20:0;
+  const volTrend=prior3>0?recent3/prior3:1;
+  let volS=volRatio>=1.2?18:volRatio>=0.8?14:volRatio>=0.6?9:volRatio>=0.4?4:0;
+  volS+=volTrend>=1?7:volTrend>=0.7?4:0;
+  /* 4) Momentum (15): aakhri 3 closed candles direction */
+  const mom=dir*(last.c-c5[c5.length-4].c)/c5[c5.length-4].c*100;
+  let momS=mom>=0.15?15:mom>=0?10:mom>=-0.15?5:0;
+  let score=Math.round(pocS+obvS+volS+momS);
+  /* hard rule (Gemini research): POC breach 0.15%+ against + OBV against
+     = structural failure, score cap */
+  if(pocDist<=-0.15&&!obvGood)score=Math.min(score,35);
+  const th=mzHealthThresholds();
+  const state=score<th.danger?"KHATRA":score<th.weak?"KAMZOR":"SEHATMAND";
+  const reasons=[];
+  if(!obvGood)reasons.push(dir>0?"OBV EMA se neeche hai — kharidari ki taqat kam ho rahi hai":"OBV EMA se upar hai — bikwali ki taqat kam ho rahi hai");
+  else if(obvSlope<0)reasons.push("OBV mud raha hai — taqat kamzor pad rahi hai");
+  if(volRatio<0.6)reasons.push("Volume mar gaya hai ("+volRatio.toFixed(2)+"× avg) — move mein jaan nahi rahi");
+  else if(volTrend<0.7)reasons.push("Volume gir raha hai — consistency toot rahi hai");
+  if(pocDist<0)reasons.push("Price POC ke against hai ("+Math.abs(pocDist).toFixed(2)+"%) — thesis level toot raha hai");
+  if(mom<0)reasons.push("Momentum trade ke against hai ("+mom.toFixed(2)+"% aakhri 15 min)");
+  if(!reasons.length)reasons.push("OBV, volume, POC, momentum — chaaron trade ke saath hain");
+  /* X min hisaab: (a) health score girne ki raftaar, (b) price SL raftaar */
+  let xMin=null,xWhy="";
+  const hist=(mzHealthHist[L.id]||[]).filter(h=>now-h.t<20*60000);
+  if(hist.length>=2){
+    const h0=hist[0],mins=(now-h0.t)/60000;
+    if(mins>=2){const slope=(score-h0.score)/mins; /* points/min */
+      if(slope<-0.2){xMin=Math.max(1,(score-20)/(-slope));xWhy="health "+Math.abs(slope).toFixed(1)+" point/min gir rahi hai";}}}
+  const vel=dir*(last.c-c5[c5.length-4].c)/15; /* price/min sahi taraf + */
+  const distSL=dir*(price-L.sl);
+  if(vel<0&&distSL>0){const tSL=distSL/(-vel);
+    if(xMin==null||tSL<xMin){xMin=tSL;xWhy="is raftaar se price SL tak ~"+Math.round(tSL)+" min mein ja sakti hai";}}
+  if(xMin!=null){const buckets=[2,5,10,15,20,30];
+    xMin=buckets.find(b=>xMin<=b)||30;}
+  else if(state==="KHATRA"){xMin=score<25?5:10;
+    xWhy="health score "+score+"/100 khatre ke zone mein hai (raftaar ka data abhi kam hai, score se bucket)";}
+  return{score,state,reasons,xMin,xWhy,at:now,coin:L.coin,
+    checks:{obv:obvGood&&obvSlope>=0,vol:volRatio>=0.6,poc:pocDist>=0,mom:mom>=0},
+    volRatio:+volRatio.toFixed(2),pocDist:+pocDist.toFixed(2)};}
+function mzHealthHTML(L){
+  if(typeof MZ_ALERT!=="undefined"&&!MZ_ALERT.healthOn)return "";
+  const h=mzHealth[L.id];
+  if(!h)return `<div class="healthbox"><div class="hhead"><span>Trade Health</span><span class="hscore">check ho raha hai…</span></div><div class="hsmall">OBV · volume · POC · momentum — app khud monitor kar rahi hai, token 0.</div></div>`;
+  const cls=h.state==="SEHATMAND"?"ok":h.state==="KAMZOR"?"warn":"danger";
+  const line=h.state==="SEHATMAND"?"Trade sahi direction mein hai. Abhi koi khatra nahi."
+    :h.state==="KAMZOR"?"Trade kamzor ho rahi hai. Nazar rakho."
+    :"Trade against ja rahi hai. Close karne par ghor karo.";
+  const chk=(ok,label)=>`<span class="hchk ${ok?"good":"bad"}">${ok?"✓":"✗"} ${label}</span>`;
+  return `<div class="healthbox ${cls}" data-health-id="${esc(L.id)}">
+   <div class="hhead"><span>${h.state==="KHATRA"?"🚨":h.state==="KAMZOR"?"⚠":"💚"} Trade Health: ${h.state}</span><span class="hscore">${h.score}/100 · ${pkt(h.at)} PKT</span></div>
+   <div>${line}</div>
+   <div class="hchecks">${chk(h.checks.obv,"OBV")}${chk(h.checks.vol,"Volume "+h.volRatio+"×")}${chk(h.checks.poc,"POC")}${chk(h.checks.mom,"Momentum")}</div>
+   <div class="hsmall">${h.reasons.map(esc).join("<br>")}</div>
+   ${h.state==="KHATRA"?`<div class="hwarn">Trade against ja rahi hai — agle ${h.xMin||10} min mein close karna behtar hai.</div>
+   <div class="hsmall">X ka hisaab: ${esc(h.xWhy||"health score khatre ke zone mein hai")} — is liye ${h.xMin||10} min bucket. Sirf mashwara hai, app trade band nahi karegi, aakhri faisla tumhara.</div>`:""}
+  </div>`;}
+function mzHealthOpenTrades(){
+  const map={};
+  (mzLocked||[]).forEach(L=>{if(L&&L.id)map[L.id]=L;});
+  (mzJournalLocal||[]).forEach(t=>{if(t&&t.id&&(t.status==="MONITORING"||t.status==="PENDING")&&!map[t.id])map[t.id]=t;});
+  const srv=(mzJournalData&&mzJournalData.taken)||[];
+  srv.forEach(t=>{if(t&&t.id&&t.status==="MONITORING"&&!map[t.id])map[t.id]=t;});
+  return Object.values(map);}
+let mzHealthBusy=false;
+async function mzHealthCheck(force){
+  if(mzHealthBusy)return;
+  if(typeof MZ_ALERT!=="undefined"&&!MZ_ALERT.healthOn)return;
+  const trades=mzHealthOpenTrades();
+  if(!trades.length)return;
+  mzHealthBusy=true;
+  try{
+    const now=Date.now(),byCoin={};
+    for(const L of trades){
+      try{
+        if(!byCoin[L.coin])byCoin[L.coin]=(await candles(L.coin,"5m",true)).candles;
+        const h=mzHealthCompute(L,byCoin[L.coin],now);
+        if(!h)continue;
+        mzHealth[L.id]=h;
+        const hist=(mzHealthHist[L.id]||[]).filter(x=>now-x.t<30*60000);
+        if(!hist.length||now-hist[hist.length-1].t>=40000)hist.push({t:now,score:h.score});
+        mzHealthHist[L.id]=hist.slice(-40);
+        /* warning state machine: KHATRA mein ghuse to ek warning,
+           15 min cooldown, SEHATMAND wapas aye to reset. Spam nahi. */
+        const w=mzHealthWarned[L.id]||{state:"",at:0};
+        if(h.state==="SEHATMAND"&&w.state){delete mzHealthWarned[L.id];}
+        else if(h.state==="KHATRA"&&(w.state!=="KHATRA"||now-w.at>=15*60000)){
+          mzHealthWarned[L.id]={state:"KHATRA",at:now};
+          const x=h.xMin||10;
+          mzFireAlert(L.coin,"health",
+            "🚨 KHATRA — "+L.coin+" "+L.direction+" trade against ja rahi hai",
+            "Health "+h.score+"/100 · "+h.reasons[0]+" · Agle "+x+" min mein close karna behtar hai ("+(h.xWhy||"health khatre mein hai")+"). Sirf mashwara — app band nahi karegi. "+pkt(now)+" PKT",
+            "Warning. Your "+L.coin+" trade is turning against you. Consider closing it within "+x+" minutes.",
+            ["coin_"+L.coin,L.direction.toLowerCase()]);
+        }
+      }catch(e){}
+    }
+    cacheSet("healthHist",mzHealthHist);cacheSet("healthWarned",mzHealthWarned);
+    try{renderLocked._last=null;renderLocked();}catch(e){}
+    try{if(activeTab==="journal")renderJournal();}catch(e){}
+  }finally{mzHealthBusy=false;}}
+setInterval(()=>{if(!document.hidden)mzHealthCheck().catch(()=>{});},45000);
+setTimeout(()=>mzHealthCheck().catch(()=>{}),6000);
+
 /* ===== SIGNAL ALERTS + VOICE (v1.9) =====
    Setup trigger par foran alert: banner + beep + vibration + voice (toggle).
    Early warning: price POC ke 0.3% andar + volume building = rocket se pehle khabar.
    Dedupe: same coin+type 30 min mein dobara nahi, score 10+ jump ho to dobara. */
-const MZ_ALERT_DEF={on:true,voice:true,voiceMode:"mz",vibrate:true,minScore:70,newSetup:true,nearPoc:true,reclaim:true,bg:true,bgInterval:3,classMode:false};
+const MZ_ALERT_DEF={on:true,voice:true,voiceMode:"mz",vibrate:true,minScore:70,newSetup:true,nearPoc:true,reclaim:true,bg:true,bgInterval:3,classMode:false,healthOn:true,healthSens:"mid"};
 let MZ_ALERT=Object.assign({},MZ_ALERT_DEF,cacheGet("alertSettings")||{});
 const mzPrev=cacheGet("alertPrev")||{}; /* coin -> {side,dist,score}, persisted v2.5 */
 let mzEngineFirstRun=true; /* app open par pehla scan silent baseline — baarish band */
@@ -3812,12 +3970,17 @@ function renderAlertSettings(){
     mzToggleRow("newSetup","Naya setup alert","Score threshold se upar + volume spike confirm")+
     mzToggleRow("nearPoc","⏰ POC ke qareeb (early warning)","Price POC ke 0.3% andar aye to pehle hi khabar — entry miss na ho")+
     mzToggleRow("reclaim","POC reclaim / reject","Price POC ke upar reclaim ya neeche reject kare")+
+    mzToggleRow("healthOn"," Trade Health Monitor","Chalti trade ki sehat app khud check karegi har ~45 sec — OBV, volume, POC, momentum. Against jaye to warning + voice. Chat permission nahi, token 0. Sirf mashwara, trade app band nahi karegi")+
+    `<div class="setrow"><div><div class="lab">Health sensitivity</div>
+     <div class="sub2">${MZ_ALERT.healthSens==="low"?"Halki — sirf bare khatre par warning":MZ_ALERT.healthSens==="high"?"Sakht — chhoti kamzori par bhi foran warning":"Darmiyani — balance warning, na zyada na kam (recommended)"}</div></div>
+     <div class="refreshrow" style="margin:0">${[["low","Halki"],["mid","Darmiyani"],["high","Sakht"]].map(x=>`<button class="chipbtn" data-hsens="${x[0]}" style="${(MZ_ALERT.healthSens||"mid")===x[0]?"background:var(--org);color:#000;font-weight:900":""}">${x[1]}</button>`).join("")}</div></div>`+
     `<div class="setrow"><div><div class="lab">Minimum score: <b style="color:var(--org)">${MZ_ALERT.minScore}</b></div>
      <div class="sub2">Is score se neeche setup alert nahi ayega</div></div>
      <input type="range" class="setrange" id="alertScore" min="50" max="95" step="5" value="${MZ_ALERT.minScore}"></div>`;
   el.querySelectorAll(".tgl").forEach(b=>b.onclick=()=>{MZ_ALERT[b.dataset.set]=!MZ_ALERT[b.dataset.set];mzSaveAlertSettings();});
   el.querySelectorAll("[data-vmode]").forEach(b=>b.onclick=()=>{MZ_ALERT.voiceMode=b.dataset.vmode;mzSaveAlertSettings();if(b.dataset.vmode==="mz")mzLoadVoiceClips();});
   el.querySelectorAll("[data-bgint]").forEach(b=>b.onclick=()=>{MZ_ALERT.bgInterval=+b.dataset.bgint;mzSaveAlertSettings();});
+  el.querySelectorAll("[data-hsens]").forEach(b=>b.onclick=()=>{MZ_ALERT.healthSens=b.dataset.hsens;mzSaveAlertSettings();try{mzHealthCheck(true);}catch(e){}});
   mzBgStatusLine();
   const r=$("alertScore");
   if(r){
