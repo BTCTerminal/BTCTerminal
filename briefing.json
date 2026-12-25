@@ -1,210 +1,206 @@
 {
- "dateLabel": "Thursday 24 Dec 2026 · 12:00 PKT · Asia Close / Europe Open · Christmas Eve thin liquidity · Research only, not financial advice",
- "verdict": "REGIME: Repair after PCE shakeout, daily downtrend still overhead. STANCE: Stand aside / wait for confirmation — BTC $47,962 reclaim wick ($47,988) hold nahi hua, chase nahi. WHAT CHANGED: Core PCE 3.4% y/y (3-yr high) par stocks up, oil -3.5%, BTC ETF +$19.8M turn (IBIT +$58.7M). CATALYSTS: 1) BTC $47,962–$47,988 hold vs $47,161 loss, 2) US early close 23:00 PKT, thin holiday liquidity, 3) 10Y ~5.02% / Jan hike ~85%.",
+ "dateLabel": "Friday 25 Dec 2026 · 12:00 PKT · Asia Close / Europe Open · Christmas Day, thin liquidity · Research only, not financial advice",
+ "verdict": "REGIME: Repair tez, daily trend abhi confirm hona baqi. STANCE: Watch for confirmation — $50k ke neeche chase nahi, Deribit expiry 13:00 PKT ke baad hold dekho. WHAT CHANGED: BTC +4.38% $49,732, kal ke $47,962 trigger aur $48,387 EMA20 dono reclaim; short-cover liq BUY-side ~$38M. CATALYSTS: 1) Deribit ~$10.97B BTC+ETH expiry 13:00 PKT, 2) US/Europe/PSX band, sirf Tokyo/Shanghai open, 3) Monday reopen + FOMC minutes Wed 30 Dec 00:00 PKT.",
  "snapshot": [
   {
    "asset": "BTC",
-   "price": "$47,627 (+0.73% 24h)",
-   "trigger": "Hold above $47,962–$47,988, then $48,387 daily EMA20",
-   "invalidation": "Lose $47,161 intraday base",
-   "action": "Wait; long candidate only on reclaim-hold or POC pullback + volume spike"
+   "price": "$49,732 (+4.38% 24h)",
+   "trigger": "Expiry ke baad $49,924–$50,000 break + hold",
+   "invalidation": "$48,387 daily EMA20 ke neeche wapas",
+   "action": "Wait; long candidate sirf break-hold ya POC pullback + volume spike par"
   },
   {
    "asset": "ETH",
-   "price": "$1,541 (+1.17% 24h)",
-   "trigger": "Break $1,552, then $1,568–$1,585",
-   "invalidation": "Lose $1,530",
-   "action": "Watch for confirmation; funding +0.0100% crowded, no chase"
+   "price": "$1,573 (+2.03% 24h)",
+   "trigger": "Break $1,599–$1,603 high",
+   "invalidation": "Lose $1,552",
+   "action": "Watch for confirmation; OI +1.42% crowded, chase nahi"
   },
   {
    "asset": "SOL",
-   "price": "$59.55 (+1.62% 24h)",
-   "trigger": "Break $59.89, then $60.25–$60.35",
-   "invalidation": "Lose $59.06",
-   "action": "Reclaimed $59.05; beta candidate only if BTC holds, size small"
+   "price": "$61.71 (+3.66% 24h)",
+   "trigger": "Break $62.08–$62.20",
+   "invalidation": "Lose $60.25",
+   "action": "Beta candidate sirf BTC hold kare to, size chota"
   }
  ],
  "sections": [
   {
    "heading": "📊 Market Snapshot",
-   "source": "Binance public (data-api.binance.vision) + MEXC cross-check + CoinGecko · 24 Dec ~12:00 PKT",
+   "source": "MEXC spot/futures + CoinGecko Demo · 25 Dec ~12:00 PKT",
    "bullets": [
-    "BTC **$47,627 +0.73%**, range $46,133–$47,988, spot volume **$918M** — PCE dip bought, reclaim abhi pending.",
-    "ETH **$1,541 +1.17%**, SOL **$59.55 +1.62%**, XRP +2.43%, BNB +1.40%, HYPE +4.11% — alts aaj BTC se aage.",
-    "Total mcap **$1.773T**, 24h volume **$56.19B** (kal $77.76B) — holiday volume gir raha hai, moves exaggerate honge.",
-    "BTC dominance **53.89%**, ETH 10.60% — dominance flat, alt bid abhi rotation nahi, sirf beta.",
-    "Sectors 24h: AI Agents **+7.17%**, AI Applications +5.85%, SocialFi +5.48%; Prediction Markets -2.07% — AI beta lead.",
-    "Trending: BTC, HYPE, SOL, ONDO, ETH, STRK, LIT — majors + AI/RWA attention."
+    "BTC **$49,732 +4.38%**, range $47,617–$49,924 — kal ka reclaim trigger hit, $50k test baqi.",
+    "ETH **$1,573 +2.03%**, SOL **$61.71 +3.66%**, XRP +4.11%, BNB +2.58% — BTC lead, alts peeche.",
+    "Total mcap **$1.832T**, 24h volume **$77.30B** — volume wapas, lekin holiday books patli.",
+    "BTC dominance **54.54%**, ETH 10.49% — paisa majors mein, alt rotation confirm nahi.",
+    "Fear & Greed **17 Extreme Fear** (CoinGecko) — price up, sentiment zameen par: contrarian fuel baqi."
    ]
   },
   {
    "heading": "🌍 Macro & Aaj Ke Events (PKT)",
-   "source": "BEA/DOL 23 Dec + Reuters/Bloomberg/AP via web check · retrieved 24 Dec ~12:00 PKT",
+   "source": "AP/Reuters via web check + TraderForum/ChipDispatch 25 Dec · retrieved 25 Dec ~12:00 PKT",
    "bullets": [
-    "Asia today: Nikkei **+0.6% ~60,571**, Hang Seng **+0.46% 22,697** (half-day close), KOSPI +0.5–0.9%, Taiwan ~+1.4–2% — tech rebound.",
-    "US-China trade truce **6 months extend to 10 Jul 2027** (Bessent, 23 Dec) — January tariff cliff hata, yuan +0.3%.",
-    "23 Dec data (older, kal): Core PCE **+0.2% m/m, 3.4% y/y** 3-yr high; headline 3.8% y/y; GDP Q3 **4.3%**; claims **181k** 57-yr low.",
-    "US10Y **~5.01–5.02%**, DXY **~106.2–106.35**, USD/JPY ~161.7–161.9, EUR/USD ~1.068 — tight, rally ka ceiling wahi.",
-    "Fed 4.00–4.25%; Jan +25bp hike **~85%** priced (CME FedWatch reports) — hawkish backdrop change nahi hua.",
-    "Aaj Christmas Eve: Europe zyada tar band/short (London 17:30 PKT close, Frankfurt band); US open **19:30 PKT**, early close **23:00 PKT**.",
-    "Aaj koi verified major US data/Fed speaker nahi — liquidity hi driver hai; 25 Dec US/Europe/PSX band."
+    "Aaj Christmas: US, London, Frankfurt, Paris, Hong Kong, PSX **band**; Tokyo/Shanghai open — liquidity hi risk hai.",
+    "Asia aaj: Nikkei **-0.62% ~60,242** intraday, Shanghai -0.62%, Shenzhen -1.47%, ChiNext -1.91% — chip names drag.",
+    "Tokyo core inflation Dec **3.1%** (Nov 2.8%) — BOJ hawkish pressure, yen watch.",
+    "Kal US close (24 Dec, purani): S&P **7,430.93 +0.71%**, Nasdaq 25,187 +0.63%, Dow 50,539 +0.86% — Santa rally window.",
+    "US10Y **~5.03%**, DXY **~106.06**, EUR/USD 1.0708 — rates ceiling wahi, rally fragile.",
+    "Fed 4.00–4.25%; core PCE 3.4% y/y (23 Dec) — Jan hike risk backdrop change nahi."
    ]
   },
   {
-   "heading": "₿ Crypto + Derivatives — One Signal Table",
-   "source": "OpenMarket connector USED (BTC/ETH OI, funding, liquidations) + Binance klines EMA/POC + SoSoValue ETF · 24 Dec 12:00 PKT",
+   "heading": "₿ Crypto + Derivatives Signal Table",
+   "source": "OpenMarket connector USED (OI/funding/liquidations) + MEXC funding · 25 Dec ~12:00 PKT",
    "bullets": [
-    "BTC | $47,627 | OI **115,580 BTC (~$5.50B)**, 24h -0.22% | funding **+0.0083%** | liq BUY-side ~$11.4M vs SELL-side ~$8.1M (24h).",
-    "ETH | $1,541 | OI **2.765M ETH (~$4.26B)**, 24h +1.67% | funding **+0.0100%** | liq BUY-side ~$6.7M vs SELL-side ~$6.4M.",
-    "Plain read: BTC price up, OI down, funding cooling — short-cover/spot repair, fresh leverage chase nahi. Healthy.",
-    "ETH ulta: OI up + funding max — longs crowded, $1,552 break bina squeeze-down risk.",
-    "Trend: BTC 4H above EMA20 $46,606/EMA50 $46,348, RSI 65.9; daily below EMA20 **$48,387**, RSI 52.6 — repair, reversal confirm nahi.",
-    "ETH daily above EMA20 $1,518, RSI 59.1 — structure best. SOL daily below EMA20 $60.25, RSI 54.7.",
-    "POC: BTC 1H/100-candle POC bin **$45,200**, next $46,500/$47,100 — pullback zones wahi, mid-range chase nahi.",
-    "ETF 23 Dec session: BTC ETFs **+$19.8M** — IBIT **+$58.7M**, BTC mini +$5.2M, FBTC +$5.1M, BITB +$3.3M; GBTC **-$39.2M**, TBIT -$8.6M, BTCO -$4.7M (SoSoValue).",
-    "ETH ETFs 23 Dec: **-$13.7M**, sirf ETHA outflow. Buyer identity beyond ETF tickers: not publicly verified — guess nahi."
+    "BTC | $49,732 | OI **116,234 BTC (~$5.78B)**, 25h +0.57% | funding **+0.0100%** | liq BUY-side ~$38M vs SELL-side ~$17M.",
+    "ETH | $1,573 | OI **2.804M ETH (~$4.41B)**, 25h +1.42% | funding **+0.0039%** | liq BUY-side ~$23.7M vs SELL-side ~$16.3M.",
+    "Plain read: price up + OI halka up + short liq zyada — short-cover squeeze, fresh long chase kam. Healthy, lekin $50k par profit-taking risk.",
+    "Deribit expiry aaj **13:00 PKT**: BTC ~$9.61B + ETH ~$1.36B, BTC max pain **$60,000** spot se bohat oopar — expiry pin nahi, vol release mumkin.",
+    "ETF: 24 Dec session band (Christmas Eve early, flows kal); 23 Dec BTC ETF +$19.8M purani print — fresh flow Monday.",
+    "Trend: BTC daily EMA20 $48,387 reclaim (kal ki level), 4H up; ETH daily EMA20 $1,518 ke oopar — repair, full reversal confirm Monday close se."
    ]
   },
   {
-   "heading": "🐦 Market-Moving Posts (max 5)",
-   "source": "Monid free X search · Google-indexed, ~2h lag, originals only, not guaranteed latest · 24 Dec 12:00 PKT",
+   "heading": "📱 Market-Moving Posts (max 5)",
+   "source": "Monid free X — aaj run nahi hua, unavailable labelled · 25 Dec 12:00 PKT",
    "bullets": [
-    "@xwinfinance 24 Dec 02:11 PKT (today): capital index **26/100**, kal 27 — moderately bearish, impact low-medium.",
-    "@xrpmickle 24 Dec 02:20 PKT (today), 3.1k views: stocks hot PCE look-past, crypto gave back — divergence, impact low.",
-    "@CryptoReviewing 23 Dec 19:26 PKT (older), 12.4k views: $44.6k→$49.5k→$46.6k trap thesis — narrative, evidence weak, impact low.",
-    "@dotkrueger 23 Dec 19:53 PKT (older), 9.9k views: BTC X summary, $47k support / $49.5k resistance — sentiment marker, impact low.",
-    "Sirf 4 market-relevant originals mile — 5th pad nahi kiya."
+    "Aaj X posts verify nahi hue (token-light holiday run) — koi post quote nahi, guess nahi."
    ]
   },
   {
    "heading": "📈 Equities",
-   "source": "Reuters/Xinhua/AP via web check · 24 Dec ~12:00 PKT · futures delayed labelled",
+   "source": "AP/Reuters via web check 24–25 Dec · retrieved 25 Dec ~12:00 PKT",
    "bullets": [
-    "23 Dec US close (older): S&P 500 **7,378 +0.82%**, Nasdaq **25,029 +1.14%**, Dow **50,106 +0.65%** — Santa rally window khula.",
-    "NVDA **+4.36% $140.81**, Broadcom +2.8%, semis +1.7% — chip-bill selloff ka rebound, Trump veto hopes.",
-    "Futures today (delayed): S&P **+0.18%**, Nasdaq-100 +0.06% — halka green, thin holiday tape.",
-    "Europe 23 Dec close (older): STOXX 600 **+1.0%**, DAX +1.41% 26,306, FTSE +0.97% 10,907, CAC +1.1% — 5th gain.",
-    "VIX **15.68** (23 Dec, -9.6%) — stress low. Aaj early close, koi verified mega-cap earnings catalyst nahi."
+    "US band aaj; kal comm-services +1.2% lead (Meta/Alphabet), NVDA +0.7%, AMD -1.3% — chip mixed.",
+    "Volume kal sirf **10.42B shares** vs 20-day avg 18.6B — thin tape, signal kamzor.",
+    "Insider: SEC Form 4 code P, watchlist 8 tickers, 30 din, $100k+ — **0 buys** (app Insider tab).",
+    "Distill SEC Desk refresh 25 Dec 11:59 PKT — app Insider tab mein 8 companies."
    ]
   },
   {
    "heading": "🇵🇰 KSE / FX / Commodities",
-   "source": "Business Recorder/Dawn/Mettis + commodity web prints · 24 Dec ~12:00 PKT",
+   "source": "PSX/Mettis via web check + Kitco/AP · 25 Dec ~12:00 PKT",
    "bullets": [
-    "KSE-100 today intraday: **167,727 +0.15%** (09:50 PKT) — autos, cement, banks, E&P green; aaj saal ka last full PSX din, 25 Dec band.",
-    "23 Dec close (older): KSE-100 **167,471 -0.02%**, high 168,130 se fade; USD/PKR interbank **276.12**, open sell ~278.95.",
-    "Gold **~$3,620–3,648** today prints (sources differ), silver ~$42.3–42.6 — $3,600 floor held, yields ke bawajood bid.",
-    "Brent **~$87.6–90.3** prints differ by contract/time, WTI **~$80.7–81.1** — 23 Dec -3.5% ke baad aur soft; Iran strike premium unwind.",
-    "Oil down = inflation fear kam, crypto/equities ke liye tailwind — lekin $90 Brent abhi bhi elevated hai."
+    "KSE-100 kal close **167,226.65 -0.15%**, week **-1.10%**; aaj PSX band, Monday reopen isi level se.",
+    "Breadth kal: 189 up / 265 down, volume 301.6M shares, value Rs11.12B — banks/cement drag.",
+    "USD/PKR ~**276.11** (24 Dec close) — stable, koi shock nahi.",
+    "Gold ~**$3,636–$3,647**, silver $42.50 +1.23%, Brent ~$88.22 — safe-haven bid rates ke bawajood."
    ]
   },
   {
-   "heading": "🌙 U.S. Evening Outlook (aaj raat PKT)",
-   "source": "Exchange calendars + futures/yields web check · 24 Dec ~12:00 PKT",
+   "heading": "🌙 U.S. Evening Outlook",
+   "source": "Exchange calendars via web check · 25 Dec 12:00 PKT",
    "bullets": [
-    "**19:30 PKT** US open, **23:00 PKT** early close (NYSE/Nasdaq), bonds 00:00 PKT — sirf 3.5 ghante, positioning jaldi hoga.",
-    "Koi major data nahi: ES/NQ hold + BTC $47,962 hold = $48,387 EMA20, phir $48,500 retest watch.",
-    "Thin liquidity mein wick risk dono taraf: $47,161 loss par $46,698/$46,500 POC bin dobara test ho sakta hai.",
-    "19:00–21:00 PKT watch: ES 7,400 round number, 10Y 5.02% ke upar/down, oil follow-through, ETH funding crowding.",
-    "25 Dec markets band — weekend crypto akela chalega, CME gap Monday ko bharna pad sakta hai, size controlled rakho."
+    "Aaj US session nahi — evening driver sirf Deribit expiry aftermath + crypto spot flow.",
+    "Expiry 13:00 PKT ke baad 1H close $49,924 ke oopar = momentum; neeche wapas = fakeout, stand aside.",
+    "Monday 28 Dec: US + PSX reopen, London band Tuesday tak — gap risk dono taraf."
+   ]
+  },
+  {
+   "heading": "🗓️ Weekend + Monday–Friday Guide (Friday edition)",
+   "source": "Tradmap/SimianX calendar (official schedules) · retrieved 25 Dec 12:00 PKT",
+   "bullets": [
+    "Sat–Sun: crypto only, thin books; CME gap Monday open par check karna.",
+    "Mon 28 Dec: US advance goods trade **18:30 PKT**, Treasury 2Y auction 21:30 PKT, 5Y 23:00 PKT.",
+    "Tue 29 Dec: FHFA house prices 19:00 PKT, 7Y auction 23:00 PKT — halka din.",
+    "Wed 30 Dec: Chicago PMI 19:45 PKT, **FOMC minutes 00:00 PKT (Thu)** — week ka sab se bara event.",
+    "Thu 31 Dec: jobless claims **18:30 PKT** (prev 181k), saal ka akhri US session, bonds early close.",
+    "Fri 1 Jan: US/UK band New Year. Agla bara: jobs report Fri 8 Jan 18:30 PKT, CPI Wed 13 Jan.",
+    "USA–Iran: Reuters labelled fresh update aaj verify nahi hua — unavailable, purani khabar fresh nahi banai."
    ]
   },
   {
    "heading": "🎯 Levels & Watchlist",
-   "source": "Binance klines computed levels (1H first, 15m 2+2) · 24 Dec 12:00 PKT",
+   "source": "MEXC/CoinGecko levels · 25 Dec ~12:00 PKT",
    "bullets": [
-    "BTC 15m: R1 **$47,962–$47,988**, R2 $48,387 daily EMA20; S1 **$47,161–$47,183**, S2 $46,698. Clean 2+2.",
-    "Aapki POC + volume-spike 5m strategy: setup = $47,100 POC-bin pullback + spike, ya $47,962 reclaim-hold. Beech mein chase = rule break.",
-    "ETH trigger $1,552 phir $1,568–$1,585, invalidation $1,530. SOL trigger $59.89, invalidation $59.06.",
-    "Journal: koi open custom trade nahi; trade #1 closed +$13.15, 1 win / 100%."
+    "BTC support $48,387 / $47,962; resistance $49,924–$50,000 — $50k psychological + expiry zone.",
+    "ETH support $1,552 / $1,529; resistance $1,599–$1,603. SOL support $60.25; resistance $62.08–$62.20.",
+    "Watchlist: BTC $50k hold, ETH OI unwind, Monday ETF flows, FOMC minutes tone."
    ]
   },
   {
-   "heading": "🧾 Previous Edition Scorecard",
-   "source": "23 Dec 12:00 PKT edition vs Binance/OpenMarket/SoSoValue 24 Dec 12:00 PKT",
+   "heading": "🏆 Scorecard (kal ki edition)",
+   "source": "24 Dec briefing vs 25 Dec prices · 25 Dec 12:00 PKT",
    "bullets": [
-    "BTC $47,962 reclaim: **wick hit ($47,988), hold missed** — trigger abhi open, confirm nahi.",
-    "BTC $46,698 invalidation: **hit intraday** (low $46,133 PCE dip), phir full recovery — shakeout, base case zinda.",
-    "ETH $1,568 trigger missed (high $1,552); $1,503 invalidation **lost intraday** ($1,483), phir reclaim — range wahi.",
-    "SOL $59.05 trigger **hit/reclaimed** ($59.55); $58.14 lost intraday ($57.95) phir recovery — weakest call ab khatam.",
-    "ETF turn: **aaya, chhota** (+$19.8M, IBIT-led). PCE monthly in-line, y/y hot — base case hit, bull confirm nahi.",
-    "Funding crowding warning: BTC cooling hit (+0.0083%); crowding ab ETH mein shift (+0.0100%)."
+    "BTC trigger $47,962–$47,988 hold: **HIT** — price $49,732, invalidation $47,161 kabhi nahi toota.",
+    "ETH break $1,552: **HIT** ($1,573). SOL break $59.89: **HIT** ($61.71).",
+    "Stand-aside stance kal sahi thi; aaj stance upgrade: watch for confirmation, chase phir bhi nahi."
    ]
   },
   {
    "heading": "🧭 Desk Conclusion",
-   "source": "Desk synthesis of sources above · 24 Dec 12:00 PKT",
+   "source": "MZ desk · 25 Dec 12:00 PKT",
    "bullets": [
-    "Repair real hai, reversal confirm nahi. Risk status: **stand aside / wait for confirmation** — $47,962 hold ya POC pullback chahiye.",
-    "Best watch: BTC reclaim-hold + SOL $59.89 break agar ES green rahe. Biggest risk: thin holiday wick + 5% yields + ETH crowding.",
-    "Invalidation defined: BTC $47,161, ETH $1,530, SOL $59.06. Research only, Mustafa approves/executes live trades."
+    "Regime repair, stance watch for confirmation. $50k expiry-ke-baad hold = long candidate Mustafa ki apni analysis ke liye; fail = stand aside.",
+    "Risk: thin holiday liquidity, 5.03% 10Y, Extreme Fear mein squeeze ulta bhi tez hota hai.",
+    "Research only, not financial advice. Mustafa approves/executes every live trade."
    ]
   },
   {
-   "heading": "📎 Appendix — Monid, Sources, Unavailable",
-   "source": "Monid free endpoints + connector logs · 24 Dec 12:00 PKT",
+   "heading": "📎 Appendix — Sources / Unavailable / Costs",
+   "source": "MZ desk · 25 Dec 12:00 PKT",
    "bullets": [
-    "Monid chain TVL (DefiLlama free, today): total **$60.06B**; Ethereum $32.87B, Base $4.09B, Solana $4.06B, Tron $3.98B, BSC $3.64B.",
-    "Monid TinyFish + X search: today-dated items mile, older labelled. Monid cost today: **$0** (3 free runs, balance $0.99404 before/after; Data Legion frozen).",
-    "Unavailable: basis + long/short ratio, Glassnode, exact Europe open (markets band/short), verified earnings tonight, Fear & Greed fresh print.",
-    "Conflicts disclosed: gold/oil prints contract/time se differ (ranges diye); ek ETF tally -$30.3M (partial count) vs SoSoValue +$19.8M per-fund sum — SoSoValue used.",
-    "Binance api.binance.com 451 diya, data-api.binance.vision used + MEXC cross-check match. OpenMarket plugin USED for derivatives.",
-    "News date rule: today items marked today, older dated. Main report <1,000 words, appendix alag."
+    "Sources: MEXC, CoinGecko Demo, OpenMarket connector USED, SEC EDGAR, Distill, PSX/Mettis, AP/Reuters web check.",
+    "Unavailable: Monid X posts (run nahi), fresh ETF flows (market band), USA–Iran Reuters fresh, Glassnode (run nahi).",
+    "Monid cost today: $0. Insider 0 buys. Leader Tracker: Pakistan Karachi cabinet today update bheja gaya.",
+    "CR7: Al-Nassr vs Al-Wasl Sun 27 Dec 9:00 PM PKT (24 Dec verified, weekly refresh due nahi)."
    ]
   }
  ],
  "levels": [
   {
    "asset": "BTC",
-   "support": "S1 $47,161–47,183 · S2 $46,698",
-   "resistance": "R1 $47,962–47,988 · R2 $48,387 EMA20",
-   "note": "Hold above R1 = repair confirm watch"
+   "support": "$48,387 / $47,962",
+   "resistance": "$49,924–$50,000",
+   "note": "Expiry 13:00 PKT ke baad hold confirm"
   },
   {
    "asset": "ETH",
-   "support": "$1,530 · $1,503",
-   "resistance": "$1,552 · $1,568–1,585",
-   "note": "Funding crowded; break chahiye"
+   "support": "$1,552 / $1,529",
+   "resistance": "$1,599–$1,603",
+   "note": "OI crowded, break bina chase nahi"
   },
   {
    "asset": "SOL",
-   "support": "$59.06 · $58.14",
-   "resistance": "$59.89 · $60.25–60.35",
-   "note": "Reclaimed; beta if BTC holds"
+   "support": "$60.25",
+   "resistance": "$62.08–$62.20",
+   "note": "BTC beta, size chota"
   }
  ],
  "scenarios": [
   {
    "name": "Bull",
-   "trigger": "BTC hold $47,962 + ES green early close",
-   "confirmation": "Daily close above $48,387 EMA20, OI rises clean, funding stable",
-   "invalidation": "Lose $47,161"
+   "trigger": "BTC $50,000 break + 1H hold expiry ke baad",
+   "confirmation": "ETH $1,603 break, OI stable, funding na bhage",
+   "invalidation": "$48,387 ke neeche daily close"
   },
   {
    "name": "Base",
-   "trigger": "Thin holiday range $47,161–$48,387",
-   "confirmation": "Higher low 1H, volume low, funding cools",
-   "invalidation": "Daily close below $46,698"
+   "trigger": "$48,387–$50,000 range holiday weekend",
+   "confirmation": "Volume thanda, Monday reopen gap chota",
+   "invalidation": "Range ke dono taraf tez break + volume"
   },
   {
    "name": "Bear",
-   "trigger": "Holiday wick down, yields/oil spike back",
-   "confirmation": "Lose $47,161 with OI rising down, ETH funding flush",
-   "invalidation": "Reclaim $47,962 with spot volume"
+   "trigger": "Expiry ke baad $48,387 loss",
+   "confirmation": "ETH $1,552 loss, liq SELL-side bhage",
+   "invalidation": "$50,000 reclaim + hold"
   }
  ],
  "watchlist": [
-  "BTC $47,962–$47,988 hold vs $47,161 loss — stance yahin flip hoga",
-  "US early close 23:00 PKT — thin liquidity wick risk",
-  "ETH funding +0.0100% + OI up — crowding flush watch",
-  "SOL $59.89 break — alt beta confirm",
-  "10Y ~5.02% / Brent $90 ke neeche hold = tailwind"
+  "BTC $50k expiry-ke-baad hold",
+  "ETH OI/funding unwind",
+  "Monday ETF flows + CME gap",
+  "FOMC minutes Wed 30 Dec 00:00 PKT",
+  "KSE Monday reopen 167,227 se"
  ],
  "sources": [
-  "Binance public vision spot/klines 24 Dec ~12:00 PKT; MEXC cross-check (BTC $47,639 match)",
-  "OpenMarket connector USED: BTC/ETH OI, funding, liquidations 12:00 PKT",
-  "CoinGecko Demo: global, markets, categories, trending ~12:00 PKT",
-  "Monid free only: X search, TinyFish, DefiLlama chains — cost $0, balance $0.99404",
-  "Web: BEA/DOL, Reuters/Bloomberg/Xinhua, Business Recorder/Dawn KSE, SoSoValue ETF flows"
+  "MEXC public 25 Dec ~12:00 PKT",
+  "CoinGecko Demo global/markets 25 Dec ~12:00 PKT",
+  "OpenMarket connector USED OI/funding/liquidations 25 Dec ~12:00 PKT",
+  "SEC EDGAR Form 4 via insider script 25 Dec 11:58 PKT",
+  "Distill Markets 25 Dec 11:59 PKT",
+  "PSX/Mettis + AP/Reuters via web check 25 Dec",
+  "Monid cost today: $0"
  ]
 }
