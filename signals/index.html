@@ -527,9 +527,11 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   <div class="bsec setgroup" id="alertGroup"><h2> Signal Alert Settings</h2><div class="src">Setup trigger ho to foran alert — entry miss nahi hogi.</div>
     <div id="alertSettings"></div>
     <div class="refreshrow"><button class="chipbtn" id="alertTest">▶ Test alert bhejo</button>
-    <button class="chipbtn" id="alertPerm">Notification permission do</button></div>
+    <button class="chipbtn" id="alertPerm">Notification permission do</button>
+    <button class="chipbtn" id="alertTestHome">🔊 Test voice alert (home screen)</button></div>
+    <div class="note">Home screen test: button dabao, foran home screen par chale jao — <b>5 second baad</b> notification ke saath MZ voice bajni chahiye, app khole baghair. Class Mode ya Voice alert off ho to voice nahi bajegi, wajah notification mein likhi ayegi.</div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote"> <b>Background scan (APK v3.7):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 1-min check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote"> <b>Background scan (APK v3.7):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 30-sec check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
   <div class="bsec"><h2> App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi.</div>
     <div id="sectionSwitches"></div>
@@ -555,7 +557,7 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   <div class="bsec"><h2> Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn"> Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v4.1</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v4.2</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span></span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span></span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
@@ -3064,6 +3066,7 @@ function mzFireLockEvents(events){
         `Price $${fmt(L.closePrice)} · SL $${fmt(L.sl)}${L.tp1Hit?" · TP1 pehle hit tha, 75% booked":""} · result ${L.resultR}R (fees ke baad) · history mein save · ${pkt(Date.now())} PKT`,
         `${L.coin} stop loss hit. Signal closed. Result ${L.resultR} R.`,["coin_"+L.coin,"sl"]);
   }
+  try{mzSyncNative();}catch(e){} /* v4.2: alerted-state native ko foran, ek event ek voice */
 }
 const pktDate=ts=>new Date(ts).toLocaleString("en-GB",{timeZone:"Asia/Karachi",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
 let mzTaken=cacheGet("takenSignals")||{};
@@ -3817,6 +3820,12 @@ function mzAlertEngine(list){
   if(batch.length){batch.sort((a,b)=>a.prio-b.prio);batch[0].fn();}
 }
 document.addEventListener("click",e=>{
+  if(e.target&&e.target.id==="alertTestHome"){
+    try{mzSyncNative();}catch(err){}
+    if(window.MZNative&&MZNative.testVoiceHome){MZNative.testVoiceHome();
+      const b=e.target;b.textContent="⏳ 5 second… home screen par jao boss";
+      setTimeout(()=>{b.textContent="🔊 Test voice alert (home screen)";},6000);}
+    else alert("Ye test sirf APK mein hai boss — web version mein background voice nahi hoti.");}
   if(e.target&&e.target.id==="alertTest")
     mzFireAlert("BTC","test"," Test alert — MZ Terminal","Ye test hai boss. Asal setup trigger hoga to aise hi alert ayega, "+pkt(Date.now())+" PKT",
       "Boss, it is M Z. This is my real voice. From now on, every signal, I will tell you myself. Stay ready.",["test"]);
