@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MZ Terminal — Signals · Briefing · Strategies</title>
+<title>MZ Terminal — Signals · Duniya · Briefing</title>
 <meta name="theme-color" content="#000000">
 <style>
 :root{--bg:#000;--panel:#101113;--panel2:#17181c;--line:#26282f;--txt:#f6f6f3;--mut:#9aa0a8;--org:#f7931a;--grn:#22c55e;--red:#ef4444;--yel:#eab308;--cyn:#22d3ee}
@@ -446,11 +446,145 @@ details.riskcalc .riskbody{padding:0 14px 13px}
 .healthbox .hchk.bad{color:#ff6b6b;border-color:rgba(239,68,68,.55)}
 .healthbox .hwarn{margin-top:9px;font-weight:900;color:#ffb3b3}
 .healthbox .hsmall{margin-top:7px;font-size:11.5px;color:var(--mut);font-weight:600}
+
+/* ===== v5.0 Diz UI/UX redesign — deep navy/violet + mint/amber, premium dark =====
+   Diz role: sirf look/feel. Blur sirf capsule + headline bar, animation transform/opacity.
+   Functionality/strategy/data logic bilkul nahi chhui gayi. */
+:root{--bg:#070812;--panel:#101226;--panel2:#151836;--line:rgba(139,124,255,.20);
+--txt:#f2f3ff;--mut:#a3a8c8;--org:#ffb454;--grn:#2ee6a8;--red:#ff5d73;--yel:#ffc857;--cyn:#57d7ff;
+--vio:#8b7cff;--mint:#2ee6a8;--amber:#ffb454}
+body{background:radial-gradient(820px 460px at 85% -8%,rgba(139,124,255,.20),transparent 62%),
+radial-gradient(680px 420px at -12% 26%,rgba(46,230,168,.09),transparent 60%),
+linear-gradient(180deg,#0a0c1e,#070812 340px);padding-left:14px;padding-right:14px;
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.1px}
+body::before{background:radial-gradient(circle,rgba(139,124,255,.20),rgba(139,124,255,0) 68%)}
+body::after{background:radial-gradient(circle,rgba(46,230,168,.11),rgba(46,230,168,0) 68%)}
+#splash{background:radial-gradient(600px 400px at 50% 38%,rgba(139,124,255,.22),transparent 65%),#070812}
+#splash .logo{color:var(--amber);text-shadow:0 0 42px rgba(255,180,84,.5)}
+#splash .bar i{background:linear-gradient(90deg,var(--vio),var(--mint))}
+#pageTitle{font-size:27px;font-weight:950;letter-spacing:-.5px;
+background:linear-gradient(92deg,#fff 30%,#c9c2ff 72%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+#pageSub{color:var(--mut);font-size:12.5px;font-weight:600}
+#gearBtn{background:rgba(139,124,255,.12);border-color:rgba(139,124,255,.32);color:#d9d4ff}
+.strip{background:linear-gradient(150deg,rgba(139,124,255,.16),rgba(46,230,168,.05)),rgba(13,15,34,.88);
+border:1px solid rgba(139,124,255,.28);box-shadow:0 14px 34px rgba(2,2,12,.5)}
+.strip .cell+.cell{border-left-color:rgba(139,124,255,.20)}
+.card,.bsec,.verdict{border-radius:24px;padding:17px;margin:0 0 13px;
+background:linear-gradient(165deg,rgba(139,124,255,.10),rgba(255,255,255,.018) 46%),rgba(15,17,38,.92);
+border:1px solid rgba(139,124,255,.20);box-shadow:0 10px 28px rgba(2,2,14,.42)}
+.verdict{background:linear-gradient(155deg,rgba(255,180,84,.16),rgba(139,124,255,.10) 58%),rgba(15,17,38,.94);
+border-color:rgba(255,180,84,.34)}
+h2.sec,.sec{font-size:17.5px;font-weight:950;letter-spacing:-.3px;margin:20px 2px 11px}
+.bsec h2{font-size:17px;font-weight:950;letter-spacing:-.3px}
+.src,.status{color:var(--mut)}
+.coin{font-weight:950;letter-spacing:.1px}
+.price{font-weight:950}
+.badge{border-radius:999px;padding:4px 11px;font-weight:950}
+.badge.LONG{color:var(--mint);border-color:rgba(46,230,168,.5);background:rgba(46,230,168,.12)}
+.badge.SHORT{color:#ff8296;border-color:rgba(255,93,115,.5);background:rgba(255,93,115,.12)}
+.badge.WAIT{color:var(--amber);border-color:rgba(255,180,84,.45);background:rgba(255,180,84,.10)}
+.filters{background:rgba(13,15,34,.9);border-color:rgba(139,124,255,.26)}
+.filters button.on{background:linear-gradient(150deg,rgba(139,124,255,.55),rgba(139,124,255,.28));
+border:1px solid rgba(139,124,255,.65);color:#fff}
+.chipbtn{background:rgba(139,124,255,.13);border:1px solid rgba(139,124,255,.34);color:#e6e2ff;border-radius:999px}
+.chipbtn:active{transform:scale(.96)}
+.cell{background:linear-gradient(160deg,rgba(139,124,255,.12),rgba(255,255,255,.02)),rgba(15,17,38,.9);
+border:1px solid rgba(139,124,255,.20);border-radius:18px}
+.grid .g{background:rgba(139,124,255,.07);border:1px solid rgba(139,124,255,.14);border-radius:16px}
+.tgl.on{background:linear-gradient(150deg,var(--mint),#17b98a)}
+#classModeBtn{border-radius:22px}
+.slidetrade.bidir{border-color:rgba(139,124,255,.35);background:rgba(13,15,34,.9)}
+.slidetrade.bidir .stthumb{background:linear-gradient(160deg,#a99aff,#7a68f5);color:#fff}
+.riskcalc{background:linear-gradient(160deg,rgba(255,180,84,.12),rgba(139,124,255,.07));
+border-color:rgba(255,180,84,.36);border-radius:22px}
+.riskrow input{background:rgba(139,124,255,.09);border-color:rgba(139,124,255,.28)}
+.riskrow input:focus{border-color:var(--vio)}
+.tf button.on{background:rgba(139,124,255,.45)}
+#detail .wrap{background:linear-gradient(165deg,rgba(139,124,255,.14),rgba(255,255,255,.02)),rgba(11,13,30,.96);
+border-color:rgba(139,124,255,.30)}
+.newsitem{border-color:rgba(139,124,255,.16)}
+.age.today{color:var(--mint)}
+a{color:#b7adff}
+footer{color:#8b90b4}
+/* capsule: 6 items ek line, 360px par clipped nahi */
+#tabbar{background:linear-gradient(160deg,rgba(139,124,255,.20),rgba(46,230,168,.06)),rgba(10,11,26,.86);
+border:1px solid rgba(139,124,255,.34);box-shadow:0 18px 44px rgba(2,2,14,.6),inset 0 1px 0 rgba(255,255,255,.16)}
+#tabbar .in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px 4px}
+#tabbar button{font-size:10px;font-weight:800;padding:6px 0 5px;white-space:nowrap;min-width:0;color:var(--mut)}
+#tabbar button .ic svg{width:21px;height:21px}
+#tabbar button.on{color:#fff}
+#tabbar button.on .ic svg{fill:rgba(46,230,168,.25);stroke:var(--mint)}
+#tabLens{background:linear-gradient(150deg,rgba(139,124,255,.48),rgba(46,230,168,.20));
+border:1px solid rgba(139,124,255,.55);box-shadow:0 6px 18px rgba(139,124,255,.30)}
+#morePop{background:rgba(12,14,32,.96);border:1px solid rgba(139,124,255,.30);border-radius:24px}
+#morePop button.on{color:var(--mint)}
+@media(max-width:380px){#tabbar{left:8px;right:8px}#tabbar button{font-size:9.5px}#tabbar button .ic svg{width:20px;height:20px}
+#pageTitle{font-size:24px}.card,.bsec,.verdict{padding:15px;border-radius:22px}}
+/* headline bar (moving ticker) */
+#hlBar{display:none;align-items:stretch;gap:0;margin:0 0 12px;border-radius:999px;overflow:hidden;
+background:linear-gradient(150deg,rgba(255,180,84,.15),rgba(139,124,255,.10)),rgba(13,15,34,.92);
+border:1px solid rgba(255,180,84,.34);height:38px}
+#hlBar.show{display:flex}
+#hlBadge{flex:none;display:flex;align-items:center;padding:0 11px;font-size:10px;font-weight:950;
+letter-spacing:.6px;color:#1a1206;background:linear-gradient(150deg,#ffc57a,var(--amber));white-space:nowrap}
+#hlView{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center}
+#hlTrack{display:flex;gap:34px;padding-left:16px;white-space:nowrap;will-change:transform;
+animation:hlMove var(--hlDur,60s) linear infinite}
+#hlBar:active #hlTrack,#hlBar:hover #hlTrack{animation-play-state:paused}
+@keyframes hlMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hlItem{font-size:13px;font-weight:700;color:#eef0ff;cursor:pointer}
+.hlItem b{color:var(--amber);font-weight:900}
+.hlItem .hld{color:var(--mut);font-size:11px;font-weight:600}
+#hlSheet{position:fixed;inset:0;z-index:55;display:none;background:rgba(3,3,12,.72);
+padding:10px 10px calc(26px + env(safe-area-inset-bottom));align-items:flex-end}
+#hlSheet.open{display:flex}
+#hlSheet .wrap{width:100%;max-width:736px;margin-inline:auto;border-radius:28px;padding:18px 16px;
+background:linear-gradient(165deg,rgba(139,124,255,.16),rgba(255,255,255,.02)),rgba(11,13,30,.97);
+border:1px solid rgba(139,124,255,.34);animation:sheetUp .38s cubic-bezier(.32,1.25,.36,1)}
+#hlSheet h3{font-size:17px;line-height:1.45;margin:8px 0;color:var(--txt);letter-spacing:0;text-transform:none}
+#hlSheet .hlmeta{color:var(--mut);font-size:12.5px;line-height:1.6}
+#hlSheet .hlopen{display:inline-flex;margin-top:14px;padding:11px 18px;border-radius:999px;font-weight:900;
+background:linear-gradient(150deg,var(--vio),#6a58e8);color:#fff;text-decoration:none}
+@media (prefers-reduced-motion:reduce){#hlTrack{animation:none}}
+/* Duniya tab */
+.moodcard{border-radius:26px;padding:18px;margin:0 0 13px;
+background:linear-gradient(160deg,rgba(139,124,255,.22),rgba(46,230,168,.07) 60%),rgba(15,17,38,.94);
+border:1px solid rgba(139,124,255,.36);box-shadow:0 14px 36px rgba(2,2,14,.5)}
+.moodtop{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;min-width:0}
+.moodlab{font-size:11px;font-weight:950;letter-spacing:1px;color:var(--mut);text-transform:uppercase}
+.moodval{font-size:clamp(24px,7vw,32px);font-weight:950;letter-spacing:-.5px;line-height:1.1}
+.moodscore{font-size:clamp(30px,9vw,42px);font-weight:950;line-height:1;font-variant-numeric:tabular-nums}
+.moodbar{position:relative;height:14px;border-radius:999px;margin:16px 0 6px;overflow:hidden;
+background:linear-gradient(90deg,#ff5d73,#ffb454 38%,#3a3f66 50%,#57d7ff 62%,#2ee6a8)}
+.moodbar i{position:absolute;top:-2px;bottom:-2px;width:5px;border-radius:3px;background:#fff;
+box-shadow:0 0 10px rgba(255,255,255,.85);transform:translateX(-50%);transition:left .5s cubic-bezier(.22,1,.36,1)}
+.moodscale{display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;color:var(--mut)}
+.drivers{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.driver{display:flex;justify-content:space-between;gap:10px;font-size:13px;min-width:0}
+.driver span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.driver b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 6px}
+.wcard{border-radius:22px;padding:14px;min-width:0;
+background:linear-gradient(165deg,rgba(139,124,255,.11),rgba(255,255,255,.018)),rgba(15,17,38,.92);
+border:1px solid rgba(139,124,255,.20)}
+.wcard .wname{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wcard .wsym{font-size:10.5px;color:var(--mut);font-weight:700;letter-spacing:.4px}
+.wcard .wprice{font-size:clamp(17px,5.2vw,22px);font-weight:950;margin-top:7px;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.wcard .wchg{font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+.wchip{display:inline-flex;margin-top:9px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:950;white-space:nowrap}
+.wchip.up{color:var(--mint);background:rgba(46,230,168,.13);border:1px solid rgba(46,230,168,.45)}
+.wchip.down{color:#ff8296;background:rgba(255,93,115,.12);border:1px solid rgba(255,93,115,.45)}
+.wchip.flat{color:var(--amber);background:rgba(255,180,84,.11);border:1px solid rgba(255,180,84,.42)}
+.wcard .wasar{font-size:12px;line-height:1.5;color:#c6c9e6;margin-top:9px}
+.wcard .wsrc{font-size:10.5px;color:var(--mut);margin-top:8px;line-height:1.45}
+.wcard .wstale{color:var(--amber);font-weight:800}
+@media(max-width:380px){.wgrid{gap:8px}.wcard{padding:12px;border-radius:20px}}
 </style>
 </head>
 <body>
 <div id="alertBanner" class="glass"><div class="t" id="alertTitle"></div><div class="d" id="alertDesc"></div></div>
-<div id="splash"><div class="logo">₿</div><div class="t">MZ TERMINAL</div><div class="s">SIGNALS · BRIEFING · STRATEGIES</div><div class="bar"><i></i></div></div>
+<div id="splash"><div class="logo">₿</div><div class="t">MZ TERMINAL</div><div class="s">SIGNALS · DUNIYA · BRIEFING</div><div class="bar"><i></i></div></div>
 <div id="topbar">
   <div class="tbtext"><div id="pageTitle">Signals</div><div id="pageSub">POC + Classic Volume</div></div>
   <div class="tbright"><span id="clockWrap"><span id="clock">--:--:--</span> PKT</span><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span class="dot"></span></button></div>
@@ -461,6 +595,8 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   <div class="cell"><div class="k">Setups live</div><div class="v" id="liveCount">—</div></div>
 </div>
 <div class="status" id="autoStatus" style="margin:2px 0 0">↻ Auto-refresh on — app khulte hi data fresh</div>
+<div id="hlBar" aria-label="Headlines"><span id="hlBadge">PURANI · 24H DELAYED</span><div id="hlView"><div id="hlTrack"></div></div></div>
+<div id="hlSheet"><div class="wrap"><span class="wchip flat">Purani (24h delayed)</span><h3 id="hlTitle"></h3><div class="hlmeta" id="hlMeta"></div><a class="hlopen" id="hlOpen" href="#" target="_blank" rel="noopener">Source kholo ↗</a> <button class="chipbtn" id="hlClose" style="margin-left:8px">Band karo</button></div></div>
 
 <section class="page on" id="page-signals">
   <div class="status" id="status">Loading real market data…</div>
@@ -472,8 +608,8 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   </div>
   <div id="cards"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   <div id="lockHistory"></div>
-  <footer>Ye sirf signal hai, asal order nahi lagta — financial advice nahi hai. Mustafa's strategy v4.8 (v4.7 balanced gates): POC retest/reclaim trigger confirm,
-  volume spike pichli 2 candle mein ≥1.5× + aakhri candle zinda ≥0.8×, OBV EMA + slope6, 1H+4H aligned, chase ≤0.50%, health ≥50 — warna WAIT.
+  <footer>Ye sirf signal hai, asal order nahi lagta — financial advice nahi hai. Mustafa's strategy v4.9 (v4.7 balanced gates): POC retest/reclaim trigger confirm,
+  volume spike pichli 2 candle mein ≥1.5× + aakhri candle zinda ≥0.8×, OBV EMA + slope6, 4H trend (1H FLAT pullback allow), chase ≤0.60%, health ≥50 — warna WAIT.
   Wait karna strategy ka hissa hai. No auto-trading, no keys, no login.
   Data source labelled with PKT time; unavailable feeds say so — numbers are never simulated.</footer>
 </section>
@@ -510,6 +646,14 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   <div class="refreshrow"><button class="chipbtn" id="ofRefresh">↻ Refresh order flow</button></div>
   <div id="ofBody"><div class="skel"></div><div class="skel"></div></div>
   <footer>Order Flow: Bookmap + CoinGlass style, lekin bilkul free public data se. Ye sirf signal hai — koi order nahi lagta, koi key nahi. Source + PKT har jagah.</footer>
+</section>
+
+
+<section class="page" id="page-duniya">
+  <div class="status" id="dunStatus">Duniya ke assets load ho rahe hain…</div>
+  <div class="refreshrow"><button class="chipbtn" id="dunRefresh">↻ Refresh Duniya</button></div>
+  <div id="dunBody"><div class="skel"></div><div class="skel"></div></div>
+  <footer>Duniya ke Assets: 20 world assets seedha CNBC quote server se + BTC/ETH Binance spot se — app khud fetch karti hai, token 0. Aaj ka Mood sirf mahol (risk appetite) hai, signal nahi hai — trade ka faisla POC strategy aur Mustafa ka apna hai. Market band/holiday ho to purana data date ke saath labelled ayega, live nahi kaha jayega. Research only, mashwara nahi.</footer>
 </section>
 
 <section class="page" id="page-markets">
@@ -587,9 +731,12 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   <div class="bsec"><h2> Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn"> Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v4.8</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v5.0</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+    <div class="rule"><span>•</span><div><b>Duniya (v5.0)</b> — 20 world assets (S&amp;P, Nasdaq, Dow, Russell, VIX, DAX, FTSE, Nikkei, Hang Seng, DXY, US 10Y/2Y, sona, chandi, WTI, Brent, copper, EUR/USD, USD/JPY, GBP/USD) seedha CNBC server se app khud laati hai, BTC/ETH Binance se — token 0. Har card par price, 1 din change, Upar ka Zor / Neeche ka Dabao / Ruka Hua chip aur crypto par asar ek line mein. <b>Aaj ka Mood</b> meter weighted hai (Nasdaq/DXY sab se zyada wazan, VIX/DXY/yield ulta), BTC/ETH score mein shamil nahi. <b>Ye mahol hai, signal nahi.</b> Holiday par purana data date ke saath labelled ayega.</div></div>
+    <div class="rule"><span>•</span><div><b>Headline Bar (v5.0)</b> — Signals + Duniya ke upar moving headlines, tap karne par source khulta hai. Sach: NewsAPI free plan hai, khabrein <b>24 ghante delayed</b> hain is liye badge <b>PURANI · 24H DELAYED</b> hai, taza/live nahi kaha jata. Har 30 minute server par fresh file banti hai, app seedha parhti hai. Settings se band ho sakta hai, Class Mode mein khud band ho jata hai.</div></div>
+    <div class="rule"><span>•</span><div><b>Naya Look (v5.0, Diz UI/UX)</b> — deep navy/violet + mint/amber premium theme poori app mein, nayi cards/spacing/typography, capsule mein 6 tabs ek line mein. Smoothness pehle hai, blur sirf capsule par. Functionality, strategy, journal, slider sab waisay hi hain.</div></div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
-    <div class="rule"><span>•</span><div><b>Balanced Gates (v4.7, v4.8 mein bhi wahi)</b> — galti qabool: pehle score 94 sirf POC doori thi, 10 min purana volume spike bhi lock de deta tha, entry trigger confirm hi nahi tha — ATOM isi liye phansa. Ab lock <b>sirf</b> jab saaray gates pass hon: <b>1H+4H aligned</b>, <b>POC retest hold/reclaim</b> wali closed trigger candle (body close sahi taraf, range ke sahi 40% mein, wick ignore), <b>volume spike pichli 2 candle mein ≥1.5× aur aakhri candle zinda ≥0.8×</b> avg20 (purana spike khatam), <b>OBV EMA + slope6</b> direction mein, <b>chase ≤0.50%</b>, <b>health ≥50</b>, score ≥75. Ek bhi fail = <b>WAIT</b> wajah + entry trigger checklist pass/fail card par. <b>Wait karna strategy ka hissa hai.</b> Backtest sach (fees 0.05%/side, closed candles, TP1 full close): BTC 2021–2026 purana 1,020 trades, win 48.0%, +65.71R, PF 1.124, 0.92R/month → naya patience 584 trades, win 47.8%, +42.83R, PF 1.141, 0.60R/month. ETH purana 1,065, 46.9%, +70.65R, PF 1.126, 0.99R/month → naya 578, 49.1%, +65.60R, PF 1.222, 0.92R/month. 8-coin basket 2024–2026 (BTC/ETH/ATOM/SOL/LTC/BCH/ADA/XRP): purana 4,312 trades, 46.7%, +283.01R → naya 2,347, 44.7%, +44.17R — <b>sach ye hai ke naye gates basket mein total R behtar nahi karte</b>, trades aadhe reh jate hain, LTC/ADA dono rules par negative hain. Gates quality/impatience ke liye hain, munafe ki guarantee nahi. $237 se $1,000: 1% risk par takreeban <b>145R</b> chahiye; nayi raftaar (basket 1.26R/month saaray filled trades par) se ye saalon ka kaam hai, guarantee bilkul nahi — risk barhana drawdown bhi dugna karega. Detail chart ka POC bhi ab wahi <b>POC 24h</b> hai jo signal use karta hai (288 closed 5m) — pehle chart alag POC dikhata tha, wo bug fix. Locked entry alag cyan line hai.</div></div>
+    <div class="rule"><span>•</span><div><b>Balanced Gates (v4.7, v4.8 mein bhi wahi)</b> — galti qabool: pehle score 94 sirf POC doori thi, 10 min purana volume spike bhi lock de deta tha, entry trigger confirm hi nahi tha — ATOM isi liye phansa. Ab lock <b>sirf</b> jab saaray gates pass hon: <b>1H+4H aligned</b>, <b>POC retest hold/reclaim</b> wali closed trigger candle (body close sahi taraf, range ke sahi 40% mein, wick ignore), <b>volume spike pichli 2 candle mein ≥1.5× aur aakhri candle zinda ≥0.8×</b> avg20 (purana spike khatam), <b>OBV EMA + slope6</b> direction mein, <b>chase ≤0.60%</b>, <b>health ≥50</b>, score ≥75. Ek bhi fail = <b>WAIT</b> wajah + entry trigger checklist pass/fail card par. <b>Wait karna strategy ka hissa hai.</b> Backtest sach (fees 0.05%/side, closed candles, TP1 full close): BTC 2021–2026 purana 1,020 trades, win 48.0%, +65.71R, PF 1.124, 0.92R/month → naya patience 584 trades, win 47.8%, +42.83R, PF 1.141, 0.60R/month. ETH purana 1,065, 46.9%, +70.65R, PF 1.126, 0.99R/month → naya 578, 49.1%, +65.60R, PF 1.222, 0.92R/month. 8-coin basket 2024–2026 (BTC/ETH/ATOM/SOL/LTC/BCH/ADA/XRP): purana 4,312 trades, 46.7%, +283.01R → naya 2,347, 44.7%, +44.17R — <b>sach ye hai ke naye gates basket mein total R behtar nahi karte</b>, trades aadhe reh jate hain, LTC/ADA dono rules par negative hain. Gates quality/impatience ke liye hain, munafe ki guarantee nahi. $237 se $1,000: 1% risk par takreeban <b>145R</b> chahiye; nayi raftaar (basket 1.26R/month saaray filled trades par) se ye saalon ka kaam hai, guarantee bilkul nahi — risk barhana drawdown bhi dugna karega. Detail chart ka POC bhi ab wahi <b>POC 24h</b> hai jo signal use karta hai (288 closed 5m) — pehle chart alag POC dikhata tha, wo bug fix. Locked entry alag cyan line hai.</div></div>
     <div class="rule"><span>•</span><div><b>Locked Signals</b> — saaray patience gates pass setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span>•</span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
     <div class="rule"><span>•</span><div><b>Accuracy v3.0</b> — setup sirf jab <b>1H + 4H trend dono aligned</b> hon; counter-trend ab WAIT hai, lock nahi. SL <b>1.5× wider</b> (noise se bachne ke liye — position size $ risk ke hisaab se chhota rakho). Backtest 2021–2026 (fees shamil): purana BTC win 40.7% / −533R → naya <b>48.3% / +73.6R</b>; ETH 41.2% / −394R → <b>47.4% / +78.8R</b>. Edge patla hai, guarantee nahi — forward test chal raha hai (asal order app nahi lagati). 24 Dec live journal (purane rules): locked 2W/3L, taken 0W/2L.</div></div>
@@ -598,7 +745,7 @@ details.riskcalc .riskbody{padding:0 14px 13px}
     <div class="rule"><span>•</span><div><b>Risk Calculator (v3.6)</b> — Settings mein balance / risk% / leverage set karo, har locked signal aur Journal card par risk $, position $, quantity, margin $, TP1 profit $ aur SL loss $ foran dikhega. Slider par risk $ journal mein record hota hai, WIN/LOSS par $ PnL bhi ayega. Ye sirf hisaab hai, asal order nahi lagta.</div></div>
     <div class="rule"><span>•</span><div><b>Slider v4.1</b> — locked card ka slider <b>beech se</b> shuru hota hai: <b>right green = trade liya</b>, <b>left red = lock hatao</b> (jagah khaali, journal mein DISMISSED, W/L mein count nahi). Hataya coin 2 ghante dobara lock nahi hoga jab tak score/direction na badle. Jo trade le liya wo TP1/SL tak rahega, dismiss nahi hoga.</div></div>
     <div class="rule"><span>◐</span><div><b>Dark Liquid Glass (v4.0)</b> — poori app dark glass mein hai: har tab, floating capsule tab bar sliding lens ke saath, saaf chhota title har tab par, Settings mein <b>Clear ↔ Tinted</b> slider. Smoothness ke liye blur sirf floating controls par hai, cards halke translucent hain taake scroll makhan jaisa rahe. Ye sirf look + smoothness hai: signals, journal, alerts aur data bilkul waisay hi hain.</div></div>
-    <div class="rule"><span>•</span><div><b>Trade Health Monitor (v4.5)</b> — chalti locked/taken trade ki sehat app khud har ~45 second check karti hai, chat permission bilkul nahi, token 0. Chaar checks: <b>OBV vs EMA</b> (taqat trade ke saath hai ya mud gayi), <b>classic volume</b> (spike ke baad volume zinda hai ya mar gaya), <b>price vs POC</b> (thesis wala level qaim hai ya toot gaya), <b>momentum</b>. Score 0–100: <b>SEHATMAND</b> sab theek, <b>KAMZOR</b> kuch bigra, <b>KHATRA</b> trade against ja rahi hai — card laal hoga, notification + MZ voice warning ayegi (Class Mode mein khamosh). <b>X min ka hisaab:</b> health score girne ki raftaar aur price ke SL tak jane ki raftaar, dono se andaza — jo pehle aye wahi X, bucket mein (2/5/10/15/20/30 min), fake exact number nahi. Ek halat badle to ek warning, phir 15 min cooldown, spam nahi. Ye sirf mashwara hai — app trade khud band nahi karegi, TP1/SL rules waisay hi hain, aakhri faisla tumhara. Settings mein on/off + sensitivity (Halki/Darmiyani/Sakht). App band ho to background service bhi health check karti hai.</div></div>
+    <div class="rule"><span>•</span><div><b>Trade Health Monitor (v4.5)</b> — sirf locked + slider se liye hue trade ki sehat (journal ki purani open ya na liya locked — health warning nahi) app khud har ~45 second check karti hai, chat permission bilkul nahi, token 0. Chaar checks: <b>OBV vs EMA</b> (taqat trade ke saath hai ya mud gayi), <b>classic volume</b> (spike ke baad volume zinda hai ya mar gaya), <b>price vs POC</b> (thesis wala level qaim hai ya toot gaya), <b>momentum</b>. Score 0–100: <b>SEHATMAND</b> sab theek, <b>KAMZOR</b> kuch bigra, <b>KHATRA</b> trade against ja rahi hai — card laal hoga, notification + MZ voice warning ayegi (Class Mode mein khamosh). <b>X min ka hisaab:</b> health score girne ki raftaar aur price ke SL tak jane ki raftaar, dono se andaza — jo pehle aye wahi X, bucket mein (2/5/10/15/20/30 min), fake exact number nahi. KHATRA par ek hi warning; dobara sirf sehat theek hokar phir KHATRA bane, ya 60 minute baad score 20 point aur gire — har 15 minute repeat spam band (v4.9). Ye sirf mashwara hai — app trade khud band nahi karegi, TP1/SL rules waisay hi hain, aakhri faisla tumhara. Settings mein on/off + sensitivity (Halki/Darmiyani/Sakht). App band ho to background service bhi health check karti hai.</div></div>
     <div class="rule"><span>•</span><div><b>Glassnode (v4.4)</b> — More ⋯ mein Journal ke baad. BTC on-chain premium charts: MVRV, NUPL, SOPR, exchange flow/reserve, realized price, LTH supply, active addresses, hash rate, funding, open interest — har chart ke neeche Roman Urdu mein matlab ke chart kya batata hai. Data Glassnode se, roz 12:00 fresh, source + date har card par.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
@@ -638,6 +785,7 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   <button data-tab="signals" class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>Signals</button>
   <button data-tab="briefing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="14" height="16" rx="2.5"/><path d="M18 9h1.5A1.5 1.5 0 0 1 21 10.5V18a2 2 0 0 1-2 2"/><path d="M7.5 8.5h7M7.5 12h7M7.5 15.5h4.5"/></svg></span>Briefing</button>
   <button data-tab="orderflow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M9.3 20V4M14.7 20v-8M20 20V7"/></svg></span>Flow</button>
+  <button data-tab="duniya"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg></span>Duniya</button>
   <button data-tab="markets"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-6 6-9 9-9s5 3 9 3"/><path d="M3 21h18"/></svg></span>Markets</button>
   <button id="moreBtn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>More</button>
 </div></nav>
@@ -645,7 +793,7 @@ details.riskcalc .riskbody{padding:0 14px 13px}
 "use strict";
 const COINS=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","NEAR","SUI","LTC","BCH","DOT","UNI","ATOM","FIL","ARB","OP","INJ","TAO"];
 let filter="ALL",signals=[],detailCoin=null,detailTF="5m",briefLoaded=false,stratLoaded=false,btLoaded=false,ofLoaded=false,insLoaded=false,btAsset="BTCUSDT",activeTab="signals";
-const lastAt={signals:0,briefing:0,strategies:0,price:0,orderflow:0,insider:0,audio:0,news:0,cr7:0,journal:0,markets:0,glassnode:0};let briefEdition="";const busy={};
+const lastAt={signals:0,duniya:0,headlines:0,briefing:0,strategies:0,price:0,orderflow:0,insider:0,audio:0,news:0,cr7:0,journal:0,markets:0,glassnode:0};let briefEdition="";const busy={};
 const cacheGet=k=>{try{const v=localStorage.getItem("mz14_"+k);return v?JSON.parse(v):null;}catch(e){return null;}};
 const cacheSet=(k,v)=>{try{localStorage.setItem("mz14_"+k,JSON.stringify(v));}catch(e){}};
 function autoNote(msg){const el=$("autoStatus");if(el)el.textContent=msg;}
@@ -657,15 +805,15 @@ const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 setInterval(()=>{if(document.hidden)return;const _t=pkt(Date.now());if($("clock").textContent!==_t)$("clock").textContent=_t;},1000);$("clock").textContent=pkt(Date.now());
 setTimeout(()=>$("splash").classList.add("gone"),950);
 $("splash").addEventListener("click",()=>$("splash").classList.add("gone"));
-const TITLES={signals:"Signals",briefing:"Briefing",strategies:"Strategies",backtest:"Backtest",orderflow:"Flow",insider:"Insider",markets:"Markets",cr7:"CR7",journal:"Journal",glassnode:"Glassnode",more:"Guide",settings:"Settings"};
-const SUBS={signals:"POC + Classic Volume",briefing:"Roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · sirf research, asal order nahi",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book · walls · delta",insider:"SEC Form 4 buys (code P)",markets:"Distill · yield curve · SEC",cr7:"Next match + birthday",journal:"Meri trades + locked signals",more:"MZ Terminal · ek app, sab kuch",settings:"Sab on/off yahan"};
+const TITLES={signals:"Signals",duniya:"Duniya ke Assets",briefing:"Briefing",strategies:"Strategies",backtest:"Backtest",orderflow:"Flow",insider:"Insider",markets:"Markets",cr7:"CR7",journal:"Journal",glassnode:"Glassnode",more:"Guide",settings:"Settings"};
+const SUBS={signals:"POC + Classic Volume",duniya:"20 world assets · crypto par asar",briefing:"Roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · sirf research, asal order nahi",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book · walls · delta",insider:"SEC Form 4 buys (code P)",markets:"Distill · yield curve · SEC",cr7:"Next match + birthday",journal:"Meri trades + locked signals",more:"MZ Terminal · ek app, sab kuch",settings:"Sab on/off yahan"};
 function goTab(tab){
   document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab));
   const inPop=[...document.querySelectorAll("#morePop button")].some(x=>x.dataset.tab===tab);
   $("moreBtn").classList.toggle("on",inPop);
   $("morePop").classList.remove("open");
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+tab));
-  $("pageSub").textContent=SUBS[tab];$("pageTitle").textContent=TITLES[tab]||"MZ Terminal";activeTab=tab;window.scrollTo(0,0);
+  $("pageSub").textContent=SUBS[tab];$("pageTitle").textContent=TITLES[tab]||"MZ Terminal";activeTab=tab;document.body.dataset.mztab=tab;window.scrollTo(0,0);
   refreshTab(activeTab,false);
 }
 document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
@@ -741,7 +889,7 @@ function mzTrendOf(cs){const h=cs.map(c=>c.c);const ma=a=>a.reduce((x,y)=>x+y,0)
   if(h.length<21)return"FLAT";
   return(h[h.length-1]>ma(h.slice(-20))&&ma(h.slice(-10))>ma(h.slice(-20)))?"UP":
     (h[h.length-1]<ma(h.slice(-20))&&ma(h.slice(-10))<ma(h.slice(-20)))?"DOWN":"FLAT";}
-const MZ_CHASE_PCT=0.50; /* v4.7 balanced: ablation backtest, chase 0.5 */
+const MZ_CHASE_PCT=0.60; /* v4.7 balanced: ablation backtest, chase 0.5 */
 function mzHealthScoreAt(c5,dir,poc,ob){
   /* v4.5 health formula ka wahi hisaab, lock se PEHLE gate ke tor par.
      Health jo napta hai wahi ab lock check bhi karta hai. */
@@ -780,8 +928,7 @@ function mzStrategySignal(coin,c5raw,c1hraw,src,now,c4hraw){
   const ob=obvEma(c5);const trend1h=mzTrendOf(c1h);const trend4h=mzTrendOf(c4h);
   const obvSlope=ob.obv[ob.obv.length-1]-ob.obv[Math.max(0,ob.obv.length-7)]; /* v4.7 slope6: ablation mein quality gate */
   /* candidate direction: trend aligned ho to wahi, warna price ki taraf */
-  const candidate=(trend1h==="UP"&&trend4h==="UP")?"LONG":
-    (trend1h==="DOWN"&&trend4h==="DOWN")?"SHORT":(price>=poc?"LONG":"SHORT");
+  const candidate=trend4h==="UP"?"LONG":trend4h==="DOWN"?"SHORT":(price>=poc?"LONG":"SHORT"); /* v4.9 candidate 4H se */
   const dir=candidate==="SHORT"?-1:1;
   /* trigger candle: POC retest hold / reclaim, body close sahi taraf,
      close range ke sahi 40% mein (wick ignore, body lazmi) */
@@ -791,19 +938,19 @@ function mzStrategySignal(coin,c5raw,c1hraw,src,now,c4hraw){
   if(dir>0&&(tc.l<=poc*1.0015||pc.c<=poc)&&tc.c>poc)triggerKind=pc.c<=poc?"reclaim":"retest hold";
   if(dir<0&&(tc.h>=poc*0.9985||pc.c>=poc)&&tc.c<poc)triggerKind=pc.c>=poc?"reclaim":"retest hold";
   const triggerOk=!!triggerKind&&(dir>0?(tc.c>tc.o&&closePos>=0.6):(tc.c<tc.o&&closePos<=0.4));
-  const trendOk=(candidate==="LONG"&&trend1h==="UP"&&trend4h==="UP")||
-    (candidate==="SHORT"&&trend1h==="DOWN"&&trend4h==="DOWN");
+  const bothAligned=(candidate==="LONG"&&trend1h==="UP"&&trend4h==="UP")||(candidate==="SHORT"&&trend1h==="DOWN"&&trend4h==="DOWN");
+  const trendOk=(candidate==="LONG"&&trend4h==="UP"&&trend1h!=="DOWN")||(candidate==="SHORT"&&trend4h==="DOWN"&&trend1h!=="UP"); /* v4.9 1H FLAT pullback allow, opposite band */
   const obvOk=(dir>0?ob.above:!ob.above)&&dir*obvSlope>0;
   const chaseOk=Math.abs(dist)<=MZ_CHASE_PCT;
   const health=mzHealthScoreAt(c5,dir,poc,ob);
   const prox=Math.max(0,30-Math.abs(dist)/0.8*30),volS=Math.min(30,spikeMax2/1.8*30);
   const obvS=obvOk?20:(((ob.above&&price>=poc)||(!ob.above&&price<poc))?14:6);
-  const align=trendOk?20:4;
+  const align=bothAligned?20:4; /* FLAT ko partial credit nahi, backtest */
   const score=Math.round(prox+volS+obvS+align);
   /* Entry trigger checklist — saaray gates pass tab lock, warna WAIT.
      Score akela lock NAHI deta (v4.5 tak score 94 sirf POC doori thi). */
   const gates=[
-    {k:"trend",label:"1H + 4H trend aligned ("+trend1h+" · "+trend4h+")",ok:trendOk,
+    {k:"trend",label:"4H trend + 1H opposite nahi, FLAT pullback allow ("+trend1h+" · "+trend4h+")",ok:trendOk,
      fail:"Trend aligned nahi (1H "+trend1h+" · 4H "+trend4h+") — counter-trend lock band"},
     {k:"trigger",label:"POC "+(triggerKind||"retest/reclaim")+" trigger candle confirm (body close, range ke sahi 40% mein)",ok:triggerOk,
      fail:"Entry trigger confirm nahi — POC retest hold/reclaim wali closed candle baqi hai"},
@@ -3601,7 +3748,7 @@ function mzNoLockReason(){
 function renderLocked(){
   const box=$("lockedBox");if(!box)return;
   let html=`<h2 class="sec"> Locked Signals (${mzLocked.length}/${MZ_LOCK_MAX})</h2>
-  <div class="status" style="margin:2px 0 10px">Lock sirf jab <b>saaray patience gates</b> pass hon (trend + POC trigger + 2-candle spike ≥1.5× zinda volume + OBV slope6 + chase ≤0.50% + health ≥50 + score 75+). Score akela lock nahi deta. Max ${MZ_LOCK_MAX} ek waqt mein.</div>
+  <div class="status" style="margin:2px 0 10px">Lock sirf jab <b>saaray patience gates</b> pass hon (trend + POC trigger + 2-candle spike ≥1.5× zinda volume + OBV slope6 + chase ≤0.60% + health ≥50 + score 75+). Score akela lock nahi deta. Max ${MZ_LOCK_MAX} ek waqt mein.</div>
   <div class="status" id="mzLiveStatus" style="margin:2px 0 10px"> Live price: Binance spot · Bybit se mamuli farq ho sakta hai${mzLocked.length?" · locked/taken price 1 sec ke andar update, TP1/SL foran detect":""}</div>`;
   html+=mzLocked.length?mzLocked.map(lockCardHTML).join("")
     :`<div class="bsec"><div class="note" style="margin:0">Abhi koi locked signal nahi. ${mzNoLockReason()}</div></div>`;
@@ -3854,8 +4001,8 @@ function mzLiveCheckHits(coin,price){
    Chaar checks har ~45 sec (closed 5m candles, repaint nahi):
    POC 30 + OBV 30 + Volume 25 + Momentum 15 = health score 0-100.
    SEHATMAND / KAMZOR / KHATRA. KHATRA par ek warning (notification +
-   MZ voice, Class Mode khamosh), 15 min cooldown, halat behtar ho to
-   reset. X min = health girne ki raftaar + price ke SL tak raftaar,
+   MZ voice, Class Mode khamosh). v4.9: dobara sirf recovery ke baad
+   ya 60min+20pt girawat par. X min = health girne ki raftaar + price ke SL tak raftaar,
    jo pehle, bucket 2/5/10/15/20/30 — fake exact number nahi.
    Sirf mashwara: app trade band NAHI karegi, TP1/SL rules same. */
 let mzHealth={}; /* lockId -> {score,state,reasons,checks,xMin,at,coin} */
@@ -3926,6 +4073,7 @@ function mzHealthCompute(L,c5raw,now){
     volRatio:+volRatio.toFixed(2),pocDist:+pocDist.toFixed(2)};}
 function mzHealthHTML(L){
   if(typeof MZ_ALERT!=="undefined"&&!MZ_ALERT.healthOn)return "";
+  if(!(typeof mzTaken!=="undefined"&&mzTaken[L.id]))return ""; /* v4.9 sirf liya hua locked */
   const h=mzHealth[L.id];
   if(!h)return `<div class="healthbox"><div class="hhead"><span>Trade Health</span><span class="hscore">check ho raha hai…</span></div><div class="hsmall">OBV · volume · POC · momentum — app khud monitor kar rahi hai, token 0.</div></div>`;
   const cls=h.state==="SEHATMAND"?"ok":h.state==="KAMZOR"?"warn":"danger";
@@ -3942,51 +4090,29 @@ function mzHealthHTML(L){
    <div class="hsmall">X ka hisaab: ${esc(h.xWhy||"health score khatre ke zone mein hai")} — is liye ${h.xMin||10} min bucket. Sirf mashwara hai, app trade band nahi karegi, aakhri faisla tumhara.</div>`:""}
   </div>`;}
 function mzHealthOpenTrades(){
-  /* v4.7 BUG FIX: warning SIRF asal ACTIVE locked/taken par. Band/dismissed/
-     live-closed trade server journal mein MONITORING dikhe tab bhi warning nahi.
-     Taken/locked dedupe coin+direction+entry par (IDs alag hote hain). */
+  /* v4.9 Mustafa rule: health SIRF locked + slider se liya hua trade.
+     Journal ki purani open taken (locked list mein nahi) = warning band.
+     Locked lekin na liya hua = health warning nahi. */
   try{mzLiveApplyOverrides();}catch(e){}
-  const key=t=>t.coin+"|"+t.direction+"|"+(+t.entry||0).toFixed(6);
   const deadIds=new Set((mzLockHist||[]).map(x=>x&&x.id).filter(Boolean));
-  /* v4.8: taken/locked IDs alag hote hain — band lock ki taken entry bhi
-     coin+direction+entry se dead samjho, warna band trade warning deti hai */
-  const deadKeys=new Set((mzLockHist||[]).filter(x=>x&&x.coin&&x.direction&&x.entry!=null).map(key));
-  const isDead=(t,isLocked)=>{
-    if(!t||!t.id)return true;
-    if(deadIds.has(t.id))return true;
-    if(!isLocked&&deadKeys.has(key(t)))return true;
-    if(typeof mzLiveOverrides!=="undefined"&&mzLiveOverrides[t.id])return true;
-    const d=(typeof mzDismissed!=="undefined"&&t.coin)?mzDismissed[t.coin]:null;
-    if(d&&d.lockId===t.id)return true;
-    if(!isLocked&&d&&d.direction===t.direction&&d.entry!=null&&key({coin:t.coin,direction:d.direction,entry:d.entry})===key(t))return true;
-    return false;};
-  const map={};
-  (mzLocked||[]).forEach(L=>{if(L&&L.id&&!isDead(L,true))map[key(L)]=L;});
-  (mzJournalLocal||[]).forEach(t=>{if(t&&t.id&&(t.status==="MONITORING"||t.status==="PENDING")&&!isDead(t)&&!map[key(t)])map[key(t)]=t;});
-  const srv=(mzJournalData&&mzJournalData.taken)||[];
-  srv.forEach(t=>{if(t&&t.id&&t.status==="MONITORING"&&!isDead(t)&&!map[key(t)])map[key(t)]=t;});
-  return Object.values(map);}
+  return (mzLocked||[]).filter(L=>L&&L.id&&!deadIds.has(L.id)
+    &&typeof mzTaken!=="undefined"&&mzTaken[L.id]
+    &&!(typeof mzLiveOverrides!=="undefined"&&mzLiveOverrides[L.id]));
+}
 let mzHealthBusy=false;
 async function mzHealthCheck(force){
   if(mzHealthBusy)return;
   if(typeof MZ_ALERT!=="undefined"&&!MZ_ALERT.healthOn)return;
   const trades=mzHealthOpenTrades();
-  if(!trades.length){ /* v4.7: koi active trade nahi = stale state/banner saaf, warning bilkul nahi */
-    mzHealth={};mzHealthHist={};mzHealthWarned={};
-    cacheSet("healthHist",mzHealthHist);cacheSet("healthWarned",mzHealthWarned);
+  if(!trades.length){ /* v4.9: warned state wipe NAHI (reopen repeat ki jad thi) */
+    mzHealth={};
+    const bb0=document.getElementById("alertBanner");if(bb0){bb0.classList.remove("show");bb0.style.display="";}
     const bb=document.getElementById("alertBanner");if(bb){bb.classList.remove("show");bb.style.display="";} /* v4.8 inline display saaf */
     return;}
   mzHealthBusy=true;
   try{
     const now=Date.now(),byCoin={};
-    /* v4.8 dedupe: native service chal rahi ho aur trade uski locked list
-       mein ho to KHATRA warning SIRF native degi — JS card dikhayegi, fire nahi.
-       Taken-only (native list mein nahi) par JS hi warning degi. */
-    let nativeOwns=null;
-    try{if(window.MZNative&&MZNative.bgStatus&&MZNative.getNativeState){
-      const bs=JSON.parse(MZNative.bgStatus()||"{}");
-      if(bs.running){const ns=JSON.parse(MZNative.getNativeState()||"{}");
-        nativeOwns=new Set((ns.locked||[]).filter(x=>x&&x.coin).map(x=>x.coin+"|"+x.direction+"|"+(+x.entry||0).toFixed(6)));}}}catch(e){}
+    /* v4.9 shared claim */
     for(const L of trades){
       try{
         if(!byCoin[L.coin])byCoin[L.coin]=(await candles(L.coin,"5m",true)).candles;
@@ -3996,19 +4122,34 @@ async function mzHealthCheck(force){
         const hist=(mzHealthHist[L.id]||[]).filter(x=>now-x.t<30*60000);
         if(!hist.length||now-hist[hist.length-1].t>=40000)hist.push({t:now,score:h.score});
         mzHealthHist[L.id]=hist.slice(-40);
-        /* warning state machine: KHATRA mein ghuse to ek warning,
-           15 min cooldown, SEHATMAND wapas aye to reset. Spam nahi. */
-        const w=mzHealthWarned[L.id]||{state:"",at:0};
-        if(h.state==="SEHATMAND"&&w.state){delete mzHealthWarned[L.id];}
-        else if(h.state==="KHATRA"&&(w.state!=="KHATRA"||now-w.at>=15*60000)){
-          mzHealthWarned[L.id]={state:"KHATRA",at:now};
-          if(nativeOwns&&nativeOwns.has(L.coin+"|"+L.direction+"|"+(+L.entry||0).toFixed(6)))continue; /* native warning degi, double nahi */
+        /* v4.9 warning rule: KHATRA par EK warning. Dobara sirf sehat
+           theek (2 check SEHATMAND) hokar phir KHATRA, ya 60min+ aur
+           score 20pt aur gira. JS+native ek shared claim — jo jeeta wahi bolega. */
+        const tkey=L.coin+"|"+L.direction+"|"+(+L.entry||0).toFixed(6);
+        const th=mzHealthThresholds();
+        let fire=false;
+        try{
+          if(window.MZNative&&MZNative.healthClaim)
+            fire=MZNative.healthClaim(tkey,h.score,h.state,th.weak);
+          else throw 0;
+        }catch(e){
+          const w=mzHealthWarned[tkey]||null;
+          if(h.state==="SEHATMAND"){
+            if(w&&!w.recovered){w.streak=(w.streak||0)+1;if(w.streak>=2)w.recovered=true;mzHealthWarned[tkey]=w;}
+          }else if(h.state==="KHATRA"){
+            if(!w||w.recovered){fire=true;mzHealthWarned[tkey]={state:"KHATRA",at:now,score:h.score,recovered:false,streak:0};}
+            else if(now-w.at>=60*60000&&h.score<=w.score-20){fire=true;w.at=now;w.score=h.score;mzHealthWarned[tkey]=w;}
+            else if(w.streak){w.streak=0;mzHealthWarned[tkey]=w;}
+          }
+        }
+        if(fire){
           const x=h.xMin||10;
+          const taken=(mzJournalLocal||[]).some(t=>t&&t.coin===L.coin&&t.direction===L.direction&&(t.status==="MONITORING"||t.status==="PENDING"))||((mzJournalData&&mzJournalData.taken)||[]).some(t=>t&&t.coin===L.coin&&t.direction===L.direction&&t.status==="MONITORING");
           mzFireAlert(L.coin,"health",
-            "🚨 KHATRA — "+L.coin+" "+L.direction+" trade against ja rahi hai",
-            "Health "+h.score+"/100 · "+h.reasons[0]+" · Agle "+x+" min mein close karna behtar hai ("+(h.xWhy||"health khatre mein hai")+"). Sirf mashwara — app band nahi karegi. "+pkt(now)+" PKT",
-            "Warning. Your "+L.coin+" trade is turning against you. Consider closing it within "+x+" minutes.",
-            ["coin_"+L.coin,L.direction.toLowerCase()]);
+            "🚨 KHATRA — "+L.coin+" "+L.direction+(taken?" (LIYA HUA TRADE)":" (SIRF LOCKED SIGNAL)"),
+            "Sehat "+h.score+"/100 · "+h.reasons[0]+" · Agle ~"+x+" min mein close par ghor karo. Sirf mashwara hai. "+pkt(now)+" PKT",
+            "Warning boss. Your "+L.coin+" trade is turning against you. Consider closing it within "+x+" minutes.",
+            ["coin_"+L.coin,L.direction.toLowerCase()],tkey);
         }
       }catch(e){}
     }
@@ -4049,7 +4190,8 @@ document.addEventListener("click",e=>{
     mzSaveAlertSettings(); /* syncState native Class Mode dekh kar TTS+VoicePlayer bhi band karta hai */
   }});
 function mzSyncNative(){try{if(window.MZNative&&MZNative.syncState)
-  MZNative.syncState(JSON.stringify(MZ_ALERT),JSON.stringify(mzLocked),JSON.stringify(mzLockHist),JSON.stringify(mzAlerted),JSON.stringify(mzDismissed||{}));}catch(e){}}
+  MZNative.syncState(JSON.stringify(MZ_ALERT),JSON.stringify(mzLocked),JSON.stringify(mzLockHist),JSON.stringify(mzAlerted),JSON.stringify(mzDismissed||{}));
+  if(window.MZNative&&MZNative.syncTaken)MZNative.syncTaken(JSON.stringify(Object.keys(mzTaken||{})));}catch(e){}}
 function mzClearWebSpeech(){try{if("speechSynthesis" in window)speechSynthesis.cancel();}catch(e){}}
 function mzStopWebVoice(){
   mzClearWebSpeech();
@@ -4216,19 +4358,20 @@ function mzSpeak(text,seq){
   if(MZ_ALERT.voiceMode==="phone"||!seq||!seq.length){mzSpeakPhone(text);return;}
   mzVoiceQueue=mzVoiceQueue.then(()=>mzSpeakClips(seq,text)).catch(()=>mzSpeakPhone(text));}
 const mzScoreClip=n=>"score_"+Math.max(50,Math.min(100,Math.round(n||0)));
-function mzNotify(title,body,coin){
-  try{if(window.MZNative&&MZNative.notify){MZNative.notify(title,body);return;}}catch(e){}
+function mzNotify(title,body,coin,healthKey){
+  try{if(healthKey&&window.MZNative&&MZNative.notifyHealth){MZNative.notifyHealth(title,body,healthKey);return;}
+  if(window.MZNative&&MZNative.notify){MZNative.notify(title,body);return;}}catch(e){}
   try{if("Notification" in window&&Notification.permission==="granted"){
-    const n=new Notification(title,{body,tag:"mz-"+coin,silent:!!MZ_ALERT.classMode});n.onclick=()=>{window.focus();if(coin)openDetail(coin);};}}catch(e){}}
+    const n=new Notification(title,{body,tag:healthKey?("mz-health-"+healthKey):("mz-"+coin),silent:!!MZ_ALERT.classMode});n.onclick=()=>{window.focus();if(coin)openDetail(coin);};}}catch(e){}}
 let mzBannerTimer=null;
-function mzFireAlert(coin,type,title,desc,voiceText,clipSeq){
+function mzFireAlert(coin,type,title,desc,voiceText,clipSeq,healthKey){
   const b=$("alertBanner");$("alertTitle").textContent=title;$("alertDesc").textContent=desc;
   b.style.display=""; /* v4.8: purana inline none agla banner na mare */
   b.classList.add("show");b.onclick=()=>{b.classList.remove("show");b.style.display="";if(coin){goTab("signals");openDetail(coin);}};
   clearTimeout(mzBannerTimer);mzBannerTimer=setTimeout(()=>{b.classList.remove("show");b.style.display="";},12000);
   mzBeep();
   if(MZ_ALERT.vibrate&&!MZ_ALERT.classMode){try{if(window.MZNative&&MZNative.vibrate)MZNative.vibrate();else if(navigator.vibrate)navigator.vibrate([220,90,220]);}catch(e){}}
-  mzNotify(title,desc,coin);
+  mzNotify(title,desc,coin,healthKey);
   mzSpeak(voiceText,clipSeq);
 }
 function mzAlertAllowed(coin,type,score){
@@ -4302,7 +4445,7 @@ renderAlertSettings();
 /* ===== APP SECTION SWITCHES (v2.4) =====
    Insider/News/Briefing/Audio on-off, default ON, persisted.
    Display only: server par ek hi merged 12:00 run hai. */
-const MZ_SECTION_DEF={showInsider:true,showNews:true,showBriefing:true,showAudio:true};
+const MZ_SECTION_DEF={showInsider:true,showNews:true,showBriefing:true,showAudio:true,showHeadlines:true};
 let MZ_SECTIONS=Object.assign({},MZ_SECTION_DEF,(()=>{try{return JSON.parse(localStorage.getItem("mzSectionSwitches")||"{}");}catch(e){return{};}})());
 function mzSaveSections(){try{localStorage.setItem("mzSectionSwitches",JSON.stringify(MZ_SECTIONS));}catch(e){}}
 function mzSectionRow(key,label,sub){
@@ -4316,6 +4459,7 @@ function mzApplySections(){
   if(!MZ_SECTIONS.showAudio){try{const a=document.querySelector("#audioBox audio");if(a)a.pause();}catch(e){}}
   document.querySelectorAll('#tabbar button[data-tab="markets"]').forEach(b=>{b.style.display=MZ_SECTIONS.showInsider?"":"none";});
   if(!MZ_SECTIONS.showInsider&&activeTab==="markets")goTab("signals");
+  if(window.mzHeadlineVisibility)mzHeadlineVisibility();
 }
 function renderSectionSwitches(){
   const el=$("sectionSwitches");if(!el)return;
@@ -4323,7 +4467,8 @@ function renderSectionSwitches(){
     mzSectionRow("showInsider"," Markets","Markets tab dikhao — Distill data, yield curve, 12 baje update")+
     mzSectionRow("showNews"," Taza News","Briefing tab mein news section dikhao")+
     mzSectionRow("showBriefing","▤ Briefing","Briefing tab mein briefing text dikhao")+
-    mzSectionRow("showAudio"," Audio Briefing","Briefing tab mein audio player dikhao");
+    mzSectionRow("showAudio"," Audio Briefing","Briefing tab mein audio player dikhao")+
+    mzSectionRow("showHeadlines"," Headline Bar","Signals + Duniya par moving headlines (Purani 24h delayed, NewsAPI free)");
   el.querySelectorAll(".tgl").forEach(b=>b.onclick=()=>{
     MZ_SECTIONS[b.dataset.sec]=!MZ_SECTIONS[b.dataset.sec];
     mzSaveSections();renderSectionSwitches();mzApplySections();});
@@ -4343,6 +4488,8 @@ function refreshTab(tab,force){
   if(tab==="cr7"&&(!cr7Loaded||stale("cr7")))loadCR7();
   if(tab==="journal")loadJournal();
   if(tab==="glassnode"&&stale("glassnode"))loadGlassnode();
+  if(tab==="duniya"&&stale("duniya"))window.loadDuniya&&loadDuniya();
+  if((tab==="signals"||tab==="duniya")&&stale("headlines"))window.loadHeadlines&&loadHeadlines();
 }
 let mzFgAt=0;
 function onForeground(){
@@ -4454,6 +4601,217 @@ setInterval(()=>{if(!document.hidden&&activeTab==="briefing"){loadNews();loadAud
   /* price tick flash: observe strip BTC price only, cheap */
   var bp=document.getElementById('btcPrice'),last='';
   if(bp&&window.MutationObserver){new MutationObserver(function(){var v=bp.textContent;if(v&&v!==last){last=v;bp.animate&&bp.animate([{opacity:.45},{opacity:1}],{duration:280,easing:'ease-out'});}}).observe(bp,{childList:true,characterData:true,subtree:true});}
+})();
+</script>
+<script>
+/* ===== v5.0 Duniya ke Assets + Headline Bar =====
+   Data: app seedha CNBC quote server (1 request, 20 symbols, CORS *) + Binance spot BTC/ETH.
+   Token 0 — Muse beech mein nahi. Cache last-good localStorage, stale labelled.
+   Headlines: server par bani headlines.json (NewsAPI free, 24h delayed, labelled Purani).
+   Key app/APK mein kahin nahi hai. */
+(function(){
+"use strict";
+/* sym, naam, group, weight (Gemini research), dir (+1 seedha / -1 ulta), scale (full zor %),
+   decimals, unit, asar jab crypto ke liye acha, asar jab crypto ke liye bura */
+var ASSETS=[
+[".NDX","Nasdaq 100","America — Stocks",14,1,1.2,0,"","Tech stocks upar — risk appetite mazboot, crypto ko hawa milti hai.","Tech stocks neeche — risk se bhaag, crypto par dabao."],
+[".SPX","S&P 500","America — Stocks",10,1,1.0,0,"","US stocks upar — mahol risk-on, crypto ke liye sahara.","US stocks neeche — mahol risk-off, crypto kamzor."],
+[".DJI","Dow Jones","America — Stocks",3,1,0.9,0,"","Purani economy ke stocks upar — mahol theek, crypto ko halka sahara.","Dow neeche — mahol kharab, crypto par halka dabao."],
+[".RUT","Russell 2000","America — Stocks",5,1,1.4,0,"","Chhoti companies upar — asal risk appetite zinda, altcoins ko hawa.","Chhoti companies neeche — risk appetite kamzor, altcoins pehle girte hain."],
+[".VIX","VIX (Dar Index)","America — Stocks",10,-1,8,2,"","Dar kam ho raha hai — market pur-sukoon, crypto ke liye acha.","Dar barh raha hai — ghabrahat zyada, crypto par seedha dabao."],
+[".GDAXI","DAX (Germany)","Europe / Asia",1.5,1,1.0,0,"","Europe upar — global mahol behtar, crypto ko halki hawa.","Europe neeche — global dabao, crypto par halka asar."],
+[".FTSE","FTSE 100 (UK)","Europe / Asia",0.5,1,0.9,0,"","UK stocks upar — mahol theek, crypto par mamuli acha asar.","UK stocks neeche — crypto par mamuli dabao."],
+[".N225","Nikkei (Japan)","Europe / Asia",1,1,1.2,0,"","Japan upar — Asia session risk-on, crypto ko halka sahara.","Japan neeche — Asia mein dabao, crypto par halka asar."],
+[".HSI","Hang Seng (Hong Kong)","Europe / Asia",1,1,1.4,0,"","Hong Kong upar — China side se risk appetite, crypto ko hawa.","Hong Kong neeche — China side dabao, crypto kamzor."],
+[".DXY","Dollar Index (DXY)","Dollar / Yields",14,-1,0.5,2,"","Dollar kamzor — crypto ke liye sab se bari hawa, qeematein dollar mein banti hain.","Dollar mazboot — crypto ke liye sab se bara dabao."],
+["US10Y","US 10Y Yield","Dollar / Yields",12,-1,0.07,3,"%","Lambi yield neeche — paisa sasta, risk assets aur crypto ko sahara.","Lambi yield upar — paisa mehnga, crypto ki valuation par dabao."],
+["US2Y","US 2Y Yield","Dollar / Yields",7,-1,0.07,3,"%","Chhoti yield neeche — Fed naram honay ki umeed, crypto ko hawa.","Chhoti yield upar — Fed sakht rehne ka dar, crypto par dabao."],
+["@GC.1","Sona (Gold)","Sona / Oil / Copper",4,0,1.2,0,"$","Sona upar — kabhi hifazat ki talaash, kabhi dollar kamzori; crypto par mila-jula asar, wazan kam rakha hai.","Sona neeche — hifazat ki demand kam, crypto par mila-jula asar, wazan kam rakha hai."],
+["@SI.1","Chandi (Silver)","Sona / Oil / Copper",2,0,2.0,2,"$","Chandi upar — sona + industry dono ki hawa, crypto par mila-jula halka asar.","Chandi neeche — crypto par mila-jula halka asar."],
+["@CL.1","WTI Oil","Sona / Oil / Copper",3,0,2.5,2,"$","Oil upar — growth bhi ho sakti hai, mehngai ka dar bhi; crypto par mila-jula asar.","Oil neeche — demand kamzori ya mehngai kam; crypto par mila-jula asar."],
+["@LCO.1","Brent Oil","Sona / Oil / Copper",2,0,2.5,2,"$","Brent upar — global oil mehnga, crypto par mila-jula asar.","Brent neeche — crypto par mila-jula asar."],
+["@HG.1","Copper","Sona / Oil / Copper",4,1,1.5,3,"$","Copper upar — asal economy chal rahi hai, risk-on mahol crypto ko sahara deta hai.","Copper neeche — economy thandi, crypto par dabao."],
+["EUR=","EUR/USD","Currencies",2,1,0.5,4,"","Euro mazboot = dollar kamzor — crypto ko hawa.","Euro kamzor = dollar mazboot — crypto par dabao."],
+["JPY=","USD/JPY","Currencies",3,1,0.6,2,"","Yen kamzor hai — carry trade zinda, risk assets aur crypto ko hawa.","Yen mazboot ho raha hai — carry trade unwind ka dar, crypto par dabao."],
+["GBP=","GBP/USD","Currencies",1,1,0.5,4,"","Pound mazboot = dollar kamzor — crypto ko halki hawa.","Pound kamzor = dollar mazboot — crypto par halka dabao."]
+];
+var GROUPS=["America — Stocks","Europe / Asia","Dollar / Yields","Sona / Oil / Copper","Currencies"];
+function num(s){if(s==null)return NaN;var v=parseFloat(String(s).replace(/,/g,"").replace("%",""));return isFinite(v)?v:NaN;}
+function pktDate(ts){return new Date(ts).toLocaleDateString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short"});}
+function staleInfo(lastTime){
+  if(!lastTime)return{stale:true,label:"date maloom nahi"};
+  var t=Date.parse(lastTime);
+  if(!isFinite(t)){ /* sirf date hai, maslan 2026-12-24 */
+    var today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Karachi"});
+    if(lastTime.slice(0,10)===today)return{stale:false,label:pktDate(Date.now())};
+    var d=new Date(lastTime.slice(0,10)+"T12:00:00+05:00");
+    return{stale:true,label:pktDate(d.getTime())+" ka data"};
+  }
+  var ageH=(Date.now()-t)/36e5;
+  if(ageH>20)return{stale:true,label:pktDate(t)+" ka data"};
+  return{stale:false,label:pkt(t)+" PKT"};
+}
+function chipFor(eff,scale){
+  var thr=Math.max(scale*0.08,0.02);
+  if(eff>thr)return["up","Upar ka Zor"];
+  if(eff<-thr)return["down","Neeche ka Dabao"];
+  return["flat","Ruka Hua"];
+}
+function renderDuniya(data,fromCache){
+  var body=$("dunBody");if(!body)return;
+  var quotes=data.quotes||{},crypto=data.crypto||{};
+  var wSum=0,score=0,drivers=[],cards={};
+  ASSETS.forEach(function(a){
+    var sym=a[0],q=quotes[sym];
+    if(!q||!isFinite(q.last)){cards[sym]='<div class="wcard"><div class="wname">'+esc(a[1])+'</div><div class="wsym">'+esc(sym)+'</div><div class="wasar">Data abhi unavailable hai — fake number nahi dikhaya jayega. Refresh dabao.</div></div>';return;}
+    var isYield=(sym==="US10Y"||sym==="US2Y");
+    var chg=isYield?q.changePp:q.changePct; /* yield change percentage-point mein */
+    if(!isFinite(chg))chg=0;
+    var dir=a[3+1],scale=a[5];
+    var eff=(dir===0?0:chg*dir);
+    var norm=Math.max(-1,Math.min(1,eff/scale));
+    if(dir!==0){wSum+=a[3];score+=a[3]*norm;drivers.push({name:a[1],v:a[3]*norm});}
+    var chip=dir===0?["flat","Mila-Jula"]:chipFor(eff,scale);
+    var asar=dir===0?(chg>=0?a[8]:a[9]):(eff>Math.max(scale*0.08,0.02)?a[8]:(eff<-Math.max(scale*0.08,0.02)?a[9]:"Aaj khaas harkat nahi — crypto par asar mamuli hai."));
+    var chgTxt=isYield?((chg>0?"+":"")+Math.round(chg*100)+"bp"):((chg>0?"+":"")+chg.toFixed(2)+"%");
+    var chgCol=chg>0?"var(--mint)":(chg<0?"#ff8296":"var(--mut)");
+    var st=staleInfo(q.lastTime);
+    cards[sym]='<div class="wcard"><div class="wname">'+esc(a[1])+'</div><div class="wsym">'+esc(sym)+' · wazan '+a[3]+'</div>'
+      +'<div class="wprice">'+(a[7]==="$"?"$":"")+fmt(q.last,a[6])+(a[7]==="%"?"%":"")+'</div>'
+      +'<div class="wchg" style="color:'+chgCol+'">'+(chg>0?"▲ ":chg<0?"▼ ":"■ ")+chgTxt+' <span style="color:var(--mut);font-weight:700">1 din</span></div>'
+      +'<span class="wchip '+chip[0]+'">'+chip[1]+'</span>'
+      +'<div class="wasar">'+esc(asar)+'</div>'
+      +'<div class="wsrc">CNBC · '+(st.stale?'<span class="wstale">Purana data · '+esc(st.label)+' (market band/holiday)</span>':esc(st.label))+'</div></div>';
+  });
+  var mood=wSum?Math.round(score/wSum*100):0;
+  var band,bandCol;
+  if(mood>=25){band="Risk-On — Zor";bandCol="var(--mint)";}
+  else if(mood>=8){band="Halka Risk-On";bandCol="#57d7ff";}
+  else if(mood>-8){band="Ruka Hua / Mila-Jula";bandCol="var(--amber)";}
+  else if(mood>-25){band="Halka Risk-Off";bandCol="#ff9d5c";}
+  else{band="Risk-Off — Dabao";bandCol="#ff8296";}
+  drivers.sort(function(x,y){return Math.abs(y.v)-Math.abs(x.v);});
+  var drv=drivers.slice(0,3).map(function(d){
+    return '<div class="driver"><span>'+(d.v>=0?"▲ ":"▼ ")+esc(d.name)+'</span><b style="color:'+(d.v>=0?"var(--mint)":"#ff8296")+'">'+(d.v>0?"+":"")+d.v.toFixed(1)+'</b></div>';
+  }).join("");
+  var html='<div class="moodcard"><div class="moodtop"><div><div class="moodlab">Aaj ka Mood · Risk Meter</div>'
+    +'<div class="moodval" style="color:'+bandCol+'">'+band+'</div></div>'
+    +'<div class="moodscore" style="color:'+bandCol+'">'+(mood>0?"+":"")+mood+'</div></div>'
+    +'<div class="moodbar"><i style="left:'+((mood+100)/2)+'%"></i></div>'
+    +'<div class="moodscale"><span>Risk-Off −100</span><span>0</span><span>+100 Risk-On</span></div>'
+    +'<div class="drivers">'+drv+'</div>'
+    +'<div class="src" style="margin-top:10px">Wajah upar wale 3 drivers hain. <b>Ye mahol hai, signal nahi</b> — BTC/ETH score mein shamil nahi, sona/oil mila-jula is liye score se bahar. Source: CNBC quote server, seedha app se · '+pkt(data.at)+' PKT'+(fromCache?" · <b>cache se, fresh aa raha hai</b>":"")+'</div></div>';
+  GROUPS.forEach(function(g){
+    html+='<h2 class="sec">'+esc(g)+'</h2><div class="wgrid">'
+      +ASSETS.filter(function(a){return a[2]===g;}).map(function(a){return cards[a[0]];}).join("")+'</div>';
+  });
+  html+='<h2 class="sec">Crypto Reference <span style="color:var(--mut);font-size:12px">(score mein shamil nahi)</span></h2><div class="wgrid">';
+  ["BTC","ETH"].forEach(function(c){
+    var q=crypto[c];
+    if(!q){html+='<div class="wcard"><div class="wname">'+c+'</div><div class="wasar">Binance data unavailable — refresh dabao.</div></div>';return;}
+    var chip=chipFor(q.changePct,1.5);
+    html+='<div class="wcard"><div class="wname">'+c+' / USDT</div><div class="wsym">Binance spot · 24h</div>'
+      +'<div class="wprice">$'+fmt(q.last,0)+'</div>'
+      +'<div class="wchg" style="color:'+(q.changePct>=0?"var(--mint)":"#ff8296")+'">'+(q.changePct>=0?"▲ +":"▼ ")+q.changePct.toFixed(2)+'%</div>'
+      +'<span class="wchip '+chip[0]+'">'+chip[1]+'</span>'
+      +'<div class="wasar">Ye sirf reference hai — Mood score duniya ke assets se banta hai, crypto khud apne score mein nahi.</div>'
+      +'<div class="wsrc">Binance spot · '+pkt(data.at)+' PKT</div></div>';
+  });
+  html+='</div>';
+  body.innerHTML=html;
+}
+window.loadDuniya=async function(){
+  if(busy.duniya)return;busy.duniya=true;
+  var cached=cacheGet("duniya");
+  if(cached&&cached.data)renderDuniya(cached.data,true);
+  try{
+    var syms=ASSETS.map(function(a){return a[0];}).join("|");
+    var cnbcUrl="https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols="
+      +encodeURIComponent(syms).replace(/%7C/g,"|")+"&output=json";
+    var results=await Promise.allSettled([
+      fetchJSON(cnbcUrl,12000),
+      fetchJSON('https://data-api.binance.vision/api/v3/ticker/24hr?symbols='+encodeURIComponent('["BTCUSDT","ETHUSDT"]'),9000)
+    ]);
+    var quotes={},crypto={},got=0;
+    if(results[0].status==="fulfilled"){
+      var list=(((results[0].value||{}).FormattedQuoteResult||{}).FormattedQuote)||[];
+      list.forEach(function(q){
+        quotes[q.symbol]={last:num(q.last),changePct:num(q.change_pct),
+          changePp:num(q.change),lastTime:q.last_time||""};
+        if(isFinite(quotes[q.symbol].last))got++;
+      });
+    }
+    if(results[1].status==="fulfilled"&&Array.isArray(results[1].value)){
+      results[1].value.forEach(function(t){
+        crypto[t.symbol.replace("USDT","")]={last:num(t.lastPrice),changePct:num(t.priceChangePercent)};
+      });
+    }
+    if(got===0)throw new Error("CNBC se data nahi aya");
+    var data={at:Date.now(),quotes:quotes,crypto:crypto};
+    cacheSet("duniya",{at:data.at,data:data});
+    lastAt.duniya=Date.now();
+    renderDuniya(data,false);
+    var staleCount=ASSETS.filter(function(a){var q=quotes[a[0]];return q&&staleInfo(q.lastTime).stale;}).length;
+    $("dunStatus").innerHTML="20 assets · CNBC seedha server se · fetched <b>"+pkt(Date.now())+" PKT</b> · token 0"
+      +(staleCount?" · <b>"+staleCount+" assets purane (holiday/market band) — card par date labelled hai</b>":"")
+      +(got<20?" · <b>"+(20-got)+" unavailable</b>":"");
+  }catch(e){
+    $("dunStatus").innerHTML=cached?"Fresh data nahi aya ("+pkt(Date.now())+" PKT) — <b>cache wala purana data</b> dikha raha hun, date card par hai.":"Duniya data load nahi hua ("+pkt(Date.now())+" PKT) — internet check karke refresh dabao. Fake data nahi dikhaya jayega.";
+    if(!cached)$("dunBody").innerHTML='<div class="bsec"><div class="note">Data unavailable hai boss. CNBC server se jawab nahi aya — thodi der baad refresh dabao.</div></div>';
+  }finally{busy.duniya=false;}
+};
+var dunBtn=$("dunRefresh");if(dunBtn)dunBtn.onclick=function(){lastAt.duniya=0;loadDuniya();};
+setInterval(function(){if(!document.hidden&&activeTab==="duniya"&&Date.now()-(lastAt.duniya||0)>90000)loadDuniya();},30000);
+
+/* ---------- Headline bar ---------- */
+var hlItems=[];
+window.mzHeadlineVisibility=function(){
+  var bar=$("hlBar");if(!bar)return;
+  var show=hlItems.length>0&&(activeTab==="signals"||activeTab==="duniya")
+    &&!(typeof MZ_SECTIONS!=="undefined"&&MZ_SECTIONS.showHeadlines===false)
+    &&!(typeof MZ_ALERT!=="undefined"&&MZ_ALERT.classMode);
+  bar.classList.toggle("show",!!show);
+};
+function renderHeadlines(items){
+  hlItems=items||[];
+  var track=$("hlTrack");if(!track)return;
+  if(!hlItems.length){mzHeadlineVisibility();return;}
+  var one=hlItems.map(function(n,i){
+    return '<span class="hlItem" data-hl="'+i+'"><b>'+esc(n.source||"News")+'</b> '+esc(n.title)
+      +' <span class="hld">· '+esc(n.datePKT||"")+' · Purani (24h delayed)</span></span>';
+  }).join("");
+  track.innerHTML=one+one; /* do copy = seamless loop, transform animation */
+  track.style.setProperty("--hlDur",Math.max(45,hlItems.length*9)+"s");
+  track.querySelectorAll(".hlItem").forEach(function(el){
+    el.onclick=function(){
+      var n=hlItems[+el.dataset.hl];if(!n)return;
+      $("hlTitle").textContent=n.title;
+      $("hlMeta").innerHTML=esc(n.source||"")+" · "+esc(n.datePKT||"")
+        +"<br>NewsAPI free plan — ye khabar <b>24 ghante delayed</b> hai, taza nahi. Source par asal tafseel parho.";
+      $("hlOpen").href=n.url||"#";
+      $("hlSheet").classList.add("open");
+    };
+  });
+  mzHeadlineVisibility();
+}
+window.loadHeadlines=async function(){
+  if(busy.headlines)return;busy.headlines=true;
+  var cached=cacheGet("headlines");
+  if(cached&&cached.items&&!hlItems.length)renderHeadlines(cached.items);
+  try{
+    var d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/signals/headlines.json?t="+Date.now(),12000);
+    var items=Array.isArray(d.items)?d.items:[];
+    if(items.length){cacheSet("headlines",{at:Date.now(),items:items});renderHeadlines(items);}
+    lastAt.headlines=Date.now();
+  }catch(e){/* cache wala bar chalta rahega, date labelled hai */}
+  finally{busy.headlines=false;}
+};
+var hlClose=$("hlClose");if(hlClose)hlClose.onclick=function(){$("hlSheet").classList.remove("open");};
+var hlSheet=$("hlSheet");if(hlSheet)hlSheet.addEventListener("click",function(e){if(e.target===hlSheet)hlSheet.classList.remove("open");});
+setInterval(mzHeadlineVisibility,1000); /* Class Mode / tab change par foran on-off, sirf class toggle */
+setInterval(function(){if(!document.hidden&&(activeTab==="signals"||activeTab==="duniya")
+  &&Date.now()-(lastAt.headlines||0)>30*60000)loadHeadlines();},60000);
+loadHeadlines();
 })();
 </script>
 </body>
