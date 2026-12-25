@@ -1,14 +1,21 @@
 {
- "updatedPKT": "2026-12-26 00:11",
- "source": "RSS: CNBC, Decrypt, Geo, Cointelegraph, Dawn, The Block, BBC Business, Al Jazeera, BBC World, MarketWatch, Bloomberg Markets",
+ "updatedPKT": "2026-12-26 00:41",
+ "source": "RSS: BBC Business, The Block, Decrypt, Geo, Cointelegraph, Dawn, BBC World, Bloomberg Markets, Al Jazeera, CNBC, MarketWatch",
  "delayed": false,
  "items": [
   {
    "title": "Govt withdraws Al Jazeera's operating permission over regulatory non-compliance",
    "source": "Dawn",
    "url": "https://www.dawn.com/news/2053739/govt-withdraws-al-jazeeras-operating-permission-over-regulatory-non-compliance",
-   "publishedAt": "2026-12-25T19:05:17Z",
-   "datePKT": "26 Dec 2026, 12:05 AM PKT"
+   "publishedAt": "2026-12-25T19:32:38Z",
+   "datePKT": "26 Dec 2026, 12:32 AM PKT"
+  },
+  {
+   "title": "Trump says ‘MERRY CHRISTMAS’ while railing against criminals, immigration",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/economy/2026/12/25/trump-says-merry-christmas-while-railing-against-criminals-immigration?traffic_source=rss",
+   "publishedAt": "2026-12-25T19:12:43Z",
+   "datePKT": "26 Dec 2026, 12:12 AM PKT"
   },
   {
    "title": "Crypto’s 12 biggest stories of 2026: From bitcoin’s bear market to Strategy’s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
@@ -72,13 +79,6 @@
    "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "publishedAt": "2026-12-25T16:04:58Z",
    "datePKT": "25 Dec 2026, 09:04 PM PKT"
-  },
-  {
-   "title": "Finland says it likely shot down an armed Russian cruise missile",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile?traffic_source=rss",
-   "publishedAt": "2026-12-25T15:10:00Z",
-   "datePKT": "25 Dec 2026, 08:10 PM PKT"
   },
   {
    "title": "Crypto DATs in 2026: A year of reckoning and changing business models",
