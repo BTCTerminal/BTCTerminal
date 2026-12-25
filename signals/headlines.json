@@ -1,92 +1,112 @@
 {
- "updatedPKT": "2026-12-25 22:33",
- "source": "NewsAPI top-headlines (business)",
- "delayed": true,
- "delayedLabel": "Purani (24h delayed) — NewsAPI free plan, taza khabar nahi",
+ "updatedPKT": "2026-12-26 00:11",
+ "source": "RSS: CNBC, Decrypt, Geo, Cointelegraph, Dawn, The Block, BBC Business, Al Jazeera, BBC World, MarketWatch, Bloomberg Markets",
+ "delayed": false,
  "items": [
   {
-   "title": "Stocks close higher in shortened session, fueling hopes for Santa Claus rally into year-end: Live updates - CNBC",
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
-   "publishedAt": "2026-12-24T18:39:00Z",
-   "datePKT": "24 Dec 2026, 11:39 PM PKT"
+   "title": "Govt withdraws Al Jazeera's operating permission over regulatory non-compliance",
+   "source": "Dawn",
+   "url": "https://www.dawn.com/news/2053739/govt-withdraws-al-jazeeras-operating-permission-over-regulatory-non-compliance",
+   "publishedAt": "2026-12-25T19:05:17Z",
+   "datePKT": "26 Dec 2026, 12:05 AM PKT"
   },
   {
-   "title": "Megaspeed is facing criminal charges in Singapore - NBC News",
-   "source": "NBC News",
-   "url": "https://www.nbcnews.com/business/corporations/megaspeed-facing-criminal-charges-singapore-rcna616278",
-   "publishedAt": "2026-12-24T16:42:16Z",
-   "datePKT": "24 Dec 2026, 09:42 PM PKT"
+   "title": "Crypto’s 12 biggest stories of 2026: From bitcoin’s bear market to Strategy’s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
+   "source": "The Block",
+   "url": "https://www.theblock.co/news/markets/2026-12-25-cryptos-12-biggest-stories-of-2026-from-bitcoins-bear-market-to-strategys-btc-sales-tokenized-stocks-and-the-6-3-billion-binance-hack-447061",
+   "publishedAt": "2026-12-25T19:01:02Z",
+   "datePKT": "26 Dec 2026, 12:01 AM PKT"
   },
   {
-   "title": "Bradley Tusk wants Jensen Huang out, and Mohamed El-Erian says the Nvidia CEO should stop talking - Yahoo Finance",
-   "source": "Yahoo Entertainment",
-   "url": "https://finance.yahoo.com/markets/stocks/article/bradley-tusk-wants-jensen-huang-out-and-mohamed-el-erian-says-the-nvidia-ceo-should-stop-talking-150759489.html",
-   "publishedAt": "2026-12-24T15:48:03Z",
-   "datePKT": "24 Dec 2026, 08:48 PM PKT"
+   "title": "King Charles III says new technology must not 'eclipse' our humanity",
+   "source": "Dawn",
+   "url": "https://www.dawn.com/news/2053746/king-charles-iii-says-new-technology-must-not-eclipse-our-humanity",
+   "publishedAt": "2026-12-25T18:54:03Z",
+   "datePKT": "25 Dec 2026, 11:54 PM PKT"
   },
   {
-   "title": "Is the stock market open on Christmas Eve and Christmas? - Yahoo Finance",
-   "source": "Yahoo Entertainment",
-   "url": "https://finance.yahoo.com/personal-finance/investing/article/is-the-stock-market-open-on-christmas-eve-and-christmas-145848984.html",
-   "publishedAt": "2026-12-24T14:58:48Z",
-   "datePKT": "24 Dec 2026, 07:58 PM PKT"
+   "title": "Giovanni Pernice gets engaged to Bianca Guaccero",
+   "source": "Geo",
+   "url": "https://www.geo.tv/latest/696541-giovanni-pernice",
+   "publishedAt": "2026-12-25T18:54:00Z",
+   "datePKT": "25 Dec 2026, 11:54 PM PKT"
   },
   {
-   "title": "Moderna's 700% moonshot and Nvidia's $1.2 trillion free fall are making 2026 the stock market's wildest ride in years - Yahoo Finance",
-   "source": "Yahoo Entertainment",
-   "url": "https://finance.yahoo.com/markets/article/modernas-700-moonshot-and-nvidias-12-trillion-free-fall-are-making-2026-the-stock-markets-wildest-ride-in-years-130000242.html",
-   "publishedAt": "2026-12-24T13:00:00Z",
-   "datePKT": "24 Dec 2026, 06:00 PM PKT"
+   "title": "138 officials served notices over social media activity",
+   "source": "Dawn",
+   "url": "https://www.dawn.com/news/2053741/138-officials-served-notices-over-social-media-activity",
+   "publishedAt": "2026-12-25T18:46:50Z",
+   "datePKT": "25 Dec 2026, 11:46 PM PKT"
   },
   {
-   "title": "Tesla tops car brands owners would buy again. See the top 10 - USA Today",
-   "source": "USA Today",
-   "url": "https://www.usatoday.com/story/cars/research/2026/12/24/consumer-reports-car-owner-satisfaction-2027-rankings/93346182007/",
-   "publishedAt": "2026-12-24T12:05:43Z",
-   "datePKT": "24 Dec 2026, 05:05 PM PKT"
+   "title": "Al Jazeera ‘strongly condemns’ Pakistan move to close its Islamabad bureau",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/25/al-jazeera-condemns-pakistan-decision-to-close-its-islamabad-bureau?traffic_source=rss",
+   "publishedAt": "2026-12-25T18:23:08Z",
+   "datePKT": "25 Dec 2026, 11:23 PM PKT"
   },
   {
-   "title": "Trump Family Empire Hit by Staggering Multibillion Wipeout - Yahoo Finance UK",
-   "source": "Daily Beast",
-   "url": "https://www.thedailybeast.com/trump-family-empire-hit-by-staggering-multibillion-wipeout/",
-   "publishedAt": "2026-12-24T12:02:25Z",
-   "datePKT": "24 Dec 2026, 05:02 PM PKT"
+   "title": "How is Iran exporting oil despite the US naval blockade?",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/25/how-is-iran-exporting-oil-despite-the-us-naval-blockade?traffic_source=rss",
+   "publishedAt": "2026-12-25T18:18:20Z",
+   "datePKT": "25 Dec 2026, 11:18 PM PKT"
   },
   {
-   "title": "Here's the Price at Which Nvidia Stock Becomes a Screaming Buy for 2027 - The Motley Fool",
-   "source": "Motley Fool",
-   "url": "https://www.fool.com/investing/2026/12/24/heres-the-price-at-which-nvidia-stock-becomes-a-screaming-buy-for-2027/",
-   "publishedAt": "2026-12-24T12:00:02Z",
-   "datePKT": "24 Dec 2026, 05:00 PM PKT"
+   "title": "The 10 Most-Hyped Crypto Projects of 2026",
+   "source": "Decrypt",
+   "url": "https://decrypt.co/385405/10-most-hyped-crypto-projects-2026",
+   "publishedAt": "2026-12-25T18:01:02Z",
+   "datePKT": "25 Dec 2026, 11:01 PM PKT"
   },
   {
-   "title": "“I have cash. I have market cap”: How Nikesh Arora is turning Israel into Palo Alto's AI security engine - CTech",
-   "source": "CTech",
-   "url": "https://www.calcalistech.com/ctechnews/article/ser8o2qgz",
-   "publishedAt": "2026-12-24T10:22:00Z",
-   "datePKT": "24 Dec 2026, 03:22 PM PKT"
+   "title": "Bitcoin went mainstream, but can it stay revolutionary?",
+   "source": "Cointelegraph",
+   "url": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "publishedAt": "2026-12-25T18:00:00Z",
+   "datePKT": "25 Dec 2026, 11:00 PM PKT"
   },
   {
-   "title": "Costco says it's lowering prices after a $489 million tariff refund. See the list of discounted products — so far. - Business Insider",
-   "source": "Business Insider",
-   "url": "https://www.businessinsider.com/costco-prices-tariff-refund-item-list-2026-12#article",
-   "publishedAt": "2026-12-24T10:14:00Z",
-   "datePKT": "24 Dec 2026, 03:14 PM PKT"
+   "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
+   "source": "Cointelegraph",
+   "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "publishedAt": "2026-12-25T16:04:58Z",
+   "datePKT": "25 Dec 2026, 09:04 PM PKT"
   },
   {
-   "title": "Diesel falls below $5 a gallon for the first time in months - NPR",
-   "source": "NPR",
-   "url": "https://www.npr.org/2026/12/24/nx-s1-6082839/diesel-price-below-5-dollars",
-   "publishedAt": "2026-12-24T08:43:50Z",
-   "datePKT": "24 Dec 2026, 01:43 PM PKT"
+   "title": "Finland says it likely shot down an armed Russian cruise missile",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile?traffic_source=rss",
+   "publishedAt": "2026-12-25T15:10:00Z",
+   "datePKT": "25 Dec 2026, 08:10 PM PKT"
   },
   {
-   "title": "Asian Stocks to Rise on Trade Truce, Tech Rebound: Markets Wrap - Bloomberg.com",
-   "source": "Bloomberg",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-23/stock-market-today-dow-s-p-live-updates",
-   "publishedAt": "2026-12-24T08:42:26Z",
-   "datePKT": "24 Dec 2026, 01:42 PM PKT"
+   "title": "Crypto DATs in 2026: A year of reckoning and changing business models",
+   "source": "The Block",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-25-crypto-dats-in-2026-a-year-of-reckoning-and-changing-business-models-455765",
+   "publishedAt": "2026-12-25T15:01:03Z",
+   "datePKT": "25 Dec 2026, 08:01 PM PKT"
+  },
+  {
+   "title": "Why are tensions high between the US and Cuba right now?",
+   "source": "BBC World",
+   "url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+   "publishedAt": "2026-12-25T14:55:53Z",
+   "datePKT": "25 Dec 2026, 07:55 PM PKT"
+  },
+  {
+   "title": "China warns of global economic chaos over US chip law",
+   "source": "BBC World",
+   "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+   "publishedAt": "2026-12-25T14:01:20Z",
+   "datePKT": "25 Dec 2026, 07:01 PM PKT"
+  },
+  {
+   "title": "The Year in Dogecoin 2026: DOGE Gets Wall Street's Stamp—And a Cold Shoulder",
+   "source": "Decrypt",
+   "url": "https://decrypt.co/385522/year-in-dogecoin-2026-doge-gets-wall-street-stamp",
+   "publishedAt": "2026-12-25T14:01:03Z",
+   "datePKT": "25 Dec 2026, 07:01 PM PKT"
   }
  ]
 }

@@ -1059,6 +1059,80 @@ h3{color:var(--cyn);text-shadow:0 0 10px rgba(0,255,170,.35)}
 .healthbox.warn{border-color:rgba(255,176,0,.6);background:rgba(255,176,0,.08)}
 .moodbar{background:linear-gradient(90deg,#ff3355,#ffb000 38%,#0a1f14 50%,#00ffaa 62%,#00ff88)}
 .slidetrade.bidir .stthumb{background:linear-gradient(160deg,#4dffab,#00cc6e);color:#02120a;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(0,0,0,.55),0 0 24px rgba(0,255,136,.4)}
+
+/* ===== v5.7 Leader Tracker Space match — Diz UI/UX sirf look ===== */
+:root{--r-card:2px;--r-inner:2px;--glass-r:2px;--hair:rgba(0,255,136,.38);--hair2:rgba(0,255,136,.65);--line:rgba(0,255,136,.45)}
+body{background:#020604;font-size:16px;line-height:1.65;padding-left:16px;padding-right:16px}
+body::before,body::after{opacity:.15}
+html::after{background:repeating-linear-gradient(0deg,rgba(0,255,136,.05) 0 1px,transparent 1px 4px)}
+#topbar{display:block;position:relative;padding:16px 2px 18px}
+.tbtext{display:flex;flex-direction:column;gap:8px}
+#pageSub{order:-1;font-size:11.5px;color:#6f9a82;letter-spacing:.3px;text-transform:lowercase;max-width:calc(100% - 150px)}
+#pageSub::before{content:"MZ@DESK:~$ ./";color:#00cc6e}
+#pageTitle{font-size:clamp(32px,10.5vw,48px);text-transform:uppercase;letter-spacing:1.5px;line-height:1.02;max-width:100%;color:var(--neon);background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:var(--neon);filter:none;text-shadow:0 0 18px rgba(0,255,136,.55),0 0 44px rgba(0,255,136,.28)}
+#pageTitle::before{content:""}
+.tbright{position:absolute;top:14px;right:2px}
+#clockWrap,#gearBtn{border-radius:2px;border:1px solid rgba(0,255,136,.5)}
+h2.sec,.sec{font-size:23px;text-transform:uppercase;letter-spacing:1px;line-height:1.15;margin:28px 2px 14px;color:var(--neon);text-shadow:0 0 16px rgba(0,255,136,.5),0 0 36px rgba(0,255,136,.22)}
+.bsec h2{font-size:20px;text-transform:uppercase;letter-spacing:.8px;line-height:1.25}
+h3{font-size:13.5px;letter-spacing:2px}
+#splash .t{font-size:30px;text-transform:uppercase;text-shadow:0 0 24px rgba(0,255,136,.55)}
+.ldcard .ldname{font-size:26px;text-transform:uppercase;letter-spacing:.5px}
+.card,.bsec,.verdict,.ldcard,.moodcard,.wcard,.gncard,.newsitem,.aud,.healthbox,.takenbadge,.riskcalc,#classModeBtn,.strip,.filters,#hlBar{border-radius:2px}
+.cell,.grid .g,.tweet,.tf,.back,.chipbtn,#gearBtn,#clockWrap,canvas,.slidetrade.bidir{border-radius:2px}
+#detail .wrap,#hlSheet .wrap,#morePop,#alertBanner{border-radius:2px}
+#tabbar,#tabLens,#tabbar button{border-radius:2px}
+.badge,.wchip,.age,.healthbox .hchk,.score,.slidetrade.bidir .stthumb,.tgl,.tgl i,.aud button,.lockbar,.zbar,.moodbar,.moodbar i,.riskrow input,.filters button,.tf button,.dismiss,#splash .logo{border-radius:2px}
+.lockbar,.zbar,.moodbar{height:12px}
+.card,.bsec,.verdict{padding:20px;margin:0 0 16px;border:1px solid rgba(0,255,136,.45);background:#030a06;box-shadow:0 0 22px rgba(0,255,136,.07)}
+.lockcard{border-color:rgba(0,255,136,.85);box-shadow:inset 3px 0 0 var(--neon),0 0 30px rgba(0,255,136,.16)}
+.strip{padding:8px;margin:0 0 16px;border:1px solid rgba(0,255,136,.5);background:#030a06}
+.strip .v{font-size:17px}.strip .k{font-size:11px;letter-spacing:1px}
+.cell{padding:14px}.grid{gap:10px}.grid .g{padding:13px}
+.g .v,.cell .v{font-size:16.5px}.g .k,.cell .k{font-size:11px;letter-spacing:1px}
+.newsitem,.wcard{padding:16px;margin-bottom:12px}
+.moodcard,.gncard{padding:20px;margin-bottom:16px}
+.bsec li{font-size:15.5px;line-height:1.7}
+.note,.status{font-size:13.5px;line-height:1.65}
+.rule{font-size:15px}
+table.bt{font-size:13.5px}table.bt th,table.bt td{padding:11px 8px}table.bt th{font-size:11.5px;letter-spacing:1px}
+footer{font-size:12.5px;line-height:1.7}
+.coin{font-size:24px;letter-spacing:.5px}.price{font-size:clamp(22px,6vw,26px)}
+.badge{font-size:12px;padding:6px 10px;letter-spacing:1px}
+.score{font-size:13px;padding:6px 12px;border:1px solid rgba(0,255,136,.65);background:rgba(0,255,136,.08)}
+.score b{font-size:17px;text-shadow:0 0 12px rgba(0,255,136,.5)}
+.wcard .wprice{font-size:22px}.gnval{font-size:30px}.moodscore{font-size:clamp(34px,10vw,46px)}
+.badge.LONG{border-color:rgba(0,255,136,.7)}
+.badge.SHORT{border-color:rgba(255,51,85,.7)}
+.badge.WAIT{border-color:rgba(255,176,0,.7)}
+.chipbtn,.back,.dismiss{background:#020604;border:1px solid rgba(0,255,136,.65);color:var(--neon);font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:11px 16px;min-height:44px;box-shadow:0 0 16px rgba(0,255,136,.14)}
+.chipbtn::before,.back::before,.dismiss::before{content:"[ ";color:#6f9a82}
+.chipbtn::after,.back::after,.dismiss::after{content:" ]";color:#6f9a82}
+.chipbtn:active,.back:active{background:var(--neon);color:#02120a;transform:scale(.97)}
+.filters button{font-size:13.5px;min-height:44px;letter-spacing:.5px;text-transform:uppercase}
+.filters button.on,.tf button.on{background:var(--neon);color:#02120a;border-color:var(--neon);box-shadow:0 0 18px rgba(0,255,136,.35)}
+#tabbar{background:rgba(2,6,4,.96);border:1px solid rgba(0,255,136,.55)}
+#tabbar button{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px}
+#tabbar button.on{color:var(--neon);text-shadow:0 0 12px rgba(0,255,136,.55)}
+#tabLens{background:rgba(0,255,136,.16);border:1px solid rgba(0,255,136,.7)}
+.ldalert{background:rgba(255,51,85,.14);border:1px solid rgba(255,51,85,.8);border-radius:2px;padding:4px 9px;letter-spacing:1px;text-transform:uppercase;box-shadow:0 0 14px rgba(255,51,85,.25)}
+.healthbox.danger{border:1px solid rgba(255,51,85,.8);box-shadow:0 0 18px rgba(255,51,85,.18)}
+#classModeBtn.on{border:1px solid rgba(255,51,85,.8)}
+#alertBanner{border-color:rgba(0,255,136,.75)}
+/* headline bar: left big badge gayab, speed aadhi, font bara */
+#hlBadge{display:none}
+#hlBar{height:48px;border-radius:2px;border:1px solid rgba(0,255,136,.55);background:#020604;margin:0 0 16px}
+#hlTrack{gap:48px;padding-left:20px;animation:hlMove calc(var(--hlDur,60s) * 2) linear infinite}
+.hlItem{font-size:14.5px;font-weight:700}
+#hlSheet .hlopen{border-radius:2px}
+@media(max-width:380px){
+ body{padding-left:14px;padding-right:14px}
+ .card,.bsec,.verdict{padding:17px;border-radius:2px}
+ h2.sec,.sec{font-size:20px}
+ .coin{font-size:22px}.price{font-size:22px}
+ #pageSub{max-width:calc(100% - 140px)}
+}
+
 </style>
 </head>
 <body>
@@ -1074,8 +1148,8 @@ h3{color:var(--cyn);text-shadow:0 0 10px rgba(0,255,170,.35)}
   <div class="cell"><div class="k">Setups live</div><div class="v" id="liveCount">—</div></div>
 </div>
 <div class="status" id="autoStatus" style="margin:2px 0 0">↻ Auto-refresh on — data refreshes when the app opens</div>
-<div id="hlBar" aria-label="Headlines"><span id="hlBadge">OLD · 24H DELAYED</span><div id="hlView"><div id="hlTrack"></div></div></div>
-<div id="hlSheet"><div class="wrap"><span class="wchip flat">Old (24h delayed)</span><h3 id="hlTitle"></h3><div class="hlmeta" id="hlMeta"></div><a class="hlopen" id="hlOpen" href="#" target="_blank" rel="noopener">Open source ↗</a> <button class="chipbtn" id="hlClose" style="margin-left:8px">Close</button></div></div>
+<div id="hlBar" aria-label="Headlines"><span id="hlBadge" aria-hidden="true"></span><div id="hlView"><div id="hlTrack"></div></div></div>
+<div id="hlSheet"><div class="wrap"><span class="wchip up">Latest</span><h3 id="hlTitle"></h3><div class="hlmeta" id="hlMeta"></div><a class="hlopen" id="hlOpen" href="#" target="_blank" rel="noopener">Open source ↗</a> <button class="chipbtn" id="hlClose" style="margin-left:8px">Close</button></div></div>
 
 <section class="page on" id="page-signals">
   <div class="status" id="status">Loading real market data…</div>
@@ -1219,7 +1293,7 @@ h3{color:var(--cyn);text-shadow:0 0 10px rgba(0,255,170,.35)}
   </div>
   <div class="bsec"><h2>₿ MZ Terminal v5.5</h2><div class="src">One app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>•</span><div><b>World (v5.0)</b> — 20 world assets (S&amp;P, Nasdaq, Dow, Russell, VIX, DAX, FTSE, Nikkei, Hang Seng, DXY, US 10Y/2Y, gold, silver, WTI, Brent, copper, EUR/USD, USD/JPY, GBP/USD) the app brings them itself directly from the CNBC server, BTC/ETH from Binance — token 0. On every card: price, 1 day change, an Upward Pressure / Downward Pressure / Flat chip and the effect on crypto in one line. <b>Today Mood</b> meter is weighted (Nasdaq/DXY carry the most weight, VIX/DXY/yield are inverse), BTC/ETH are not included in the score. <b>This is the mood, not a signal.</b> On a holiday, old data will come labelled with its date.</div></div>
-    <div class="rule"><span>•</span><div><b>Headline Bar (v5.0)</b> — moving headlines above Signals + World, tap to open the source. Truth: it is the NewsAPI free plan, the news is <b>24 hours delayed</b> so the badge <b>OLD · 24H DELAYED</b> and is not called fresh or live. A fresh file is made on the server every 30 minutes and the app reads it directly. It can be turned off in Settings, and it turns off by itself in Class Mode.</div></div>
+    <div class="rule"><span>•</span><div><b>Headline Bar (v5.7)</b> — moving latest headlines above Signals + World, tap to open the source. News comes straight from publisher RSS feeds (BBC, CNBC, Bloomberg, MarketWatch, Al Jazeera, Cointelegraph, Decrypt, The Block, Dawn, Geo) — <b>no delay</b>, every headline shows its real date and time. A fresh file is made on the server every 15 minutes and the app reads it directly, token 0. It can be turned off in Settings, and it turns off by itself in Class Mode.</div></div>
     <div class="rule"><span>•</span><div><b>Dark Cyber Look (v5.5)</b> — On Mustafa order the old soft theme is gone: near-black terminal background, neon green + cyan cyber accents, monospace headings, sharp borders, light glow — the whole app, every tab. 6 tabs in one line in the capsule, slider red and green zones and score pill as before. Smoothness comes first, blur only on the capsule. Functionality, strategy, journal and slider are all the same — only the colour changed.</div></div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span>•</span><div><b>Balanced Gates (v4.7, same in v4.8)</b> — mistake accepted: before, a score of 94 was only POC distance, even a 10 min old volume spike could lock, and the entry trigger was not confirmed at all — that is why ATOM got stuck. Now a lock <b>only</b> when all gates pass: <b>1H+4H aligned</b>, <b>POC retest hold/reclaim</b> closed trigger candle (body close on the right side, in the right 40% of the range, wick ignored), <b>volume spike at least 1.5x in the last 2 candles and the last candle alive at least 0.8x</b> avg20 (old spike is over), <b>OBV EMA + slope6</b> in the direction, <b>chase ≤0.60%</b>, <b>sustained health at least 60 for 2 closed candles in a row</b> (v5.2, TAO lesson: one candle health was 84 but momentum and OBV were already against, health 32 within 20 min — now health, OBV and POC must be right on both candles and momentum not more than -0.15% per 15min against, otherwise WAIT with the reason; the score is strict too: only the spike candle in the trade direction gives volume points, the TAO 94 now becomes 86 and still does not get a lock), score at least 75. New backtest truth (8-coin basket 2024–2026, fees 0.05% per side, TP1 full close): old gate 4,956 trades, 46.7% win, +293.40R new sustained gate 2,263 trades, 46.2% win, +111.59R — <b>total R does not improve, trades fall to less than half</b>; the gate is there to stop a false lock, not a guarantee. Even one fail = <b>WAIT</b> reason plus entry trigger checklist pass or fail on the card. <b>Waiting is part of the strategy.</b> Backtest truth (fees 0.05% per side, closed candles, TP1 full close): BTC 2021–2026 old 1,020 trades, win 48.0%, +65.71R, PF 1.124, 0.92R/month new patience 584 trades, win 47.8%, +42.83R, PF 1.141, 0.60R/month. ETH old 1,065, 46.9%, +70.65R, PF 1.126, 0.99R/month new 578, 49.1%, +65.60R, PF 1.222, 0.92R/month. 8-coin basket 2024–2026 (BTC/ETH/ATOM/SOL/LTC/BCH/ADA/XRP): old 4,312 trades, 46.7%, +283.01R new 2,347, 44.7%, +44.17R — <b>the truth is that the new gates do not improve total R in the basket</b>, trades are cut in half, and LTC/ADA are negative under both rules. The gates are for quality and impatience, not a guarantee of profit. From $237 to $1,000: at 1% risk, about <b>145R</b> is needed; at the new speed (basket 1.26R/month on all filled trades) this is years of work, no guarantee at all — raising risk will also double the drawdown. The detail chart POC is now the same one too <b>POC 24h</b> that the signal uses (288 closed 5m) — before, the chart showed a different POC, that bug is fixed. Locked entry is a separate cyan line.</div></div>
@@ -5019,7 +5093,7 @@ function renderSectionSwitches(){
     mzSectionRow("showNews"," Latest News","Show the news section in the Briefing tab")+
     mzSectionRow("showBriefing","▤ Briefing","Show briefing text in the Briefing tab")+
     mzSectionRow("showAudio"," Audio Briefing","Show the audio player in the Briefing tab")+
-    mzSectionRow("showHeadlines"," Headline Bar","Moving headlines on Signals + World (old, 24h delayed, NewsAPI free)");
+    mzSectionRow("showHeadlines"," Headline Bar","Moving latest headlines on Signals + World (publisher RSS, no delay)");
   el.querySelectorAll(".tgl").forEach(b=>b.onclick=()=>{
     MZ_SECTIONS[b.dataset.sec]=!MZ_SECTIONS[b.dataset.sec];
     mzSaveSections();renderSectionSwitches();mzApplySections();});
@@ -5176,7 +5250,7 @@ setInterval(()=>{if(!document.hidden&&activeTab==="briefing"){loadNews();loadAud
 /* ===== v5.0 World Assets + Headline Bar =====
    Data: app seedha CNBC quote server (1 request, 20 symbols, CORS *) + Binance spot BTC/ETH.
    Token 0 — Muse beech mein nahi. Cache last-good localStorage, stale labelled.
-   Headlines: server par bani headlines.json (NewsAPI free, 24h delayed, labelled Old).
+   Headlines: server headlines.json from publisher RSS feeds, latest, no delay.
    Key app/APK mein kahin nahi hai. */
 (function(){
 "use strict";
@@ -5347,7 +5421,7 @@ function renderHeadlines(items){
   if(!hlItems.length){mzHeadlineVisibility();return;}
   var one=hlItems.map(function(n,i){
     return '<span class="hlItem" data-hl="'+i+'"><b>'+esc(n.source||"News")+'</b> '+esc(n.title)
-      +' <span class="hld">· '+esc(n.datePKT||"")+' · Old (24h delayed)</span></span>';
+      +' <span class="hld">· '+esc(n.datePKT||"")+'</span></span>';
   }).join("");
   track.innerHTML=one+one; /* do copy = seamless loop, transform animation */
   track.style.setProperty("--hlDur",Math.max(45,hlItems.length*9)+"s");
@@ -5356,7 +5430,7 @@ function renderHeadlines(items){
       var n=hlItems[+el.dataset.hl];if(!n)return;
       $("hlTitle").textContent=n.title;
       $("hlMeta").innerHTML=esc(n.source||"")+" · "+esc(n.datePKT||"")
-        +"<br>NewsAPI free plan — this news is <b>24 hours delayed</b> hai, taza nahi. Source par asal tafseel parho.";
+        +"<br>Latest news from the publisher RSS feed. Open the source for full detail.";
       $("hlOpen").href=n.url||"#";
       $("hlSheet").classList.add("open");
     };
