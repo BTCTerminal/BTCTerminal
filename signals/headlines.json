@@ -1,6 +1,6 @@
 {
- "updatedPKT": "2026-12-26 03:39",
- "updatedAt": 1798238351885,
+ "updatedPKT": "2026-12-26 03:43",
+ "updatedAt": 1798238591913,
  "source": "RSS: Al Jazeera, BBC Business, BBC World, Bloomberg Markets, CNBC, Cointelegraph, Dawn, Decrypt, Geo, MarketWatch, The Block + X authentic accounts (Monid free)",
  "delayed": false,
  "xNote": "X via Google index · ~2h lag · may not be latest",
@@ -11,6 +11,14 @@
   "dupDropped": 2
  },
  "items": [
+  {
+   "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/25/iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-at-stake?traffic_source=rss",
+   "kind": "rss",
+   "publishedAt": "2026-12-25T22:13:39Z",
+   "datePKT": "26 Dec 2026, 03:13 AM PKT"
+  },
   {
    "title": "Analyst criticises closure of Al Jazeera in Pakistan",
    "source": "Al Jazeera",
@@ -28,14 +36,6 @@
    "datePKT": "26 Dec 2026, 02:50 AM PKT"
   },
   {
-   "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
-   "source": "MarketWatch",
-   "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
-   "kind": "rss",
-   "publishedAt": "2026-12-25T20:30:00Z",
-   "datePKT": "26 Dec 2026, 01:30 AM PKT"
-  },
-  {
    "title": "🎥 WATCH: Bitcoin was at $84K when Bloomberg’s @mikemcglone11 warned us the bottom wasn’t in. Now BTC is back near $50K, and he’s still calling for $10K. But here’s…",
    "source": "X @Cointelegraph",
    "url": "https://x.com/Cointelegraph/status/2136507464858128682",
@@ -45,12 +45,12 @@
    "datePKT": "25 Dec 2026, 10:00 PM PKT"
   },
   {
-   "title": "Trump says ‘MERRY CHRISTMAS’ while railing against criminals, immigration",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/economy/2026/12/25/trump-says-merry-christmas-while-railing-against-criminals-immigration?traffic_source=rss",
+   "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+   "source": "MarketWatch",
+   "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
    "kind": "rss",
-   "publishedAt": "2026-12-25T19:12:43Z",
-   "datePKT": "26 Dec 2026, 12:12 AM PKT"
+   "publishedAt": "2026-12-25T20:30:00Z",
+   "datePKT": "26 Dec 2026, 01:30 AM PKT"
   },
   {
    "title": "Crypto’s 12 biggest stories of 2026: From bitcoin’s bear market to Strategy’s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
