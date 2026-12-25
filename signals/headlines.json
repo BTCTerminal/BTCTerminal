@@ -1,12 +1,21 @@
 {
- "updatedPKT": "2026-12-26 03:11",
- "source": "RSS: The Block, Geo, Decrypt, Cointelegraph, BBC World, Al Jazeera, BBC Business, MarketWatch, Dawn, CNBC, Bloomberg Markets",
+ "updatedPKT": "2026-12-26 03:20",
+ "updatedAt": 1798237212053,
+ "source": "RSS: Al Jazeera, BBC Business, BBC World, Bloomberg Markets, CNBC, Cointelegraph, Dawn, Decrypt, Geo, MarketWatch, The Block + X authentic accounts (Monid free)",
  "delayed": false,
+ "xNote": "X via Google index · ~2h lag · may not be latest",
+ "counts": {
+  "rss": 12,
+  "x": 3,
+  "total": 15,
+  "dupDropped": 2
+ },
  "items": [
   {
    "title": "Analyst criticises closure of Al Jazeera in Pakistan",
    "source": "Al Jazeera",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/analyst-criticises-closure-of-al-jazeera-in-pakistan?traffic_source=rss",
+   "kind": "rss",
    "publishedAt": "2026-12-25T21:58:09Z",
    "datePKT": "26 Dec 2026, 02:58 AM PKT"
   },
@@ -14,27 +23,32 @@
    "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
    "source": "Cointelegraph",
    "url": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "kind": "rss",
    "publishedAt": "2026-12-25T21:50:46Z",
    "datePKT": "26 Dec 2026, 02:50 AM PKT"
   },
   {
-   "title": "Pakistan shuts Al Jazeera bureau in Islamabad",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/pakistan-shuts-al-jazeera-bureau-in-islamabad?traffic_source=rss",
-   "publishedAt": "2026-12-25T19:45:43Z",
-   "datePKT": "26 Dec 2026, 12:45 AM PKT"
+   "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+   "source": "MarketWatch",
+   "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+   "kind": "rss",
+   "publishedAt": "2026-12-25T20:30:00Z",
+   "datePKT": "26 Dec 2026, 01:30 AM PKT"
   },
   {
-   "title": "Govt withdraws Al Jazeera's operating permission over regulatory non-compliance",
-   "source": "Dawn",
-   "url": "https://www.dawn.com/news/2053739/govt-withdraws-al-jazeeras-operating-permission-over-regulatory-non-compliance",
-   "publishedAt": "2026-12-25T19:32:38Z",
-   "datePKT": "26 Dec 2026, 12:32 AM PKT"
+   "title": "🎥 WATCH: Bitcoin was at $84K when Bloomberg’s @mikemcglone11 warned us the bottom wasn’t in. Now BTC is back near $50K, and he’s still calling for $10K. But here’s…",
+   "source": "X @Cointelegraph",
+   "url": "https://x.com/Cointelegraph/status/2136507464858128682",
+   "kind": "x",
+   "category": "Crypto",
+   "publishedAt": "2026-12-25T17:00:48Z",
+   "datePKT": "25 Dec 2026, 10:00 PM PKT"
   },
   {
    "title": "Trump says ‘MERRY CHRISTMAS’ while railing against criminals, immigration",
    "source": "Al Jazeera",
    "url": "https://www.aljazeera.com/economy/2026/12/25/trump-says-merry-christmas-while-railing-against-criminals-immigration?traffic_source=rss",
+   "kind": "rss",
    "publishedAt": "2026-12-25T19:12:43Z",
    "datePKT": "26 Dec 2026, 12:12 AM PKT"
   },
@@ -42,6 +56,7 @@
    "title": "Crypto’s 12 biggest stories of 2026: From bitcoin’s bear market to Strategy’s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
    "source": "The Block",
    "url": "https://www.theblock.co/news/markets/2026-12-25-cryptos-12-biggest-stories-of-2026-from-bitcoins-bear-market-to-strategys-btc-sales-tokenized-stocks-and-the-6-3-billion-binance-hack-447061",
+   "kind": "rss",
    "publishedAt": "2026-12-25T19:01:02Z",
    "datePKT": "26 Dec 2026, 12:01 AM PKT"
   },
@@ -49,13 +64,24 @@
    "title": "King Charles III says new technology must not 'eclipse' our humanity",
    "source": "Dawn",
    "url": "https://www.dawn.com/news/2053746/king-charles-iii-says-new-technology-must-not-eclipse-our-humanity",
+   "kind": "rss",
    "publishedAt": "2026-12-25T18:54:03Z",
    "datePKT": "25 Dec 2026, 11:54 PM PKT"
+  },
+  {
+   "title": "Finland says object it shot down earlier this week was likely a Russian cruise missile",
+   "source": "X @CNBC",
+   "url": "https://x.com/CNBC/status/2136502635679170734",
+   "kind": "x",
+   "category": "Stocks",
+   "publishedAt": "2026-12-25T16:41:37Z",
+   "datePKT": "25 Dec 2026, 09:41 PM PKT"
   },
   {
    "title": "Giovanni Pernice gets engaged to Bianca Guaccero",
    "source": "Geo",
    "url": "https://www.geo.tv/latest/696541-giovanni-pernice",
+   "kind": "rss",
    "publishedAt": "2026-12-25T18:54:00Z",
    "datePKT": "25 Dec 2026, 11:54 PM PKT"
   },
@@ -63,6 +89,7 @@
    "title": "138 officials served notices over social media activity",
    "source": "Dawn",
    "url": "https://www.dawn.com/news/2053741/138-officials-served-notices-over-social-media-activity",
+   "kind": "rss",
    "publishedAt": "2026-12-25T18:46:50Z",
    "datePKT": "25 Dec 2026, 11:46 PM PKT"
   },
@@ -70,43 +97,42 @@
    "title": "The 10 Most-Hyped Crypto Projects of 2026",
    "source": "Decrypt",
    "url": "https://decrypt.co/385405/10-most-hyped-crypto-projects-2026",
+   "kind": "rss",
    "publishedAt": "2026-12-25T18:01:02Z",
    "datePKT": "25 Dec 2026, 11:01 PM PKT"
+  },
+  {
+   "title": "🔊 US President Donald Trump says he will sign legislation tightening restrictions on China's access to ​advanced American AI chips. More on the Reuters World News podcast",
+   "source": "X @Reuters",
+   "url": "https://x.com/Reuters/status/2136446909619327246",
+   "kind": "x",
+   "category": "Stocks",
+   "publishedAt": "2026-12-25T13:00:11Z",
+   "datePKT": "25 Dec 2026, 06:00 PM PKT"
   },
   {
    "title": "Bitcoin went mainstream, but can it stay revolutionary?",
    "source": "Cointelegraph",
    "url": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "kind": "rss",
    "publishedAt": "2026-12-25T18:00:00Z",
    "datePKT": "25 Dec 2026, 11:00 PM PKT"
   },
   {
-   "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
-   "source": "Cointelegraph",
-   "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "publishedAt": "2026-12-25T16:04:58Z",
-   "datePKT": "25 Dec 2026, 09:04 PM PKT"
+   "title": "The Year in AI Security 2026: The Machines Start Hacking on Their Own",
+   "source": "Decrypt",
+   "url": "https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking",
+   "kind": "rss",
+   "publishedAt": "2026-12-25T16:01:04Z",
+   "datePKT": "25 Dec 2026, 09:01 PM PKT"
   },
   {
    "title": "Crypto DATs in 2026: A year of reckoning and changing business models",
    "source": "The Block",
    "url": "https://www.theblock.co/news/ecosystems/2026-12-25-crypto-dats-in-2026-a-year-of-reckoning-and-changing-business-models-455765",
+   "kind": "rss",
    "publishedAt": "2026-12-25T15:01:03Z",
    "datePKT": "25 Dec 2026, 08:01 PM PKT"
-  },
-  {
-   "title": "Why are tensions high between the US and Cuba right now?",
-   "source": "BBC World",
-   "url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
-   "publishedAt": "2026-12-25T14:55:53Z",
-   "datePKT": "25 Dec 2026, 07:55 PM PKT"
-  },
-  {
-   "title": "China warns of global economic chaos over US chip law",
-   "source": "BBC World",
-   "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
-   "publishedAt": "2026-12-25T14:01:20Z",
-   "datePKT": "25 Dec 2026, 07:01 PM PKT"
   }
  ]
 }
