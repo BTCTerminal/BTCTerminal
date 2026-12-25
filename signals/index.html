@@ -424,6 +424,14 @@ details.riskcalc summary .chev{color:var(--mut);transition:transform .3s cubic-b
 details.riskcalc[open] summary .chev{transform:rotate(180deg)}
 details.riskcalc .riskbody{padding:0 14px 13px}
 @media (prefers-reduced-motion:reduce){.slidetrade.bidir .stthumb.spring,.slidetrade.bidir .stfillR.spring,.slidetrade.bidir .stfillL.spring{transition:none}}
+.gncard{background:rgba(20,24,32,.72);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px;margin:10px 0}
+.gncard h3{margin:0 0 2px;font-size:15px}
+.gnval{font-size:24px;font-weight:800}
+.gnzone{display:inline-block;padding:2px 9px;border-radius:99px;background:rgba(247,147,26,.16);color:#f7931a;font-size:11px;font-weight:700;margin-left:8px;vertical-align:middle}
+.gnch{font-size:12px;margin-left:8px}
+.gndesc{color:var(--mut);font-size:13px;line-height:1.55;margin-top:8px}
+.gnsrc{color:var(--mut);font-size:11px;margin-top:6px;opacity:.8}
+.gnchart{width:100%;height:90px;display:block;margin-top:6px}
 </style>
 </head>
 <body>
@@ -497,6 +505,13 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   <footer>Distill Markets tab: bond yield curve + economic charts (FRED, US government series) + macro panel + SEC filings (Distill Markets). Research only, mashwara nahi. Roz 12:00 fresh.</footer>
 </section>
 
+<section class="page" id="page-glassnode">
+  <div class="status" id="gnStatus">Glassnode on-chain data load ho raha hai…</div>
+  <div class="refreshrow"><button class="chipbtn" id="gnRefresh">↻ Refresh Glassnode</button></div>
+  <div id="gnBody"><div class="skel"></div><div class="skel"></div></div>
+  <footer>Glassnode on-chain charts (BTC) — har chart ke neeche Roman Urdu mein matlab. Data roz 12:00 PKT fresh, history pichle 30 din. Research only, mashwara nahi, guarantee nahi.</footer>
+</section>
+
 <section class="page" id="page-insider">
   <div class="status" id="insStatus">Insider data load ho raha hai…</div>
   <div class="refreshrow"><button class="chipbtn" id="insRefresh">↻ Refresh insider</button></div>
@@ -531,7 +546,7 @@ details.riskcalc .riskbody{padding:0 14px 13px}
     <button class="chipbtn" id="alertTestHome">🔊 Test voice alert (home screen)</button></div>
     <div class="note">Home screen test: button dabao, foran home screen par chale jao — <b>5 second baad</b> notification ke saath MZ voice bajni chahiye, app khole baghair. Class Mode ya Voice alert off ho to voice nahi bajegi, wajah notification mein likhi ayegi.</div>
     <div class="note" id="alertPermNote"></div>
-    <div class="note" id="bgNote"> <b>Background scan (APK v3.7):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 1 minute</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 30-sec check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
+    <div class="note" id="bgNote"> <b>Background scan (APK v4.3):</b> app band ho, phone lock ho — halka scan aapki setting (1/3/5 min) par chalta rahega aur signal par MZ voice alert bolegi. <b>Locked/taken trade active ho to uska TP1/SL live check har 30 second</b> hoga, setting 3/5 min ho tab bhi — koi locked na ho to aapki setting hi chalegi. Battery sach ye hai: 30-sec check sirf locked coins ki chhoti si price request hai, lekin jab tak trade open hai battery mamuli si zyada lagegi. App khuli ho to locked/taken price <b>1 second ke andar</b> live update hoti hai (Binance spot websocket). Ye sab app ke andar local check hai — <b>token 0</b>, Muse sirf event (lock/TP1/SL) par jagta hai. Class Mode ON ho to scan chalega lekin awaz/vibration bilkul nahi hogi, notification khamosh ayegi. Battery setting <b>Unrestricted</b> rakhein warna Android service rok sakta hai. Web version mein background scan nahi hota, ye sirf APK mein hai.</div>
   </div>
   <div class="bsec"><h2> App Sections (12 baje update)</h2><div class="src">Jo section nahi chahiye, band kar dein — app halki aur saaf rahegi.</div>
     <div id="sectionSwitches"></div>
@@ -557,16 +572,17 @@ details.riskcalc .riskbody{padding:0 14px 13px}
   <div class="bsec"><h2> Settings</h2><div class="src">Voice alert, signal alerts, Class Mode aur app sections — sab on/off Settings mein hai.</div>
     <div class="refreshrow"><button class="chipbtn" id="guideSettingsBtn"> Settings kholo</button></div>
   </div>
-  <div class="bsec"><h2>₿ MZ Terminal v4.2</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
+  <div class="bsec"><h2>₿ MZ Terminal v4.4</h2><div class="src">Ek app: signals + daily briefing + quant strategies</div>
     <div class="rule"><span>1</span><div><b>Signals</b> — Mustafa ki POC + classic volume strategy, 20 coins, score /100, entry/SL/TP1/TP2.</div></div>
     <div class="rule"><span></span><div><b>Locked Signals</b> — score <b>75+</b> setup lock ho jata hai, TP ya SL hit honay tak gayab nahi hota (app band karke kholo tab bhi). Ek waqt mein max <b>5</b> locked, baaki analysing rehte hain.</div></div>
     <div class="rule"><span></span><div><b>Direction stability (v2.6)</b> — locked coin analysing list mein <b>nahi</b> dikhega, kisi direction mein nahi. Direction flip (LONG↔SHORT) ke liye <b>2 consecutive closed candles</b> confirm chahiye, tab tak WAIT. Lock ke <b>30 minute</b> ke andar opposite direction blocked hai. Strategy rules same hain, sirf flip-flop roka hai.</div></div>
     <div class="rule"><span></span><div><b>Accuracy v3.0</b> — setup sirf jab <b>1H + 4H trend dono aligned</b> hon; counter-trend ab WAIT hai, lock nahi. SL <b>1.5× wider</b> (noise se bachne ke liye — position size $ risk ke hisaab se chhota rakho). Backtest 2021–2026 (fees shamil): purana BTC win 40.7% / −533R → naya <b>48.3% / +73.6R</b>; ETH 41.2% / −394R → <b>47.4% / +78.8R</b>. Edge patla hai, guarantee nahi — paper-forward test chal raha hai. 24 Dec live journal (purane rules): locked 2W/3L, taken 0W/2L.</div></div>
-    <div class="rule"><span></span><div><b>Journal (v3.1)</b> — More ⋯ mein sab se upar. Slider marte hi trade Journal mein <b>PENDING</b> ajata hai, MZ confirm kare to <b>MONITORING</b>, TP1 hit = <b>WIN</b>, SL hit = <b>LOSS</b> — sab yahi, Google Sheet kholne ki zaroorat nahi. Summary: W/L, total R, win rate, balance base $237.</div></div>
-    <div class="rule"><span></span><div><b>Live price (v3.2)</b> — locked aur taken trade ki price ab <b>1 second ke andar</b> live update hoti hai, TP1/SL cross hote hi foran WIN/LOSS + MZ voice alert. Pehle price last closed 5m candle ki thi, is liye Bybit par TP1 hit ho jata tha aur app purani price dikhata tha — wo masla khatam. Signal <b>banana</b> ab bhi closed 5m candle par hai (repaint nahi, strategy same), sirf locked/taken ki price live hai. <b>Live price: Binance spot · Bybit se mamuli farq ho sakta hai.</b> App band ho to locked check background mein har <b>1 minute</b>. Token <b>0</b> — ye check app khud karti hai, Muse sirf event par.</div></div>
+    <div class="rule"><span></span><div><b>Journal (v3.1)</b> — More ⋯ mein sab se upar. Slider marte hi trade Journal mein foran <b>MONITORING</b> ajata hai — koi permission/confirm nahi, app hi asal record hai. TP1 hit = <b>WIN</b>, SL hit = <b>LOSS</b> — sab yahi, Google Sheet kholne ki zaroorat nahi. Summary: W/L, total R, win rate, balance base $237.</div></div>
+    <div class="rule"><span></span><div><b>Live price (v3.2)</b> — locked aur taken trade ki price ab <b>1 second ke andar</b> live update hoti hai, TP1/SL cross hote hi foran WIN/LOSS + MZ voice alert. Pehle price last closed 5m candle ki thi, is liye Bybit par TP1 hit ho jata tha aur app purani price dikhata tha — wo masla khatam. Signal <b>banana</b> ab bhi closed 5m candle par hai (repaint nahi, strategy same), sirf locked/taken ki price live hai. <b>Live price: Binance spot · Bybit se mamuli farq ho sakta hai.</b> App band ho to locked check background mein har <b>30 second</b>. Token <b>0</b> — ye check app khud karti hai, Muse sirf event par.</div></div>
     <div class="rule"><span></span><div><b>Risk Calculator (v3.6)</b> — Settings mein balance / risk% / leverage set karo, har locked signal aur Journal card par risk $, position $, quantity, margin $, TP1 profit $ aur SL loss $ foran dikhega. Slider par risk $ journal mein record hota hai, WIN/LOSS par $ PnL bhi ayega. Paper only, order place nahi hota.</div></div>
     <div class="rule"><span></span><div><b>Slider v4.1</b> — locked card ka slider <b>beech se</b> shuru hota hai: <b>right green = trade liya</b>, <b>left red = lock hatao</b> (jagah khaali, journal mein DISMISSED, W/L mein count nahi). Hataya coin 2 ghante dobara lock nahi hoga jab tak score/direction na badle. Jo trade le liya wo TP1/SL tak rahega, dismiss nahi hoga.</div></div>
     <div class="rule"><span>◐</span><div><b>Dark Liquid Glass (v4.0)</b> — poori app dark glass mein hai: har tab, floating capsule tab bar sliding lens ke saath, saaf chhota title har tab par, Settings mein <b>Clear ↔ Tinted</b> slider. Smoothness ke liye blur sirf floating controls par hai, cards halke translucent hain taake scroll makhan jaisa rahe. Ye sirf look + smoothness hai: signals, journal, alerts aur data bilkul waisay hi hain.</div></div>
+    <div class="rule"><span></span><div><b>Glassnode (v4.4)</b> — More ⋯ mein Journal ke baad. BTC on-chain premium charts: MVRV, NUPL, SOPR, exchange flow/reserve, realized price, LTH supply, active addresses, hash rate, funding, open interest — har chart ke neeche Roman Urdu mein matlab ke chart kya batata hai. Data Glassnode se, roz 12:00 fresh, source + date har card par.</div></div>
     <div class="rule"><span>2</span><div><b>Briefing</b> — roz 12:00 PKT wali complete briefing, X posts ke saath, app khulte hi fresh.</div></div>
     <div class="rule"><span>3</span><div><b>Backtest</b> — native strategy 2021–2026, win/fail saaf numbers ke saath.</div></div>
     <div class="rule"><span>4</span><div><b>Strategies</b> — pairs trading + stat-arb live scanners, paper signals, z-score charts.</div></div>
@@ -593,6 +609,7 @@ details.riskcalc .riskbody{padding:0 14px 13px}
 
 <div id="morePop" class="glass">
   <button data-tab="journal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h13.5v17H5z"/><path d="M5 3.5A1.5 1.5 0 0 0 3.5 5v14A1.5 1.5 0 0 0 5 20.5"/><path d="M8.5 8h6M8.5 12h6"/></svg></span>Journal</button>
+  <button data-tab="glassnode"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-6 4 3 6-8"/><circle cx="19" cy="5" r="1.4"/></svg></span>Glassnode</button>
   <button data-tab="insider"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>Insider</button>
   <button data-tab="settings"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>Settings</button>
   <button data-tab="strategies"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14"/><path d="M12 6 5.5 6M12 6l6.5 0"/><path d="M5.5 6 3 11a2.8 2.8 0 0 0 5 0L5.5 6ZM18.5 6 16 11a2.8 2.8 0 0 0 5 0L18.5 6Z"/></svg></span>Strategies</button>
@@ -611,7 +628,7 @@ details.riskcalc .riskbody{padding:0 14px 13px}
 "use strict";
 const COINS=["BTC","ETH","SOL","XRP","DOGE","ADA","LINK","AVAX","NEAR","SUI","LTC","BCH","DOT","UNI","ATOM","FIL","ARB","OP","INJ","TAO"];
 let filter="ALL",signals=[],detailCoin=null,detailTF="5m",briefLoaded=false,stratLoaded=false,btLoaded=false,ofLoaded=false,insLoaded=false,btAsset="BTCUSDT",activeTab="signals";
-const lastAt={signals:0,briefing:0,strategies:0,price:0,orderflow:0,insider:0,audio:0,news:0,cr7:0,journal:0,markets:0};let briefEdition="";const busy={};
+const lastAt={signals:0,briefing:0,strategies:0,price:0,orderflow:0,insider:0,audio:0,news:0,cr7:0,journal:0,markets:0,glassnode:0};let briefEdition="";const busy={};
 const cacheGet=k=>{try{const v=localStorage.getItem("mz14_"+k);return v?JSON.parse(v):null;}catch(e){return null;}};
 const cacheSet=(k,v)=>{try{localStorage.setItem("mz14_"+k,JSON.stringify(v));}catch(e){}};
 function autoNote(msg){const el=$("autoStatus");if(el)el.textContent=msg;}
@@ -623,7 +640,7 @@ const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 setInterval(()=>{if(document.hidden)return;const _t=pkt(Date.now());if($("clock").textContent!==_t)$("clock").textContent=_t;},1000);$("clock").textContent=pkt(Date.now());
 setTimeout(()=>$("splash").classList.add("gone"),950);
 $("splash").addEventListener("click",()=>$("splash").classList.add("gone"));
-const TITLES={signals:"Signals",briefing:"Briefing",strategies:"Strategies",backtest:"Backtest",orderflow:"Flow",insider:"Insider",markets:"Markets",cr7:"CR7",journal:"Journal",more:"Guide",settings:"Settings"};
+const TITLES={signals:"Signals",briefing:"Briefing",strategies:"Strategies",backtest:"Backtest",orderflow:"Flow",insider:"Insider",markets:"Markets",cr7:"CR7",journal:"Journal",glassnode:"Glassnode",more:"Guide",settings:"Settings"};
 const SUBS={signals:"POC + Classic Volume",briefing:"Roz 12:00 PKT fresh",strategies:"Pairs + Stat-Arb · paper research",backtest:"Native strategy · 2021–2026 backtest",orderflow:"Order book · walls · delta",insider:"SEC Form 4 buys (code P)",markets:"Distill · yield curve · SEC",cr7:"Next match + birthday",journal:"Meri trades + locked signals",more:"MZ Terminal · ek app, sab kuch",settings:"Sab on/off yahan"};
 function goTab(tab){
   document.querySelectorAll("#tabbar button[data-tab],#morePop button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab));
@@ -2895,6 +2912,55 @@ async function loadCR7(){
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="cr7Refresh")loadCR7();});
 
 
+
+/* ===== GLASSNODE ON-CHAIN (v4.4) ===== */
+let gnLoaded=false;
+function gnFmt(m){const v=m.value;if(v==null)return"—";
+  if(m.id==="funding_rate")return v.toFixed(4)+"%";
+  if(m.id==="realized_price")return "$"+fmt(v,0);
+  if(m.id==="hash_rate")return fmt(v,0)+" EH/s";
+  if(Math.abs(v)>=1000)return fmt(v,0)+(m.unit?" "+m.unit:"");
+  return fmt(v,Math.abs(v)<1?3:2)+(m.unit&&m.unit!=="x"?" "+m.unit:"");}
+function gnChartSVG(series){
+  if(!series||series.length<2)return"";
+  const w=320,h=90,pad=4;let lo=Infinity,hi=-Infinity;
+  series.forEach(p=>{lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);});
+  if(hi===lo){hi+=1;lo-=1;}
+  const pts=series.map((p,i)=>{const x=pad+i/(series.length-1)*(w-2*pad);
+    const y=h-pad-(p[1]-lo)/(hi-lo)*(h-2*pad);return x.toFixed(1)+","+y.toFixed(1);}).join(" ");
+  const last=pts.split(" ").pop().split(",");
+  return `<svg class="gnchart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#f7931a" stroke-width="2" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="#f7931a"/></svg>`;}
+function renderGlassnode(d,note){
+  const cards=(d.metrics||[]).map(m=>{
+    if(m.unavailable)return `<div class="gncard"><h3>${esc(m.title)}</h3><div class="note">Ye data abhi available nahi — fake line nahi dikhayenge.</div><div class="gndesc">${esc(m.description_ur||"")}</div></div>`;
+    const ch=m.change_7d_pct;
+    const chHtml=ch==null?"":`<span class="gnch" style="color:${ch>=0?"#2ebd85":"#f6465d"}">7d ${ch>=0?"+":""}${ch.toFixed(1)}%</span>`;
+    return `<div class="gncard"><h3>${esc(m.title)}${m.zone?`<span class="gnzone">${esc(m.zone)}</span>`:""}</h3>
+      <div><span class="gnval">${gnFmt(m)}</span>${chHtml}</div>
+      ${gnChartSVG(m.series)}
+      <div class="gndesc">${esc(m.description_ur||"")}</div>
+      <div class="gnsrc">Source: Glassnode · Data: ${esc(m.data_date||"")} · pichle 30 din ka chart</div></div>`;}).join("");
+  $("gnBody").innerHTML=`
+    <div class="verdict"><b style="color:var(--org)">Aaj ka on-chain signal</b><br><b>${esc(d.verdict||"")}</b><br>${esc(d.summary_ur||"")}</div>
+    ${note?`<div class="note">${esc(note)}</div>`:""}${cards}`;
+  $("gnStatus").innerHTML=`Glassnode BTC on-chain · updated <b>${esc(d.generated_at_pkt||"")}</b>`;
+}
+async function loadGlassnode(){
+  if(busy.glassnode)return;busy.glassnode=true;lastAt.glassnode=Date.now();
+  try{
+    const d=await fetchJSON("https://btcterminal.github.io/BTCTerminal/signals/glassnode.json?t="+Date.now(),12000);
+    try{localStorage.setItem("mz44_glassnode",JSON.stringify(d));}catch(e){}
+    renderGlassnode(d,"");gnLoaded=true;
+  }catch(e){
+    try{const c=JSON.parse(localStorage.getItem("mz44_glassnode")||"null");
+      if(c){renderGlassnode(c,"Naya data nahi aya — ye purana cached data hai, date upar dekho.");busy.glassnode=false;return;}}catch(_){}
+    $("gnBody").innerHTML=`<div class="bsec"><h2>Glassnode</h2><div class="note">On-chain data unavailable right now — fake chart nahi. Refresh se dobara try karo.</div></div>`;
+    $("gnStatus").textContent="Glassnode data load nahi hua";
+  }
+  busy.glassnode=false;
+}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="gnRefresh")loadGlassnode();});
+
 /* ===== LOCKED SIGNALS (v2.0) =====
    Score 75+ setup LOCK ho jata hai: TP/SL hit honay tak gayab nahi hota,
    app band karke kholo tab bhi rehta hai (localStorage). Max 5 active,
@@ -3087,15 +3153,19 @@ function mzQueueTaken(payload){
   if(mzTakenAcked[payload.id])return;
   if(!mzTakenQueue.find(x=>x.id===payload.id))mzTakenQueue.push(payload);
   mzSaveTakenQueue();mzRepostTaken();}
+const MZ_TAKEN_TTL_MS=24*3600000;
+function mzPayloadTime(x){return (x&&(x.takenAt||x.dismissedAt))||0;}
+function mzQueueFresh(x,now){const t=mzPayloadTime(x);return !!x&&!!x.id&&t>0&&now-t<MZ_TAKEN_TTL_MS;}
 function mzRepostTaken(){
-  mzTakenQueue=mzTakenQueue.filter(x=>!mzTakenAcked[x.id]);mzSaveTakenQueue();
-  mzDismissQueue=mzDismissQueue.filter(x=>!mzTakenAcked[x.id]);mzSaveDismiss();
+  const now=Date.now(); /* v4.3: 24h TTL — ack na aaye to payload/queue hamesha ke liye na atke */
+  mzTakenQueue=mzTakenQueue.filter(x=>!mzTakenAcked[x.id]&&mzQueueFresh(x,now));mzSaveTakenQueue();
+  mzDismissQueue=mzDismissQueue.filter(x=>!mzTakenAcked[x.id]&&mzQueueFresh(x,now));mzSaveDismiss();
   try{if(window.MZNative&&MZNative.repostTakenQueue){MZNative.repostTakenQueue(JSON.stringify([...mzTakenQueue,...mzDismissQueue]));return;}}catch(e){}
   /* web fallback: har pending par ek notification (browser) */
   [...mzTakenQueue,...mzDismissQueue].forEach(pl=>{if(window.__mzTakenNotified&&window.__mzTakenNotified[pl.id])return;(window.__mzTakenNotified=window.__mzTakenNotified||{})[pl.id]=1;try{
     if(pl.type==="DISMISS")mzNotify("✕ MZ LOCK HATAYA "+pl.coin+" "+pl.direction,
       pl.coin+" "+pl.direction+" lock Mustafa ne hataya, jagah khaali\nMZ_DISMISS_JSON:"+JSON.stringify(pl),pl.coin);
-    else mzNotify("⏳ MZ TRADE PENDING CONFIRM "+pl.coin+" "+pl.direction,
+    else mzNotify("✅ MZ TRADE LIYA — JOURNAL SAVE "+pl.coin+" "+pl.direction,
       pl.coin+" "+pl.direction+" entry $"+fmt(pl.entry)+" TP1 $"+fmt(pl.tp1)+" SL $"+fmt(pl.sl)+" score "+pl.score+"\nMZ_TAKEN_JSON:"+JSON.stringify(pl),pl.coin);}catch(e){}});}
 async function mzCheckTakenAck(){
   try{const r=await fetch("https://btcterminal.github.io/BTCTerminal/signals/taken-ack.json?t="+Date.now(),{cache:"no-store"});
@@ -3172,7 +3242,7 @@ function mzConfirmTaken(L){
   mzQueueTaken(payload); /* persist + ek dafa notification */
   /* v3.1: slider marte hi trade Journal mein PENDING ajata hai (local save) */
   if(!mzJournalLocal.find(x=>x.id===L.id))
-    mzJournalLocal.unshift(Object.assign({},payload,{status:"PENDING"}));
+    mzJournalLocal.unshift(Object.assign({},payload,{status:"MONITORING"})); /* v4.3+: app hi asal record, permission/confirm ka wait nahi */
   mzSaveJournalLocal();try{renderJournal();}catch(e){}
   mzCheckTakenAck();
   try{if(MZ_ALERT.vibrate&&window.MZNative&&MZNative.vibrate)MZNative.vibrate();}catch(e){}
@@ -3223,8 +3293,8 @@ async function loadJournal(){
 }
 function jrStatusBadge(st){
   const cls=st==="WIN"?"LONG":st==="LOSS"?"SHORT":"WAIT";
-  const lab={WIN:" WIN",LOSS:" LOSS",MONITORING:" MONITORING — MZ dekh raha hai",
-    PENDING:"⏳ PENDING — MZ confirm kar raha hai",ACTIVE:" ACTIVE",
+  const lab={WIN:" WIN",LOSS:" LOSS",MONITORING:" MONITORING — app dekh rahi hai",
+    PENDING:" MONITORING — app dekh rahi hai",ACTIVE:" ACTIVE",
     INVALIDATED:"✕ INVALIDATED",DISMISSED:"✕ DISMISSED — Mustafa ne hataya"}[st]||st;
   return `<span class="badge ${cls}">${lab}</span>`;}
 function jrCard(t,isTaken){
@@ -3252,13 +3322,13 @@ function renderJournal(){
   const d=mzJournalData||{taken:[],locked:[],summary:{},balanceBase:237,updatedAt:null};
   const serverIds=new Set((d.taken||[]).map(t=>t.id));
   const localOnly=mzJournalLocal.filter(x=>!serverIds.has(x.id))
-    .map(x=>Object.assign({},x,{status:mzTakenAcked[x.id]?"MONITORING":"PENDING"}));
+    .map(x=>Object.assign({},x,{status:(x.status==="WIN"||x.status==="LOSS")?x.status:"MONITORING"}));
   const taken=[...localOnly,...(d.taken||[])];
   let locked=(d.locked||[]).map(l=>{
     const dm=mzDismissed[l.coin];
     if(l.status==="ACTIVE"&&dm&&dm.lockId===l.id)
       return Object.assign({},l,{status:"DISMISSED",resultR:0,closedAt:dm.dismissedAt,
-        note:"Mustafa ne lock hataya — server confirm pending"});
+        note:"Mustafa ne lock hataya"});
     return l;});
   /* local dismissed jo server par abhi ACTIVE/nahi aya, journal mein dikhao */
   mzLockHist.filter(L=>L.status==="DISMISSED"&&!locked.find(x=>x.id===L.id))
@@ -3290,7 +3360,7 @@ function renderJournal(){
       <div class="g"><div class="k">Balance base</div><div class="v">$${d.balanceBase||237}</div></div>
       <div class="g"><div class="k">Locked signals</div><div class="v">${lw}W / ${ll}L · ${lr>=0?"+":""}${lr.toFixed(2)}R${lact?" · "+lact+" active":""}</div></div>
     </div>
-    <div class="note">Slider marte hi trade yahan PENDING ajata hai. MZ confirm kare to MONITORING, TP1 hit = WIN, SL hit = LOSS. Open trade ki price <b>live (1 sec ke andar)</b> hai — Live price: Binance spot · Bybit se mamuli farq ho sakta hai. TP1/SL app foran detect karke yahi likh deti hai, MZ server baad mein confirm karta hai. Nayi trades par slider ke waqt risk $ record hota hai, WIN/LOSS par $ PnL bhi ayega; purani trades ka $ khaali rahega jab tak confirm na ho.</div></div>
+    <div class="note">Slider marte hi trade yahan foran MONITORING ajata hai — permission dene kahin nahi jana, app hi asal journal hai. TP1 hit = WIN, SL hit = LOSS. Open trade ki price <b>live (1 sec ke andar)</b> hai — Live price: Binance spot · Bybit se mamuli farq ho sakta hai. TP1/SL app foran detect karke yahi likh deti hai, $ PnL risk $ se khud hisaab ho jata hai. Nayi trades par slider ke waqt risk $ record hota hai, WIN/LOSS par $ PnL bhi ayega; purani trades ka $ khaali rahega jab tak confirm na ho.</div></div>
     <h2 class="sec"> Meri Trades (${taken.length})</h2>`+
    (taken.length?taken.map(t=>jrCard(t,true)).join("")
      :`<div class="bsec"><div class="note" style="margin:0">Abhi koi taken trade nahi. Locked signal par slider maro, trade foran yahan ajayega.</div></div>`)+
@@ -3461,7 +3531,7 @@ function mzLiveSync(){
   mzLiveKey=key;
   mzLiveConnect(coins);}
 function mzLiveConnect(coins){
-  if(document.hidden)return; /* background mein Java service 1-min check karta hai */
+  if(document.hidden)return; /* background mein Java service har 30 second check karti hai */
   const streams=coins.map(c=>c.toLowerCase()+"usdt@miniTicker").join("/");
   let ws;
   try{ws=new WebSocket("wss://stream.binance.com:9443/stream?streams="+streams);}
@@ -3575,12 +3645,15 @@ function mzLiveCloseTaken(trade,outcome,price,now){
   /* taken trade: journal local WIN/LOSS + server-confirm-pending note */
   const status=outcome==="TP1"?"WIN":"LOSS";
   const resultR=mzLockResultR(trade,outcome);
-  const note="App ne live detect kiya, MZ server confirm pending";
+  const note="App ne live detect karke journal mein likh diya";
   mzLiveOverrides[trade.id]={status,resultR,closePrice:price,closedAt:now,note};
   cacheSet("liveClosedOverrides",mzLiveOverrides);
   const local=mzJournalLocal.find(x=>x.id===trade.id);
+  const _risk=(local&&local.riskUsd!=null)?local.riskUsd:(trade.riskUsd!=null?trade.riskUsd:null);
+  const pnlUsd=_risk!=null?+(resultR*_risk).toFixed(2):null;
+  mzLiveOverrides[trade.id].pnlUsd=pnlUsd;
   if(local){local.status=status;local.resultR=resultR;local.closePrice=price;
-    local.closedAt=now;local.note=note;}
+    local.closedAt=now;local.note=note;if(pnlUsd!=null)local.pnlUsd=pnlUsd;}
   else mzJournalLocal.unshift(Object.assign({},trade,
     {status,resultR,closePrice:price,closedAt:now,note}));
   mzSaveJournalLocal();
@@ -3635,7 +3708,10 @@ let MZ_ALERT=Object.assign({},MZ_ALERT_DEF,cacheGet("alertSettings")||{});
 const mzPrev=cacheGet("alertPrev")||{}; /* coin -> {side,dist,score}, persisted v2.5 */
 let mzEngineFirstRun=true; /* app open par pehla scan silent baseline — baarish band */
 let mzAlertLog=cacheGet("alertLog")||{}; /* key coin|type -> {at,score} */
-function mzSaveAlertSettings(){cacheSet("alertSettings",MZ_ALERT);renderAlertSettings();mzSyncNative();}
+function mzSaveAlertSettings(){cacheSet("alertSettings",MZ_ALERT);renderAlertSettings();mzSyncNative();
+  /* v4.3: service start/stop/interval badalne ke baad status line fresh karo */
+  clearTimeout(mzSaveAlertSettings._st);
+  mzSaveAlertSettings._st=setTimeout(()=>{try{mzBgStatusLine();}catch(e){}},1200);}
 function mzRenderClassMode(){
   const b=$("classModeBtn"),g=$("gearBtn"),note=$("classModeNote"),grp=$("alertGroup");
   const on=!!MZ_ALERT.classMode;
@@ -3649,28 +3725,71 @@ function mzRenderClassMode(){
 document.addEventListener("click",e=>{
   if(e.target&&e.target.closest&&e.target.closest("#classModeBtn")){
     MZ_ALERT.classMode=!MZ_ALERT.classMode;
-    if(MZ_ALERT.classMode){try{speechSynthesis.cancel();}catch(err){}}
-    mzSaveAlertSettings();
+    if(MZ_ALERT.classMode)mzStopWebVoice(); /* v4.3: chal rahi clip/queue/TTS foran band */
+    mzSaveAlertSettings(); /* syncState native Class Mode dekh kar TTS+VoicePlayer bhi band karta hai */
   }});
 function mzSyncNative(){try{if(window.MZNative&&MZNative.syncState)
-  MZNative.syncState(JSON.stringify(MZ_ALERT),JSON.stringify(mzLocked),JSON.stringify(mzLockHist),JSON.stringify(mzAlerted));}catch(e){}}
+  MZNative.syncState(JSON.stringify(MZ_ALERT),JSON.stringify(mzLocked),JSON.stringify(mzLockHist),JSON.stringify(mzAlerted),JSON.stringify(mzDismissed||{}));}catch(e){}}
+function mzClearWebSpeech(){try{if("speechSynthesis" in window)speechSynthesis.cancel();}catch(e){}}
+function mzStopWebVoice(){
+  mzClearWebSpeech();
+  try{if(mzStopWebVoice.cancel)mzStopWebVoice.cancel();}catch(e){}
+  try{if(mzStopWebVoice.audio){mzStopWebVoice.audio.pause();mzStopWebVoice.audio.src="";mzStopWebVoice.audio=null;}}catch(e){}
+  mzStopWebVoice.gen=(mzStopWebVoice.gen||0)+1; /* rukki hui sequence agla clip na bajaye */
+  mzVoiceQueue=Promise.resolve();
+  try{if(window.MZNative&&MZNative.stopAudio)MZNative.stopAudio();}catch(e){}
+}
 function mzPullNative(){try{if(!(window.MZNative&&MZNative.getNativeState))return;
   const st=JSON.parse(MZNative.getNativeState()||"{}");
   const seen=cacheGet("nativeSeenAt")||0;
-  if(st.alerted&&typeof st.alerted==="object"){Object.assign(mzAlerted,st.alerted);cacheSet("alertedEvents",mzAlerted);}
-  if(st.nativeUpdatedAt&&st.nativeUpdatedAt>seen&&Array.isArray(st.locked)){
-    mzLocked=st.locked;if(Array.isArray(st.history))mzLockHist=st.history;
+  if(st.alerted&&typeof st.alerted==="object"){
+    Object.assign(mzAlerted,st.alerted);
+    const ks=Object.keys(mzAlerted);if(ks.length>300)ks.sort((a,b)=>mzAlerted[a]-mzAlerted[b]).slice(0,ks.length-300).forEach(k=>delete mzAlerted[k]);
+    cacheSet("alertedEvents",mzAlerted);}
+  /* v4.3: native ne jo ack kiye wo JS queue se bhi hatao (repost loop band) */
+  let ackChanged=false;
+  if(st.takenAcked&&typeof st.takenAcked==="object"){
+    Object.keys(st.takenAcked).forEach(id=>{if(!mzTakenAcked[id]){mzTakenAcked[id]=st.takenAcked[id]||Date.now();ackChanged=true;}});
+    const ak=Object.keys(mzTakenAcked);if(ak.length>500){ak.sort((a,b)=>mzTakenAcked[a]-mzTakenAcked[b]).slice(0,ak.length-500).forEach(k=>delete mzTakenAcked[k]);}}
+  if(ackChanged){
+    mzTakenQueue=mzTakenQueue.filter(x=>!mzTakenAcked[x.id]);
+    mzDismissQueue=mzDismissQueue.filter(x=>!mzTakenAcked[x.id]);
+    mzSaveTakenQueue();mzSaveDismiss();
+    try{renderLocked();renderJournal();}catch(e){}}
+  if(st.nativeUpdatedAt&&st.nativeUpdatedAt>seen){
     cacheSet("nativeSeenAt",st.nativeUpdatedAt);
+    let merged=false;
+    if(Array.isArray(st.locked)){
+      /* v4.3: native snapshot JS ke upar thopta nahi — locally closed/dismissed
+         lock wapas zinda nahi hota, aur JS ka naya lock bhi safe rehta hai. */
+      const dead=new Set();
+      (st.history||[]).concat(mzLockHist||[]).forEach(h=>{if(h&&h.id&&h.status&&h.status!=="ACTIVE")dead.add(h.id);});
+      Object.keys(mzLiveOverrides||{}).forEach(id=>{if(mzLiveOverrides[id]&&mzLiveOverrides[id].status)dead.add(id);});
+      const nat=(st.locked||[]).filter(L=>L&&L.id&&!dead.has(L.id));
+      const ids=new Set(nat.map(L=>L.id));
+      const localKeep=(mzLocked||[]).filter(L=>L&&L.id&&!ids.has(L.id)&&!dead.has(L.id));
+      const nh=nat.concat(localKeep);
+      if(JSON.stringify(nh)!==JSON.stringify(mzLocked)){mzLocked=nh;merged=true;}
+    }
+    if(Array.isArray(st.history)){
+      const byId={};
+      (st.history||[]).forEach(h=>{if(h&&h.id)byId[h.id]=h;});
+      /* JS ki apni history (live close / dismiss) native copy se zyada fresh hai */
+      (mzLockHist||[]).forEach(h=>{if(h&&h.id)byId[h.id]=h;});
+      const mh=Object.keys(byId).map(k=>byId[k]).sort((a,b)=>(b.closedAt||0)-(a.closedAt||0)).slice(0,60);
+      if(JSON.stringify(mh)!==JSON.stringify(mzLockHist)){mzLockHist=mh;merged=true;}
+    }
+    if(merged){cacheSet("lockedSignals",mzLocked);cacheSet("lockedHistory",mzLockHist);}
     mzSilentMarkExisting(); /* native ne jo alert kar diya, JS dobara nahi karega */
-    mzSaveLocks();
+    try{mzSyncNative();}catch(e){}
     try{renderLocked();}catch(e){}
-  try{mzPullNative();mzSyncNative();}catch(e){}}
+  }
   mzBgStatusLine(st);}catch(e){}}
 function mzBgStatusLine(st){const el=$("bgStatus");if(!el)return;
   if(!(window.MZNative&&MZNative.bgStatus)){el.textContent="Web version — background scan sirf APK mein hai.";return;}
-  try{st=st||JSON.parse(MZNative.bgStatus()||"{}");}catch(e){st={};}
+  try{if(!st||st.interval===undefined)st=JSON.parse(MZNative.bgStatus()||"{}");}catch(e){st={};}
   el.innerHTML=st.running
-    ?` Background scan <b>CHAL RAHA HAI</b> · har ${st.interval||3} min`+(st.lockedActive?" ·  locked/taken active hai, uska live TP1/SL check har <b>1 min</b>":" · locked/taken active ho to uska check har <b>1 min</b> ho jayega")+(st.lastScanAt?` · akhri scan ${pkt(st.lastScanAt)} PKT (${st.lastScanCoins||0} coins)`:" · pehla scan jald")
+    ?` Background scan <b>CHAL RAHA HAI</b> · har ${st.interval||3} min`+(st.lockedActive?" ·  locked/taken active hai, uska live TP1/SL check har <b>30 second</b>":" · locked/taken active ho to uska check har <b>30 second</b> ho jayega")+(st.lastScanAt?` · akhri scan ${pkt(st.lastScanAt)} PKT (${st.lastScanCoins||0} coins)`:" · pehla scan jald")
     :(MZ_ALERT.bg?"⏳ Background scan on hai, service start ho rahi hai — notification permission Allow rakhein."
       :"⏸ Background scan band hai — app band ho to alert nahi ayega.");}
 function mzToggleRow(key,label,sub){
@@ -3680,7 +3799,7 @@ function renderAlertSettings(){
   const el=$("alertSettings");if(!el)return;
   el.innerHTML=
     mzToggleRow("on","Signal alerts","Setup trigger ho to alert bhejo")+
-    mzToggleRow("bg"," Background scan (app band ho tab bhi)","Phone lock / app band — halka scan chalta rahe, signal par voice alert. Locked/taken active ho to live TP1/SL check har 1 min (battery mamuli zyada, sirf trade open honay tak). GPS nahi, token 0 — app local check")+
+    mzToggleRow("bg"," Background scan (app band ho tab bhi)","Phone lock / app band — halka scan chalta rahe, signal par voice alert. Locked/taken active ho to live TP1/SL check har 30 second (battery mamuli zyada, sirf trade open honay tak). GPS nahi, token 0 — app local check")+
     `<div class="setrow"><div><div class="lab">Background scan har kitni der?</div>
      <div class="sub2" id="bgStatus">Status check ho raha hai…</div></div>
      <div class="refreshrow" style="margin:0">${[1,3,5].map(m=>`<button class="chipbtn" data-bgint="${m}" style="${(MZ_ALERT.bgInterval||3)===m?"background:var(--org);color:#000;font-weight:900":""}">${m} min</button>`).join("")}</div></div>`+
@@ -3700,14 +3819,24 @@ function renderAlertSettings(){
   el.querySelectorAll("[data-vmode]").forEach(b=>b.onclick=()=>{MZ_ALERT.voiceMode=b.dataset.vmode;mzSaveAlertSettings();if(b.dataset.vmode==="mz")mzLoadVoiceClips();});
   el.querySelectorAll("[data-bgint]").forEach(b=>b.onclick=()=>{MZ_ALERT.bgInterval=+b.dataset.bgint;mzSaveAlertSettings();});
   mzBgStatusLine();
-  const r=$("alertScore");if(r)r.oninput=()=>{MZ_ALERT.minScore=+r.value;cacheSet("alertSettings",MZ_ALERT);
-    const lab=r.closest(".setrow").querySelector(".lab");if(lab)lab.innerHTML=`Minimum score: <b style="color:var(--org)">${MZ_ALERT.minScore}</b>`;};
+  const r=$("alertScore");
+  if(r){
+    const syncScore=()=>{cacheSet("alertSettings",MZ_ALERT);try{mzSyncNative();}catch(e){}}; /* v4.3: min score native ko bhi foran */
+    r.oninput=()=>{MZ_ALERT.minScore=+r.value;cacheSet("alertSettings",MZ_ALERT);
+      const lab=r.closest(".setrow").querySelector(".lab");if(lab)lab.innerHTML=`Minimum score: <b style="color:var(--org)">${MZ_ALERT.minScore}</b>`;
+      clearTimeout(renderAlertSettings._st);renderAlertSettings._st=setTimeout(syncScore,350);};
+    r.onchange=()=>{clearTimeout(renderAlertSettings._st);syncScore();};
+  }
   mzRenderClassMode();
   const pn=$("alertPermNote");
   if(pn)pn.textContent=(window.MZNative&&MZNative.notify)?"Android notification bridge tayyar hai — app background mein ho to notification ayegi."
     :("Notification" in window?("Browser notification permission: "+Notification.permission):"Is browser mein notification nahi — app ke andar banner + voice chalega.");
 }
-function mzBeep(){if(MZ_ALERT.classMode)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+function mzBeep(){if(MZ_ALERT.classMode)return;
+  /* v4.3: native bridge par notification channel khud sound karta hai — double beep nahi.
+     Web version mein beep hi notification ki awaz hai. */
+  if(window.MZNative&&MZNative.notify)return;
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   const ctx=mzBeep._c||(mzBeep._c=new AC());if(ctx.state==="suspended")ctx.resume();
   [880,1174].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();
     o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.12,ctx.currentTime+i*.16);
@@ -3734,14 +3863,22 @@ function mzClipURL(name){
   return mzClipURLs[name]=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));}
 function mzPlayClip(name){return new Promise(res=>{
   const url=mzClipURL(name);if(!url)return res(false);
-  const a=new Audio(url);a.onended=()=>res(true);a.onerror=()=>res(false);
-  a.play().catch(()=>res(false));});}
+  const a=new Audio(url);mzStopWebVoice.audio=a;const gen=mzStopWebVoice.gen||0;
+  let done=false;const fin=ok=>{if(done)return;done=true;if(mzStopWebVoice.audio===a){try{a.pause();}catch(e){}mzStopWebVoice.audio=null;}if(mzStopWebVoice.cancel===cancel)try{mzStopWebVoice.cancel=null;}catch(e){}res(ok);};
+  const cancel=()=>fin(false);mzStopWebVoice.cancel=cancel;
+  a.onended=()=>fin(true);a.onerror=()=>fin(false);
+  a.play().then(()=>{if((mzStopWebVoice.gen||0)!==gen||MZ_ALERT.classMode){try{a.pause();}catch(e){}fin(false);}}).catch(()=>fin(false));});}
 async function mzSpeakClips(seq,fallbackText){
+  const gen=mzStopWebVoice.gen||0;
   const ok=await mzLoadVoiceClips();
-  if(!ok||!seq||!seq.length){mzSpeakPhone(fallbackText);return;}
-  for(const name of seq){const played=await mzPlayClip(name);
-    if(!played){mzSpeakPhone(fallbackText);return;}}}
+  if(gen!==(mzStopWebVoice.gen||0)||MZ_ALERT.classMode)return; /* v4.3: Class Mode/stop ke baad sequence na chale */
+  if(!ok||!seq||!seq.length){if(!MZ_ALERT.classMode)mzSpeakPhone(fallbackText);return;}
+  for(const name of seq){
+    if(gen!==(mzStopWebVoice.gen||0)||MZ_ALERT.classMode)return;
+    const played=await mzPlayClip(name);
+    if(!played){if(gen===(mzStopWebVoice.gen||0)&&!MZ_ALERT.classMode)mzSpeakPhone(fallbackText);return;}}}
 function mzSpeakPhone(text){
+  if(MZ_ALERT.classMode)return;
   try{if(window.MZNative&&MZNative.speak){MZNative.speak(text);return;}}catch(e){}
   try{if(!("speechSynthesis" in window))return;
     const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=.95;u.pitch=.7;
@@ -3879,9 +4016,14 @@ function refreshTab(tab,force){
   if(tab==="markets"&&stale("markets"))loadMarkets();
   if(tab==="cr7"&&(!cr7Loaded||stale("cr7")))loadCR7();
   if(tab==="journal")loadJournal();
+  if(tab==="glassnode"&&stale("glassnode"))loadGlassnode();
 }
+let mzFgAt=0;
 function onForeground(){
   if(document.hidden)return;
+  const now=Date.now();
+  if(now-mzFgAt<1200)return; /* v4.3: visibility+focus+pageshow ek saath aate hain — duplicate refresh/scan nahi */
+  mzFgAt=now;
   try{mzPullNative();mzMigrateTaken();mzRepostTaken();mzCheckTakenAck();if(activeTab==="journal")loadJournal();}catch(e){}
   autoNote("↻ Auto-refresh — data fresh ho raha hai "+pkt(Date.now())+" PKT");
   btcPriceFast();loadFunding();
