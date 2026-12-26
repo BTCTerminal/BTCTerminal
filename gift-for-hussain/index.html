@@ -23,6 +23,8 @@
   }
   @keyframes breathe{0%,100%{opacity:.65;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
   .stage{position:relative;z-index:2;text-align:center;padding:24px;width:100%;max-width:560px}
+  .top-brothers{font-size:clamp(17px,5.2vw,24px);font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#eafff3;text-shadow:0 0 22px rgba(0,255,136,.55);margin-bottom:20px;animation:fadeDown 1s cubic-bezier(.22,1,.36,1) both}
+  .top-brothers span{color:#00ff88}
   .kicker{
     font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;
     letter-spacing:.42em;font-size:12px;color:#00ff88;text-transform:uppercase;
@@ -156,6 +158,7 @@
 
 <main class="stage">
   <div class="intro">
+    <div class="top-brothers">Brothers from <span>7</span> to <span>FOREVER</span></div>
     <div class="kicker">mz@desk :~$ gift --for-you</div>
     <h1>Someone made<br><span class="thin">this for you.</span></h1>
   </div>
@@ -174,10 +177,10 @@
 </main>
 
 <section class="card" aria-live="polite">
+  <div class="top-brothers">Brothers from <span>7</span> to <span>FOREVER</span></div>
   <div class="small">App Dedicated To</div>
   <div class="name">Hussain Abbas</div>
   <div class="only">O N L Y</div>
-  <div class="brothers">Brothers from <span>7</span> to <span>FOREVER</span></div>
   <div class="divider"></div>
   <div class="app">MZ <span>Terminal</span></div>
   <div class="meta">Android &middot; v8.30 &middot; 56 MB</div>
