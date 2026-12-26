@@ -1,24 +1,16 @@
 {
- "updatedPKT": "2026-12-26 12:12",
- "updatedAt": 1798269138753,
+ "updatedPKT": "2026-12-26 13:13",
+ "updatedAt": 1798272797589,
  "source": "RSS: Al Jazeera, BBC Business, BBC World, Bloomberg Markets, CNBC, Cointelegraph, Dawn, Decrypt, Geo, MarketWatch, The Block + X authentic accounts (Monid free)",
  "delayed": false,
  "xNote": "X via Google index · ~2h lag · may not be latest",
  "counts": {
   "rss": 12,
-  "x": 4,
-  "total": 16,
-  "dupDropped": 0
+  "x": 2,
+  "total": 14,
+  "dupDropped": 3
  },
  "items": [
-  {
-   "title": "Bronny tops LeBron in first NBA father-son matchup on Christmas Day: What we know",
-   "source": "Geo",
-   "url": "https://www.geo.tv/latest/696564-bronny-tops-lebron-in-first-nba-father-son-matchup-on-christmas-day",
-   "kind": "rss",
-   "publishedAt": "2026-12-26T06:27:00Z",
-   "datePKT": "26 Dec 2026, 11:27 AM PKT"
-  },
   {
    "title": "War and inflation define uncertain future prospects for Iranians",
    "source": "Al Jazeera",
@@ -36,37 +28,12 @@
    "datePKT": "26 Dec 2026, 11:00 AM PKT"
   },
   {
-   "title": "Has Bitcoin sold out to Wall Street? We asked industry experts @EricBalchunas, @Matt_Hougan and @natbrunell whether institutional adoption threatens Bitcoin’s…",
-   "source": "X @Cointelegraph",
-   "url": "https://x.com/Cointelegraph/status/2136613159607652364",
-   "kind": "x",
-   "category": "Crypto",
-   "publishedAt": "2026-12-26T00:00:48Z",
-   "datePKT": "26 Dec 2026, 05:00 AM PKT"
-  },
-  {
-   "title": "US warship spotted off Cuba as fears of military strike mount",
-   "source": "Dawn",
-   "url": "https://www.dawn.com/news/2053899/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount",
+   "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
+   "source": "Cointelegraph",
+   "url": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "kind": "rss",
-   "publishedAt": "2026-12-26T05:44:42Z",
-   "datePKT": "26 Dec 2026, 10:44 AM PKT"
-  },
-  {
-   "title": "The stone sample pilots of Shilajit",
-   "source": "Dawn",
-   "url": "https://www.dawn.com/news/2053701/the-stone-sample-pilots-of-shilajit",
-   "kind": "rss",
-   "publishedAt": "2026-12-26T05:28:22Z",
-   "datePKT": "26 Dec 2026, 10:28 AM PKT"
-  },
-  {
-   "title": "Pakistan hopes new year will bring 'good news' on Gulf ceasefire",
-   "source": "Geo",
-   "url": "https://www.geo.tv/latest/696561-pakistan-hopes-new-year-will-bring-breakthrough-on-gulf-ceasefire",
-   "kind": "rss",
-   "publishedAt": "2026-12-26T05:16:00Z",
-   "datePKT": "26 Dec 2026, 10:16 AM PKT"
+   "publishedAt": "2026-12-25T21:50:46Z",
+   "datePKT": "26 Dec 2026, 02:50 AM PKT"
   },
   {
    "title": "More blockchain activity means more data to verify. Data availability helps keep that data accessible, supporting secure and scalable networks. Understand how it works 👇",
@@ -78,37 +45,12 @@
    "datePKT": "26 Dec 2026, 04:00 AM PKT"
   },
   {
-   "title": "Cash-Strapped Britons Turn to Boxing Day Sales for Essentials",
-   "source": "Bloomberg Markets",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-26/cash-strapped-britons-turn-to-boxing-day-sales-for-essentials",
-   "kind": "rss",
-   "publishedAt": "2026-12-26T00:01:00Z",
-   "datePKT": "26 Dec 2026, 05:01 AM PKT"
-  },
-  {
-   "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
-   "source": "Cointelegraph",
-   "url": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "kind": "rss",
-   "publishedAt": "2026-12-25T21:50:46Z",
-   "datePKT": "26 Dec 2026, 02:50 AM PKT"
-  },
-  {
    "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
    "source": "MarketWatch",
    "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
    "kind": "rss",
    "publishedAt": "2026-12-25T20:30:00Z",
    "datePKT": "26 Dec 2026, 01:30 AM PKT"
-  },
-  {
-   "title": "🔊 US President Donald Trump says he will sign legislation tightening restrictions on China's access to ​advanced American AI chips. More on the Reuters World News podcast",
-   "source": "X @Reuters",
-   "url": "https://x.com/Reuters/status/2136446909619327246",
-   "kind": "x",
-   "category": "Stocks",
-   "publishedAt": "2026-12-25T13:00:11Z",
-   "datePKT": "25 Dec 2026, 06:00 PM PKT"
   },
   {
    "title": "Crypto’s 12 biggest stories of 2026: From bitcoin’s bear market to Strategy’s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
@@ -127,6 +69,15 @@
    "datePKT": "25 Dec 2026, 11:01 PM PKT"
   },
   {
+   "title": "🔊 US President Donald Trump says he will sign legislation tightening restrictions on China's access to ​advanced American AI chips. More on the Reuters World News podcast",
+   "source": "X @Reuters",
+   "url": "https://x.com/Reuters/status/2136446909619327246",
+   "kind": "x",
+   "category": "Stocks",
+   "publishedAt": "2026-12-25T13:00:11Z",
+   "datePKT": "25 Dec 2026, 06:00 PM PKT"
+  },
+  {
    "title": "Bitcoin went mainstream, but can it stay revolutionary?",
    "source": "Cointelegraph",
    "url": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -135,13 +86,44 @@
    "datePKT": "25 Dec 2026, 11:00 PM PKT"
   },
   {
+   "title": "The Year in AI Security 2026: The Machines Start Hacking on Their Own",
+   "source": "Decrypt",
+   "url": "https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking",
+   "kind": "rss",
+   "publishedAt": "2026-12-25T16:01:04Z",
+   "datePKT": "25 Dec 2026, 09:01 PM PKT"
+  },
+  {
+   "title": "Crypto DATs in 2026: A year of reckoning and changing business models",
+   "source": "The Block",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-25-crypto-dats-in-2026-a-year-of-reckoning-and-changing-business-models-455765",
+   "kind": "rss",
+   "publishedAt": "2026-12-25T15:01:03Z",
+   "datePKT": "25 Dec 2026, 08:01 PM PKT"
+  },
+  {
+   "title": "China warns of global economic chaos over US chip law",
+   "source": "BBC Business",
+   "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+   "kind": "rss",
+   "publishedAt": "2026-12-25T14:01:20Z",
+   "datePKT": "25 Dec 2026, 07:01 PM PKT"
+  },
+  {
    "title": "AI is accelerating cyberattacks. The playbook looks familiar",
-   "source": "X @CNBC",
-   "url": "https://x.com/CNBC/status/2136437488214221263",
-   "kind": "x",
-   "category": "Stocks",
-   "publishedAt": "2026-12-25T12:22:44Z",
-   "datePKT": "25 Dec 2026, 05:22 PM PKT"
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
+   "kind": "rss",
+   "publishedAt": "2026-12-25T12:00:01Z",
+   "datePKT": "25 Dec 2026, 05:00 PM PKT"
+  },
+  {
+   "title": "An inside look at OpenAI’s viral wedding of AI agents: ‘These are alien minds’",
+   "source": "MarketWatch",
+   "url": "https://www.marketwatch.com/story/an-inside-look-at-openais-viral-wedding-of-ai-agents-these-are-alien-minds-453683f1?mod=mw_rss_topstories",
+   "kind": "rss",
+   "publishedAt": "2026-12-24T21:03:00Z",
+   "datePKT": "25 Dec 2026, 02:03 AM PKT"
   }
  ]
 }
