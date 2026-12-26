@@ -1,39 +1,39 @@
 {
- "updatedPKT": "2026-12-26 13:47",
- "updatedAt": 1798274812632,
- "source": "RSS: Al Jazeera, BBC Business, BBC World, Bloomberg Markets, CNBC, Cointelegraph, Dawn, Decrypt, Geo, MarketWatch, The Block + X authentic accounts (Monid free)",
+ "updatedPKT": "2026-12-26 14:49",
+ "updatedAt": 1798278548694,
+ "source": "RSS: Al Jazeera, BBC Business, BBC World, Bitcoin Magazine, Bloomberg Markets, CNBC, Cointelegraph, CryptoSlate, Dawn, Decrypt, Geo, Guardian World, MarketWatch, Sky News Business, The Block + X authentic accounts (Monid free)",
  "delayed": false,
- "xNote": "X via Google index · ~2h lag · may not be latest",
+ "xNote": "X via Google index · refresh 20m · post age shown · may not be latest",
  "counts": {
-  "rss": 12,
-  "x": 11,
-  "total": 23,
-  "dupDropped": 2
+  "rss": 16,
+  "x": 3,
+  "total": 19,
+  "dupDropped": 0
  },
  "items": [
   {
-   "title": "Sudan says Ethiopian ‘aggression’ through RSF is a ‘declaration of war’",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss",
-   "kind": "rss",
-   "publishedAt": "2026-12-26T07:55:15Z",
-   "datePKT": "26 Dec 2026, 12:55 PM PKT"
-  },
-  {
-   "title": "Russia strikes leave much of Kyiv without water after Christmas truce ends, says mayor",
+   "title": "Russia resumes strikes across Ukraine after ceasefire ends",
    "source": "BBC World",
    "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
    "kind": "rss",
-   "publishedAt": "2026-12-26T07:32:20Z",
-   "datePKT": "26 Dec 2026, 12:32 PM PKT"
+   "publishedAt": "2026-12-26T09:35:19Z",
+   "datePKT": "26 Dec 2026, 02:35 PM PKT"
   },
   {
-   "title": "War and inflation define uncertain future prospects for Iranians",
+   "title": "Dutch court bans sales of Meta smart glasses amid growing privacy concerns",
    "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news-analysis/2026/12/26/war-and-inflation-define-uncertain-future-prospects-for-iranians?traffic_source=rss",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/dutch-court-bans-sales-of-meta-smart-glasses-amid-growing-privacy-concerns?traffic_source=rss",
    "kind": "rss",
-   "publishedAt": "2026-12-26T06:26:45Z",
-   "datePKT": "26 Dec 2026, 11:26 AM PKT"
+   "publishedAt": "2026-12-26T08:46:41Z",
+   "datePKT": "26 Dec 2026, 01:46 PM PKT"
+  },
+  {
+   "title": "EU’s Gas-Buffer Depletion Slows With Stocks Back at 2021 Levels",
+   "source": "Bloomberg Markets",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-26/eu-s-gas-buffer-depletion-slows-with-stocks-back-at-2021-levels",
+   "kind": "rss",
+   "publishedAt": "2026-12-26T08:46:02Z",
+   "datePKT": "26 Dec 2026, 01:46 PM PKT"
   },
   {
    "title": "🚨 TODAY: Bitcoin just slipped below $49,000. It was above $50,000 a few hours ago. That was quick.",
@@ -45,28 +45,28 @@
    "datePKT": "26 Dec 2026, 11:28 AM PKT"
   },
   {
+   "title": "Western public opinion towards AI defined by distrust, survey finds",
+   "source": "Guardian World",
+   "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+   "kind": "rss",
+   "publishedAt": "2026-12-26T08:08:11Z",
+   "datePKT": "26 Dec 2026, 01:08 PM PKT"
+  },
+  {
+   "title": "Sudan says Ethiopian ‘aggression’ through RSF is a ‘declaration of war’",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss",
+   "kind": "rss",
+   "publishedAt": "2026-12-26T07:55:15Z",
+   "datePKT": "26 Dec 2026, 12:55 PM PKT"
+  },
+  {
    "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
    "source": "CNBC",
    "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
    "kind": "rss",
    "publishedAt": "2026-12-26T06:00:01Z",
    "datePKT": "26 Dec 2026, 11:00 AM PKT"
-  },
-  {
-   "title": "US warship spotted off Cuba as fears of military strike mount",
-   "source": "Dawn",
-   "url": "https://www.dawn.com/news/2053899/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount",
-   "kind": "rss",
-   "publishedAt": "2026-12-26T05:44:42Z",
-   "datePKT": "26 Dec 2026, 10:44 AM PKT"
-  },
-  {
-   "title": "Pakistan hopes new year will bring 'good news' on Gulf ceasefire",
-   "source": "Geo",
-   "url": "https://www.geo.tv/latest/696561-pakistan-hopes-new-year-will-bring-breakthrough-on-gulf-ceasefire",
-   "kind": "rss",
-   "publishedAt": "2026-12-26T05:16:00Z",
-   "datePKT": "26 Dec 2026, 10:16 AM PKT"
   },
   {
    "title": "The pressure to find solutions may be especially strong in the US, where unemployment benefits are less generous than in many other wealthy countries. Here's what to…",
@@ -78,12 +78,45 @@
    "datePKT": "26 Dec 2026, 10:00 AM PKT"
   },
   {
+   "title": "US warship spotted off Cuba as fears of military strike mount",
+   "source": "Dawn",
+   "url": "https://www.dawn.com/news/2053899/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount",
+   "kind": "rss",
+   "publishedAt": "2026-12-26T05:44:42Z",
+   "datePKT": "26 Dec 2026, 10:44 AM PKT"
+  },
+  {
+   "title": "Kyiv Missile Attack Injures 11 After Christmas Truce Ends",
+   "source": "Bloomberg Markets",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-26/kyiv-comes-under-ballistic-missile-attack-after-christmas-truce",
+   "kind": "rss",
+   "publishedAt": "2026-12-26T01:32:40Z",
+   "datePKT": "26 Dec 2026, 06:32 AM PKT"
+  },
+  {
    "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
    "source": "Cointelegraph",
    "url": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "kind": "rss",
    "publishedAt": "2026-12-25T21:50:46Z",
    "datePKT": "26 Dec 2026, 02:50 AM PKT"
+  },
+  {
+   "title": "Most of the market's gains are coming outside regular trading hours: A strategy of buying the S&P 500 ETF, $SPY, at market close and selling at the next trading day's…",
+   "source": "X @KobeissiLetter",
+   "url": "https://x.com/KobeissiLetter/status/2136616685658673461",
+   "kind": "x",
+   "category": "Trading",
+   "publishedAt": "2026-12-26T00:14:48Z",
+   "datePKT": "26 Dec 2026, 05:14 AM PKT"
+  },
+  {
+   "title": "Finland’s plan to automate crypto taxes has one big problem",
+   "source": "CryptoSlate",
+   "url": "https://cryptoslate.com/finlands-plan-to-automate-crypto-taxes-has-one-big-problem/",
+   "kind": "rss",
+   "publishedAt": "2026-12-25T20:30:24Z",
+   "datePKT": "26 Dec 2026, 01:30 AM PKT"
   },
   {
    "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
@@ -102,13 +135,12 @@
    "datePKT": "26 Dec 2026, 12:01 AM PKT"
   },
   {
-   "title": "Local officials reported that at least 11 people have been injured in Kyiv following a Russian missile attack on the capital overnight on Dec. 26, mere hours after a…",
-   "source": "X @KyivIndependent",
-   "url": "https://x.com/KyivIndependent/status/2136653782192681189",
-   "kind": "x",
-   "category": "War/Geo",
-   "publishedAt": "2026-12-26T02:42:13Z",
-   "datePKT": "26 Dec 2026, 07:42 AM PKT"
+   "title": "Coinbase suffers $85 million Christmas Day exploit as crypto thefts approach $9 billion in 2026",
+   "source": "CryptoSlate",
+   "url": "https://cryptoslate.com/coinbase-suffers-85-million-christmas-day-exploit-as-crypto-thefts-approach-9-billion-in-2026/",
+   "kind": "rss",
+   "publishedAt": "2026-12-25T19:00:16Z",
+   "datePKT": "26 Dec 2026, 12:00 AM PKT"
   },
   {
    "title": "The 10 Most-Hyped Crypto Projects of 2026",
@@ -133,78 +165,6 @@
    "kind": "rss",
    "publishedAt": "2026-12-25T16:01:04Z",
    "datePKT": "25 Dec 2026, 09:01 PM PKT"
-  },
-  {
-   "title": "Most of the market's gains are coming outside regular trading hours: A strategy of buying the S&P 500 ETF, $SPY, at market close and selling at the next trading day's…",
-   "source": "X @KobeissiLetter",
-   "url": "https://x.com/KobeissiLetter/status/2136616685658673461",
-   "kind": "x",
-   "category": "Trading",
-   "publishedAt": "2026-12-26T00:14:48Z",
-   "datePKT": "26 Dec 2026, 05:14 AM PKT"
-  },
-  {
-   "title": "More blockchain activity means more data to verify. Data availability helps keep that data accessible, supporting secure and scalable networks. Understand how it works 👇",
-   "source": "X @Binance",
-   "url": "https://x.com/binance/status/2136597869557850257",
-   "kind": "x",
-   "category": "Crypto",
-   "publishedAt": "2026-12-25T23:00:02Z",
-   "datePKT": "26 Dec 2026, 04:00 AM PKT"
-  },
-  {
-   "title": "If someone (that you don't like) asked you what is 1 stock they should look more into What would you say?",
-   "source": "X @StockMKTNewz",
-   "url": "https://x.com/StockMKTNewz/status/2136574189079253274",
-   "kind": "x",
-   "category": "Trading",
-   "publishedAt": "2026-12-25T21:25:56Z",
-   "datePKT": "26 Dec 2026, 02:25 AM PKT"
-  },
-  {
-   "title": "Lot of room for improvement here. This is with the smallest unit being BF16. An optimally quantized run going down to NVFP4 where possible would be much faster,…",
-   "source": "X @elonmusk",
-   "url": "https://x.com/elonmusk/status/2136553813024854368",
-   "kind": "x",
-   "category": "AI/Tech",
-   "publishedAt": "2026-12-25T20:04:58Z",
-   "datePKT": "26 Dec 2026, 01:04 AM PKT"
-  },
-  {
-   "title": "What happened to the value of your gift card? In this holiday episode of The Economy: How Do You Measure That?, we explain how inflation affects gift cards’…",
-   "source": "X @IMFNews",
-   "url": "https://x.com/IMFNews/status/2136469530742489267",
-   "kind": "x",
-   "category": "Economic",
-   "publishedAt": "2026-12-25T14:30:04Z",
-   "datePKT": "25 Dec 2026, 07:30 PM PKT"
-  },
-  {
-   "title": "‼️🌳 A NATURE RESERVE TURNED INTO TERRORIST INFRASTRUCTURE: IDF troops located and dismantled 5 Hezbollah underground tunnel routes spanning hundreds of meters in…",
-   "source": "X @IDF",
-   "url": "https://x.com/IDF/status/2136439920386355708",
-   "kind": "x",
-   "category": "War/Geo",
-   "publishedAt": "2026-12-25T12:32:24Z",
-   "datePKT": "25 Dec 2026, 05:32 PM PKT"
-  },
-  {
-   "title": "Legal stuff: For informational purposes only; not investment advice or a recommendation. Trading involves substantial risk, including the potential loss of your…",
-   "source": "X @coinbase",
-   "url": "https://x.com/coinbase/status/2136208908809392615",
-   "kind": "x",
-   "category": "Crypto",
-   "publishedAt": "2026-12-24T21:14:27Z",
-   "datePKT": "25 Dec 2026, 02:14 AM PKT"
-  },
-  {
-   "title": "JUST IN: Crypto wallet connection platform WalletConnect suffers cyberattack exposing personal user information. WalletConnect says there are no signs any wallet…",
-   "source": "X @WatcherGuru",
-   "url": "https://x.com/WatcherGuru/status/2136190614077403200",
-   "kind": "x",
-   "category": "Crypto",
-   "publishedAt": "2026-12-24T20:01:45Z",
-   "datePKT": "25 Dec 2026, 01:01 AM PKT"
   }
  ]
 }
