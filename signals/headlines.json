@@ -1,16 +1,61 @@
 {
- "updatedPKT": "2026-12-26 15:36",
- "updatedAt": 1798281373287,
- "source": "X source accounts only (Monid free)",
+ "updatedPKT": "2026-12-26 23:54",
+ "updatedAt": 1798311272011,
+ "source": "X 45 source accounts (Monid free) + official brand RSS",
  "delayed": false,
  "xNote": "X via Google index · refresh 20m · post age shown · may not be latest",
  "counts": {
-  "rss": 0,
-  "x": 6,
-  "total": 6,
-  "dupDropped": 0
+  "rss": 15,
+  "x": 7,
+  "total": 22,
+  "dupDropped": 3
  },
  "items": [
+  {
+   "title": "Investors have piled into these complex products in search of alternative sources of income.",
+   "source": "X @MarketWatch",
+   "url": "https://x.com/MarketWatch/status/2136862745052016697",
+   "kind": "x",
+   "category": "Stocks",
+   "publishedAt": "2026-12-26T16:32:34Z",
+   "datePKT": "26 Dec 2026, 09:32 PM PKT"
+  },
+  {
+   "title": "Goldman Sachs says these stocks are too attractive to ignore in 2027 - CNBC",
+   "source": "X @FirstSquawk",
+   "url": "https://x.com/FirstSquawk/status/2136857501459173874",
+   "kind": "x",
+   "category": "Stocks",
+   "publishedAt": "2026-12-26T16:11:43Z",
+   "datePKT": "26 Dec 2026, 09:11 PM PKT"
+  },
+  {
+   "title": "Cybersecurity ETFs Are Breaking Records, But Investors May Be Walking Into the Same Trap.",
+   "source": "X @Benzinga",
+   "url": "https://x.com/Benzinga/status/2136839457999565207",
+   "kind": "x",
+   "category": "Stocks",
+   "publishedAt": "2026-12-26T15:00:02Z",
+   "datePKT": "26 Dec 2026, 08:00 PM PKT"
+  },
+  {
+   "title": "🚨 🚨 🚨 🚨 🚨 🚨 140,000,000 $USDT (139,896,983 USD) transferred from Tether Treasury to",
+   "source": "X @whale_alert",
+   "url": "https://x.com/whale_alert/status/2136810274321502698",
+   "kind": "x",
+   "category": "Crypto",
+   "publishedAt": "2026-12-26T13:04:04Z",
+   "datePKT": "26 Dec 2026, 06:04 PM PKT"
+  },
+  {
+   "title": "A Trader Lost $2,500 in 3 Weeks Trading Futures, Then Made $3,000 in a Month. Is It Skill or Luck?",
+   "source": "X @Benzinga",
+   "url": "https://x.com/Benzinga/status/2136794156743754011",
+   "kind": "x",
+   "category": "Stocks",
+   "publishedAt": "2026-12-26T12:00:01Z",
+   "datePKT": "26 Dec 2026, 05:00 PM PKT"
+  },
   {
    "title": "🚨 TODAY: Bitcoin just slipped below $49,000. It was above $50,000 a few hours ago. That was quick.",
    "source": "X @Cointelegraph",
@@ -21,42 +66,6 @@
    "datePKT": "26 Dec 2026, 11:28 AM PKT"
   },
   {
-   "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
-   "source": "X @CNBC",
-   "url": "https://x.com/CNBC/status/2136705046276448652",
-   "kind": "x",
-   "category": "Economic",
-   "publishedAt": "2026-12-26T06:05:55Z",
-   "datePKT": "26 Dec 2026, 11:05 AM PKT"
-  },
-  {
-   "title": "US warship spotted off Cuba as fears of military strike mount",
-   "source": "X @Reuters",
-   "url": "https://x.com/Reuters/status/2136696026710843672",
-   "kind": "x",
-   "category": "Economic",
-   "publishedAt": "2026-12-26T05:30:05Z",
-   "datePKT": "26 Dec 2026, 10:30 AM PKT"
-  },
-  {
-   "title": "The pressure to find solutions may be especially strong in the US, where unemployment benefits are less generous than in many other wealthy countries. Here's what to…",
-   "source": "X @business",
-   "url": "https://x.com/business/status/2136688474946142468",
-   "kind": "x",
-   "category": "Economic",
-   "publishedAt": "2026-12-26T05:00:04Z",
-   "datePKT": "26 Dec 2026, 10:00 AM PKT"
-  },
-  {
-   "title": "⚡️Explosions again heard in Kyiv amid Russian missile attack. Explosions were heard in Kyiv at 2:15 a.m., according to a Kyiv Independent journalist on the ground.…",
-   "source": "X @KyivIndependent",
-   "url": "https://x.com/KyivIndependent/status/2136619395191357763",
-   "kind": "x",
-   "category": "War/Geo",
-   "publishedAt": "2026-12-26T00:25:34Z",
-   "datePKT": "26 Dec 2026, 05:25 AM PKT"
-  },
-  {
    "title": "Most of the market's gains are coming outside regular trading hours: A strategy of buying the S&P 500 ETF, $SPY, at market close and selling at the next trading day's…",
    "source": "X @KobeissiLetter",
    "url": "https://x.com/KobeissiLetter/status/2136616685658673461",
@@ -64,6 +73,141 @@
    "category": "Trading",
    "publishedAt": "2026-12-26T00:14:48Z",
    "datePKT": "26 Dec 2026, 05:14 AM PKT"
+  },
+  {
+   "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+   "source": "MarketWatch",
+   "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T18:45:00Z",
+   "datePKT": "26 Dec 2026, 11:45 PM PKT"
+  },
+  {
+   "title": "It pays to book your spring-break flight now — yes, during the holidays — if you use this travel hack",
+   "source": "MarketWatch",
+   "url": "https://www.marketwatch.com/story/it-pays-to-book-your-spring-break-flight-now-yes-during-the-holidays-if-you-use-this-travel-hack-b4ee5961?mod=mw_rss_topstories",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T18:38:00Z",
+   "datePKT": "26 Dec 2026, 11:38 PM PKT"
+  },
+  {
+   "title": "Why cashing out the same Tether stablecoin could pay you $30,000 more if you bank in the right place",
+   "source": "CryptoSlate",
+   "url": "https://cryptoslate.com/why-cashing-out-the-same-tether-stablecoin-could-pay-you-30000-more-if-you-bank-in-the-right-place/",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T18:30:29Z",
+   "datePKT": "26 Dec 2026, 11:30 PM PKT"
+  },
+  {
+   "title": "Coinbase loses $86 million, more than last quarter’s operating income, to Christmas Day hack: onchain data",
+   "source": "The Block",
+   "url": "https://www.theblock.co/news/business/2026-12-26-coinbase-loses-86-million-more-than-last-quarters-operating-income-to-christmas-day-hack-onchain-data-457852",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T18:12:39Z",
+   "datePKT": "26 Dec 2026, 11:12 PM PKT"
+  },
+  {
+   "title": "US crypto regulation: The year in review and what’s at stake in 2027",
+   "source": "Cointelegraph",
+   "url": "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T18:00:00Z",
+   "datePKT": "26 Dec 2026, 11:00 PM PKT"
+  },
+  {
+   "title": "3 reasons this is a great time to buy stocks — and 3 stocks that insiders love",
+   "source": "MarketWatch",
+   "url": "https://www.marketwatch.com/story/3-reasons-why-this-is-a-great-time-to-buy-stocks-and-3-stocks-that-insiders-love-e597b053?mod=mw_rss_topstories",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T17:10:00Z",
+   "datePKT": "26 Dec 2026, 10:10 PM PKT"
+  },
+  {
+   "title": "Circle’s USDC went from controlling 70% of Solana’s stablecoin market to less than half",
+   "source": "CryptoSlate",
+   "url": "https://cryptoslate.com/circles-usdc-went-from-controlling-70-of-solanas-stablecoin-market-to-less-than-half/",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T16:30:55Z",
+   "datePKT": "26 Dec 2026, 09:30 PM PKT"
+  },
+  {
+   "title": "Crypto’s biggest buyback tokens all beat Bitcoin in 2026 but most still lost money",
+   "source": "CryptoSlate",
+   "url": "https://cryptoslate.com/cryptos-biggest-buyback-tokens-all-beat-bitcoin-in-2026-but-most-still-lost-money/",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T15:06:44Z",
+   "datePKT": "26 Dec 2026, 08:06 PM PKT"
+  },
+  {
+   "title": "Every AI Tool You Need in 2027",
+   "source": "Decrypt",
+   "url": "https://decrypt.co/385526/every-ai-tool-you-need-2027",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T15:01:03Z",
+   "datePKT": "26 Dec 2026, 08:01 PM PKT"
+  },
+  {
+   "title": "Russian LNG Rushes to Make It to EU Before Looming Import Ban",
+   "source": "Bloomberg Markets",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-26/russian-lng-rushes-to-make-it-to-eu-before-looming-import-ban",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T13:49:43Z",
+   "datePKT": "26 Dec 2026, 06:49 PM PKT"
+  },
+  {
+   "title": "If AI is so good, why is no one using it? | Eduardo Porter",
+   "source": "Guardian Business",
+   "url": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T13:00:23Z",
+   "datePKT": "26 Dec 2026, 06:00 PM PKT"
+  },
+  {
+   "title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
+   "source": "Cointelegraph",
+   "url": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T12:00:00Z",
+   "datePKT": "26 Dec 2026, 05:00 PM PKT"
+  },
+  {
+   "title": "EU’s Gas-Buffer Depletion Slows With Stocks Back at 2021 Levels",
+   "source": "Bloomberg Markets",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-26/eu-s-gas-buffer-depletion-slows-with-stocks-back-at-2021-levels",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T08:46:02Z",
+   "datePKT": "26 Dec 2026, 01:46 PM PKT"
+  },
+  {
+   "title": "Western public opinion towards AI defined by distrust, survey finds",
+   "source": "Guardian Business",
+   "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-26T08:08:11Z",
+   "datePKT": "26 Dec 2026, 01:08 PM PKT"
+  },
+  {
+   "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
+   "source": "Cointelegraph",
+   "url": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "kind": "rss",
+   "category": "Wire",
+   "publishedAt": "2026-12-25T21:50:46Z",
+   "datePKT": "26 Dec 2026, 02:50 AM PKT"
   }
  ]
 }
