@@ -1,6 +1,6 @@
 {
- "updatedPKT": "2026-12-26 11:25",
- "updatedAt": 1798266318753,
+ "updatedPKT": "2026-12-26 11:29",
+ "updatedAt": 1798266558756,
  "source": "RSS: Al Jazeera, BBC Business, BBC World, Bloomberg Markets, CNBC, Cointelegraph, Dawn, Decrypt, Geo, MarketWatch, The Block + X authentic accounts (Monid free)",
  "delayed": false,
  "xNote": "X via Google index · ~2h lag · may not be latest",
@@ -8,9 +8,17 @@
   "rss": 12,
   "x": 4,
   "total": 16,
-  "dupDropped": 1
+  "dupDropped": 0
  },
  "items": [
+  {
+   "title": "Bronny tops LeBron in first NBA father-son matchup on Christmas Day: What we know",
+   "source": "Geo",
+   "url": "https://www.geo.tv/latest/696564-bronny-tops-lebron-in-first-nba-father-son-matchup-on-christmas-day",
+   "kind": "rss",
+   "publishedAt": "2026-12-26T06:27:00Z",
+   "datePKT": "26 Dec 2026, 11:27 AM PKT"
+  },
   {
    "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
    "source": "CNBC",
@@ -28,14 +36,6 @@
    "datePKT": "26 Dec 2026, 10:44 AM PKT"
   },
   {
-   "title": "The stone sample pilots of Shilajit",
-   "source": "Dawn",
-   "url": "https://www.dawn.com/news/2053701/the-stone-sample-pilots-of-shilajit",
-   "kind": "rss",
-   "publishedAt": "2026-12-26T05:28:22Z",
-   "datePKT": "26 Dec 2026, 10:28 AM PKT"
-  },
-  {
    "title": "Has Bitcoin sold out to Wall Street? We asked industry experts @EricBalchunas, @Matt_Hougan and @natbrunell whether institutional adoption threatens Bitcoin’s…",
    "source": "X @Cointelegraph",
    "url": "https://x.com/Cointelegraph/status/2136613159607652364",
@@ -45,20 +45,20 @@
    "datePKT": "26 Dec 2026, 05:00 AM PKT"
   },
   {
+   "title": "The stone sample pilots of Shilajit",
+   "source": "Dawn",
+   "url": "https://www.dawn.com/news/2053701/the-stone-sample-pilots-of-shilajit",
+   "kind": "rss",
+   "publishedAt": "2026-12-26T05:28:22Z",
+   "datePKT": "26 Dec 2026, 10:28 AM PKT"
+  },
+  {
    "title": "Pakistan hopes new year will bring 'good news' on Gulf ceasefire",
    "source": "Geo",
    "url": "https://www.geo.tv/latest/696561-pakistan-hopes-new-year-will-bring-breakthrough-on-gulf-ceasefire",
    "kind": "rss",
    "publishedAt": "2026-12-26T05:16:00Z",
    "datePKT": "26 Dec 2026, 10:16 AM PKT"
-  },
-  {
-   "title": "The year AI went to work",
-   "source": "Geo",
-   "url": "https://www.geo.tv/latest/696559-the-year-ai-went-to-work",
-   "kind": "rss",
-   "publishedAt": "2026-12-26T03:58:00Z",
-   "datePKT": "26 Dec 2026, 08:58 AM PKT"
   },
   {
    "title": "Cash-Strapped Britons Turn to Boxing Day Sales for Essentials",
@@ -127,12 +127,12 @@
    "datePKT": "25 Dec 2026, 11:00 PM PKT"
   },
   {
-   "title": "Crypto DATs in 2026: A year of reckoning and changing business models",
-   "source": "The Block",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-25-crypto-dats-in-2026-a-year-of-reckoning-and-changing-business-models-455765",
+   "title": "The Year in AI Security 2026: The Machines Start Hacking on Their Own",
+   "source": "Decrypt",
+   "url": "https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking",
    "kind": "rss",
-   "publishedAt": "2026-12-25T15:01:03Z",
-   "datePKT": "25 Dec 2026, 08:01 PM PKT"
+   "publishedAt": "2026-12-25T16:01:04Z",
+   "datePKT": "25 Dec 2026, 09:01 PM PKT"
   },
   {
    "title": "AI is accelerating cyberattacks. The playbook looks familiar",
