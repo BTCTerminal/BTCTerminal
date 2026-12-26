@@ -1,31 +1,81 @@
 {
- "updatedPKT": "2026-12-26 04:22",
- "updatedAt": 1798240931926,
+ "updatedPKT": "2026-12-26 11:20",
+ "updatedAt": 1798266018748,
  "source": "RSS: Al Jazeera, BBC Business, BBC World, Bloomberg Markets, CNBC, Cointelegraph, Dawn, Decrypt, Geo, MarketWatch, The Block + X authentic accounts (Monid free)",
  "delayed": false,
  "xNote": "X via Google index · ~2h lag · may not be latest",
  "counts": {
   "rss": 12,
-  "x": 3,
-  "total": 15,
-  "dupDropped": 2
+  "x": 4,
+  "total": 16,
+  "dupDropped": 1
  },
  "items": [
   {
-   "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/25/iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-at-stake?traffic_source=rss",
+   "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
    "kind": "rss",
-   "publishedAt": "2026-12-25T22:13:39Z",
-   "datePKT": "26 Dec 2026, 03:13 AM PKT"
+   "publishedAt": "2026-12-26T06:00:01Z",
+   "datePKT": "26 Dec 2026, 11:00 AM PKT"
   },
   {
-   "title": "Analyst criticises closure of Al Jazeera in Pakistan",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/analyst-criticises-closure-of-al-jazeera-in-pakistan?traffic_source=rss",
+   "title": "US warship spotted off Cuba as fears of military strike mount",
+   "source": "Dawn",
+   "url": "https://www.dawn.com/news/2053899/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount",
    "kind": "rss",
-   "publishedAt": "2026-12-25T21:58:09Z",
-   "datePKT": "26 Dec 2026, 02:58 AM PKT"
+   "publishedAt": "2026-12-26T05:44:42Z",
+   "datePKT": "26 Dec 2026, 10:44 AM PKT"
+  },
+  {
+   "title": "The stone sample pilots of Shilajit",
+   "source": "Dawn",
+   "url": "https://www.dawn.com/news/2053701/the-stone-sample-pilots-of-shilajit",
+   "kind": "rss",
+   "publishedAt": "2026-12-26T05:28:22Z",
+   "datePKT": "26 Dec 2026, 10:28 AM PKT"
+  },
+  {
+   "title": "Has Bitcoin sold out to Wall Street? We asked industry experts @EricBalchunas, @Matt_Hougan and @natbrunell whether institutional adoption threatens Bitcoin’s…",
+   "source": "X @Cointelegraph",
+   "url": "https://x.com/Cointelegraph/status/2136613159607652364",
+   "kind": "x",
+   "category": "Crypto",
+   "publishedAt": "2026-12-26T00:00:48Z",
+   "datePKT": "26 Dec 2026, 05:00 AM PKT"
+  },
+  {
+   "title": "Pakistan hopes new year will bring 'good news' on Gulf ceasefire",
+   "source": "Geo",
+   "url": "https://www.geo.tv/latest/696561-pakistan-hopes-new-year-will-bring-breakthrough-on-gulf-ceasefire",
+   "kind": "rss",
+   "publishedAt": "2026-12-26T05:16:00Z",
+   "datePKT": "26 Dec 2026, 10:16 AM PKT"
+  },
+  {
+   "title": "The year AI went to work",
+   "source": "Geo",
+   "url": "https://www.geo.tv/latest/696559-the-year-ai-went-to-work",
+   "kind": "rss",
+   "publishedAt": "2026-12-26T03:58:00Z",
+   "datePKT": "26 Dec 2026, 08:58 AM PKT"
+  },
+  {
+   "title": "Cash-Strapped Britons Turn to Boxing Day Sales for Essentials",
+   "source": "Bloomberg Markets",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-26/cash-strapped-britons-turn-to-boxing-day-sales-for-essentials",
+   "kind": "rss",
+   "publishedAt": "2026-12-26T00:01:00Z",
+   "datePKT": "26 Dec 2026, 05:01 AM PKT"
+  },
+  {
+   "title": "More blockchain activity means more data to verify. Data availability helps keep that data accessible, supporting secure and scalable networks. Understand how it works 👇",
+   "source": "X @Binance",
+   "url": "https://x.com/binance/status/2136597869557850257",
+   "kind": "x",
+   "category": "Crypto",
+   "publishedAt": "2026-12-25T23:00:02Z",
+   "datePKT": "26 Dec 2026, 04:00 AM PKT"
   },
   {
    "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
@@ -34,15 +84,6 @@
    "kind": "rss",
    "publishedAt": "2026-12-25T21:50:46Z",
    "datePKT": "26 Dec 2026, 02:50 AM PKT"
-  },
-  {
-   "title": "🎥 WATCH: Bitcoin was at $84K when Bloomberg’s @mikemcglone11 warned us the bottom wasn’t in. Now BTC is back near $50K, and he’s still calling for $10K. But here’s…",
-   "source": "X @Cointelegraph",
-   "url": "https://x.com/Cointelegraph/status/2136507464858128682",
-   "kind": "x",
-   "category": "Crypto",
-   "publishedAt": "2026-12-25T17:00:48Z",
-   "datePKT": "25 Dec 2026, 10:00 PM PKT"
   },
   {
    "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
@@ -61,14 +102,6 @@
    "datePKT": "26 Dec 2026, 12:01 AM PKT"
   },
   {
-   "title": "King Charles III says new technology must not 'eclipse' our humanity",
-   "source": "Dawn",
-   "url": "https://www.dawn.com/news/2053746/king-charles-iii-says-new-technology-must-not-eclipse-our-humanity",
-   "kind": "rss",
-   "publishedAt": "2026-12-25T18:54:03Z",
-   "datePKT": "25 Dec 2026, 11:54 PM PKT"
-  },
-  {
    "title": "🔊 US President Donald Trump says he will sign legislation tightening restrictions on China's access to ​advanced American AI chips. More on the Reuters World News podcast",
    "source": "X @Reuters",
    "url": "https://x.com/Reuters/status/2136446909619327246",
@@ -76,14 +109,6 @@
    "category": "Stocks",
    "publishedAt": "2026-12-25T13:00:11Z",
    "datePKT": "25 Dec 2026, 06:00 PM PKT"
-  },
-  {
-   "title": "138 officials served notices over social media activity",
-   "source": "Dawn",
-   "url": "https://www.dawn.com/news/2053741/138-officials-served-notices-over-social-media-activity",
-   "kind": "rss",
-   "publishedAt": "2026-12-25T18:46:50Z",
-   "datePKT": "25 Dec 2026, 11:46 PM PKT"
   },
   {
    "title": "The 10 Most-Hyped Crypto Projects of 2026",
@@ -102,23 +127,6 @@
    "datePKT": "25 Dec 2026, 11:00 PM PKT"
   },
   {
-   "title": "Tired of rejection and the pressure to get everything right, a new generation is discovering the cathartic release of clowning. Big shoes not required. 🔗",
-   "source": "X @WSJ",
-   "url": "https://x.com/WSJ/status/2136143624979063163",
-   "kind": "x",
-   "category": "Stocks",
-   "publishedAt": "2026-12-24T16:55:02Z",
-   "datePKT": "24 Dec 2026, 09:55 PM PKT"
-  },
-  {
-   "title": "The Year in AI Security 2026: The Machines Start Hacking on Their Own",
-   "source": "Decrypt",
-   "url": "https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking",
-   "kind": "rss",
-   "publishedAt": "2026-12-25T16:01:04Z",
-   "datePKT": "25 Dec 2026, 09:01 PM PKT"
-  },
-  {
    "title": "Crypto DATs in 2026: A year of reckoning and changing business models",
    "source": "The Block",
    "url": "https://www.theblock.co/news/ecosystems/2026-12-25-crypto-dats-in-2026-a-year-of-reckoning-and-changing-business-models-455765",
@@ -127,12 +135,13 @@
    "datePKT": "25 Dec 2026, 08:01 PM PKT"
   },
   {
-   "title": "Why are tensions high between the US and Cuba right now?",
-   "source": "BBC World",
-   "url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
-   "kind": "rss",
-   "publishedAt": "2026-12-25T14:55:53Z",
-   "datePKT": "25 Dec 2026, 07:55 PM PKT"
+   "title": "AI is accelerating cyberattacks. The playbook looks familiar",
+   "source": "X @CNBC",
+   "url": "https://x.com/CNBC/status/2136437488214221263",
+   "kind": "x",
+   "category": "Stocks",
+   "publishedAt": "2026-12-25T12:22:44Z",
+   "datePKT": "25 Dec 2026, 05:22 PM PKT"
   }
  ]
 }
