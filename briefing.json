@@ -1,206 +1,159 @@
 {
- "dateLabel": "Friday 25 Dec 2026 · 12:00 PKT · Asia Close / Europe Open · Christmas Day, thin liquidity · Research only, not financial advice",
- "verdict": "REGIME: Repair tez, daily trend abhi confirm hona baqi. STANCE: Watch for confirmation — $50k ke neeche chase nahi, Deribit expiry 13:00 PKT ke baad hold dekho. WHAT CHANGED: BTC +4.38% $49,732, kal ke $47,962 trigger aur $48,387 EMA20 dono reclaim; short-cover liq BUY-side ~$38M. CATALYSTS: 1) Deribit ~$10.97B BTC+ETH expiry 13:00 PKT, 2) US/Europe/PSX band, sirf Tokyo/Shanghai open, 3) Monday reopen + FOMC minutes Wed 30 Dec 00:00 PKT.",
+ "dateLabel": "Sunday 27 Dec 2026 · 12:00 PKT · Week-Ahead Briefing · Research only, not financial advice",
+ "verdict": "REGIME: Repair holding, holiday-thin books. STANCE: Wait for the retest - no chase into resistance, a score alone never locks a trade. WHAT CHANGED: BTC $49,334 just under POC $49,408 after Friday's $11B Deribit expiry settled $49,697 (25 Dec, older print); ETH $1,583 above POC $1,579, testing $1,591. WEEK AHEAD: 1) FOMC Minutes Thu 31 Dec 00:00 PKT, 2) US reopen Mon 28 Dec, Fri 1 Jan holiday, 3) 4 Indian IPOs open Mon, close Wed.",
  "snapshot": [
   {
    "asset": "BTC",
-   "price": "$49,732 (+4.38% 24h)",
-   "trigger": "Expiry ke baad $49,924–$50,000 break + hold",
-   "invalidation": "$48,387 daily EMA20 ke neeche wapas",
-   "action": "Wait; long candidate sirf break-hold ya POC pullback + volume spike par"
+   "price": "$49,334 (+0.84% 24h)",
+   "trigger": "POC $49,408 reclaim + 5m volume spike, or $49,729 break + hold",
+   "invalidation": "Lose $49,150, then $48,686",
+   "action": "Wait for retest; long candidate only on confirmed trigger"
   },
   {
    "asset": "ETH",
-   "price": "$1,573 (+2.03% 24h)",
-   "trigger": "Break $1,599–$1,603 high",
-   "invalidation": "Lose $1,552",
-   "action": "Watch for confirmation; OI +1.42% crowded, chase nahi"
-  },
-  {
-   "asset": "SOL",
-   "price": "$61.71 (+3.66% 24h)",
-   "trigger": "Break $62.08–$62.20",
-   "invalidation": "Lose $60.25",
-   "action": "Beta candidate sirf BTC hold kare to, size chota"
+   "price": "$1,583 (+1.63% 24h)",
+   "trigger": "Break + hold $1,591, then $1,603",
+   "invalidation": "Lose POC $1,579, then $1,556",
+   "action": "Watch only at resistance; no chase"
   }
  ],
  "sections": [
   {
-   "heading": "📊 Market Snapshot",
-   "source": "MEXC spot/futures + CoinGecko Demo · 25 Dec ~12:00 PKT",
+   "heading": "BTC Levels - POC + Classic Volume",
+   "source": "MEXC spot candles (288 closed 5m = 24h POC) + OpenMarket Binance Futures OI/funding · 27 Dec ~12:05 PKT",
    "bullets": [
-    "BTC **$49,732 +4.38%**, range $47,617–$49,924 — kal ka reclaim trigger hit, $50k test baqi.",
-    "ETH **$1,573 +2.03%**, SOL **$61.71 +3.66%**, XRP +4.11%, BNB +2.58% — BTC lead, alts peeche.",
-    "Total mcap **$1.832T**, 24h volume **$77.30B** — volume wapas, lekin holiday books patli.",
-    "BTC dominance **54.54%**, ETH 10.49% — paisa majors mein, alt rotation confirm nahi.",
-    "Fear & Greed **17 Extreme Fear** (CoinGecko) — price up, sentiment zameen par: contrarian fuel baqi."
+    "Price **$49,334**, POC **$49,408** (-0.15% below), value area **$49,136-$49,482**.",
+    "Support: **S1 $49,150** · **S2 $48,686** (24h low). Resistance: **R1 $49,729** (24h high) · **R2 $49,924-$50,000**.",
+    "Trend: 1H up (EMA20 $49,324, EMA50 $49,221) · 4H up (EMA20 $48,924) - repair, not euphoria.",
+    "Classic volume: last 5m only **0.85x** median - no spike, no trigger. OBV 1H still soft over 24h.",
+    "OI **117,155 BTC (+0.21% 25h)**, funding **+0.0075%** - calm, not crowded. Liquidations 25h balanced (~90 BTC sell-side / ~100 BTC buy-side).",
+    "Plan: wait. Long only on POC reclaim + volume spike + footprint confirmation, or a clean $49,150 retest that holds. Score alone never locks."
    ]
   },
   {
-   "heading": "🌍 Macro & Aaj Ke Events (PKT)",
-   "source": "AP/Reuters via web check + TraderForum/ChipDispatch 25 Dec · retrieved 25 Dec ~12:00 PKT",
+   "heading": "ETH Levels - POC + Classic Volume",
+   "source": "MEXC spot candles (288 closed 5m = 24h POC) + OpenMarket Binance Futures OI/funding · 27 Dec ~12:05 PKT",
    "bullets": [
-    "Aaj Christmas: US, London, Frankfurt, Paris, Hong Kong, PSX **band**; Tokyo/Shanghai open — liquidity hi risk hai.",
-    "Asia aaj: Nikkei **-0.62% ~60,242** intraday, Shanghai -0.62%, Shenzhen -1.47%, ChiNext -1.91% — chip names drag.",
-    "Tokyo core inflation Dec **3.1%** (Nov 2.8%) — BOJ hawkish pressure, yen watch.",
-    "Kal US close (24 Dec, purani): S&P **7,430.93 +0.71%**, Nasdaq 25,187 +0.63%, Dow 50,539 +0.86% — Santa rally window.",
-    "US10Y **~5.03%**, DXY **~106.06**, EUR/USD 1.0708 — rates ceiling wahi, rally fragile.",
-    "Fed 4.00–4.25%; core PCE 3.4% y/y (23 Dec) — Jan hike risk backdrop change nahi."
+    "Price **$1,583**, POC **$1,579** (+0.25% above), value area **$1,567-$1,583**.",
+    "Support: **S1 $1,567** · **S2 $1,556** (24h low). Resistance: **R1 $1,591** (24h high) · **R2 $1,603-$1,625**.",
+    "Trend: 1H up (EMA20 $1,579) · 4H up (EMA20 $1,566). OBV 1H rising over 24h - buyers active.",
+    "OI **2.772M ETH (+0.87% 25h)**, funding **-0.0011%** - shorts still paying a little, squeeze fuel if $1,591 breaks.",
+    "Plan: wait at resistance. Break + hold $1,591 with volume = momentum candidate; rejection back under POC = stand aside. No chase."
    ]
   },
   {
-   "heading": "₿ Crypto + Derivatives Signal Table",
-   "source": "OpenMarket connector USED (OI/funding/liquidations) + MEXC funding · 25 Dec ~12:00 PKT",
+   "heading": "Upcoming Week - Macro (Mon 28 Dec - Fri 1 Jan, PKT)",
+   "source": "ForexFactory calendar refreshed 27 Dec 12:04 PKT (app calendar updated) · times converted to PKT",
    "bullets": [
-    "BTC | $49,732 | OI **116,234 BTC (~$5.78B)**, 25h +0.57% | funding **+0.0100%** | liq BUY-side ~$38M vs SELL-side ~$17M.",
-    "ETH | $1,573 | OI **2.804M ETH (~$4.41B)**, 25h +1.42% | funding **+0.0039%** | liq BUY-side ~$23.7M vs SELL-side ~$16.3M.",
-    "Plain read: price up + OI halka up + short liq zyada — short-cover squeeze, fresh long chase kam. Healthy, lekin $50k par profit-taking risk.",
-    "Deribit expiry aaj **13:00 PKT**: BTC ~$9.61B + ETH ~$1.36B, BTC max pain **$60,000** spot se bohat oopar — expiry pin nahi, vol release mumkin.",
-    "ETF: 24 Dec session band (Christmas Eve early, flows kal); 23 Dec BTC ETF +$19.8M purani print — fresh flow Monday.",
-    "Trend: BTC daily EMA20 $48,387 reclaim (kal ki level), 4H up; ETH daily EMA20 $1,518 ke oopar — repair, full reversal confirm Monday close se."
+    "Mon 28 Dec: London + Canada holiday. US Goods Trade Balance **18:30 PKT** (forecast -$145.7B). US markets reopen after Christmas.",
+    "Tue 29 Dec: quiet. US house prices **19:00 PKT**. No high-impact release.",
+    "Wed 30 Dec: China Manufacturing PMI **05:30 PKT** (forecast 49.3) · Chicago PMI **19:45 PKT** · US crude inventories **20:30 PKT**.",
+    "Thu 31 Dec **00:00 PKT: FOMC Meeting Minutes** - the week's main event. Then US jobless claims **18:30 PKT** (forecast 189K).",
+    "Fri 1 Jan: New Year holiday - US, Europe, Canada closed. Thin crypto books, gap risk both ways.",
+    "Read: one real catalyst (FOMC Minutes), rest is holiday drift. Position size small, levels matter more than news."
    ]
   },
   {
-   "heading": "📱 Market-Moving Posts (max 5)",
-   "source": "Monid free X — aaj run nahi hua, unavailable labelled · 25 Dec 12:00 PKT",
+   "heading": "Earnings This Week",
+   "source": "Kiplinger earnings calendar updated 24 Dec + MarketBeat 26 Dec · checked 27 Dec 12:05 PKT",
    "bullets": [
-    "Aaj X posts verify nahi hue (token-light holiday run) — koi post quote nahi, guess nahi."
+    "**No noteworthy US earnings Mon-Fri** - holiday week, earnings season starts mid-January.",
+    "Only small caps (estimated dates): enGene, Limoneira Mon 28 Dec · Anavex Tue 29 Dec · Taylor Devices Wed 30 Dec.",
+    "Read: no earnings catalyst for BTC/ETH this week. Macro + flows drive the tape."
    ]
   },
   {
-   "heading": "📈 Equities",
-   "source": "AP/Reuters via web check 24–25 Dec · retrieved 25 Dec ~12:00 PKT",
+   "heading": "IPO Companies This Week",
+   "source": "NiftyTrader / IPO Darbaar fresh check 27 Dec ~12:05 PKT · app calendar corrected",
    "bullets": [
-    "US band aaj; kal comm-services +1.2% lead (Meta/Alphabet), NVDA +0.7%, AMD -1.3% — chip mixed.",
-    "Volume kal sirf **10.42B shares** vs 20-day avg 18.6B — thin tape, signal kamzor.",
-    "Insider: SEC Form 4 code P, watchlist 8 tickers, 30 din, $100k+ — **0 buys** (app Insider tab).",
-    "Distill SEC Desk refresh 25 Dec 11:59 PKT — app Insider tab mein 8 companies."
+    "Open **Mon 28 Dec**, close **Wed 30 Dec**, allotment 31 Dec, listing expected **Mon 4 Jan 2027**:",
+    "**Oswal Cables** (NSE/BSE) Rs100-106, Rs435 crore · **Transline Technologies** Rs252-265, Rs429 crore (full offer-for-sale) · **Shriram Food Industry** Rs52-57, Rs150 crore.",
+    "**Conceptia Technologies** (NSE SME) Rs77-81, Rs21 crore.",
+    "**Utazzo Services postponed** - 24 Dec exchange circular, revised dates unconfirmed. App calendar fixed today; do not plan on a 28 Dec open.",
+    "Listings this week: Anjali LabTech + Apar Advertisers Mon 28 · Eco Fuel + Neptune Holidays Tue 29 · Sagar Defence, Supreet Chemicals, Krishna Buildspace, Maharaja Polyfab Wed 30 · NDR InvIT Thu 31 Dec.",
+    "US: no dated IPO found this week (checked 27 Dec)."
    ]
   },
   {
-   "heading": "🇵🇰 KSE / FX / Commodities",
-   "source": "PSX/Mettis via web check + Kitco/AP · 25 Dec ~12:00 PKT",
+   "heading": "Crypto Unlocks + Expiry",
+   "source": "CryptoKeyhole calendar + Deribit expiry reports · checked 27 Dec 12:05 PKT, older prints labelled",
    "bullets": [
-    "KSE-100 kal close **167,226.65 -0.15%**, week **-1.10%**; aaj PSX band, Monday reopen isi level se.",
-    "Breadth kal: 189 up / 265 down, volume 301.6M shares, value Rs11.12B — banks/cement drag.",
-    "USD/PKR ~**276.11** (24 Dec close) — stable, koi shock nahi.",
-    "Gold ~**$3,636–$3,647**, silver $42.50 +1.23%, Brent ~$88.22 — safe-haven bid rates ke bawajood."
+    "Wed 30 Dec: **EIGEN unlock 36.82M** (~2.2% of supply, ~$2.5M) - small, watch only.",
+    "All week linear unlocks: WLD 11.18M · SKY 11.38M · ARB 3.59M · MORPHO 2.10M · ETHFI 1.37M - steady drip, no single cliff for BTC/ETH.",
+    "Wed 30 Dec 21:00 UTC: US BTC/ETH fund options expiry (BTC ~$2.65B open, counted 24 Dec - older print).",
+    "Fri 1 Jan **13:00 PKT**: weekly Deribit/OKX/Bybit BTC+ETH options expiry - BTC max pain **$47,000**, ~$1.41B notional; ETH max pain $1,500 (counted 26 Dec).",
+    "Older, for context: 25 Dec Deribit quarterly settled BTC $49,697 / ETH $1,572 - that pin is gone, next big expiry is 29 Jan 2027."
    ]
   },
   {
-   "heading": "🌙 U.S. Evening Outlook",
-   "source": "Exchange calendars via web check · 25 Dec 12:00 PKT",
+   "heading": "Desk Conclusion",
+   "source": "MZ desk synthesis · 27 Dec 12:05 PKT",
    "bullets": [
-    "Aaj US session nahi — evening driver sirf Deribit expiry aftermath + crypto spot flow.",
-    "Expiry 13:00 PKT ke baad 1H close $49,924 ke oopar = momentum; neeche wapas = fakeout, stand aside.",
-    "Monday 28 Dec: US + PSX reopen, London band Tuesday tak — gap risk dono taraf."
+    "Bias: **cautiously constructive** above BTC $49,150 / ETH POC $1,579 - but entry needs the trigger, not the bias.",
+    "Best plan: wait for POC retest + classic volume spike + footprint confirmation. No trigger = no trade, whatever the score says.",
+    "Risk: holiday liquidity + FOMC Minutes Thu 00:00 PKT + Fri expiry. Small size, hard invalidation, never chase."
    ]
   },
   {
-   "heading": "🗓️ Weekend + Monday–Friday Guide (Friday edition)",
-   "source": "Tradmap/SimianX calendar (official schedules) · retrieved 25 Dec 12:00 PKT",
+   "heading": "Appendix - Sources / Unavailable",
+   "source": "27 Dec 2026 run log",
    "bullets": [
-    "Sat–Sun: crypto only, thin books; CME gap Monday open par check karna.",
-    "Mon 28 Dec: US advance goods trade **18:30 PKT**, Treasury 2Y auction 21:30 PKT, 5Y 23:00 PKT.",
-    "Tue 29 Dec: FHFA house prices 19:00 PKT, 7Y auction 23:00 PKT — halka din.",
-    "Wed 30 Dec: Chicago PMI 19:45 PKT, **FOMC minutes 00:00 PKT (Thu)** — week ka sab se bara event.",
-    "Thu 31 Dec: jobless claims **18:30 PKT** (prev 181k), saal ka akhri US session, bonds early close.",
-    "Fri 1 Jan: US/UK band New Year. Agla bara: jobs report Fri 8 Jan 18:30 PKT, CPI Wed 13 Jan.",
-    "USA–Iran: Reuters labelled fresh update aaj verify nahi hua — unavailable, purani khabar fresh nahi banai."
-   ]
-  },
-  {
-   "heading": "🎯 Levels & Watchlist",
-   "source": "MEXC/CoinGecko levels · 25 Dec ~12:00 PKT",
-   "bullets": [
-    "BTC support $48,387 / $47,962; resistance $49,924–$50,000 — $50k psychological + expiry zone.",
-    "ETH support $1,552 / $1,529; resistance $1,599–$1,603. SOL support $60.25; resistance $62.08–$62.20.",
-    "Watchlist: BTC $50k hold, ETH OI unwind, Monday ETF flows, FOMC minutes tone."
-   ]
-  },
-  {
-   "heading": "🏆 Scorecard (kal ki edition)",
-   "source": "24 Dec briefing vs 25 Dec prices · 25 Dec 12:00 PKT",
-   "bullets": [
-    "BTC trigger $47,962–$47,988 hold: **HIT** — price $49,732, invalidation $47,161 kabhi nahi toota.",
-    "ETH break $1,552: **HIT** ($1,573). SOL break $59.89: **HIT** ($61.71).",
-    "Stand-aside stance kal sahi thi; aaj stance upgrade: watch for confirmation, chase phir bhi nahi."
-   ]
-  },
-  {
-   "heading": "🧭 Desk Conclusion",
-   "source": "MZ desk · 25 Dec 12:00 PKT",
-   "bullets": [
-    "Regime repair, stance watch for confirmation. $50k expiry-ke-baad hold = long candidate Mustafa ki apni analysis ke liye; fail = stand aside.",
-    "Risk: thin holiday liquidity, 5.03% 10Y, Extreme Fear mein squeeze ulta bhi tez hota hai.",
-    "Research only, not financial advice. Mustafa approves/executes every live trade."
-   ]
-  },
-  {
-   "heading": "📎 Appendix — Sources / Unavailable / Costs",
-   "source": "MZ desk · 25 Dec 12:00 PKT",
-   "bullets": [
-    "Sources: MEXC, CoinGecko Demo, OpenMarket connector USED, SEC EDGAR, Distill, PSX/Mettis, AP/Reuters web check.",
-    "Unavailable: Monid X posts (run nahi), fresh ETF flows (market band), USA–Iran Reuters fresh, Glassnode (run nahi).",
-    "Monid cost today: $0. Insider 0 buys. Leader Tracker: Pakistan Karachi cabinet today update bheja gaya.",
-    "CR7: Al-Nassr vs Al-Wasl Sun 27 Dec 9:00 PM PKT (24 Dec verified, weekly refresh due nahi)."
+    "Prices/POC: MEXC public spot, 27 Dec ~12:02-12:05 PKT. OI/funding/liquidations: OpenMarket connector (Binance Futures), same window.",
+    "Calendar: ForexFactory via calendar_publish.py, refreshed 27 Dec 12:04 PKT - was stale from 26 Dec, now current; Utazzo IPO corrected to postponed.",
+    "Unavailable today: fresh ETF flows (US closed since Christmas, next print after Mon reopen) - labelled, not estimated.",
+    "Monid cost today: $0. No paid endpoints used."
    ]
   }
  ],
  "levels": [
   {
    "asset": "BTC",
-   "support": "$48,387 / $47,962",
-   "resistance": "$49,924–$50,000",
-   "note": "Expiry 13:00 PKT ke baad hold confirm"
+   "support": "$49,150 / $48,686",
+   "resistance": "$49,729 / $49,924-$50,000",
+   "note": "POC $49,408 - reclaim + volume spike, or wait"
   },
   {
    "asset": "ETH",
-   "support": "$1,552 / $1,529",
-   "resistance": "$1,599–$1,603",
-   "note": "OI crowded, break bina chase nahi"
-  },
-  {
-   "asset": "SOL",
-   "support": "$60.25",
-   "resistance": "$62.08–$62.20",
-   "note": "BTC beta, size chota"
+   "support": "$1,567 / $1,556",
+   "resistance": "$1,591 / $1,603-$1,625",
+   "note": "POC $1,579 - break + hold, no chase"
   }
  ],
  "scenarios": [
   {
    "name": "Bull",
-   "trigger": "BTC $50,000 break + 1H hold expiry ke baad",
-   "confirmation": "ETH $1,603 break, OI stable, funding na bhage",
-   "invalidation": "$48,387 ke neeche daily close"
+   "trigger": "BTC POC $49,408 reclaim + volume spike, then $49,729 break + hold",
+   "confirmation": "ETH $1,591 break, funding stays calm, Monday ETF flows positive",
+   "invalidation": "BTC back under $49,150"
   },
   {
    "name": "Base",
-   "trigger": "$48,387–$50,000 range holiday weekend",
-   "confirmation": "Volume thanda, Monday reopen gap chota",
-   "invalidation": "Range ke dono taraf tez break + volume"
+   "trigger": "$49,150-$49,729 range through the holiday week",
+   "confirmation": "Volume thin, FOMC Minutes no surprise",
+   "invalidation": "Clean break either side with volume"
   },
   {
    "name": "Bear",
-   "trigger": "Expiry ke baad $48,387 loss",
-   "confirmation": "ETH $1,552 loss, liq SELL-side bhage",
-   "invalidation": "$50,000 reclaim + hold"
+   "trigger": "BTC loses $49,150 with volume",
+   "confirmation": "ETH loses POC $1,579 then $1,556, sell-side liquidations rise",
+   "invalidation": "POC $49,408 reclaim + hold"
   }
  ],
  "watchlist": [
-  "BTC $50k expiry-ke-baad hold",
-  "ETH OI/funding unwind",
-  "Monday ETF flows + CME gap",
-  "FOMC minutes Wed 30 Dec 00:00 PKT",
-  "KSE Monday reopen 167,227 se"
+  "BTC POC $49,408 reclaim or $49,150 retest",
+  "ETH $1,591 break + hold",
+  "Mon 28 Dec US reopen + ETF flows",
+  "FOMC Minutes Thu 31 Dec 00:00 PKT",
+  "Fri 1 Jan 13:00 PKT weekly options expiry",
+  "4 Indian IPOs open Mon, close Wed"
  ],
  "sources": [
-  "MEXC public 25 Dec ~12:00 PKT",
-  "CoinGecko Demo global/markets 25 Dec ~12:00 PKT",
-  "OpenMarket connector USED OI/funding/liquidations 25 Dec ~12:00 PKT",
-  "SEC EDGAR Form 4 via insider script 25 Dec 11:58 PKT",
-  "Distill Markets 25 Dec 11:59 PKT",
-  "PSX/Mettis + AP/Reuters via web check 25 Dec",
+  "MEXC public spot/futures 27 Dec ~12:05 PKT",
+  "OpenMarket connector USED - Binance Futures OI/funding/liquidations 27 Dec ~12:05 PKT",
+  "ForexFactory calendar refreshed 27 Dec 12:04 PKT",
+  "NiftyTrader + IPO Darbaar IPO check 27 Dec",
+  "Kiplinger + MarketBeat earnings check 27 Dec",
+  "CryptoKeyhole unlocks/expiry check 27 Dec",
   "Monid cost today: $0"
  ]
 }
