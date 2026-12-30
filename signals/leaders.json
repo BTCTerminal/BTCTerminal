@@ -1,16 +1,20 @@
 {
  "leaders": [
   {
-   "activity": "Met newly elected FPCCI President S.M. Tanveer Monday; vowed business support and economic stabilisation; AJK snowfall relief directed",
-   "alert": false,
-   "asOfLabel": "28 Dec 2026 meeting, reported 29 Dec 2026, 12:00 PKT check",
+   "activity": "Announced industrial power tariff cut to Rs25.20/unit from 1 Jan; formed Cybersecurity Task Force after banking/wallet disruption, first meeting 30 Dec",
+   "alert": true,
+   "asOfLabel": "29 Dec 2026 announcement, reported 30 Dec 2026, 12:00 PKT check",
    "country": "Pakistan",
    "flag": "🇵🇰",
-   "lastReportedLocation": "Lahore, Pakistan",
+   "lastReportedLocation": "Islamabad, Pakistan",
    "leaderName": "Shehbaz Sharif",
-   "nextEvent": null,
-   "source": "Dawn / Tribune / Business Recorder, 29 Dec 2026",
-   "sourceUrl": "https://www.dawn.com/news/2054466",
+   "nextEvent": {
+    "title": "Industrial power tariff Rs25.20 takes effect",
+    "dateLabel": "1 Jan 2027",
+    "location": "Pakistan"
+   },
+   "source": "Dawn, 30 Dec 2026",
+   "sourceUrl": "https://www.dawn.com/news/2054726",
    "title": "Prime Minister"
   },
   {
@@ -157,5 +161,5 @@
   }
  ],
  "source": "Public sources only, no live GPS; unconfirmed entries kept with original dates",
- "updatedLabel": "29 Dec 2026, 12:00 PKT"
+ "updatedLabel": "30 Dec 2026, 12:00 PKT"
 }
