@@ -1,101 +1,101 @@
 {
- "updatedPKT": "2026-12-29 12:00",
+ "updatedPKT": "2026-12-30 12:00",
  "items": [
   {
-   "title": "Asia stocks rebound: MSCI Asia-Pacific +0.9%, semis +2.1% as chip fears fade",
+   "title": "Asia mixed on last 2026 session for many markets; Hang Seng +1.2%, KOSPI -1.4%",
    "source": "Bloomberg via Swissinfo",
-   "datePKT": "2026-12-29",
-   "ageLabel": "Aaj · 29 Dec"
+   "datePKT": "2026-12-30",
+   "ageLabel": "Aaj · 30 Dec"
   },
   {
-   "title": "Bitcoin back above $49K intraday, ~$48,979 at noon; Fear & Greed 12 extreme fear",
-   "source": "MEXC / CoinDesk",
-   "datePKT": "2026-12-29",
-   "ageLabel": "Aaj · 29 Dec"
+   "title": "Bitcoin ~$48,670 at noon after $47,703 low; Fear & Greed 12 extreme fear",
+   "source": "MEXC / CoinGecko reports",
+   "datePKT": "2026-12-30",
+   "ageLabel": "Aaj · 30 Dec"
   },
   {
-   "title": "Zcash +5% leads crypto rebound; ETH/SOL up ~2% with Asian chip stocks",
-   "source": "CoinDesk",
-   "datePKT": "2026-12-29",
-   "ageLabel": "Aaj · 29 Dec"
+   "title": "KSE-100 ~167,371 +0.19% late morning in thin year-end trade",
+   "source": "PSX data portal via reports",
+   "datePKT": "2026-12-30",
+   "ageLabel": "Aaj · 30 Dec"
   },
   {
-   "title": "KSE-100 up ~1,074 points to 167,813 by 11:40am in thin year-end trade",
-   "source": "Business Recorder",
-   "datePKT": "2026-12-29",
-   "ageLabel": "Aaj · 29 Dec"
+   "title": "PM cuts industrial electricity tariff to Rs25.20/unit from 1 January",
+   "source": "Dawn",
+   "datePKT": "2026-12-30",
+   "ageLabel": "Aaj · 30 Dec"
   },
   {
-   "title": "PM Shehbaz meets FPCCI leadership in Lahore, vows economic stabilisation",
+   "title": "Cybersecurity Task Force formed after banking/wallet disruption; meets today",
    "source": "Dawn / Tribune",
-   "datePKT": "2026-12-29",
-   "ageLabel": "Aaj · 29 Dec"
+   "datePKT": "2026-12-30",
+   "ageLabel": "Aaj · 30 Dec"
   },
   {
-   "title": "Gold back above $3,600 (~$3,602), Brent ~$90.6 as dollar rally pauses",
-   "source": "Reuters via Aletihad",
-   "datePKT": "2026-12-29",
-   "ageLabel": "Aaj · 29 Dec"
-  },
-  {
-   "title": "US 10Y yield ~5.06%, DXY ~106.4 — yields cap risk appetite",
-   "source": "Bloomberg wrap",
-   "datePKT": "2026-12-29",
-   "ageLabel": "Aaj · 29 Dec"
-  },
-  {
-   "title": "Nasdaq-100 futures +0.2%, Europe futures +0.2% ahead of open",
+   "title": "Samsung -2.9%, SK Hynix -3% in Seoul; worst quarter in decades for both",
    "source": "Bloomberg via Swissinfo",
-   "datePKT": "2026-12-29",
-   "ageLabel": "Aaj · 29 Dec"
+   "datePKT": "2026-12-30",
+   "ageLabel": "Aaj · 30 Dec"
   },
   {
-   "title": "Tomorrow watch: $44B 7Y Treasury auction tonight 23:00 PKT",
-   "source": "US Treasury calendar",
-   "datePKT": "2026-12-29",
-   "ageLabel": "Aaj · 29 Dec"
+   "title": "Nasdaq-100 futures +0.5%, S&P futures +0.2%; Europe set for modest advance",
+   "source": "Bloomberg via Swissinfo",
+   "datePKT": "2026-12-30",
+   "ageLabel": "Aaj · 30 Dec"
+  },
+  {
+   "title": "Gold ~$3,565-3,579 firmer, WTI ~$78.2 lower, US 10Y yield 5.07%",
+   "source": "Bloomberg wrap",
+   "datePKT": "2026-12-30",
+   "ageLabel": "Aaj · 30 Dec"
   },
   {
    "title": "Tomorrow watch: FOMC Minutes Thu 31 Dec 00:00 PKT (Dec hike 4.00-4.25%)",
    "source": "Federal Reserve calendar",
+   "datePKT": "2026-12-30",
+   "ageLabel": "Aaj · 30 Dec"
+  },
+  {
+   "title": "Tomorrow watch: US jobless claims Thu 18:30 PKT; US closed Fri 1 Jan",
+   "source": "US calendar",
+   "datePKT": "2026-12-30",
+   "ageLabel": "Aaj · 30 Dec"
+  },
+  {
+   "title": "Wall Street Tuesday: S&P 7,393 -0.34%, Nasdaq -0.61%, death cross forms",
+   "source": "TraderForum / Bloomberg",
    "datePKT": "2026-12-29",
-   "ageLabel": "Aaj · 29 Dec"
+   "ageLabel": "Purani · 29 Dec"
   },
   {
-   "title": "US spot BTC ETFs +$147.8M Monday; IBIT $78.1M, FBTC $67.6M",
-   "source": "Farside Investors via reports",
-   "datePKT": "2026-12-28",
-   "ageLabel": "Purani · 28 Dec"
+   "title": "Alphabet -1.6% after Google says hacker stole Gemini AI model code",
+   "source": "Bloomberg via reports",
+   "datePKT": "2026-12-29",
+   "ageLabel": "Purani · 29 Dec"
   },
   {
-   "title": "Wall Street Monday: S&P 500 7,419 -0.16%, Nasdaq -0.38% after Christmas",
-   "source": "AP via TraderForum",
-   "datePKT": "2026-12-28",
-   "ageLabel": "Purani · 28 Dec"
+   "title": "$44B 7-year Treasury auction cleared 4.985%, 2.30x bid-to-cover",
+   "source": "US Treasury via reports",
+   "datePKT": "2026-12-29",
+   "ageLabel": "Purani · 29 Dec"
   },
   {
-   "title": "KSE-100 closed Monday 166,739 -0.29% on thin volume, no fresh triggers",
+   "title": "KSE-100 closed Tuesday 167,051 +0.19%, surrendering most early gains",
    "source": "Dawn / Business Recorder",
-   "datePKT": "2026-12-28",
-   "ageLabel": "Purani · 28 Dec"
+   "datePKT": "2026-12-29",
+   "ageLabel": "Purani · 29 Dec"
   },
   {
-   "title": "Mt. Gox-linked wallets moved 34,358 BTC (~$1.66B) Monday",
-   "source": "On-chain reports via CoinTrackerHub",
-   "datePKT": "2026-12-28",
-   "ageLabel": "Purani · 28 Dec"
+   "title": "Coinbase confirms ~$87.5M own cash lost in Christmas deposit bug; customers untouched",
+   "source": "CoinDesk via reports",
+   "datePKT": "2026-12-29",
+   "ageLabel": "Purani · 29 Dec"
   },
   {
-   "title": "Trump won't sign chip export bill; law expected 1 Jan, Blackwell to China barred",
+   "title": "Chip export law takes effect 1 Jan unsigned; Blackwell to China barred",
    "source": "Reuters via reports",
    "datePKT": "2026-12-27",
    "ageLabel": "Purani · 27 Dec"
-  },
-  {
-   "title": "Pakistan Dec CPI projected 9.43% y/y; CY26 average seen 9.42%",
-   "source": "Dawn",
-   "datePKT": "2026-12-29",
-   "ageLabel": "Aaj · 29 Dec"
   }
  ]
 }
