@@ -1,0 +1,12 @@
+{"dateLabel":"31 Dec 2026","updated":"31 Dec 2026 11:00 PKT","companies":[
+{"name":"Anthropic","mark":"A","x":"@AnthropicAI","news":["Reuters reported on 30 Dec 2026 that Anthropic detected and foiled intrusion attempts, with no sign models or data were affected.","Claude and Claude Code latest version and release dates are tracked here from official Anthropic posts. No new confirmed release date today."]},
+{"name":"OpenAI","mark":"O","x":"@OpenAI","news":["Hardware chief Richard Ho said on 30 Dec 2026 he would not rule out OpenAI building its own chip fab. No plan or date was announced.","ChatGPT upcoming model dates are tracked here from official OpenAI posts. No confirmed new model date today."]},
+{"name":"Google DeepMind","mark":"G","x":"@GoogleDeepMind","news":["Google said an attacker copied Gemini test code on 24-25 Dec 2026. No customer or training data was accessed."]},
+{"name":"Meta AI","mark":"M","x":"@MetaAI","news":["No confirmed major Meta AI release today. Official updates will appear here."]},
+{"name":"Microsoft","mark":"Ms","x":"@Microsoft","news":["CEO Satya Nadella published a year-end essay on 27 Dec 2026 warning AI agents must not be trusted automatically."]},
+{"name":"xAI","mark":"x","x":"@xAI","news":["No confirmed major xAI release today. Official Grok updates will appear here."]},
+{"name":"Nvidia","mark":"N","x":"@nvidia","news":["No confirmed major Nvidia AI release today. Official updates will appear here."]},
+{"name":"Alibaba Qwen","mark":"Q","x":"@Alibaba_Qwen","news":["Qwen-Image-3.5 and Qwen-Audio-4 were added to Model Studio on 30 Dec 2026."]},
+{"name":"DeepSeek","mark":"D","x":"@deepseek_ai","news":["No confirmed major DeepSeek release today. Official updates will appear here."]},
+{"name":"Mistral AI","mark":"Mi","x":"@MistralAI","news":["No confirmed major Mistral release today. Official updates will appear here."]}
+],"source":"Official company posts and verified reports, checked 31 Dec 2026"}
