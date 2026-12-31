@@ -3,7 +3,7 @@
   {
    "activity": "Announced industrial power tariff cut to Rs25.20/unit from 1 Jan; formed Cybersecurity Task Force after banking/wallet disruption, first meeting 30 Dec",
    "alert": true,
-   "asOfLabel": "29 Dec 2026 announcement, reported 30 Dec 2026, 12:00 PKT check",
+   "asOfLabel": "29 Dec 2026 announcement, reported 30 Dec 2026, re-checked 31 Dec 12:00 PKT",
    "country": "Pakistan",
    "flag": "🇵🇰",
    "lastReportedLocation": "Islamabad, Pakistan",
@@ -18,20 +18,20 @@
    "title": "Prime Minister"
   },
   {
-   "activity": "Said 27 Dec he will not sign Export Controls Modernization Act; bill expected to become law 1 Jan without signature (China AI chip curbs)",
-   "alert": false,
-   "asOfLabel": "27 Dec 2026 statement, re-checked 29 Dec 12:00 PKT",
+   "activity": "Signed 15% refined-copper tariff proclamation 30 Dec (from 1 Jan, 30% in 2028); NYT reports weighing renewed Iran strikes, no decision confirmed; chip law takes effect 1 Jan unsigned",
+   "alert": true,
+   "asOfLabel": "31 Dec 2026 reports, 12:00 PKT check",
    "country": "United States",
    "flag": "🇺🇸",
    "lastReportedLocation": "Mar-a-Lago, Palm Beach, Florida",
    "leaderName": "Donald Trump",
    "nextEvent": {
-    "title": "Chip export law takes effect (unsigned)",
+    "title": "Chip export law + copper tariff take effect",
     "dateLabel": "1 Jan 2027",
     "location": "Washington"
    },
-   "source": "Reuters via reports, 27-29 Dec 2026",
-   "sourceUrl": "https://bravenewcoin.com/insights/nvidia-in-focus-as-trump-allows-new-china-ai-chip-export-restrictions",
+   "source": "Bloomberg via Swissinfo / NYT report, 31 Dec 2026",
+   "sourceUrl": "https://www.swissinfo.ch/eng/oil-gains-on-iran-report%2c-copper-surges-on-tariff%3a-markets-wrap/92616744",
    "title": "President"
   },
   {
@@ -161,5 +161,5 @@
   }
  ],
  "source": "Public sources only, no live GPS; unconfirmed entries kept with original dates",
- "updatedLabel": "30 Dec 2026, 12:00 PKT"
+ "updatedLabel": "31 Dec 2026, 12:00 PKT"
 }
