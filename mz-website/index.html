@@ -1,40 +1,58 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MZ Terminal — Signals, Briefings, Flow</title>
+<meta name="description" content="POC + volume + footprint signals on 31 filtered coins, daily briefings with audio, market flow. Free, Pro $10 one-time, Beast $30 one-time.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#050505;color:#f2f2f2;font-family:Inter,system-ui,sans-serif}
 .wrap{max-width:1100px;margin:auto;padding:24px}nav{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;letter-spacing:2px}.btn{background:#fff;color:#000;border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:700;display:inline-block}
+.logo{font-weight:900;letter-spacing:2px}.btn{background:#fff;color:#000;border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:700;display:inline-block;border:0;cursor:pointer}
 .ghost{background:transparent;color:#fff;border:1px solid #333}
-h1{font-size:clamp(42px,8vw,84px);line-height:.95;margin:70px 0 16px;animation:up 1s ease both}
-.sub{color:#aaa;font-size:18px;max-width:620px}.spark{font-size:90px;float:right;animation:spin 9s linear infinite}
+h1{font-size:clamp(42px,8vw,84px);line-height:.95;margin:60px 0 16px;animation:up 1s ease both}
+h2{font-size:clamp(28px,5vw,44px);margin:60px 0 10px}.sub{color:#aaa;font-size:18px;max-width:640px}
+.spark{font-size:80px;float:right;animation:spin 9s linear infinite}
 @keyframes up{from{opacity:0;transform:translateY(30px)}}@keyframes spin{to{transform:rotate(360deg)}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:50px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:30px 0}
 .card{background:#0d0e11;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px;transition:.3s}
 .card:hover{transform:translateY(-6px);border-color:#555}.price{font-size:44px;font-weight:900}
 li{color:#bbb;margin:10px 0}.tag{color:#d6bc8c;font-size:12px;letter-spacing:2px}
-.addr{word-break:break-all;background:#15161a;padding:14px;border-radius:14px;font-family:monospace}
-footer{color:#666;padding:40px 0}
+.addr{word-break:break-all;background:#15161a;padding:14px;border-radius:14px;font-family:monospace;font-size:13px}
+.shots{display:flex;gap:16px;overflow-x:auto;padding:10px 0}.shots img{width:220px;border-radius:20px;border:1px solid #222}
+video{width:min(360px,90vw);border-radius:24px;border:1px solid #222;display:block;margin:20px auto}
+footer{color:#666;padding:40px 0}.note{color:#888;font-size:14px}
 </style></head><body><div class="wrap">
 <nav><div class="logo">&gt; MZ TERMINAL_</div><a class="btn" href="#pricing">Get the app</a></nav>
 <div class="spark">✦</div>
 <h1>Trade with<br>real signals.</h1>
-<p class="sub">POC, classic volume and footprint confirmation on 31 filtered coins. Daily briefings with audio. No fake data. No promises.</p>
+<p class="sub">POC, classic volume and footprint confirmation on 31 filtered coins. Daily briefings with audio. Market flow, leaders and a trade journal. No fake data. No promises.</p>
 <p><a class="btn" href="#pricing">Start free</a> <a class="btn ghost" href="#features">See features</a></p>
+
+<h2>See it in action</h2>
+<video controls playsinline preload="metadata" src="https://github.com/BTCTerminal/BTCTerminal/releases/download/mz-v10.73/MZ-Signal-Terminal-v1073-beast.apk" style="display:none"></video>
+<div class="shots"><img src="assets/shot10.jpg" alt="MZ Terminal screen"><img src="assets/shot30.jpg" alt="MZ Terminal briefing"><img src="assets/shot50.jpg" alt="MZ Terminal flow"></div>
+
 <h2 id="features">Built like a desk terminal</h2>
 <div class="grid">
-<div class="card"><h3>Signals</h3><p>31 coins, 5 gates, max 3 locks, Trade Health on every card.</p></div>
-<div class="card"><h3>Briefings</h3><p>Day Plan, AI briefing and Night Wrap with audio and PDF, auto-updated.</p></div>
-<div class="card"><h3>Flow</h3><p>Footprint, delta and market flow in one dark terminal.</p></div>
+<div class="card"><h3>Signals</h3><p>31 filtered utility coins, 5 gates — trend, POC no-chase, volume, OBV, footprint. Max 3 locks, Trade Health on every card, WAIT when there is no trade.</p></div>
+<div class="card"><h3>Briefings</h3><p>Day Plan, AI briefing and Night Wrap with audio and PDF, auto-updated every day with ETF flows and market verdict.</p></div>
+<div class="card"><h3>Flow</h3><p>Footprint chart, delta and market flow in one dark terminal, plus market open/close and holiday alerts with the reason.</p></div>
+<div class="card"><h3>Journal</h3><p>Slide right for trades you took, left to dismiss. Health warnings only for your trades, honest results.</p></div>
+<div class="card"><h3>MZ Agent</h3><p>Voice agent that reads every tab aloud and opens tabs on command. Beast edition.</p></div>
+<div class="card"><h3>AI News</h3><p>Latest news from 10 AI companies — Anthropic, OpenAI, DeepMind, Meta AI and more, updated daily.</p></div>
 </div>
+
 <h2 id="pricing">Flexible pricing</h2>
+<p class="sub">One-time payments only. No subscription, no auto-charge. Pay in USDT on BNB Chain.</p>
 <div class="grid">
-<div class="card"><div class="tag">FREE</div><div class="price">$0</div><ul><li>Crypto prices</li><li>Price alerts</li><li>Briefing audio</li></ul><a class="btn" href="#">Download Free APK</a></div>
-<div class="card"><div class="tag">PRO · ONE TIME</div><div class="price">$10</div><ul><li>Everything in Free</li><li>Briefings + PDF</li><li>Flow tab</li><li>31 coin signals</li><li>Market open/close alerts</li><li>Holiday alerts</li><li>Auto news briefing</li></ul>
-<p>Pay with USDT (BNB Chain only):</p><div class="addr">0x4196A7167E2a6BDF07df44B72cCCc539D55B1D8f</div>
-<p>After payment, send your transaction hash to get the Pro APK.</p></div>
-<div class="card"><div class="tag">BEAST · MONTHLY</div><div class="price">$20<span style="font-size:16px">/month</span></div><ul><li>Everything in Pro</li><li>Full Beast terminal</li><li>MZ Agent voice</li><li>Priority updates</li></ul>
-<a class="btn" href="#">Subscribe by card</a>
-<p style="color:#888">Card payment is charged automatically every month. Cancel any time; access stays until the end of the paid month.</p></div>
+<div class="card"><div class="tag">FREE</div><div class="price">$0</div><ul><li>Crypto prices</li><li>Price alerts</li><li>Briefing audio</li></ul><a class="btn" href="#">Download Free APK</a><p class="note">Free APK coming soon.</p></div>
+<div class="card"><div class="tag">PRO · ONE TIME</div><div class="price">$10</div><ul><li>Everything in Free</li><li>Full briefings + PDF</li><li>Flow tab</li><li>31 coin signals</li><li>Market open/close alerts</li><li>Holiday alerts with reason</li><li>Auto news briefing</li></ul></div>
+<div class="card"><div class="tag">BEAST · ONE TIME</div><div class="price">$30</div><ul><li>Everything in Pro</li><li>Full Beast terminal</li><li>MZ Agent voice</li><li>AI News tab</li><li>Journal + Trade Health</li><li>Priority updates</li></ul></div>
+</div>
+
+<h2>How to pay</h2>
+<div class="card">
+<p>Send <b>$10 USDT for Pro</b> or <b>$30 USDT for Beast</b> on <b>BNB Chain only</b> to this address:</p>
+<div class="addr" id="addr">0x4196A7167E2a6BDF07df44B72cCCc539D55B1D8f</div>
+<p><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('addr').textContent);this.textContent='Copied'">Copy address</button></p>
+<p class="note">Only BNB Chain (BEP-20) USDT. Sending on another network will lose the funds. After payment, send your transaction hash to receive your APK.</p>
 </div>
 <footer>MZ Terminal · Research only, not financial advice · Built by Mustafa</footer>
 </div></body></html>
