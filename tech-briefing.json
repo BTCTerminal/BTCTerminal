@@ -1,22 +1,23 @@
 {
-  "dateLabel": "31 Dec 2026 · 11:00",
+  "dateLabel": "01 Jan 2027 · 11:00",
   "items": [
-    "OpenAI — Hardware chief Richard Ho said on 30 Dec 2026 he would not rule out OpenAI building its own chip fab; no plan or date was announced.",
-    "OpenAI — Oracle reportedly arranged up to $15.7 billion in borrowing to buy OpenAI Jalapeño inference chips, reported 30 Dec 2026; lender identity is not confirmed.",
-    "Google — An attacker copied Gemini 4 Hydrogen and Carbon code from a testing environment on 24-25 Dec 2026 using a compromised employee credential; Google said no customer or training data was accessed.",
-    "Anthropic — Reuters reported on 30 Dec 2026 that Anthropic detected and foiled intrusion attempts similar to the Google breach, with no sign models or data were affected.",
-    "Alibaba Qwen — Qwen-Image-3.5 image model and Qwen-Audio-4 speech family were added to Model Studio on 30 Dec 2026.",
-    "Ant Group — inclusionAI published the open-weight LLaDA3.0-Air-Preview vision-language model on 30 Dec 2026.",
-    "Ant Group Robbyant — The embodied-AI and robots company closed a 6 billion yuan Series A round, announced 29 Dec 2026.",
-    "ByteDance — Seed released SeedWorld 1.0 Preview, a programmable world model, reported 30 Dec 2026; access is invite-only.",
-    "Microsoft — CEO Satya Nadella published a year-end essay on 27 Dec 2026 asking whether AI will leave people better off and warning AI agents must not be trusted automatically.",
-    "Anthropic — Claude Opus 5.6 and Sonnet 5.6, released 21 Dec 2026 at unchanged token prices, were highlighted on 30-31 Dec 2026 for lower cost per task."
+    "xAI — Grok 5 entered closed beta on 31 Dec 2026 at $1 per million input tokens; API access is invite-only and no public release date was given.",
+    "Tesla — Optimus Gen 3 humanoid robot was shown on 31 Dec 2026 playing soccer, carrying a couch and sorting groceries, with Tesla saying the videos were autonomous with no teleoperation.",
+    "Google — Gemini 3.8 Flash and 3.6 Flash API prices doubled on 1 Jan 2027 to $1.50 per million input tokens and $7.50 per million output tokens.",
+    "Anthropic — Two lawsuits filed on 30 Dec 2026 target the Claude Desktop 'Umber Finch' device-check component; Anthropic apologised on 1 Jan 2027 and promised to collect less data.",
+    "Anthropic — The company said it blocked a coordinated cyberattack in the same window as the Google breach and made security its top priority for 2027, reported 1 Jan 2027.",
+    "Google — A hacker used a stolen employee credential to copy Gemini 4 Hydrogen and Carbon source code on 24-25 Dec 2026; Google said no customer, user or training data was accessed.",
+    "Alibaba Qwen — Qwen-Image-3.5 was released on 30 Dec 2026 for image generation and editing across more than 100 edit rounds, priced at $0.012 per 1K image.",
+    "Microsoft — MAI Cyber 2 Flash security model became available in select regions in MDASH on 31 Dec 2026 for lower-cost vulnerability discovery.",
+    "Nvidia — A plan to invest about $6.8 billion in Samsung Electro-Mechanics AI chip substrate plants was reported on 1 Jan 2027, with an agreement expected in January.",
+    "OpenAI — tts-1 voice models shut down on 6 Jan 2027 and GPT-4o and GPT-4.1 families retire on 14 Jan 2027, so API users must migrate."
   ],
   "launches": [
-    "CES 2027 — Las Vegas tech show with AI keynotes — 6-9 Jan 2027",
-    "Nvidia — Nemotron 4 Super open model — early 2027 (exact date not announced)",
-    "Anthropic — Next frontier Claude pretraining starts — Jan 2027 (training start, not a launch date)"
+    "CES 2027 — Las Vegas tech show with AI and robot launches — 6-9 Jan 2027",
+    "OpenAI — GPT-Live-1.2 replaces Legacy Read Aloud — 5 Jan 2027",
+    "Google — Gemini 4 cache-write fee starts — 12 Jan 2027",
+    "Nvidia — Nemotron 4 Super open model — early 2027 (exact date not announced)"
   ],
   "fed": [],
-  "source": "Verified web sources, 31 Dec 2026 11:00 PKT"
+  "source": "Verified web sources, 01 Jan 2027 11:00 PKT"
 }
