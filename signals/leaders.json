@@ -1,36 +1,28 @@
 {
  "leaders": [
   {
-   "activity": "Announced industrial power tariff cut to Rs25.20/unit from 1 Jan; formed Cybersecurity Task Force after banking/wallet disruption, first meeting 30 Dec",
-   "alert": true,
-   "asOfLabel": "29 Dec 2026 announcement, reported 30 Dec 2026, re-checked 31 Dec 12:00 PKT",
+   "activity": "Industrial power tariff Rs25.20/unit took effect today 1 Jan; KSE-100 closed 2026 at 168,255 +0.71% Thu",
+   "alert": false,
+   "asOfLabel": "1 Jan 2027, 12:00 PKT check",
    "country": "Pakistan",
    "flag": "🇵🇰",
    "lastReportedLocation": "Islamabad, Pakistan",
    "leaderName": "Shehbaz Sharif",
-   "nextEvent": {
-    "title": "Industrial power tariff Rs25.20 takes effect",
-    "dateLabel": "1 Jan 2027",
-    "location": "Pakistan"
-   },
-   "source": "Dawn, 30 Dec 2026",
+   "nextEvent": null,
+   "source": "PSX / Business Recorder, 31 Dec 2026; tariff effective 1 Jan 2027",
    "sourceUrl": "https://www.dawn.com/news/2054726",
    "title": "Prime Minister"
   },
   {
-   "activity": "Signed 15% refined-copper tariff proclamation 30 Dec (from 1 Jan, 30% in 2028); NYT reports weighing renewed Iran strikes, no decision confirmed; chip law takes effect 1 Jan unsigned",
-   "alert": true,
-   "asOfLabel": "31 Dec 2026 reports, 12:00 PKT check",
+   "activity": "Chip export law to China + 15% refined-copper tariff took effect today; raised Canada car/core-parts tariffs to 35% overnight; Iran-strike reports unconfirmed decision",
+   "alert": false,
+   "asOfLabel": "1 Jan 2027 reports, 12:00 PKT check",
    "country": "United States",
    "flag": "🇺🇸",
    "lastReportedLocation": "Mar-a-Lago, Palm Beach, Florida",
    "leaderName": "Donald Trump",
-   "nextEvent": {
-    "title": "Chip export law + copper tariff take effect",
-    "dateLabel": "1 Jan 2027",
-    "location": "Washington"
-   },
-   "source": "Bloomberg via Swissinfo / NYT report, 31 Dec 2026",
+   "nextEvent": null,
+   "source": "White House order + market wraps, 1 Jan 2027",
    "sourceUrl": "https://www.swissinfo.ch/eng/oil-gains-on-iran-report%2c-copper-surges-on-tariff%3a-markets-wrap/92616744",
    "title": "President"
   },
@@ -48,19 +40,19 @@
    "title": "President"
   },
   {
-   "activity": "No fresh confirmed activity in 25 Dec check; US-China trade truce extended 6 months to 10 Jul 2027 (23 Dec)",
+   "activity": "US chip export law took effect today; China had threatened countermeasures, none named yet (reports); rare-earth export-control pause ends 10 Jan",
    "alert": false,
-   "asOfLabel": "25 Dec 2026, 12:00 PKT check",
+   "asOfLabel": "1 Jan 2027 reports, 12:00 PKT check",
    "country": "China",
    "flag": "🇨🇳",
    "lastReportedLocation": "Not recently confirmed (last: Miami, USA, 15 Dec dinner with Trump)",
    "leaderName": "Xi Jinping",
    "nextEvent": {
-    "dateLabel": "10 Jul 2027",
-    "location": "Not applicable",
-    "title": "US-China trade truce expiry (extended)"
+    "title": "Rare-earth export-control pause ends",
+    "dateLabel": "10 Jan 2027",
+    "location": "China"
    },
-   "source": "People's Daily via Hindu BusinessLine, 23 Dec 2026 (15 Dec meeting)",
+   "source": "Vault Wealth wrap, 1 Jan 2027",
    "sourceUrl": "https://www.thehindubusinessline.com/brandhub/pr-release/continue-steering-the-giant-ship-of-china-u-s-relations-steadily-forward/article71847664.ece",
    "title": "President"
   },
@@ -161,5 +153,5 @@
   }
  ],
  "source": "Public sources only, no live GPS; unconfirmed entries kept with original dates",
- "updatedLabel": "31 Dec 2026, 12:00 PKT"
+ "updatedLabel": "01 Jan 2027, 12:00 PKT"
 }
