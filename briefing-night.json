@@ -1,178 +1,178 @@
 {
- "dateLabel": "Friday 1 Jan 2027 · 1:35 AM · Night Wrap · US session live, not closed · Research only, not financial advice",
- "verdict": "REGIME: Risk-off into year-end — Iran-strike reports pushed oil up about 6%, the US 10Y above 5.18%, and US stocks down over 1% live. STANCE: Stand aside / wait; the noon warning was right, do not chase. WHAT CHANGED: BTC squeeze faded from $51,677 high to $49,230, below $51,000 and $50,000; ETH back below $1,600 at $1,587. WEEK AHEAD: Fri 1 Jan US closed holiday, chip law + copper tariff start, Mon 4 Jan first session under the law, Dec jobs Fri 8 Jan.",
+ "dateLabel": "Saturday 2 Jan 2027 · 1:35 AM · Night Wrap · US closed New Year holiday · Research only, not financial advice",
+ "verdict": "REGIME: Risk-off, holiday-thin — oil at $90, US 10Y at 5.20%, and Thursday ETF money left again. STANCE: Stand aside / wait; no chase in thin weekend trade. WHAT CHANGED: BTC slipped to $48,668 low, now $49,109, still below $50,000; ETH stronger at $1,613, holding above $1,600. WEEK AHEAD: Tesla deliveries Sat, Iran regional talks Sun, US reopen Mon 4 Jan, December payrolls Fri 8 Jan.",
  "snapshot": [
   {
    "asset": "BTC",
-   "price": "$49,230 (+1.68% 24h, MEXC 01:11 PKT)",
-   "trigger": "Reclaim/hold $50,000 then $51,000 with volume/footprint",
-   "invalidation": "Lose $48,231 low / $48,200",
-   "action": "Wait; squeeze faded, no chase"
+   "price": "$49,109 (-0.21% 24h, MEXC 01:11 PKT)",
+   "trigger": "Reclaim/hold $50,000 with volume/footprint",
+   "invalidation": "Lose $48,668 low, then $48,200",
+   "action": "Wait; below $50,000, no chase"
   },
   {
    "asset": "ETH",
-   "price": "$1,587 (+1.62% 24h, MEXC 01:11 PKT)",
-   "trigger": "Reclaim/hold $1,600, then $1,659 high",
-   "invalidation": "Lose $1,556 low",
-   "action": "Watch only"
+   "price": "$1,613 (+1.63% 24h, MEXC 01:11 PKT)",
+   "trigger": "Hold $1,600, break $1,629 high",
+   "invalidation": "Lose $1,583 low",
+   "action": "Watch only; relative strength"
   },
   {
    "asset": "S&P 500",
-   "price": "7,244.30 -1.19% LIVE 2:51 PM ET, not close",
-   "trigger": "Green close back above 7,331 prior close",
-   "invalidation": "Deeper red close, 10Y above 5.20%",
-   "action": "Defensive into holiday"
+   "price": "7,265.61 -0.90% Thu close; Fri closed holiday",
+   "trigger": "Monday green close above 7,331",
+   "invalidation": "Monday red close, 10Y above 5.20%",
+   "action": "Defensive into reopen"
   }
  ],
  "sections": [
   {
    "heading": "1 · Verdict — Night Wrap",
-   "source": "Desk synthesis, data below, 1 Jan 1:35 AM PKT",
+   "source": "Desk synthesis, data below, 2 Jan 1:35 AM PKT",
    "bullets": [
-    "REGIME: **Risk-off, thin holiday books** — oil, yields and hawkish Fed path driving.",
-    "STANCE: **Stand aside / wait.** Confirmation missing; squeeze already faded.",
-    "WHAT CHANGED: BTC $51,677 high to **$49,230**; US stocks about -1.1% to -1.3% live.",
-    "WEEK AHEAD: **Chip law + copper tariff start 1 Jan**; US closed Fri, reopen Mon 4 Jan."
+    "REGIME: **Risk-off, thin holiday books** — oil, yields and tariffs driving.",
+    "STANCE: **Stand aside / wait.** Confirmation needs Monday reopen, not weekend drift.",
+    "WHAT CHANGED: BTC **$48,668 low to $49,109**; ETH held $1,600, now **$1,613**.",
+    "WEEK AHEAD: **Tesla Sat, Iran talks Sun, US reopen Mon**, payrolls Fri 8 Jan."
    ]
   },
   {
    "heading": "2 · Scorecard — Indices",
-   "source": "US intraday feeds 31 Dec ET; Asia/Europe/PSX close reports 31 Dec",
+   "source": "US/Asia close reports 31 Dec-1 Jan; NYSE holiday calendar",
    "bullets": [
-    "US LIVE 2:51 PM ET, not close: S&P 500 **7,244.30 -1.19%**, Nasdaq **24,404.16 -1.32%**, Dow **49,411.68 -1.10%**; VIX 18.44 +9.6% at 2:45 PM ET.",
-    "Asia CLOSED Thu: Hang Seng **22,773.48 +0.22%** half-day, Shanghai **3,610.97 +0.76%**; Nikkei/KOSPI closed holiday (Wed 61,060 +0.50% / 5,178 -1.16%).",
-    "Europe CLOSED Thu: FTSE 100 **about +0.1%** half-day, CAC 40 about -0.3% to -0.4%; Frankfurt closed holiday.",
-    "KSE-100 **168,254.74 +0.71% CLOSED** Thu, banks/cement led; still about -3.3% for 2026 (PSX/Business Recorder)."
+    "US CLOSED Fri holiday. Thu close: S&P 500 **7,265.61 -0.90%**, Nasdaq **24,493.17 -0.96%**, Dow **49,520.78 -0.88%**, fourth down day; VIX **17.69**.",
+    "Asia Fri: India open, Sensex **82,154.55 -0.12%**, Nifty **25,275.50 -0.14%**; Japan, China, Hong Kong, Korea closed holiday.",
+    "Last Asia closes: Hang Seng **22,773.48 +0.22%** Thu, Shanghai **3,610.97 +0.76%** Thu, Nikkei **61,060 +0.50%** Wed.",
+    "Europe CLOSED Fri holiday. KSE-100 shut Fri; Thu close **168,254.74 +0.71%**."
    ]
   },
   {
    "heading": "3 · Top 5 News + Impact",
-   "source": "NYT/WSJ via Reuters/Bloomberg wraps, US Labor Dept, reports 31 Dec",
+   "source": "Reports 1 Jan 2027, labelled as reports where unconfirmed",
    "bullets": [
-    "**Iran-strike reports**: NYT/WSJ say Trump weighing renewed strikes, no decision confirmed; oil jumped about 6%, inflation fear rose.",
-    "**Jobless claims 188K** actual vs about 190K forecast, prior revised 182K; continuing claims 1.637M — tight labour, hawkish-Fed friendly. Cyberattacks on state systems cloud the data (Reuters).",
-    "**Copper tariff**: 15% US tariff on refined copper from 1 Jan, 30% in 2028; copper up about 10% intraday, miners surged.",
-    "**Chip law**: Export Controls Modernization Act becomes law about 1 Jan unsigned; Blackwell to China barred, penalties to $1.2M per violation.",
-    "**BTC squeeze faded**: short-covering above $51,000 failed to hold as stocks fell and yields rose; spot demand still unproven."
+    "**Iran**: Trump said late Thu nothing imminent, no strike confirmed; regional talks due Sun with Qatar, Turkey, Saudi Arabia, Egypt, Pakistan (Axios via reports). Oil premium may fade or jump Sunday night.",
+    "**Canada autos**: US tariff raised 25% to **35%**, no start date yet; starts one week after Federal Register notice. Canada says ready to retaliate.",
+    "**Chip law**: Export Controls Modernization Act in force around 1-2 Jan unsigned, counts differ; advanced AI chips to China barred, penalties to $1.2M. China opposes; rare-earth pause ends 10 Jan.",
+    "**Copper tariff live**: 15% refined-copper duty from 1 Jan; copper settled **$6.031/lb +10.06%** Thu, Freeport-McMoRan **+12.53%**.",
+    "**Tesla deliveries due Sat**: consensus **481,871**, needs **483,901** to beat 2023 record; first share reaction Monday."
    ]
   },
   {
    "heading": "4 · Macro — DXY / 10Y / Gold / Oil",
-   "source": "Bloomberg/Reuters-style wraps, market feeds 31 Dec",
+   "source": "Thu 31 Dec closes, reports 1 Jan; Fri markets closed",
    "bullets": [
-    "DXY **about 107.2-107.3**, near 22-month high; dollar strength is a headwind for crypto and Asia.",
-    "US 10Y **about 5.18-5.21%** intraday, up from 5.056% Wed close — above 5% into year-end, first time since 2001 on track.",
-    "Gold **about $3,570-$3,603**, feeds differ by contract/time; safe-haven bid, still below $3,650.",
-    "Oil: Brent **about $89.4-$89.9 +6%**, WTI **about $81.1-$81.3 +6%** on Iran reports; supply shock risk, not demand strength."
+    "DXY **107.44-107.45 +0.44%** Thu close, near highs; strong dollar stays a crypto headwind.",
+    "US 10Y **5.20-5.21%** Thu close, up about 14bp, first year-end above 5% since 2001; 2Y 4.98%.",
+    "Gold **$3,584.70 +1.4%** Thu close; hedge bid, still down about 17% in 2026.",
+    "Oil Thu settle: Brent **$90.33 +7.13%**, WTI **$80.87 +5.91%** on Iran reports; futures reopen Sun 18:00 ET, Mon 04:00 PKT."
    ]
   },
   {
    "heading": "5 · BTC / ETH — Levels + Liquidations",
-   "source": "MEXC spot/funding 1 Jan 01:11 PKT; CoinGlass via reports 31 Dec",
+   "source": "MEXC spot 2 Jan 01:11 PKT; liquidation snapshots 1 Jan, venue sets differ",
    "bullets": [
-    "BTC **$49,230**, 24h high $51,677, low $48,231 — lost $51,000 gate and $50,000; repair unconfirmed.",
-    "ETH **$1,587**, high $1,659, low $1,556 — back below $1,600. SOL $59.39, high $62.97, lagging.",
-    "Funding calm/negative: BTC **-0.0011%**, ETH **+0.0005%** per 8h (MEXC) — longs not crowded, shorts paying slightly.",
-    "Liquidations about **$739M-$785M/24h** in Thu snapshots, shorts about 71-77%; BTC about $407M-$436M of it (CoinGlass via reports, times differ)."
+    "BTC **$49,109**, 24h high $49,721, low $48,668 — below $50,000 all day, repair unconfirmed.",
+    "ETH **$1,613**, high $1,629, low $1,583 — above $1,600, stronger than BTC. SOL $60.77 +2.34%.",
+    "Liquidations 1 Jan snapshot 17:05 PKT: **$254.4M/24h**, longs $195.1M, shorts $59.3M; BTC $116.2M, ETH $45.8M. Later BTC-only print $49.0M, 71% longs, 23:10 PKT — totals differ by venue set.",
+    "Funding near flat: BTC about **+0.0027% per 8h** average 1 Jan 23:10 PKT; longs not crowded. Fear & Greed **19**, extreme fear."
    ]
   },
   {
    "heading": "ETF Flows",
-   "source": "Farside Investors via reports 31 Dec 2026; Thu session flows publish after US close",
+   "source": "Farside Investors via reports 1 Jan 2027; Thu 31 Dec session",
    "bullets": [
-    "Thu 31 Dec BTC/ETH spot ETF flows: **data not available yet** at 1:35 AM PKT — US session still live, flows publish after the close.",
-    "Latest reported day, Wed 30 Dec: BTC spot ETFs **+$53.2M** net inflow (Farside via reports, 31 Dec).",
-    "By fund Wed 30 Dec: Fidelity FBTC **+$56.7M** led, Grayscale Mini BTC **+$3.0M**, Morgan Stanley MSBT **+$2.2M**; BlackRock IBIT **-$8.7M** only outflow; GBTC and Ark ARKB flat in reports checked.",
-    "ETH spot ETFs Wed 30 Dec: **+$21.9M** net inflow; fund-by-fund split data not available in reports checked.",
-    "Logic: dip-buying through Fidelity after Tue outflows (BTC -$12.7M, ETH -$20.0M) plus short-squeeze day; IBIT money still leaving, so demand is narrow, not broad.",
-    "Bigger picture: 2026 BTC ETF net still about **-$7.34B** (Farside/SoSoValue via reports) — first outflow year; one green day is not a trend."
+    "Thu 31 Dec BTC spot ETFs: **-$32.4M net outflow** (Farside via reports, 1 Jan). One fund had no figure yet, so total may change.",
+    "By fund Thu: Fidelity FBTC **-$25.7M**, BlackRock IBIT **-$6.7M**; Grayscale GBTC, Ark ARKB and other reporting funds flat at zero.",
+    "Thu 31 Dec ETH spot ETFs: **-$19.4M net outflow**; BlackRock ETHA **-$4.3M**, one other fund **-$15.1M**, name data not available in reports checked.",
+    "Week total: BTC ETFs **+$155.9M**, ETH ETFs **-$27.2M** (28-31 Dec, Farside via reports). No Fri session, holiday; next flows Monday.",
+    "Logic: Wed dip-buying reversed Thu as Iran/oil shock, 10Y at 5.20% and year-end de-risking pushed money out; demand narrow and fragile.",
+    "2026 total: BTC ETFs about **-$7.29B**, first outflow year; GBTC about -$3.29B, IBIT -$2.39B, FBTC -$2.05B (Cointelegraph tally of Farside, 1 Jan)."
    ]
   },
   {
    "heading": "6 · Noon Plan Review",
-   "source": "Day Plan 31 Dec 12:00 vs MEXC/US tape",
+   "source": "Day Plan 1 Jan 12:00 vs MEXC tape and ETF prints",
    "bullets": [
-    "RIGHT: No-chase warning — BTC squeezed to $51,677, then fell to $49,230; chasing $51,000 would be underwater.",
-    "RIGHT: Equities not confirming — US fell over 1% live, 10Y rose above 5.18%, crypto followed stocks down.",
-    "WRONG/PARTIAL: Hold-above-$51,000 hope failed; ETH lost $1,600 again, SOL lagged all day.",
-    "LESSON: Short liquidations move price fast, but only spot/ETF demand holds it. Wait for the hold."
+    "RIGHT: Stand aside — BTC stayed below $50,000, dipped under noon low to $48,668.",
+    "RIGHT: ETF caution — Thu flows now printed outflow, BTC -$32.4M, ETH -$19.4M.",
+    "PARTIAL MISS: ETH strength — held $1,600 and rose to $1,613, better than noon edge call.",
+    "LESSON: Holiday drift is not confirmation. Monday reopen decides."
    ]
   },
   {
    "heading": "7 · Biggest Movers + Earnings",
-   "source": "Intraday mover reports 31 Dec ET; Finnhub NVDA 3:09 PM ET",
+   "source": "Thu 31 Dec close reports; Fri no US session",
    "bullets": [
-    "Up: Freeport-McMoRan **about +12% to +14%** intraday on copper tariff; Southern Copper about +6%; Strategy about +3% to +6%, times differ.",
-    "Down live: Nvidia **$134.66, about -1.5%** at 3:09 PM ET; AMD about -2.3%, leveraged chip fund SOXL about -7%, Frontier ULCC about -10% on fuel/bomb-threat reports.",
-    "Earnings tonight: no major US names; holiday calendar empty. Results before close: data not available."
+    "Up Thu: Freeport-McMoRan **+12.53%**, Southern Copper +4.53% on copper tariff; oil majors Chevron +1.29%, Exxon +1.19%.",
+    "Down Thu: Nvidia **-1.33%** to $134.85, AMD -1.41%, Micron -2.61% on chip law and yields; Tesla +0.63% to $389.99.",
+    "Earnings: none Fri, holiday. Tesla Q4 deliveries Sat, not earnings; no major Monday earnings in reports checked."
    ]
   },
   {
    "heading": "8 · Tomorrow + Biggest Risk",
-   "source": "NYSE holiday calendar, law/tariff reports, BLS schedule via reports 31 Dec",
+   "source": "Calendar reports 1 Jan; NYSE holiday calendar",
    "bullets": [
-    "Fri 1 Jan: **US and most markets closed, New Year holiday**; crypto trades, liquidity thin, moves can exaggerate.",
-    "1 Jan: chip export law in force + 15% copper tariff starts; Mon 4 Jan first US session under both.",
-    "Fri 8 Jan 18:30 PKT: US December jobs report — next big macro test for the hawkish Fed path.",
-    "BIGGEST RISK: Iran decision + oil spike with yields above 5.20% in thin trade. No guaranteed predictions."
+    "Sat 2 Jan: Tesla deliveries; crypto only, thin books, moves can exaggerate.",
+    "Sun 3 Jan: Iran regional talks, time data not available; oil/CME futures reopen Mon 04:00 PKT.",
+    "Mon 4 Jan 19:30 PKT: US reopen, first session under chip law, copper tariff, Canada tariff news.",
+    "Fri 8 Jan 18:30 PKT: US December payrolls. BIGGEST RISK: Iran weekend headline gap with 10Y at 5.20%. No guaranteed predictions."
    ]
   }
  ],
  "levels": [
   {
    "asset": "BTC",
-   "support": "$48,231 / $48,200",
-   "resistance": "$50,000 / $51,000-$51,677",
-   "note": "Squeeze faded, repair unconfirmed"
+   "support": "$48,668 / $48,200",
+   "resistance": "$49,721 / $50,000",
+   "note": "Below $50k, repair unconfirmed"
   },
   {
    "asset": "ETH",
-   "support": "$1,556 / $1,536",
-   "resistance": "$1,600 / $1,659",
-   "note": "Below $1,600, watch only"
+   "support": "$1,600 / $1,583",
+   "resistance": "$1,629 / $1,659",
+   "note": "Above $1,600, relative strength"
   },
   {
    "asset": "S&P 500",
-   "support": "Live tape near 7,244 at 2:51 PM ET",
+   "support": "Thu close 7,265.61",
    "resistance": "7,331 prior close",
-   "note": "Live, red into close"
+   "note": "Closed Fri, reopen Mon"
   }
  ],
  "scenarios": [
   {
    "name": "Bull",
-   "trigger": "BTC reclaims $51,000 with volume/footprint, oil/yields ease",
-   "confirmation": "ETH holds above $1,600, US closes off lows",
-   "invalidation": "Fast fall back below $49,400"
+   "trigger": "BTC reclaims $50,000 with volume/footprint, oil eases Sunday",
+   "confirmation": "ETH breaks $1,629, Monday US closes green",
+   "invalidation": "Fast fall back below $49,000"
   },
   {
    "name": "Base",
-   "trigger": "Holiday range $48,200-$51,000, thin books",
-   "confirmation": "Funding calm, no Iran decision",
+   "trigger": "Weekend range $48,668-$50,000, thin books",
+   "confirmation": "Funding calm, Iran talks calm",
    "invalidation": "Clean volume break either way"
   },
   {
    "name": "Bear",
-   "trigger": "Lose $48,200 with volume / Iran escalation",
-   "confirmation": "Liquidations flip to longs, 10Y above 5.20%",
+   "trigger": "Lose $48,668 with volume / Iran escalation",
+   "confirmation": "Long liquidations rise, oil gaps up Sunday",
    "invalidation": "Fast reclaim of $50,000"
   }
  ],
  "watchlist": [
-  "BTC $51,000 reclaim or $48,200 loss",
-  "Iran decision headlines — oil",
-  "US 10Y above/below 5.20%",
-  "Thu ETF flows when reported after close",
-  "Mon 4 Jan chip-law session — NVDA/semis",
-  "Dec jobs Fri 8 Jan 18:30 PKT"
+  "BTC $50,000 reclaim or $48,668 loss",
+  "Tesla deliveries Sat vs 481,871 consensus",
+  "Iran talks Sun — oil futures Mon 04:00 PKT",
+  "US reopen Mon 4 Jan 19:30 PKT",
+  "Monday ETF flows after reopen",
+  "Dec payrolls Fri 8 Jan 18:30 PKT"
  ],
  "sources": [
-  "MEXC public spot/funding 1 Jan 01:11 PKT",
-  "US intraday index feeds 31 Dec 2:45-2:51 PM ET (live, not close)",
-  "US Labor Department jobless claims 31 Dec via Reuters/AP reports",
-  "Farside Investors ETF flows Wed 30 Dec via reports 31 Dec; Thu flows data not available yet",
-  "CoinGlass liquidations via reports 31 Dec",
-  "Asia/Europe/PSX close reports 31 Dec; NYSE holiday calendar",
+  "MEXC public spot 2 Jan 01:11 PKT",
+  "US Thu close reports 1 Jan (CNBC/Reuters via wraps); NYSE holiday calendar",
+  "India close reports 1 Jan; Asia last closes 30-31 Dec",
+  "Farside Investors ETF flows Thu 31 Dec via reports 1 Jan; one BTC fund unreported, total may change",
+  "Liquidation snapshots 1 Jan 17:05 and 23:10 PKT, venue sets differ",
+  "Iran/Canada/chip/copper/Tesla reports 1 Jan, labelled reports",
   "Monid cost today: $0",
   "Publish route: GitHub only (Surge banned by Mustafa 30 Dec)"
  ]
